@@ -2,8 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Desk | India, Metals, Energy &amp; Global</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swing Desk | India, Metals, Energy &amp; Global</title>
+<meta name="description" content="Markets, plans by holding period, events and expectations for India, metals, energy and global macro.">
+<meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E7DECD" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Swing Desk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="app/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 
 <style>
 /* ============================================================
@@ -585,6 +596,20 @@ body {
 .ev-gh { font-size: 12px; font-weight: 650; color: var(--ink-2); padding: 0 14px 4px; letter-spacing: .02em; }
 .ev-gn { padding: 4px 14px 10px; margin: 0; }
 /* Plans */
+.sw-compact { display: none; }
+@media (max-width: 640px) {
+  .sw-wide { display: none; }
+  .sw-compact { display: grid; gap: 6px; padding: 8px 12px 4px; }
+  .swc-row { display: grid; gap: 5px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+  .swc-mk { display: flex; justify-content: space-between; align-items: baseline; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
+  .swc-mk b { font-size: 13.5px; } .swc-mk span { font-family: var(--font-num); font-size: 11.5px; color: var(--ink-3); }
+  .swc-chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .swc { font: inherit; font-family: var(--font-num); font-size: 11px; padding: 7px 0; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); cursor: pointer; }
+  .swc-u { background: color-mix(in srgb, var(--up) 22%, var(--surface)); color: var(--up); font-weight: 700; border-color: var(--up); }
+  .swc-d { background: color-mix(in srgb, var(--down) 22%, var(--surface)); color: var(--down); font-weight: 700; border-color: var(--down); }
+  .swc-g { border-style: dashed; }
+  .swc-rel { box-shadow: inset 0 -2px 0 var(--calls); }
+}
 .sw-t td { padding: 4px 6px; }
 .sw-go, .sw-mk { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-align: left; }
 .sw-mk { font-weight: 600; } .sw-mk:hover, .sw-go:hover .sw-cell { text-decoration: underline; text-underline-offset: 3px; }
@@ -2073,6 +2098,55 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
 .atab { font-size: var(--fs-body); padding: 10px 14px; }
 .atab[aria-selected="true"] { font-weight: 650; }
 
+/* ---------- App chrome (phones and tablets) ---------- */
+.appbar, .tabbar, .sheet, .sheet-scrim { display: none; }
+@media (max-width: 860px) {
+  body { padding-top: calc(52px + env(safe-area-inset-top)); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .rail { display: none !important; }
+  .appbar { display: flex; align-items: center; gap: 10px; position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+    height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0;
+    background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+  .appbar-brand { display: flex; align-items: center; gap: 8px; flex: none; }
+  .appbar-brand img { border-radius: 7px; }
+  .appbar-brand b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .appbar-title { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .appbar-title::before { content: "/"; margin-right: 8px; color: var(--line); }
+  .appbar-live { flex: none; font-family: var(--font-num); font-size: 11px; color: var(--ink-3); }
+  .appbar-live .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); margin-right: 5px; vertical-align: 1px; }
+  .appbar-live.on .dot { background: var(--up); box-shadow: 0 0 0 3px color-mix(in srgb, var(--up) 25%, transparent); }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 4px 4px env(safe-area-inset-bottom); background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-top: 1px solid var(--line); }
+  .tab { display: grid; justify-items: center; gap: 2px; padding: 7px 2px 6px; min-height: 54px; background: none; border: 0;
+    color: var(--ink-3); font: inherit; font-size: 10.5px; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+  .tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tab[aria-current="true"] { color: var(--calls); font-weight: 650; }
+  .tab[aria-current="true"] svg { stroke-width: 2.2; }
+  .tab:active { background: var(--surface-2); }
+  .sheet-scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; background: var(--surface); border-top-left-radius: 18px; border-top-right-radius: 18px;
+    padding: 8px 14px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(0,0,0,.35); }
+  body.sheet-open .sheet, body.sheet-open .sheet-scrim { display: block; }
+  .sheet-grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 2px auto 12px; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sheet-item { display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+  .sheet-item svg { width: 24px; height: 24px; stroke: var(--calls); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sheet-item[aria-current="true"] { border-color: var(--calls); background: var(--calls-dim); }
+  .sheet-row { display: flex; gap: 8px; margin-top: 12px; }
+  .sheet-btn { flex: 1; padding: 12px 8px; border-radius: 12px; border: 1px solid var(--line); background: none; color: var(--ink-2); font: inherit; font-size: 12.5px; cursor: pointer; }
+  .sheet-btn[aria-pressed="true"] { border-color: var(--calls); color: var(--ink); }
+  /* The old top-right toggles live in the sheet now. */
+  .topbar-right .tgl { display: none; }
+  .topbar:has(.idx-tabs[style*="none"]) { display: none; }
+  .content { padding-bottom: 24px; }
+  /* Bigger touch targets for the controls used most. */
+  .rdr-tabs .rdr-tab, .sw-pick button, .idt-bar button, .atab { min-height: 40px; }
+  .card { border-radius: 12px; }
+}
+@media (max-width: 860px) and (display-mode: standalone) { .appbar { padding-top: max(env(safe-area-inset-top), 6px); } }
+
 /* ---------- Phone and narrow ---------- */
 @media (max-width: 860px) {
   .shell, .shell[data-rail="collapsed"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; }
@@ -2141,7 +2215,7 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
   <nav class="rail">
     <div class="rail-top">
       <div class="brand">
-        <b>Market Desk</b>
+        <b>Swing Desk</b>
         <span>India &middot; Global</span>
       </div>
       <button class="rail-tog" id="railTog" type="button"
@@ -2180,6 +2254,25 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
     </div>
 
     <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- App chrome for phones and tablets: a top app bar, a bottom tab bar and
+     a "More" sheet. Hidden above 860px, where the sidebar does the job. -->
+<header class="appbar" id="appBar" aria-label="Swing Desk">
+  <span class="appbar-brand"><img src="app/icon.svg" alt="" width="26" height="26"><b>Swing Desk</b></span>
+  <span class="appbar-title" id="appTitle"></span>
+  <span class="appbar-live" id="appLive"></span>
+</header>
+<nav class="tabbar" id="tabBar" aria-label="Sections"></nav>
+<div class="sheet-scrim" id="sheetScrim"></div>
+<div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="More sections">
+  <div class="sheet-grab"></div>
+  <div class="sheet-grid" id="sheetGrid"></div>
+  <div class="sheet-row">
+    <button type="button" class="sheet-btn" id="sheetLearn">Learn mode</button>
+    <button type="button" class="sheet-btn" id="sheetTheme">Light / dark</button>
+    <button type="button" class="sheet-btn" id="sheetInstall" hidden>Install app</button>
   </div>
 </div>
 
@@ -2634,7 +2727,83 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
     setRail(saved == null ? narrow : saved === "1", false);
   }
 
+  /* ---------- App chrome: bottom tab bar, More sheet, install, offline ----------
+     Phones and tablets get the navigation of a native app: five tabs at the
+     thumb, everything else one tap away in a sheet. Desktop keeps the rail. */
+  var APP_ICON = {
+    "market-overview": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    plans: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+    "india-index": '<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>',
+    events: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    "metal-index": '<path d="M6 9h12l3 10H3z"/><path d="M9 9l3-5 3 5"/>',
+    "energy-index": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    "agri-index": '<path d="M12 22V10"/><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-6-6-6 0 3 2 6 6 6z"/>',
+    international: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    learning: '<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/>'
+  };
+  var APP_TABS = [["market-overview", "Home"], ["plans", "Plans"], ["india-index", "Nifty"], ["events", "Events"]];
+  var APP_MORE = [["metal-index", "Metals"], ["energy-index", "Energy"], ["agri-index", "Agri"], ["international", "Global"], ["learning", "Learning"]];
+  function appSvg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (APP_ICON[k] || "") + "</svg>"; }
+  function appActive(k) {
+    if (k === "learning") return state.page === "india-index" && state.view === "learning";
+    if (k === "india-index") return state.page === "india-index" && state.view !== "learning";
+    return state.page === k;
+  }
+  function renderAppNav() {
+    var bar = document.getElementById("tabBar");
+    if (!bar) return;
+    var moreOn = APP_MORE.some(function (m) { return appActive(m[0]); });
+    bar.innerHTML = APP_TABS.map(function (t) {
+      return '<button type="button" class="tab" data-page="' + t[0] + '" aria-current="' + appActive(t[0]) + '">' + appSvg(t[0]) + "<span>" + t[1] + "</span></button>";
+    }).join("") + '<button type="button" class="tab" id="tabMore" aria-current="' + moreOn + '" aria-haspopup="dialog">' + appSvg("more") + "<span>More</span></button>";
+    document.getElementById("sheetGrid").innerHTML = APP_MORE.map(function (m) {
+      var attr = m[0] === "learning" ? 'data-view="learning"' : 'data-page="' + m[0] + '"';
+      return '<button type="button" class="sheet-item" ' + attr + ' aria-current="' + appActive(m[0]) + '">' + appSvg(m[0]) + "<span>" + m[1] + "</span></button>";
+    }).join("");
+    var page = PAGES.filter(function (x) { return x.key === state.page; })[0];
+    var title = state.page === "india-index" && state.view === "learning" ? "Learning" : page ? page.label : "";
+    document.getElementById("appTitle").textContent = title;
+    var lt = document.getElementById("sheetLearn");
+    if (lt) lt.setAttribute("aria-pressed", String(!!LEARN_MODE));
+  }
+  function appLive() {
+    var el = document.getElementById("appLive");
+    if (!el || typeof liveState !== "function") return;
+    var st = liveState();
+    el.className = "appbar-live" + (st.text === "Live" ? " on" : "");
+    el.innerHTML = '<span class="dot"></span>' + esc(st.text);
+  }
+  function openSheet(on) { document.body.classList.toggle("sheet-open", on); }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#tabMore")) { openSheet(!document.body.classList.contains("sheet-open")); return; }
+    if (e.target.closest("#sheetScrim")) { openSheet(false); return; }
+    if (e.target.closest(".sheet-item")) { openSheet(false); }
+    if (e.target.closest("#sheetLearn")) { var b = document.getElementById("learnBtn"); if (b) b.click(); renderAppNav(); return; }
+    if (e.target.closest("#sheetTheme")) { document.getElementById("themeBtn").click(); return; }
+    if (e.target.closest(".tab[data-page]")) { window.scrollTo(0, 0); }
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") openSheet(false); });
+  /* Install: Android and desktop Chrome/Edge offer a prompt; iOS uses Share > Add to Home Screen. */
+  var APP_INSTALL = null;
+  var APP_WIN = typeof window !== "undefined" && typeof window.addEventListener === "function";
+  if (APP_WIN) window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); APP_INSTALL = e;
+    var b = document.getElementById("sheetInstall"); if (b) b.hidden = false;
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("#sheetInstall") || !APP_INSTALL) return;
+    APP_INSTALL.prompt();
+    APP_INSTALL.userChoice.then(function () { APP_INSTALL = null; document.getElementById("sheetInstall").hidden = true; });
+  });
+  /* Offline: the last good copy of the page and its data, published sites only. */
+  if (APP_WIN && typeof navigator !== "undefined" && "serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  if (typeof setInterval === "function") setInterval(appLive, 15000);
+
   function renderChrome() {
+    renderAppNav(); appLive();
     var inIndia = state.page === "india-index";
     document.getElementById("idxTabs").style.display = inIndia ? "" : "none";
     document.getElementById("aTabs").style.display = inIndia ? "" : "none";
@@ -15287,11 +15456,26 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
     return '<section class="card sw-board"><div class="card-hd"><h2' + T + '>Plans by holding period</h2>' +
       '<span class="sub">' + ms.length + " markets &times; " + hs.length + " holding periods &middot; " + calls + " live calls today &middot; " + rel +
       " market-period pairs have a proven record &middot; prices to " + rdrD(SWING.asOf) + "</span></div>" +
-      '<div class="tablewrap"><table class="dt sw-t"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>" +
+      '<div class="tablewrap sw-wide"><table class="dt sw-t"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>" +
+      swCompact(ms, hs) +
       '<div class="rdr-pad rdr-note">Up or Down: the signals agree and this rule has beaten a call with no timing on history it had not seen (the tick). ' +
       "No call: the proven signals are quiet today, or they cancel. A small arrow means the signals lean that way but the rule has not proved itself here, so no position. " +
       "The percentage is the out-of-sample hit rate for this market and period." +
       (compact ? ' <button type="button" class="int-link" data-page="plans">Open the plans &rarr;</button>' : "") + "</div></section>";
+  }
+  /* Phones: one row per market, the seven periods as chips. */
+  function swCompact(ms, hs) {
+    var short = { d3: "3d", w1: "1w", w2: "2w", w4: "4w", m3: "3m", m6: "6m", y1: "1y" };
+    return '<div class="sw-compact">' + ms.map(function (m) {
+      return '<div class="swc-row"><button type="button" class="swc-mk" data-plmkt="' + esc(m.key) + '"><b>' + esc(m.label) + "</b><span>" +
+        esc(String(m.spot.toLocaleString("en-IN", { maximumFractionDigits: 2 }))) + "</span></button>" +
+        '<div class="swc-chips">' + m.plans.map(function (p) {
+          var d = p.direction === "up" ? "u" : p.direction === "down" ? "d" : p.gated ? "g" : "n";
+          return '<button type="button" class="swc swc-' + d + (p.reliable ? " swc-rel" : "") + '" data-plmkt="' + esc(m.key) + '" data-plh="' + esc(p.h) + '" title="' +
+            esc(p.label + ": " + (SW_DIR[p.direction] || SW_DIR.neutral)[0]) + '">' + (short[p.h] || p.h) +
+            (d === "u" ? " &uarr;" : d === "d" ? " &darr;" : "") + "</button>";
+        }).join("") + "</div></div>";
+    }).join("") + '<p class="rdr-note">Green arrow: Up with a proven record. Red: Down. Grey: no call. Dotted: the signals lean but are unproven. A tick border: proven record at that period. Tap a chip for the plan.</p></div>';
   }
   function swEvidence(p) {
     var T = ' data-term="Swing plans"';

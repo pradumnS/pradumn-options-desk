@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-11-29T19:27:29+00:00",
+ "builtAt": "2026-11-29T19:30:14+00:00",
  "updated": "2026-11-29",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -1565,32 +1565,6 @@
    ]
   },
   {
-   "id": "cal-2026-12-07-WD-EIA Short-Term Energy Outlook",
-   "date": "2026-12-07",
-   "time": null,
-   "country": "WD",
-   "countryName": "Oil, gold and grain bodies",
-   "category": "Calendar",
-   "event": "EIA Short-Term Energy Outlook",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 8,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false,
-   "detail": "The US agency's monthly price and balance forecast, usually the first or second Tuesday."
-  },
-  {
    "id": "eia-steo-2026-12",
    "date": "2026-12-08",
    "time": "12:00 pm New York",
@@ -2424,32 +2398,6 @@
     "Central bank",
     "Poll of economists"
    ]
-  },
-  {
-   "id": "cal-2026-12-14-WD-IEA oil market report",
-   "date": "2026-12-14",
-   "time": null,
-   "country": "WD",
-   "countryName": "Oil, gold and grain bodies",
-   "category": "Calendar",
-   "event": "IEA oil market report",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 15,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false,
-   "detail": "The consuming countries' view of the oil balance, mid-month; often the counter to OPEC's."
   },
   {
    "id": "opec-momr-2026-12",
@@ -3783,7 +3731,7 @@
   "Prediction market": 4
  },
  "counts": {
-  "events": 52,
+  "events": 50,
   "withViews": 18,
   "thin": 17,
   "views": 112,
