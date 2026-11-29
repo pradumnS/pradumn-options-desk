@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-11-29T18:38:53+00:00",
+ "builtAt": "2026-11-29T18:40:32+00:00",
  "updated": "2026-11-29",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -543,6 +543,95 @@
    "detail": "20:05 ET"
   },
   {
+   "id": "opec-2026-11-29",
+   "date": "2026-11-29",
+   "time": "online, Sunday",
+   "country": "WD",
+   "category": "Oil supply",
+   "event": "OPEC+ meeting on 2027 output targets",
+   "metric": "Change to Q1 2027 output targets, million barrels a day",
+   "unit": " mb/d",
+   "previous": 0,
+   "previousNote": "October 2026: targets held. The group enters 2027 pumping more than 2 mb/d below its quotas while the market is oversupplied by about 1.5 mb/d (Rystad).",
+   "why": "OPEC+ sets how much oil 21 producers pump. A cut lifts Brent, WTI and MCX crude and hurts the rupee; a surplus or a split in the group pushes crude down.",
+   "coverageNote": "The official statement lists no 2027 quotas; the unchanged Q1 figure comes from delegates quoted by Reuters. No eight-country monthly meeting date was published.",
+   "scenarios": [
+    {
+     "if": "Targets held and the 2027 decision deferred (what happened)",
+     "then": "No new supply signal: Brent and WTI trade on inventories and the Iran and Ukraine wars; MCX crude follows the dollar-rupee; little effect on NIFTY."
+    },
+    {
+     "if": "A cut of 0.5 mb/d or more for Q1 2027",
+     "then": "Brent up 3-5% in days, MCX crude up more in rupees, the rupee weaker (India imports 85% of its oil), NIFTY oil marketing companies down."
+    },
+    {
+     "if": "Targets raised or quotas abandoned",
+     "then": "Brent down 5% or more on surplus fears, MCX crude down, the rupee firmer, Indian airlines and paint makers up."
+    },
+    {
+     "if": "Iraq follows the UAE out of the group",
+     "then": "A credibility shock: crude falls hard first, then swings; MCX crude option premiums jump."
+    }
+   ],
+   "thin": true,
+   "countryName": "Oil, gold and grain bodies",
+   "days": 0,
+   "views": [
+    {
+     "source": "OPEC+ delegates (via Reuters)",
+     "type": "Media",
+     "view": "Q1 2027 output targets to be kept unchanged",
+     "value": 0,
+     "published": "2026-11-28",
+     "link": "https://boereport.com/2026/11/29/opec-agrees-to-delay-oil-capacity-assessment/",
+     "old": false
+    },
+    {
+     "source": "Rapidan Energy Group (via CNBC)",
+     "type": "Research house",
+     "view": "No change to targets expected",
+     "value": 0,
+     "published": "2026-11-28",
+     "link": "https://tradersagency.com/blog/opec-defers-2027-oil-quota-decision-to-june-after-reports-signaled-unchanged-targets",
+     "old": false
+    },
+    {
+     "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
+     "type": "Independent analyst",
+     "view": "A substantial 2027 surplus may force production cuts next year",
+     "published": "2026-11-29",
+     "link": "https://www.france24.com/en/live-news/20261129-opec-puts-off-contentious-production-capacity-decision",
+     "old": false
+    },
+    {
+     "source": "Jorge Leon, Rystad Energy (via AFP)",
+     "type": "Research house",
+     "view": "The group has bought time rather than resolved its problems; underproducing quotas by over 2 mb/d while oversupplying by 1.5 mb/d",
+     "published": "2026-11-29",
+     "link": "https://www.france24.com/en/live-news/20261129-opec-puts-off-contentious-production-capacity-decision",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 2,
+    "low": 0,
+    "high": 0,
+    "median": 0.0
+   },
+   "actual": {
+    "value": 0,
+    "source": "OPEC+ statement, 29 Nov 2026: 2027 targets deferred to the 6 Jun 2027 ministerial meeting; delegates say Q1 2027 targets unchanged; the capacity assessment reopened after Iraq objected, talks to end March 2027",
+    "link": "https://boereport.com/2026/11/29/opec-agrees-to-delay-oil-capacity-assessment/"
+   },
+   "verdict": "in line",
+   "printGuide": null,
+   "types": [
+    "Independent analyst",
+    "Media",
+    "Research house"
+   ]
+  },
+  {
    "id": "cn-pmi-2026-11",
    "date": "2026-11-30",
    "time": "9:30 am Beijing",
@@ -864,6 +953,32 @@
    "detail": "10:00 ET, forecast 55.2, previous 55.5"
   },
   {
+   "id": "cal-2026-12-02-WD-EIA weekly petroleum stocks",
+   "date": "2026-12-02",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA weekly petroleum stocks",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 3,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
    "id": "cal-2026-12-03-US-US PMI",
    "date": "2026-12-03",
    "time": null,
@@ -888,6 +1003,32 @@
    ],
    "dateConfirmed": false,
    "detail": "10:00 ET, forecast 54.6, previous 54.5"
+  },
+  {
+   "id": "cal-2026-12-03-WD-EIA natural gas storage",
+   "date": "2026-12-03",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 4,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
   },
   {
    "id": "in-rbi-2026-12",
@@ -1279,6 +1420,32 @@
    "dateConfirmed": false
   },
   {
+   "id": "cal-2026-12-04-WD-Baker Hughes rig count",
+   "date": "2026-12-04",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 5,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+  },
+  {
    "id": "cn-trade-2026-11",
    "date": "2026-12-07",
    "time": "about 11:00 am Beijing (customs usually publishes on the 7th)",
@@ -1325,6 +1492,32 @@
    "types": [
     "Rating agency"
    ]
+  },
+  {
+   "id": "cal-2026-12-07-WD-EIA Short-Term Energy Outlook",
+   "date": "2026-12-07",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA Short-Term Energy Outlook",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 8,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "The US agency's monthly price and balance forecast, usually the first or second Tuesday."
   },
   {
    "id": "cn-cpi-2026-11",
@@ -1574,6 +1767,32 @@
    "dateConfirmed": false
   },
   {
+   "id": "cal-2026-12-09-WD-EIA weekly petroleum stocks",
+   "date": "2026-12-09",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA weekly petroleum stocks",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 10,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
    "id": "us-cpi-2026-11",
    "date": "2026-12-10",
    "time": "8:30 am New York",
@@ -1803,6 +2022,84 @@
    ]
   },
   {
+   "id": "cal-2026-12-10-WD-EIA natural gas storage",
+   "date": "2026-12-10",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 11,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
+  },
+  {
+   "id": "cal-2026-12-10-WD-USDA WASDE",
+   "date": "2026-12-10",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "USDA WASDE",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 11,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "World grain and oilseed supply and demand, around the 10th; the grain report of the month."
+  },
+  {
+   "id": "cal-2026-12-11-WD-Baker Hughes rig count",
+   "date": "2026-12-11",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 12,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+  },
+  {
    "id": "in-cpi-2026-11",
    "date": "2026-12-12",
    "time": "4:00 pm India (12 Dec is a Saturday; check the MoSPI calendar)",
@@ -1895,6 +2192,110 @@
     "Central bank",
     "Poll of economists"
    ]
+  },
+  {
+   "id": "cal-2026-12-14-WD-IEA oil market report",
+   "date": "2026-12-14",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "IEA oil market report",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 15,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "The consuming countries' view of the oil balance, mid-month; often the counter to OPEC's."
+  },
+  {
+   "id": "cal-2026-12-14-WD-OPEC monthly oil market report",
+   "date": "2026-12-14",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "OPEC monthly oil market report",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 15,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "OPEC's own demand and supply view and member output, around the 12th."
+  },
+  {
+   "id": "cal-2026-12-16-WD-EIA weekly petroleum stocks",
+   "date": "2026-12-16",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA weekly petroleum stocks",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 17,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
+   "id": "cal-2026-12-17-WD-EIA natural gas storage",
+   "date": "2026-12-17",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 18,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
   },
   {
    "id": "jp-boj-2026-12",
@@ -2091,6 +2492,32 @@
    "verdict": null,
    "printGuide": null,
    "types": []
+  },
+  {
+   "id": "cal-2026-12-18-WD-Baker Hughes rig count",
+   "date": "2026-12-18",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 19,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
   },
   {
    "id": "us-gdp-2026q3-3",
@@ -2313,6 +2740,58 @@
    "types": []
   },
   {
+   "id": "cal-2026-12-23-WD-EIA weekly petroleum stocks",
+   "date": "2026-12-23",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA weekly petroleum stocks",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 24,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
+   "id": "cal-2026-12-24-WD-EIA natural gas storage",
+   "date": "2026-12-24",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 25,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
+  },
+  {
    "id": "jp-tokyo-cpi-2026-12",
    "date": "2026-12-25",
    "time": "8:30 am Tokyo (23:30 GMT on 24 Dec)",
@@ -2350,6 +2829,58 @@
    "types": []
   },
   {
+   "id": "cal-2026-12-25-WD-Baker Hughes rig count",
+   "date": "2026-12-25",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 26,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+  },
+  {
+   "id": "cal-2026-12-30-WD-EIA weekly petroleum stocks",
+   "date": "2026-12-30",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA weekly petroleum stocks",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 31,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
    "id": "cn-pmi-2026-12",
    "date": "2026-12-31",
    "time": "9:30 am Beijing",
@@ -2385,6 +2916,106 @@
    "verdict": null,
    "printGuide": null,
    "types": []
+  },
+  {
+   "id": "cal-2026-12-31-WD-EIA natural gas storage",
+   "date": "2026-12-31",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 32,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
+  },
+  {
+   "id": "cal-2027-01-01-WD-Baker Hughes rig count",
+   "date": "2027-01-01",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 33,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+  },
+  {
+   "id": "opec-2027-06-06",
+   "date": "2027-06-06",
+   "time": "Vienna",
+   "country": "WD",
+   "category": "Oil supply",
+   "event": "OPEC+ ministerial meeting: 2027 output targets",
+   "metric": "Change to output targets after March 2027, million barrels a day",
+   "unit": " mb/d",
+   "previous": 0,
+   "previousNote": "The 29 Nov 2026 meeting deferred the decision here, or earlier if market conditions permit; capacity talks with the consultants run to end-March 2027.",
+   "why": "The meeting that sets how much the group pumps for the rest of 2027, using the disputed capacity assessment as the baseline.",
+   "coverageNote": "Six months out: no bank or delegate forecast for this meeting exists yet; the research run adds them as they appear.",
+   "scenarios": [
+    {
+     "if": "A cut of 1 mb/d or more",
+     "then": "Brent up 5-8% over the following weeks, MCX crude up, the rupee weaker, Indian oil marketing and aviation stocks down."
+    },
+    {
+     "if": "Targets rolled over unchanged",
+     "then": "Crude drifts on demand data; little effect on India."
+    },
+    {
+     "if": "Quotas raised on the new capacity baselines",
+     "then": "Crude down 5% or more; the rupee and NIFTY get relief."
+    }
+   ],
+   "thin": true,
+   "countryName": "Oil, gold and grain bodies",
+   "days": 189,
+   "views": [
+    {
+     "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
+     "type": "Independent analyst",
+     "view": "A substantial global surplus may necessitate production cuts in 2027",
+     "published": "2026-11-29",
+     "link": "https://www.france24.com/en/live-news/20261129-opec-puts-off-contentious-production-capacity-decision",
+     "old": false
+    }
+   ],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": [
+    "Independent analyst"
+   ]
   }
  ],
  "outlooks": [
@@ -2765,22 +3396,22 @@
  ],
  "byType": {
   "Bank": 60,
-  "Research house": 15,
+  "Research house": 17,
   "Poll of economists": 12,
   "Central bank": 11,
   "Rating agency": 7,
+  "Media": 6,
   "Model": 5,
-  "Media": 5,
   "Market pricing": 5,
+  "Independent analyst": 4,
   "Government": 4,
-  "Prediction market": 4,
-  "Independent analyst": 2
+  "Prediction market": 4
  },
  "counts": {
-  "events": 26,
-  "withViews": 12,
-  "thin": 9,
-  "views": 96,
+  "events": 47,
+  "withViews": 14,
+  "thin": 11,
+  "views": 101,
   "outlooks": 34
  }
 }
