@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-11-29T14:04:57+00:00",
+ "builtAt": "2026-11-29T18:24:39+00:00",
  "updated": "2026-11-26",
  "researchAge": 3,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -512,6 +512,32 @@
    ]
   },
   {
+   "id": "cal-2026-11-29-JP-BoJ policy decision",
+   "date": "2026-11-29",
+   "time": null,
+   "country": "JP",
+   "countryName": "Japan",
+   "category": "Calendar",
+   "event": "BoJ policy decision",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 0,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "20:05 ET"
+  },
+  {
    "id": "cn-pmi-2026-11",
    "date": "2026-11-30",
    "time": "9:30 am Beijing",
@@ -762,6 +788,84 @@
    ]
   },
   {
+   "id": "cal-2026-12-01-US-US JOLTS Job Openings",
+   "date": "2026-12-01",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US JOLTS Job Openings",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 2,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "10:00 ET, forecast 7.49M, previous 7.52M"
+  },
+  {
+   "id": "cal-2026-12-01-US-US PMI",
+   "date": "2026-12-01",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US PMI",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 2,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "10:00 ET, forecast 55.2, previous 55.5"
+  },
+  {
+   "id": "cal-2026-12-03-US-US PMI",
+   "date": "2026-12-03",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US PMI",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 4,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "10:00 ET, forecast 54.6, previous 54.5"
+  },
+  {
    "id": "in-rbi-2026-12",
    "date": "2026-12-04",
    "time": "10:00 am India",
@@ -919,6 +1023,110 @@
    "dateConfirmed": false
   },
   {
+   "id": "cal-2026-12-04-US-US Average Hourly Earnings m/m",
+   "date": "2026-12-04",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US Average Hourly Earnings m/m",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 5,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "08:30 ET, forecast 0.3%, previous 0.4%"
+  },
+  {
+   "id": "cal-2026-12-04-US-US Prelim UoM Consumer Sentiment",
+   "date": "2026-12-04",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US Prelim UoM Consumer Sentiment",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 5,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "10:00 ET, forecast 53.1, previous 51.0"
+  },
+  {
+   "id": "cal-2026-12-04-US-US Prelim UoM Inflation Expectations",
+   "date": "2026-12-04",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US Prelim UoM Inflation Expectations",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 5,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "10:00 ET, previous 4.3%"
+  },
+  {
+   "id": "cal-2026-12-04-US-US Unemployment Rate",
+   "date": "2026-12-04",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US Unemployment Rate",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 5,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "08:30 ET, forecast 4.1%, previous 4.1%"
+  },
+  {
    "id": "us-jobs-2026-11",
    "date": "2026-12-04",
    "time": "8:30 am New York",
@@ -1012,7 +1220,11 @@
     "Model",
     "Prediction market",
     "Research house"
-   ]
+   ],
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false
   },
   {
    "id": "cn-trade-2026-11",
@@ -2437,7 +2649,7 @@
   "Independent analyst": 2
  },
  "counts": {
-  "events": 17,
+  "events": 25,
   "withViews": 12,
   "thin": 9,
   "views": 89,
