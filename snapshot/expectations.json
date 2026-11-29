@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-11-28T11:34:56+00:00",
+ "builtAt": "2026-11-29T14:04:57+00:00",
  "updated": "2026-11-26",
- "researchAge": 2,
+ "researchAge": 3,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -44,7 +44,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -3,
+   "days": -4,
    "views": [
     {
      "source": "Consensus (Globe and Mail week-ahead calendar)",
@@ -155,7 +155,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -3,
+   "days": -4,
    "views": [
     {
      "source": "RBC Economics",
@@ -447,7 +447,7 @@
    ],
    "thin": false,
    "countryName": "Japan",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Investing.com economic calendar (consensus)",
@@ -544,7 +544,7 @@
    ],
    "thin": false,
    "countryName": "China",
-   "days": 2,
+   "days": 1,
    "views": [
     {
      "source": "Trading Economics model",
@@ -621,7 +621,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": 2,
+   "days": 1,
    "views": [
     {
      "source": "Reuters poll (43 economists, Nov 13-18)",
@@ -794,7 +794,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "Reuters poll (61 economists, Nov 13-20)",
@@ -951,7 +951,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "Continuum Economics",
@@ -1043,7 +1043,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 9,
+   "days": 8,
    "views": [
     {
      "source": "Orient Golden Credit Rating International (Feng, via China Daily HK)",
@@ -1091,7 +1091,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 11,
+   "days": 10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1132,7 +1132,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 11,
+   "days": 10,
    "views": [
     {
      "source": "CME FedWatch (via Fox Business, after the October PCE release)",
@@ -1342,7 +1342,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 12,
+   "days": 11,
    "views": [
     {
      "source": "Continuum Economics",
@@ -1571,7 +1571,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 14,
+   "days": 13,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -1665,7 +1665,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 20,
+   "days": 19,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -1804,7 +1804,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1841,7 +1841,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 25,
+   "days": 24,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1882,7 +1882,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 25,
+   "days": 24,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2061,7 +2061,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 33,
+   "days": 32,
    "views": [],
    "summary": null,
    "actual": null,
