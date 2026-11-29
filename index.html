@@ -14677,7 +14677,7 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
     var D = EXPECT || {};
     var T = ' data-term="Events and expectations"';
     var intro = pageIntro("Events &amp; expectations",
-      "What is coming up in the US, China, Japan and India, what banks, funds, prediction markets, polls, models and officials expect from each, and what actually came out. Every view names its source.",
+      "What is coming up in the US, China, Japan and India, and from the bodies that move oil, gold and grain (OPEC+, the EIA and IEA, the USDA, the World Gold Council, the exchanges); what banks, funds, prediction markets, polls, models and officials expect from each; and what actually came out. Every view names its source.",
       D.updated ? "Research updated " + rdrD(D.updated) + (D.researchAge != null ? " &middot; " + D.researchAge + " days ago" : "") : "");
     if (!D.ready) {
       return intro + '<section class="card"><div class="card-hd"><h2' + T + '>Events &amp; expectations</h2></div><div class="rdr-pad">Built by <b>expectations.py</b> during export_snapshot.py; not in this snapshot yet.</div></section>';
@@ -14691,7 +14691,7 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
       n0(C.views || 0) + " event views &middot; " + n0(C.outlooks || 0) + " asset outlooks</span></div><div class=\"rdr-pad\">" +
       (C.thin ? '<div class="caution"><p><b>' + C.thin + " event" + (C.thin > 1 ? "s have" : " has") + " thin coverage</b> (fewer than 3 forecasts with a number). Their cards say so; the weekly research run adds more as forecasts are published.</p></div>" : "") +
       (stale ? '<div class="caution"><p><b>Research is ' + D.researchAge + " days old.</b> Expectations change quickly before a release; treat older views with care.</p></div>" : "") +
-      '<div class="idt-bar"><span>Country</span>' + [["all", "All"], ["US", "United States"], ["CN", "China"], ["JP", "Japan"], ["IN", "India"]].map(function (x) {
+      '<div class="idt-bar"><span>Country</span>' + [["all", "All"], ["US", "United States"], ["CN", "China"], ["JP", "Japan"], ["IN", "India"], ["WD", "Oil, gold and grain bodies"]].map(function (x) {
         return '<button type="button" data-evc="' + x[0] + '" aria-pressed="' + (c === x[0]) + '">' + x[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="ev-types"><span>Who the views come from:</span>' + Object.keys(D.byType || {}).map(function (k) {

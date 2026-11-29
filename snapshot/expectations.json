@@ -1,14 +1,15 @@
 {
  "ready": true,
- "builtAt": "2026-11-29T18:24:39+00:00",
- "updated": "2026-11-26",
- "researchAge": 3,
+ "builtAt": "2026-11-29T18:38:53+00:00",
+ "updated": "2026-11-29",
+ "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
   "CN": "China",
   "JP": "Japan",
-  "IN": "India"
+  "IN": "India",
+  "WD": "Oil, gold and grain bodies"
  },
  "events": [
   {
@@ -430,7 +431,7 @@
    "previous": 2.6,
    "previousNote": "October 2.6% (in line), down from 2.7% in September; the first slowdown in 5 months. Core excluding fresh food and energy 2.6%.",
    "why": "The first look at Japan's November inflation, three weeks before the Bank of Japan meets.",
-   "coverageNote": "Re-searched 26 Nov: no Reuters, Bloomberg or QUICK poll could be opened; calendar consensus ranges 2.8% to 3.0% by provider and one note has 3.1%. Trading Economics shows October at 2.8% where the official core figure was 2.6%, so its model may track a different index.",
+   "coverageNote": "Re-searched 26 Nov: no Reuters, Bloomberg or QUICK poll could be opened; calendar consensus ranges 2.8% to 3.0% by provider and one note has 3.1%. Trading Economics shows October at 2.8% where the official core figure was 2.6%, so its model may track a different index. Released 27 Nov: Tokyo core 2.9% y/y, up from 2.6% and just under the 3.0% that Trading Economics quotes as consensus; the Statistics Bureau table page could not be read directly, so the actual is cited from Trading Economics.",
    "scenarios": [
     {
      "if": "Tokyo core 3.0% or higher (above the 2.9% consensus)",
@@ -501,8 +502,12 @@
     "high": 3.1,
     "median": 2.9
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": 2.9,
+    "source": "Statistics Bureau of Japan, Tokyo Ku-area CPI preliminary for November 2026, as reported by Trading Economics (27 Nov): core CPI ex fresh food +2.9% y/y (October 2.6%)",
+    "link": "https://tradingeconomics.com/japan/tokyo-core-cpi"
+   },
+   "verdict": "in line",
    "printGuide": null,
    "types": [
     "Bank",
@@ -549,7 +554,7 @@
    "previous": 49.3,
    "previousNote": "October 49.3 against a 50.0 Reuters-poll median (September 50.1); new export orders 48.7. The private RatingDog (S&P Global) survey read 52.0.",
    "why": "Below 50 means factories are shrinking: less demand for copper, silver and oil.",
-   "coverageNote": "Re-searched 26 Nov: no Reuters or Bloomberg poll found yet (they usually publish 27-29 Nov); calendar consensus figures disagree (48.6 to 49.7). October missed the Bloomberg consensus of 49.9 (Commerzbank).",
+   "coverageNote": "Reuters poll added 29 Nov (median 49.4, 13 economists, no range given); calendar consensus figures still disagree (48.6 to 49.7). October missed the Bloomberg consensus of 49.9 (Commerzbank).",
    "scenarios": [
     {
      "if": "PMI 50.0 or higher (back to growth)",
@@ -598,20 +603,30 @@
      "published": "2026-11-26",
      "link": "https://www.metatrader.com/en/economic-calendar/china/manufacturing-pmi",
      "old": false
+    },
+    {
+     "source": "Reuters poll (13 economists)",
+     "type": "Poll of economists",
+     "view": "Median 49.4 for the official manufacturing PMI (October 49.3), a second month of contraction; RatingDog private PMI seen at 51.5 from 52.0",
+     "value": 49.4,
+     "published": "2026-11-27",
+     "link": "https://whbl.com/2026/11/27/chinas-factory-slump-likely-extends-to-november-despite-solid-exports/",
+     "old": false
     }
    ],
    "summary": {
-    "n": 3,
+    "n": 4,
     "low": 48.6,
     "high": 49.7,
-    "median": 49.5
+    "median": 49.45
    },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
     "Media",
-    "Model"
+    "Model",
+    "Poll of economists"
    ]
   },
   {
@@ -626,7 +641,7 @@
    "previous": 7.8,
    "previousNote": "Q1 FY27 (Apr-Jun 2026): 7.8% y/y, GVA 8.2%. A year earlier (Q2 FY26): 8.2%.",
    "why": "Strong growth with inflation above 6% strengthens the case for an RBI hike on 4 December.",
-   "coverageNote": "Kotak, Emkay, DBS and J.P. Morgan commented without a number; an Economic Times poll (median 7.7%, range 6.7% to 8%) could not be opened and is left out.",
+   "coverageNote": "Kotak, Emkay, DBS and J.P. Morgan commented without a number. The Economic Times poll (7.7%) is taken from a NewsBytes summary; the ET page itself and its range (6.7% to 8%) could not be opened.",
    "scenarios": [
     {
      "if": "GDP 8.0% or higher (beats the ~7.6% consensus)",
@@ -661,6 +676,15 @@
      "published": "2026-11-18",
      "link": "https://www.investing.com/news/economy-news/indian-economicgrowth-seen-at-annual-76-in-julyseptember-quarter-reuters-poll-5034938",
      "old": false
+    },
+    {
+     "source": "Economic Times poll of economists (via NewsBytes)",
+     "type": "Poll of economists",
+     "view": "About 7.7% for Q2 FY27",
+     "value": 7.7,
+     "published": "2026-11",
+     "link": "https://www.newsbytesapp.com/news/business/economic-times-poll-finds-india-set-to-grow-77-q2fy27/tldr",
+     "old": true
     },
     {
      "source": "Financial Express poll (12 economists)",
@@ -1138,7 +1162,7 @@
    "previous": 165,
    "previousNote": "October +165k against about 60-65k expected; unemployment 4.1%; hourly pay +0.4% m/m; August and September revised up 84k in total (BLS, 6 Nov).",
    "why": "Strong hiring plus hot inflation is the mix that makes the Fed keep raising rates.",
-   "coverageNote": "Re-searched 26 Nov: no Bloomberg or Reuters consensus yet (usually the week of release). Kalshi's ladder was read from its own page; TapeAndOdds and usaheadlinex previews were not opened.",
+   "coverageNote": "Re-searched 29 Nov: the consensus is about 90k with unemployment 4.1% (an LSEG poll is quoted at 90k and 4.1% in search snippets but the page was not opened). Kalshi's page returned an error on 29 Nov, so its 20 Nov ladder stands. One Seeking Alpha preview argues 4.2% is likelier than 4.0% but was not opened.",
    "scenarios": [
     {
      "if": "150k or more, unemployment 4.0-4.1%",
@@ -1157,7 +1181,7 @@
      "then": "Wage-inflation worry adds hawkishness even with modest hiring: yields and dollar up, gold and growth stocks pressured."
     }
    ],
-   "thin": true,
+   "thin": false,
    "countryName": "United States",
    "days": 5,
    "views": [
@@ -1204,20 +1228,48 @@
      "published": "2026-11-20",
      "link": "https://kalshi.com/economics/jobs-report-predictions",
      "old": false
+    },
+    {
+     "source": "Consensus (ForexFundamentals calendar)",
+     "type": "Media",
+     "view": "Payrolls +90k (previous 165k)",
+     "value": 90,
+     "published": "2026-11-29",
+     "link": "https://forexfundamentals.com/economic-calendar/nfp/2026-12-04",
+     "old": false
+    },
+    {
+     "source": "Median economist forecast (via Market Intel Labs week-ahead)",
+     "type": "Poll of economists",
+     "view": "Payrolls +90k after 165k; unemployment steady at 4.1%",
+     "value": 90,
+     "published": "2026-11-29",
+     "link": "https://marketintellabs.com/research/jobs-report-week-ahead-dec-4-2026",
+     "old": false
+    },
+    {
+     "source": "Yardeni Research (week ahead)",
+     "type": "Research house",
+     "view": "Consensus about 90k; Yardeni expects an upside surprise (no own number)",
+     "published": "2026-11-29",
+     "link": "https://www.yardeniquicktakes.com/economic-week-ahead-november-30-december-4/",
+     "old": false
     }
    ],
    "summary": {
-    "n": 2,
+    "n": 4,
     "low": 90,
     "high": 95,
-    "median": 92.5
+    "median": 90.0
    },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
     "Bank",
+    "Media",
     "Model",
+    "Poll of economists",
     "Prediction market",
     "Research house"
    ],
@@ -1856,7 +1908,7 @@
    "previous": 0,
    "previousNote": "Policy rate 1.25% (raised 25 bp in September; held on 30 Oct with one dissent for 1.5%). A December hike would be the third of 2026.",
    "why": "A hike lifts Japan's yields, can pull Japanese money out of US bonds and firms the yen.",
-   "coverageNote": "The bank calls are from a 16 Oct Reuters factbox and are older than 21 days, so they are shown as old and left out of the spread; Goldman's early-2027 call may since have changed.",
+   "coverageNote": "The bank calls are from a 16 Oct Reuters factbox and are older than 21 days, so they are shown as old and left out of the spread; Goldman's early-2027 call may since have changed. Re-searched 29 Nov after Tokyo CPI (2.9%): OIS pricing quoted at about 80% (FXStreet, 26 Nov) and about 70% (Asia Daily, undated, not opened); an LLM Odds page citing Bloomberg claims a drop to 52% during a risk-off rout but is undated and not used.",
    "scenarios": [
     {
      "if": "Hike 25 bp to 1.50% with firm guidance (1.75% by March)",
@@ -1886,6 +1938,22 @@
      "value": 25,
      "published": "2026-11-18",
      "link": "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/",
+     "old": false
+    },
+    {
+     "source": "Overnight index swaps (via FXStreet)",
+     "type": "Market pricing",
+     "view": "About 80% chance of a hike at the 18 Dec decision; USD/JPY near 159.20",
+     "published": "2026-11-26",
+     "link": "https://www.fxstreet.com/news/japanese-yen-holds-gains-as-boj-policymaker-signals-chance-of-faster-pace-rate-hikes-202611260552",
+     "old": false
+    },
+    {
+     "source": "Naoki Tamura, BoJ board member",
+     "type": "Central bank",
+     "view": "The BoJ must respond swiftly to signs of an inflation overshoot, including by speeding up rate hikes (no explicit December call)",
+     "published": "2026-11-26",
+     "link": "https://www.fxstreet.com/news/japanese-yen-holds-gains-as-boj-policymaker-signals-chance-of-faster-pace-rate-hikes-202611260552",
      "old": false
     },
     {
@@ -2245,6 +2313,43 @@
    "types": []
   },
   {
+   "id": "jp-tokyo-cpi-2026-12",
+   "date": "2026-12-25",
+   "time": "8:30 am Tokyo (23:30 GMT on 24 Dec)",
+   "country": "JP",
+   "category": "Inflation",
+   "event": "Tokyo consumer prices, December",
+   "metric": "Tokyo core CPI, year on year",
+   "unit": "%",
+   "previous": 2.9,
+   "previousNote": "November 2.9% (October 2.6%), just under the 3.0% consensus; the first pickup in two months.",
+   "why": "First inflation read after the 18 Dec Bank of Japan decision; sets up the January meeting and the yen's path around 160.",
+   "coverageNote": "Added 29 Nov from the Statistics Bureau release schedule (Ku-area Tokyo, December preliminary, 25 Dec; schedule page last updated January 2026, so confirm nearer the date). No forecast exists yet; calendar consensus appears about a week before release.",
+   "scenarios": [
+    {
+     "if": "Tokyo core 3.0% or higher",
+     "then": "January BoJ hike talk builds; yen firms toward 155-157; Japan's 10-year higher; gold helped by a softer dollar; little effect on NIFTY or the rupee."
+    },
+    {
+     "if": "2.7% to 2.9% (near November)",
+     "then": "No change to the BoJ path; USD/JPY drifts with US yields; thin year-end trading amplifies moves."
+    },
+    {
+     "if": "2.6% or lower",
+     "then": "Doubts over further hikes; the yen softens toward 160 with intervention risk; JGB yields ease; neutral for US yields and gold."
+    }
+   ],
+   "thin": true,
+   "countryName": "Japan",
+   "days": 26,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
+  },
+  {
    "id": "cn-pmi-2026-12",
    "date": "2026-12-31",
    "time": "9:30 am Beijing",
@@ -2371,6 +2476,7 @@
    "value": 4650,
    "published": "2026-11-16",
    "link": "https://fxnx.com/en/blog/gold-price-forecasts-2027-every-published-bank-target-dated",
+   "stale": true,
    "old": false
   },
   {
@@ -2393,6 +2499,28 @@
    "value": 5000,
    "published": "2026-11-18",
    "link": "https://fxnx.com/en/blog/gold-price-forecasts-2027-every-published-bank-target-dated",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "2027 average",
+   "source": "World Bank (Commodity Markets Outlook, via Kitco)",
+   "type": "Government",
+   "view": "$4,250 average in 2027, down 7.6% from its 2026 average; holds above $4,000 through 2028",
+   "value": 4250,
+   "published": "2026-11-05",
+   "link": "https://www.kitco.com/news/article/2026-11-05/world-bank-sees-gold-holding-above-4000-through-2028-warns-silver-faces",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "End 2027",
+   "source": "Goldman Sachs (via InvestingLive)",
+   "type": "Bank",
+   "view": "$4,650 end-2027, cut from $4,800, its second cut in a month; end-2026 $4,150; a third Fed hike in March 2027 assumed",
+   "value": 4650,
+   "published": "2026-11-16",
+   "link": "https://investinglive.com/commodities/goldman-s-second-gold-forecast-downgrade-in-a-month-turns-its-bear-case-into-the-base-case/",
    "old": false
   },
   {
@@ -2636,23 +2764,23 @@
   }
  ],
  "byType": {
-  "Bank": 59,
-  "Research house": 14,
-  "Central bank": 10,
-  "Poll of economists": 9,
+  "Bank": 60,
+  "Research house": 15,
+  "Poll of economists": 12,
+  "Central bank": 11,
   "Rating agency": 7,
   "Model": 5,
-  "Media": 4,
+  "Media": 5,
+  "Market pricing": 5,
+  "Government": 4,
   "Prediction market": 4,
-  "Market pricing": 4,
-  "Government": 3,
   "Independent analyst": 2
  },
  "counts": {
-  "events": 25,
+  "events": 26,
   "withViews": 12,
   "thin": 9,
-  "views": 89,
-  "outlooks": 32
+  "views": 96,
+  "outlooks": 34
  }
 }
