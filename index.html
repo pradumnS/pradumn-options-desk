@@ -2099,9 +2099,9 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
 .atab[aria-selected="true"] { font-weight: 650; }
 
 /* ---------- App chrome (phones and tablets) ---------- */
-.appbar, .tabbar, .sheet, .sheet-scrim { display: none; }
+.appbar, .tabbar, .sheet, .sheet-scrim, .mktstrip { display: none; }
 @media (max-width: 860px) {
-  body { padding-top: calc(52px + env(safe-area-inset-top)); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body { padding-top: calc(98px + env(safe-area-inset-top)); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .rail { display: none !important; }
   .appbar { display: flex; align-items: center; gap: 10px; position: fixed; top: 0; left: 0; right: 0; z-index: 60;
     height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0;
@@ -2115,6 +2115,17 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
   .appbar-live { flex: none; font-family: var(--font-num); font-size: 11px; color: var(--ink-3); }
   .appbar-live .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); margin-right: 5px; vertical-align: 1px; }
   .appbar-live.on .dot { background: var(--up); box-shadow: 0 0 0 3px color-mix(in srgb, var(--up) 25%, transparent); }
+  /* Every market, always one swipe away: no page hides behind "More". */
+  .mktstrip { display: flex; gap: 6px; position: fixed; left: 0; right: 0; z-index: 59; top: calc(52px + env(safe-area-inset-top));
+    height: 46px; align-items: center; padding: 0 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+  .mktstrip::-webkit-scrollbar { display: none; }
+  .mkt-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12.5px; white-space: nowrap;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mkt-chip svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .mkt-chip[aria-current="true"] { border-color: var(--calls); background: var(--calls-dim); color: var(--ink); font-weight: 650; }
   .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     padding: 4px 4px env(safe-area-inset-bottom); background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-top: 1px solid var(--line); }
@@ -2264,6 +2275,7 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
   <span class="appbar-title" id="appTitle"></span>
   <span class="appbar-live" id="appLive"></span>
 </header>
+<nav class="mktstrip" id="mktStrip" aria-label="All markets"></nav>
 <nav class="tabbar" id="tabBar" aria-label="Sections"></nav>
 <div class="sheet-scrim" id="sheetScrim"></div>
 <div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="More sections">
@@ -2744,6 +2756,8 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
   };
   var APP_TABS = [["market-overview", "Home"], ["plans", "Plans"], ["india-index", "Nifty"], ["events", "Events"]];
   var APP_MORE = [["metal-index", "Metals"], ["energy-index", "Energy"], ["agri-index", "Agri"], ["international", "Global"], ["learning", "Learning"]];
+  var APP_STRIP = [["market-overview", "Market overview"], ["plans", "Plans"], ["india-index", "Nifty"], ["metal-index", "Metals"],
+    ["energy-index", "Energy"], ["agri-index", "Agri"], ["international", "Global"], ["events", "Events"], ["learning", "Learning"]];
   function appSvg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (APP_ICON[k] || "") + "</svg>"; }
   function appActive(k) {
     if (k === "learning") return state.page === "india-index" && state.view === "learning";
@@ -2761,8 +2775,18 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
       var attr = m[0] === "learning" ? 'data-view="learning"' : 'data-page="' + m[0] + '"';
       return '<button type="button" class="sheet-item" ' + attr + ' aria-current="' + appActive(m[0]) + '">' + appSvg(m[0]) + "<span>" + m[1] + "</span></button>";
     }).join("");
+    var strip = document.getElementById("mktStrip");
+    if (strip) {
+      strip.innerHTML = APP_STRIP.map(function (m) {
+        var attr = m[0] === "learning" ? 'data-view="learning"' : 'data-page="' + m[0] + '"';
+        return '<button type="button" class="mkt-chip" ' + attr + ' aria-current="' + appActive(m[0]) + '">' + appSvg(m[0]) + "<span>" + m[1] + "</span></button>";
+      }).join("");
+      var on = strip.querySelector ? strip.querySelector('[aria-current="true"]') : null;
+      if (on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
+    }
     var page = PAGES.filter(function (x) { return x.key === state.page; })[0];
-    var title = state.page === "india-index" && state.view === "learning" ? "Learning" : page ? page.label : "";
+    var title = state.page === "india-index" && state.view === "learning" ? "Learning" :
+      state.page === "market-overview" ? "Market overview" : page ? page.label : "";
     document.getElementById("appTitle").textContent = title;
     var lt = document.getElementById("sheetLearn");
     if (lt) lt.setAttribute("aria-pressed", String(!!LEARN_MODE));
@@ -2781,7 +2805,7 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
     if (e.target.closest(".sheet-item")) { openSheet(false); }
     if (e.target.closest("#sheetLearn")) { var b = document.getElementById("learnBtn"); if (b) b.click(); renderAppNav(); return; }
     if (e.target.closest("#sheetTheme")) { document.getElementById("themeBtn").click(); return; }
-    if (e.target.closest(".tab[data-page]")) { window.scrollTo(0, 0); }
+    if (e.target.closest(".tab[data-page], .mkt-chip")) { window.scrollTo(0, 0); }
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") openSheet(false); });
   /* Install: Android and desktop Chrome/Edge offer a prompt; iOS uses Share > Add to Home Screen. */
