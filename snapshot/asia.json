@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-11-30T07:07:40+00:00",
+ "builtAt": "2026-11-30T07:16:34+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 159.5 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 159.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-11-27",
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 159.54,
-   "chg20": 1.18,
+   "last": 159.73,
+   "chg20": 1.3,
    "high1y": 163.86,
    "date": "2026-11-30"
   },
   "nikkei": {
-   "chg20": -7.2
+   "chg20": -7.1
   },
   "ust": {
    "month": "2026-09-01",
@@ -93,8 +93,8 @@
     "tier": 1
    },
    {
-    "title": "BoJ\u2019s Ueda says will assess how far rate is from neutral by monitoring survey results and data",
-    "link": "https://www.fxstreet.com/news/bojs-ueda-says-will-assess-how-far-rate-is-from-neutral-by-monitoring-survey-results-and-data-202611300535",
+    "title": "Japanese Yen: Downward bias within tight range against US Dollar \u2013 UOB",
+    "link": "https://www.fxstreet.com/news/japanese-yen-downward-bias-within-tight-range-against-us-dollar-uob-202611300649",
     "publisher": "FXStreet",
     "date": "2026-11-30",
     "tier": 2
@@ -245,13 +245,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6535,
-   "chg20": -0.11,
+   "last": 6.6527,
+   "chg20": -0.12,
    "date": "2026-11-30"
   },
   "stocks": {
-   "shanghai": 0.22,
-   "hangseng": -2.35
+   "shanghai": 0.87,
+   "hangseng": -2.15
   },
   "ust": {
    "month": "2026-09-01",
@@ -263,6 +263,20 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Major Chinese central banks to lower rate on interbank demand deposits \u200bto 1.25% - Reuters",
+    "link": "https://www.fxstreet.com/news/major-chinese-central-banks-to-lower-rate-on-interbank-demand-deposits-to-125-reuters-202611300637",
+    "publisher": "FXStreet",
+    "date": "2026-11-30",
+    "tier": 2
+   },
+   {
+    "title": "China takes another small step towards monetary easing as yuan holds firm",
+    "link": "https://investinglive.com/news/china-takes-another-small-step-towards-monetary-easing-as-yuan-holds-firm/",
+    "publisher": "ForexLive",
+    "date": "2026-11-30",
+    "tier": 2
+   },
    {
     "title": "New Zealand Dollar declines to near 0.5450 after Chinese PMI data",
     "link": "https://www.fxstreet.com/news/new-zealand-dollar-declines-to-near-05450-after-chinese-pmi-data-202611300224",
@@ -282,20 +296,6 @@
     "link": "https://www.fxstreet.com/news/chinas-nbs-manufacturing-pmi-rises-to-494-in-november-non-manufacturing-pmi-steadies-at-497-202611300132",
     "publisher": "FXStreet",
     "date": "2026-11-30",
-    "tier": 2
-   },
-   {
-    "title": "PBOC sets USD/CNY reference rate at 6.7080 vs. 6.7075 previous",
-    "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67080-vs-67075-previous-202611300115",
-    "publisher": "FXStreet",
-    "date": "2026-11-30",
-    "tier": 2
-   },
-   {
-    "title": "Australian Dollar holds losses below 0.6650 ahead of China's PMI data",
-    "link": "https://www.fxstreet.com/news/australian-dollar-holds-losses-below-06650-ahead-of-chinas-pmi-data-202611292318",
-    "publisher": "FXStreet",
-    "date": "2026-11-29",
     "tier": 2
    }
   ],
