@@ -2336,6 +2336,24 @@ body { letter-spacing: -.003em; }
 .rail .look i { width: 18px; height: 18px; }
 /* A closed drawer sits just off-screen; its shadow must not show on light roasts. */
 .drawer:not(.open) { box-shadow: none; }
+
+/* Live now panel (overview). */
+.lv { padding: 14px 16px; display: grid; gap: 10px; margin-bottom: var(--gap-card); }
+.lv-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.lv-title { font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.lv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.lv-dot.on { background: var(--up); box-shadow: 0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); }
+.lv-state { font-size: 11.5px; color: var(--ink-3); font-family: var(--font-num); }
+.lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.lv-tile { display: grid; gap: 3px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-soft); min-width: 0; }
+.lv-tile.lv-old { opacity: .55; }
+.lv-name { font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-last { font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.lv-last small { font-size: 10px; color: var(--ink-3); font-weight: 500; }
+.lv-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 11.5px; }
+.lv-foot i { font-style: normal; font-size: 10px; color: var(--ink-3); }
+.lv-note { margin: 0; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+@media (max-width: 520px) { .lv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -3541,6 +3559,7 @@ body { letter-spacing: -.003em; }
     return pageIntro("Market overview",
       "NIFTY, metals, energy and global macro on one page: what moved, why, and what to do today. Each quote carries its own date; missing feeds are named, never estimated.",
       "NIFTY settlement " + esc(m.tradeDate || "\u2014")) +
+      '<div id="liveNow">' + liveNowHtml() + "</div>" +
       briefSection() + swBoard(true) +
       '<div class="market-grid">' +
       marketGroup("Nifty Index", "NIFTY 50", "india-index", [
@@ -36783,6 +36802,54 @@ body { letter-spacing: -.003em; }
     return { cls: "closed", text: "Closed" };
   }
 
+  /* Live now: NSE indices from the live strip plus world prices (USD/INR,
+     metals, energy, dollar, US 10Y, Bitcoin) that live.py adds once a minute
+     and keeps updating after the NSE close until 23:30 IST. Each tile shows
+     its own age; nothing old is shown as live. */
+  var LV_NSE = [["NIFTY 50", "NIFTY 50", 2], ["NIFTY BANK", "Bank Nifty", 2], ["GIFT NIFTY", "GIFT Nifty", 1], ["INDIA VIX", "India VIX", 2]];
+  function lvNum(v, dp) {
+    if (v == null || !isFinite(v)) return "&mdash;";
+    return Number(v).toLocaleString("en-IN", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+  function lvAge(iso) {
+    var t = Date.parse(iso || "");
+    if (!isFinite(t)) return { txt: "", old: true };
+    var min = Math.max(0, Math.round((Date.now() - t) / 60000));
+    var txt = min < 1 ? "now" : min < 60 ? min + " min ago" : min < 1440 ? Math.round(min / 60) + " h ago" : Math.round(min / 1440) + " d ago";
+    return { txt: txt, old: min > 30 };
+  }
+  function lvTile(label, last, dp, unit, pct, iso, src) {
+    var a = lvAge(iso);
+    return '<div class="lv-tile' + (a.old ? " lv-old" : "") + '" title="' + esc(src || "") + '">' +
+      '<span class="lv-name">' + esc(label) + "</span>" +
+      '<span class="lv-last num">' + lvNum(last, dp) + (unit ? ' <small>' + esc(unit) + "</small>" : "") + "</span>" +
+      '<span class="lv-foot"><b class="num ' + cls(pct) + '">' + (pct == null ? "&mdash;" : sgn(pct, 2) + "%") + "</b>" +
+      '<i>' + esc(a.txt) + "</i></span></div>";
+  }
+  function liveNowHtml() {
+    var L = LIVE || {}, world = L.world || [], strip = L.strip || [];
+    var by = {};
+    strip.forEach(function (r) { by[r.name] = r; });
+    var nseOpen = L.state === "open" || L.state === "closing" || L.state === "pre-open";
+    var nse = LV_NSE.map(function (x) {
+      var r = by[x[0]];
+      return r ? lvTile(x[1], r.last, x[2], "", r.chgPct, L.ts, "NSE") : "";
+    }).join("");
+    var w = world.map(function (r) {
+      return lvTile(r.label, r.last, r.dp == null ? 2 : r.dp, r.unit === "Rs" ? "\u20b9" : r.unit, r.chgPct, r.ts, r.source + " " + r.sym);
+    }).join("");
+    if (!nse && !w) {
+      return '<section class="card lv"><div class="lv-hd"><span class="lv-title">Live now</span>' +
+        '<span class="lv-state">Waiting for the live feed</span></div>' +
+        '<p class="lv-note">Live prices appear here on weekdays from 09:00 to 23:30 IST, while the desk\u2019s live feed runs. Until then every page shows the last settled close with its date.</p></section>';
+    }
+    var wa = lvAge(L.worldTs || L.ts);
+    return '<section class="card lv"><div class="lv-hd"><span class="lv-title"><span class="lv-dot' + (wa.old ? "" : " on") + '"></span>Live now</span>' +
+      '<span class="lv-state">' + (wa.txt ? "updated " + esc(wa.txt) : "") + (nseOpen ? " &middot; NSE open" : " &middot; NSE closed, world prices live") + "</span></div>" +
+      '<div class="lv-grid">' + w + nse + "</div>" +
+      '<p class="lv-note">USD/INR, COMEX metals, crude, gas, dollar index, US 10Y and Bitcoin from Yahoo Finance (futures can lag up to 10 minutes); Indian indices from NSE. MCX prices update with the evening settlement. Faded tiles are more than 30 minutes old.</p></section>';
+  }
+
   function pollLive() {
     /* A hidden public tab spends the API budget for nothing; it catches up
        on visibilitychange below. */
@@ -36805,6 +36872,8 @@ body { letter-spacing: -.003em; }
       var liveIsCurrent = !m0 || !d.tradeDate || !m0.tradeDate
                           || d.tradeDate >= m0.tradeDate;
 
+      var lvEl = document.getElementById("liveNow");
+      if (lvEl) lvEl.innerHTML = liveNowHtml();
       if (liveIsCurrent && d.strip && d.strip.length) {
         STRIP = preferNewerOffHours(d.strip);
         renderStrip();
@@ -36908,7 +36977,7 @@ body { letter-spacing: -.003em; }
   function startLive() {
     pollLive();
     if (LIVE_TIMER) clearInterval(LIVE_TIMER);
-    LIVE_TIMER = setInterval(pollLive, LIVE_EVERY);
+    LIVE_TIMER = setInterval(pollLive, LIVE_SELF ? 30000 : LIVE_EVERY);
     if (LIVE_PUBLIC && !startLive.vis) {
       startLive.vis = true;
       document.addEventListener("visibilitychange", function () {
