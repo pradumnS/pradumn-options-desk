@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-11-30T08:53:27+00:00",
+ "builtAt": "2026-11-30T09:12:55+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 159.6 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 159.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-11-27",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 159.62,
-   "chg20": 1.23,
+   "last": 159.67,
+   "chg20": 1.27,
    "high1y": 163.86,
    "date": "2026-11-30"
   },
@@ -72,13 +72,6 @@
     "tier": 1
    },
    {
-    "title": "BOJ chief signals strong chance of December rate hike",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjhTY21VMDNRY3c3N2NlZGZRMkZ5UW0weldRM2g3Ukt0YjVEV2RDdFFiV3hFa0FSRC0tWTJMX1pLYVlIcEtxMjVYdG53MTBOaUM5bUhmV3NNbENUZGxCOEtFNl9nS2pRekpNdnJnT2I3R0RSdmhlT05wVDN3TUdJMGNncTVha3B2eHl1bk9Kd0NjZkNNc2gyUnRXLW16NGdrbEJxU3dfNEpNVzh4VGRoOTNnb2N5WDFYbGN3?oc=5",
-    "publisher": "Reuters",
-    "date": "2026-11-30",
-    "tier": 1
-   },
-   {
     "title": "Core inflation in Japan's capital accelerates in November",
     "link": "https://www.msn.com/en-us/news/other/core-inflation-in-japans-capital-accelerates-in-november/ar-AA2ijOCP",
     "publisher": "Reuters on MSN",
@@ -91,6 +84,13 @@
     "publisher": "CNBC",
     "date": "2026-11-19",
     "tier": 1
+   },
+   {
+    "title": "British Pound trims intraday losses as BoJ uncertainty keeps Yen under pressure",
+    "link": "https://www.fxstreet.com/news/british-pound-trims-intraday-losses-as-boj-uncertainty-keeps-yen-under-pressure-202611300858",
+    "publisher": "FXStreet",
+    "date": "2026-11-30",
+    "tier": 2
    },
    {
     "title": "Japanese Yen: Downward bias within tight range against US Dollar \u2013 UOB",
@@ -245,13 +245,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6525,
-   "chg20": -0.13,
+   "last": 6.6515,
+   "chg20": -0.14,
    "date": "2026-11-30"
   },
   "stocks": {
    "shanghai": 1.0,
-   "hangseng": -2.29
+   "hangseng": -2.1
   },
   "ust": {
    "month": "2026-09-01",
