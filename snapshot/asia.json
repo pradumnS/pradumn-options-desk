@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-11-30T05:07:39+00:00",
+ "builtAt": "2026-11-30T05:14:29+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 159.46,
-   "chg20": 1.13,
+   "last": 159.51,
+   "chg20": 1.16,
    "high1y": 163.86,
    "date": "2026-11-30"
   },
   "nikkei": {
-   "chg20": -7.67
+   "chg20": -7.56
   },
   "ust": {
    "month": "2026-09-01",
@@ -65,6 +65,20 @@
   },
   "heads": [
    {
+    "title": "BOJ\u2019s Ueda Gives Speech That Reinforces December Rate Hike View",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTWp6RWVzZlJDcjQzVUtDcm1jVnZGMVoyUUFqakxNbFc5OTJXMW9IZmxYMHA2OVNfakpuMkR5VGsxMDFMWHVQcXBCMmRMOHhLZTUzVktvOE1BckduSHlpandkWHdfc1d5U1pRUk9tdTN4YWxwSnMtcEdiUXJiOGpkOG1TdVM0M252QkdqZ0ZiM1NfWmFic1lveWJlTnNNdXJocG5KeEN6c051NmtFMXlZV29FTEs?oc=5",
+    "publisher": "Bloomberg",
+    "date": "2026-11-30",
+    "tier": 1
+   },
+   {
+    "title": "BOJ chief signals strong chance of December rate hike",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjhTY21VMDNRY3c3N2NlZGZRMkZ5UW0weldRM2g3Ukt0YjVEV2RDdFFiV3hFa0FSRC0tWTJMX1pLYVlIcEtxMjVYdG53MTBOaUM5bUhmV3NNbENUZGxCOEtFNl9nS2pRekpNdnJnT2I3R0RSdmhlT05wVDN3TUdJMGNncTVha3B2eHl1bk9Kd0NjZkNNc2gyUnRXLW16NGdrbEJxU3dfNEpNVzh4VGRoOTNnb2N5WDFYbGN3?oc=5",
+    "publisher": "Reuters",
+    "date": "2026-11-30",
+    "tier": 1
+   },
+   {
     "title": "Core inflation in Japan's capital accelerates in November",
     "link": "https://www.msn.com/en-us/news/other/core-inflation-in-japans-capital-accelerates-in-november/ar-AA2ijOCP",
     "publisher": "Reuters on MSN",
@@ -83,20 +97,6 @@
     "link": "https://www.fxstreet.com/news/japanese-yen-bounces-off-one-week-low-vs-usd-on-uedas-hawkish-tone-upside-seems-limited-202611300207",
     "publisher": "FXStreet",
     "date": "2026-11-30",
-    "tier": 2
-   },
-   {
-    "title": "BoJ\u2019s Ueda says inflation expectations may become unstable from various shocks",
-    "link": "https://www.fxstreet.com/news/bojs-ueda-says-inflation-expectations-may-become-unstable-from-various-shocks-202611300144",
-    "publisher": "FXStreet",
-    "date": "2026-11-30",
-    "tier": 2
-   },
-   {
-    "title": "Japanese Yen: Domestic growth signals in focus against US Dollar - ING",
-    "link": "https://www.fxstreet.com/news/japanese-yen-domestic-growth-signals-in-focus-against-us-dollar-ing-202611271647",
-    "publisher": "FXStreet",
-    "date": "2026-11-27",
     "tier": 2
    }
   ],
