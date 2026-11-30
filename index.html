@@ -6,7 +6,7 @@
 <title>Swing Desk | India, Metals, Energy &amp; Global</title>
 <meta name="description" content="Markets, plans by holding period, events and expectations for India, metals, energy and global macro.">
 <meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#E7DECD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F7EEE2" media="(prefers-color-scheme: light)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,6 +16,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<script>
+/* The look is chosen before the first paint, so the page never flashes
+   the wrong colours. Default: Cappuccino (light). Stored per device. */
+(function () {
+  var look = "cappuccino";
+  try { look = localStorage.getItem("desk-look") || look; } catch (e) {}
+  var r = document.documentElement;
+  if (look === "dark") { r.setAttribute("data-theme", "dark"); }
+  else { r.setAttribute("data-theme", "light"); r.setAttribute("data-roast", look); }
+})();
+</script>
 <style>
 /* ============================================================
    TOKENS -- "Warm Paper". Dark-first: :root carries the warm-charcoal
@@ -64,66 +78,86 @@
   --font-num: "Cascadia Mono", "Consolas", ui-monospace, "SF Mono", Menlo, monospace;
 
   --r: 8px;
+  --accent:     #E0B07A;
+  --accent-dim: rgba(224,176,122,.14);
+  --on-accent:  #2A1B10;
+  --hero:       #3A2A1E;
+  --hero-2:     #4A3626;
+  --hero-ink:   #F6E8D6;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg:        #DDD3C0;
-    --surface:   #E7DECD;
-    --surface-2: #DCD2BF;
-    --surface-3: #D1C6B1;
-    --line:      #C4B8A1;
-    --line-soft: #D3C9B6;
+    --bg:        #EFE3D3;
+    --surface:   #FBF5EC;
+    --surface-2: #F4EADD;
+    --surface-3: #EADCCA;
+    --line:      #DDCBB4;
+    --line-soft: #E8DAC7;
 
-    --ink:   #28231D;
-    --ink-2: #4D4439;
-    --ink-3: #5C5145;
+    --ink:   #2B1E15;
+    --ink-2: #5A4636;
+    --ink-3: #6E5A49;
 
     --calls:     #255577;
-    --calls-dim: rgba(37,85,119,.14);
+    --calls-dim: rgba(37,85,119,.12);
     --puts:      #844508;
-    --puts-dim:  rgba(132,69,8,.15);
+    --puts-dim:  rgba(132,69,8,.13);
     --maxpain:   #733B60;
 
-    --up:   #2F622D;
-    --down: #943024;
+    --up:   #2C6B3F;
+    --down: #A23A26;
 
     --warn: #6A4E00;
-    --ok:   #2F622D;
+    --ok:   #2C6B3F;
 
-    --shadow: 0 1px 2px rgba(60,45,25,.06), 0 10px 28px -18px rgba(60,45,25,.24);
-    --shadow-lg: -18px 0 48px -20px rgba(60,45,25,.28);
+    --accent:     #7B4B2A;
+    --accent-dim: rgba(123,75,42,.12);
+    --on-accent:  #FFF4E6;
+    --hero:       #6F4326;
+    --hero-2:     #8A5733;
+    --hero-ink:   #FFF2E2;
+
+    --shadow: 0 1px 2px rgba(80,50,25,.05), 0 12px 30px -20px rgba(80,50,25,.30);
+    --shadow-lg: -18px 0 48px -20px rgba(80,50,25,.30);
     color-scheme: light;
   }
 }
 
 :root[data-theme="light"] {
-  --bg:        #DDD3C0;
-  --surface:   #E7DECD;
-  --surface-2: #DCD2BF;
-  --surface-3: #D1C6B1;
-  --line:      #C4B8A1;
-  --line-soft: #D3C9B6;
+  --bg:        #EFE3D3;
+  --surface:   #FBF5EC;
+  --surface-2: #F4EADD;
+  --surface-3: #EADCCA;
+  --line:      #DDCBB4;
+  --line-soft: #E8DAC7;
 
-  --ink:   #28231D;
-  --ink-2: #4D4439;
-  --ink-3: #5C5145;
+  --ink:   #2B1E15;
+  --ink-2: #5A4636;
+  --ink-3: #6E5A49;
 
   --calls:     #255577;
-  --calls-dim: rgba(37,85,119,.14);
+  --calls-dim: rgba(37,85,119,.12);
   --puts:      #844508;
-  --puts-dim:  rgba(132,69,8,.15);
+  --puts-dim:  rgba(132,69,8,.13);
   --maxpain:   #733B60;
 
-  --up:   #2F622D;
-  --down: #943024;
+  --up:   #2C6B3F;
+  --down: #A23A26;
 
   --warn: #6A4E00;
-  --ok:   #2F622D;
+  --ok:   #2C6B3F;
 
-  --shadow: 0 1px 2px rgba(60,45,25,.06), 0 10px 28px -18px rgba(60,45,25,.24);
-  --shadow-lg: -18px 0 48px -20px rgba(60,45,25,.28);
+  --accent:     #7B4B2A;
+  --accent-dim: rgba(123,75,42,.12);
+  --on-accent:  #FFF4E6;
+  --hero:       #6F4326;
+  --hero-2:     #8A5733;
+  --hero-ink:   #FFF2E2;
+
+  --shadow: 0 1px 2px rgba(80,50,25,.05), 0 12px 30px -20px rgba(80,50,25,.30);
+  --shadow-lg: -18px 0 48px -20px rgba(80,50,25,.30);
   color-scheme: light;
 }
 
@@ -2210,6 +2244,99 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
 .ds-method > summary:hover { color: var(--ink-2); }
 .ds-method p { margin: 4px 0 0; line-height: 1.55; color: var(--ink-2); max-width: 110ch; }
 </style>
+<style>
+/* ============================================================
+   ROASTS -- the light look comes in five; Cappuccino is the base
+   above. Each roast only redefines tokens.
+   ============================================================ */
+:root[data-theme="light"][data-roast="latte"] {
+  --bg: #F6EFE6; --surface: #FFFDF9; --surface-2: #F8F1E7; --surface-3: #EFE4D6; --line: #E5D8C6; --line-soft: #EEE4D6;
+  --ink: #2E2219; --ink-2: #5E4B3B; --ink-3: #74604F;
+  --accent: #96673F; --accent-dim: rgba(150,103,63,.12); --on-accent: #FFF8EF;
+  --hero: #C99C73; --hero-2: #D6AE88; --hero-ink: #2A1B10;
+}
+:root[data-theme="light"][data-roast="flatwhite"] {
+  --bg: #FAF7F2; --surface: #FFFFFF; --surface-2: #F6F1EA; --surface-3: #EEE7DD; --line: #E6DDD1; --line-soft: #EFE8DE;
+  --ink: #241A13; --ink-2: #57473A; --ink-3: #6E5E50;
+  --accent: #4A2F1F; --accent-dim: rgba(74,47,31,.09); --on-accent: #FFF7EE;
+  --hero: #F1E4D3; --hero-2: #E9D7C1; --hero-ink: #3A2618;
+}
+:root[data-theme="light"][data-roast="caramel"] {
+  --bg: #F8EBDB; --surface: #FFF9F1; --surface-2: #F9EEDF; --surface-3: #F1DEC6; --line: #E8D0B2; --line-soft: #F0DEC6;
+  --ink: #33210F; --ink-2: #634A2F; --ink-3: #7A5F43;
+  --accent: #A5631D; --accent-dim: rgba(165,99,29,.13); --on-accent: #FFF8EE;
+  --hero: #B5692A; --hero-2: #D9984E; --hero-ink: #FFF7EC;
+}
+:root[data-theme="light"][data-roast="mocha"] {
+  --bg: #EADCCB; --surface: #F7EEE3; --surface-2: #F0E4D6; --surface-3: #E3D2BF; --line: #D6C1A9; --line-soft: #E2D1BD;
+  --ink: #2A1C12; --ink-2: #594433; --ink-3: #6C5644;
+  --accent: #5A3B28; --accent-dim: rgba(90,59,40,.12); --on-accent: #FBEFE2;
+  --hero: #5A3B28; --hero-2: #6E4A33; --hero-ink: #FBEFE2;
+}
+
+/* ============================================================
+   APP LAYER -- rounder, softer, one clear answer per page.
+   Words in Plus Jakarta Sans, numbers in JetBrains Mono so
+   columns still line up. Every colour is a token.
+   ============================================================ */
+:root {
+  --font-uWi: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-ui:  "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-num: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 12px;
+}
+body { letter-spacing: -.003em; }
+.card { border-radius: 16px; border-color: var(--line-soft); box-shadow: var(--shadow); }
+.page-title, h1 { letter-spacing: -.02em; font-weight: 800; }
+
+/* Navigation: coffee accent, not the call-option blue. */
+.rail-item[aria-current="true"] { background: var(--accent-dim); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+.rail-item[aria-current="true"] .rail-mono { color: var(--accent); }
+.atab[aria-selected="true"], .idx-tab[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-color: transparent; }
+.tab[aria-current="true"] { color: var(--accent) !important; }
+.mkt-chip[aria-current="true"] { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--on-accent) !important; }
+.sheet-item[aria-current="true"] { border-color: var(--accent) !important; background: var(--accent-dim) !important; }
+.sheet-item svg { stroke: var(--accent) !important; }
+.tgl, .rdr-tab, .sw-pick button, .idt-bar button { border-radius: 999px; }
+
+/* The answer card: "Today's call" sits on a coffee-coloured hero. */
+.dh .dh-main { background: linear-gradient(150deg, var(--hero), var(--hero-2)); color: var(--hero-ink); border-right: 0; border-radius: 16px 0 0 16px; }
+.dh .dh-eyebrow, .dh .dh-asof { color: var(--hero-ink); opacity: .78; }
+.dh .dh-call { color: var(--hero-ink) !important; font-weight: 800; }
+.dh .dh-why, .dh .dh-why b { color: var(--hero-ink); opacity: .92; }
+@media (max-width: 860px) { .dh .dh-main { border-radius: 16px 16px 0 0; border-bottom: 0; } }
+
+/* Morning-brief market tiles: rounded, tinted from the theme. */
+.brf-heat { gap: 8px; }
+.brf-heat > div { border-radius: 12px; padding: 9px 11px; border: 1px solid var(--line-soft); }
+.brf-hu2 { background: color-mix(in srgb, var(--up) 20%, var(--surface)); }
+.brf-hu1 { background: color-mix(in srgb, var(--up) 10%, var(--surface)); }
+.brf-hd1 { background: color-mix(in srgb, var(--down) 10%, var(--surface)); }
+.brf-hd2 { background: color-mix(in srgb, var(--down) 20%, var(--surface)); }
+.brf-h0  { background: var(--surface-2); }
+
+/* Phone chrome follows the roast. */
+@media (max-width: 860px) {
+  .appbar, .tabbar, .mktstrip { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+  .mkt-chip { border-radius: 999px; }
+}
+
+/* Look picker: five roasts and dark. */
+.look-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.look { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 7px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.look i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); flex: none; }
+.look[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px var(--accent-dim); }
+.rail .look-row { padding: 4px 12px 0; margin-top: 4px; gap: 6px; }
+.rail .look { padding: 4px; }
+.rail .look span { display: none; }
+.shell[data-rail="collapsed"] .rail .look-row { display: none; }
+.rail .look-row { gap: 4px; flex-wrap: nowrap; }
+.rail .look { padding: 3px; }
+.rail .look i { width: 18px; height: 18px; }
+/* A closed drawer sits just off-screen; its shadow must not show on light roasts. */
+.drawer:not(.open) { box-shadow: none; }
+</style>
 </head>
 <body>
 
@@ -2244,6 +2371,8 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
       <button class="rail-item" data-view="learning" id="railLearn"
               title="Learning"><span class="rail-txt">Learning</span>
         <span class="rail-mono">LN</span></button>
+      <div class="rail-label">Look</div>
+      <div class="look-row" id="railLooks" aria-label="Look"></div>
     </div>
 
     <div class="rail-foot">v0.2.0 &middot; local</div>
@@ -2286,6 +2415,7 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
     <button type="button" class="sheet-btn" id="sheetTheme">Light / dark</button>
     <button type="button" class="sheet-btn" id="sheetInstall" hidden>Install app</button>
   </div>
+  <div class="look-row" id="sheetLooks" aria-label="Look"></div>
 </div>
 
 <div class="rung-tip" id="rungTip"></div>
@@ -37347,10 +37477,40 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
   var learnBtn = document.getElementById("learnBtn");
   if (learnBtn) learnBtn.addEventListener("click", function () { setLearn(!LEARN_MODE, true); });
 
+  /* Looks: five light roasts and dark. Remembered per device. */
+  var LOOKS = [["cappuccino", "Cappuccino", "#EFE3D3", "#6F4326"], ["latte", "Latte", "#F6EFE6", "#C99C73"],
+    ["flatwhite", "Flat white", "#FAF7F2", "#4A2F1F"], ["caramel", "Caramel", "#F8EBDB", "#B5692A"],
+    ["mocha", "Mocha", "#EADCCB", "#5A3B28"], ["dark", "Dark", "#1A1714", "#E0B07A"]];
+  var LOOK_BAR = { cappuccino: "#F7EEE2", latte: "#FBF6EF", flatwhite: "#FFFFFF", caramel: "#FDF4E8", mocha: "#F7EEE3", dark: "#1A1714" };
+  function curLook() {
+    var r = document.documentElement;
+    return r.getAttribute("data-theme") === "dark" ? "dark" : (r.getAttribute("data-roast") || "cappuccino");
+  }
+  var lastRoast = curLook() === "dark" ? "cappuccino" : curLook();
+  function setLook(k) {
+    var r = document.documentElement;
+    if (k === "dark") { r.setAttribute("data-theme", "dark"); }
+    else { r.setAttribute("data-theme", "light"); r.setAttribute("data-roast", k); lastRoast = k; }
+    try { localStorage.setItem("desk-look", k); } catch (e) {}
+    var metas = document.querySelectorAll ? document.querySelectorAll('meta[name="theme-color"]') : [];
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", LOOK_BAR[k] || "#F7EEE2");
+    renderLooks();
+  }
+  function renderLooks() {
+    var cur = curLook();
+    var html = LOOKS.map(function (l) {
+      return '<button type="button" class="look" data-look="' + l[0] + '" aria-pressed="' + (cur === l[0]) + '" title="' + l[1] + '">' +
+        '<i style="background:linear-gradient(135deg,' + l[2] + ' 50%,' + l[3] + ' 50%)"></i><span>' + l[1] + "</span></button>";
+    }).join("");
+    ["sheetLooks", "railLooks"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = html; });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-look]") : null;
+    if (b) setLook(b.getAttribute("data-look"));
+  });
+  renderLooks();
   document.getElementById("themeBtn").addEventListener("click", function () {
-    var root = document.documentElement, cur = root.getAttribute("data-theme");
-    if (!cur) cur = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    setLook(curLook() === "dark" ? lastRoast : "dark");
   });
 
   /* ================= Commodity data layer (cd*, desk-cmd-data) =================
