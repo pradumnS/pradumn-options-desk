@@ -1,21 +1,21 @@
 {
  "ready": true,
- "builtAt": "2026-11-30T22:35:23+00:00",
+ "builtAt": "2026-12-01T20:22:41+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 159.6 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
-   "date": "2026-11-27",
-   "y1": 1.627,
-   "y2": 1.761,
-   "y10": 2.709,
-   "y30": 3.931,
-   "chg20": -16,
-   "chg250": 100,
+   "date": "2026-11-30",
+   "y1": 1.685,
+   "y2": 1.804,
+   "y10": 2.71,
+   "y30": 3.944,
+   "chg20": -17,
+   "chg250": 96,
    "high60": {
     "level": 3.11,
     "since": "1996-08-27",
@@ -26,7 +26,7 @@
   "gap": {
    "us10": 4.93,
    "usDate": "2026-11-30",
-   "jgb10": 2.709,
+   "jgb10": 2.71,
    "bp": 222,
    "chg20": 6
   },
@@ -35,10 +35,10 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 159.58,
-   "chg20": 1.21,
+   "last": 160.79,
+   "chg20": 1.82,
    "high1y": 163.86,
-   "date": "2026-11-30"
+   "date": "2026-12-01"
   },
   "nikkei": {
    "chg20": -7.1
@@ -86,17 +86,17 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen: BoJ hikes seen offering support against US Dollar - MUFG",
-    "link": "https://www.fxstreet.com/news/japanese-yen-boj-hikes-seen-offering-support-against-us-dollar-mufg-202611300935",
+    "title": "Japanese Yen hits weakest level since July as 160 gives way",
+    "link": "https://www.fxstreet.com/news/japanese-yen-hits-weakest-level-since-july-as-160-gives-way-202612011806",
     "publisher": "FXStreet",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "tier": 2
    },
    {
-    "title": "Japanese Yen nears the key 160.00 level despite hawkish comments by BoJ\u2019s Ueda",
-    "link": "https://www.fxstreet.com/news/japanese-yen-nears-the-key-16000-level-despite-hawkish-comments-by-bojs-ueda-202611300919",
+    "title": "Japanese Yen nears 160, raising intervention risks",
+    "link": "https://www.fxstreet.com/news/japanese-yen-draws-closer-to-the-key-16000-level-and-boosts-intervention-risks-202612011306",
     "publisher": "FXStreet",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "tier": 2
    }
   ],
@@ -110,21 +110,21 @@
   "state": "red",
   "headline": "China's home demand is weak",
   "flags": [
-   "factory activity (PMI) is below 50 at 49.3",
+   "factory activity (PMI) is below 50 at 49.4",
    "shop sales are growing only 0.4% a year",
    "core inflation is just 0.8%, a sign of weak demand at home",
    "property investment is down 21.6% this year"
   ],
   "latest": {
    "pmi": {
-    "period": "2026-10",
-    "value": 49.3,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261103_1965735.html"
+    "period": "2026-11",
+    "value": 49.4,
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html"
    },
    "pmiServices": {
-    "period": "2026-10",
+    "period": "2026-11",
     "value": 49.7,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261103_1965735.html"
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html"
    },
    "cpi": {
     "period": "2026-10",
@@ -163,6 +163,16 @@
    }
   },
   "history": [
+   {
+    "period": "2026-11",
+    "pmi_mfg": 49.4,
+    "pmi_nonmfg": 49.7,
+    "cpi_yoy": null,
+    "core_yoy": null,
+    "ppi_yoy": null,
+    "retail_yoy": null,
+    "ip_yoy": null
+   },
    {
     "period": "2026-10",
     "pmi_mfg": 49.3,
@@ -245,9 +255,9 @@
    }
   ],
   "yuan": {
-   "last": 6.6418,
-   "chg20": -0.29,
-   "date": "2026-11-30"
+   "last": 6.6628,
+   "chg20": 0.22,
+   "date": "2026-12-01"
   },
   "stocks": {
    "shanghai": 1.0,
@@ -263,6 +273,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Chinese Yuan: Gains against US Dollar may reverse in 2027 - Societe Generale",
+    "link": "https://www.fxstreet.com/news/chinese-yuan-gains-against-us-dollar-may-reverse-in-2027-societe-generale-202612011703",
+    "publisher": "FXStreet",
+    "date": "2026-12-01",
+    "tier": 2
+   },
    {
     "title": "Major Chinese central banks to lower rate on interbank demand deposits \u200bto 1.25% - Reuters",
     "link": "https://www.fxstreet.com/news/major-chinese-central-banks-to-lower-rate-on-interbank-demand-deposits-to-125-reuters-202611300637",
@@ -287,13 +304,6 @@
    {
     "title": "Australian Dollar sticks to losses below mid-0.6600s vs USD after unimpressive China PMIs",
     "link": "https://www.fxstreet.com/news/australian-dollar-sticks-to-losses-below-mid-06600s-vs-usd-after-unimpressive-china-pmis-202611300148",
-    "publisher": "FXStreet",
-    "date": "2026-11-30",
-    "tier": 2
-   },
-   {
-    "title": "China's NBS Manufacturing PMI rises to 49.4 in November, Non-Manufacturing PMI steadies at 49.7",
-    "link": "https://www.fxstreet.com/news/chinas-nbs-manufacturing-pmi-rises-to-494-in-november-non-manufacturing-pmi-steadies-at-497-202611300132",
     "publisher": "FXStreet",
     "date": "2026-11-30",
     "tier": 2
@@ -327,7 +337,7 @@
       "strength": "no link"
      },
      {
-      "corr": 0.02,
+      "corr": 0.03,
       "strength": "no link"
      },
      {
@@ -349,7 +359,7 @@
       "strength": "strong"
      },
      {
-      "corr": 0.79,
+      "corr": 0.78,
       "strength": "strong"
      },
      {
@@ -375,11 +385,11 @@
       "strength": "strong"
      },
      {
-      "corr": 0.57,
+      "corr": 0.56,
       "strength": "strong"
      },
      {
-      "corr": -0.34,
+      "corr": -0.33,
       "strength": "medium"
      },
      {
@@ -405,7 +415,7 @@
       "strength": "no link"
      },
      {
-      "corr": 0.09,
+      "corr": 0.1,
       "strength": "no link"
      },
      {
@@ -413,7 +423,7 @@
       "strength": "weak"
      },
      {
-      "corr": 0.21,
+      "corr": 0.2,
       "strength": "weak"
      }
     ]
@@ -431,7 +441,7 @@
       "strength": "no link"
      },
      {
-      "corr": 0.4,
+      "corr": 0.39,
       "strength": "medium"
      },
      {
@@ -446,7 +456,7 @@
    }
   ],
   "n": 756,
-  "since": "2022-09-14"
+  "since": "2022-09-15"
  },
  "notes": {
   "sources": "China: National Bureau of Statistics releases (PMI, CPI, PPI, retail sales, industrial output, investment, property). Japan: Ministry of Finance JGB yield curve, METI industrial production; Bank of Japan call rate, reserves and US Treasury holdings via FRED. Japan CPI and PMI come from headlines. Prices from Yahoo daily closes.",
