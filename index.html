@@ -22919,7 +22919,9 @@ body { letter-spacing: -.003em; }
     }).join("");
 
     return '<section class="card"><div class="card-hd"><h2>NIFTY 50 stocks</h2>' +
-      '<span class="sub">' + esc(d.tradeDate) + " &middot; settled close</span>" +
+      '<span class="sub">' + (d.live
+        ? "live &middot; NSE " + esc(String(d.live.asOf || "").replace("T", " ").slice(0, 16)) + " IST &middot; delivery % after the close"
+        : esc(d.tradeDate) + " &middot; settled close") + "</span>" +
       '<div class="right"><span class="kpi-m">click a column to sort</span></div></div>' +
       '<div class="probs">' +
         '<div class="prob"><div class="prob-k">Advancing</div><div class="prob-v pos">' + n0(up) + "</div>" +
@@ -37035,7 +37037,9 @@ body { letter-spacing: -.003em; }
      checks for a newer build every 2 minutes and reloads itself, keeping the
      scroll position and the open tab, so every section stays current
      without anyone pressing refresh. Hidden tabs wait until they are seen. */
-  var BUILD_CHECK_EVERY = 120000;
+  // The logged-in copy reads its own origin (no rate limit) and is rebuilt
+  // every five minutes in session, so it looks every minute.
+  var BUILD_CHECK_EVERY = LIVE_SELF ? 60000 : 120000;
   function watchForNewBuild() {
     if (SNAPSHOT.indexOf("../") === 0 || watchForNewBuild.on) return;
     watchForNewBuild.on = true;
