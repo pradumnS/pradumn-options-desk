@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-02T12:18:12+00:00",
+ "builtAt": "2026-12-02T13:32:50+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 161.4 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.2 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-01",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 161.4,
-   "chg20": 1.85,
+   "last": 161.15,
+   "chg20": 1.69,
    "high1y": 163.86,
    "date": "2026-12-02"
   },
@@ -86,15 +86,15 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen: Risks further losses against US Dollar - Societe Generale",
-    "link": "https://www.fxstreet.com/news/japanese-yen-risks-further-losses-against-us-dollar-societe-generale-202612020933",
+    "title": "Japanese Yen: Weakness against US Dollar raises intervention risk - MUFG",
+    "link": "https://www.fxstreet.com/news/japanese-yen-weakness-against-us-dollar-raises-intervention-risk-mufg-202612021153",
     "publisher": "FXStreet",
     "date": "2026-12-02",
     "tier": 2
    },
    {
-    "title": "British Pound advances to near two-week top, above 209.50 vs bearish Yen",
-    "link": "https://www.fxstreet.com/news/british-pound-advances-to-near-two-week-top-above-20950-vs-bearish-yen-202612020859",
+    "title": "Japanese Yen underperforms its peers, sending USD/JPY near 161.50",
+    "link": "https://www.fxstreet.com/news/japanese-yen-underperforms-its-peers-sending-usd-jpy-near-16150-202612021129",
     "publisher": "FXStreet",
     "date": "2026-12-02",
     "tier": 2
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6488,
-   "chg20": -0.32,
+   "last": 6.6484,
+   "chg20": -0.33,
    "date": "2026-12-02"
   },
   "stocks": {
