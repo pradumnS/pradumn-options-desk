@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-02T02:16:37+00:00",
- "updated": "2026-11-30",
- "researchAge": 2,
+ "builtAt": "2026-12-02T02:23:32+00:00",
+ "updated": "2026-12-02",
+ "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -867,8 +867,12 @@
     "spanLow": 6.6,
     "spanHigh": 8.2
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": 7.9,
+    "source": "MoSPI/NSO quarterly estimates, 30 Nov 2026: real GDP +7.9% y/y in Q2 FY27 (Q1 7.8%); nominal +12.5%; manufacturing +9.3%; H1 7.9%",
+    "link": "https://www.aninews.in/news/business/indias-gdp-grows-79-in-q2-fy27-nominal-gdp-expands-12520261130161922/"
+   },
+   "verdict": "above expectations",
    "printGuide": null,
    "types": [
     "Bank",
@@ -890,7 +894,7 @@
    "previous": 55.5,
    "previousNote": "October: 55.5 (September 54.5; consensus was 54.5), a 24th month of expansion; new orders 55.5, production 59.0, employment 52.4, prices paid 75.2.",
    "why": "The first hard read on November activity before payrolls. Prices paid in the 70s keep the hike case alive at the 9 Dec FOMC; a drop in new orders would be the first crack.",
-   "coverageNote": "Added 30 Nov. Searched for a Reuters, Bloomberg or calendar consensus for November: none published yet (it usually appears the weekend before or on the day). Previous from the ISM October report (ismworld.org) and InvestingLive.",
+   "coverageNote": "Only the headline consensus (55.0, via InvestingLive on release day) could be read; no named bank forecasts were found before release. Actual from the ISM report.",
    "scenarios": [
     {
      "if": "PMI 56 or higher with prices paid above 75",
@@ -908,12 +912,33 @@
    "thin": true,
    "countryName": "United States",
    "days": -1,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
+   "views": [
+    {
+     "source": "Market consensus (as reported by InvestingLive)",
+     "type": "Poll of economists",
+     "view": "55.0 expected for November",
+     "value": 55.0,
+     "published": "2026-12-01",
+     "link": "https://investinglive.com/news/us-ism-manufacturing-pmi-for-november-55-4-versus-55-0-expected/",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 1,
+    "low": 55.0,
+    "high": 55.0,
+    "median": 55.0
+   },
+   "actual": {
+    "value": 55.4,
+    "source": "ISM November 2026 Manufacturing PMI report (1 Dec): 55.4 from 55.5; new orders 56.9, production 54.8, employment 54.2, prices paid 70.2 from 75.2",
+    "link": "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html"
+   },
+   "verdict": "above expectations",
    "printGuide": null,
-   "types": []
+   "types": [
+    "Poll of economists"
+   ]
   },
   {
    "id": "eia-petroleum-2026-12-02",
@@ -927,7 +952,7 @@
    "previous": 1.1,
    "previousNote": "Week ended 20 Nov (EIA, 25 Nov): crude +1.1 mb to 418.9 mb against a Reuters poll of about +1.5 mb; gasoline +1.7 mb to 217.7 mb (in line); distillate +0.7 mb to 105.6 mb (poll +1.3 mb); Cushing -0.5 mb; refinery runs +428 kb/d. The week before: +3.4 mb against +0.06 mb expected.",
    "why": "The weekly number crude trades on. US stocks are about 3% below the five-year average while the IEA says the world market is back in surplus; a run of builds would confirm the surplus and pull Brent toward the $80s.",
-   "coverageNote": "Added 29 Nov. The Reuters and API polls for the week ended 27 Nov publish on 1 Dec, after this run; no poll for this week exists yet. Thanksgiving week data are often noisy. The desk fills the actual from the EIA Weekly Petroleum Status Report (eia.gov/petroleum/supply/weekly).",
+   "coverageNote": "Updated 2 Dec. The API industry estimate (1 Dec) is the only figure read: -1.19 mb per Seeking Alpha and oilprice.com, -0.41 mb per FXStreet. No Reuters poll for the week was found on a readable page. The desk fills the actual from the EIA Weekly Petroleum Status Report (eia.gov/petroleum/supply/weekly).",
    "scenarios": [
     {
      "if": "Build of 3 mb or more (well above the poll)",
@@ -949,12 +974,29 @@
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
    "days": 0,
-   "views": [],
-   "summary": null,
+   "views": [
+    {
+     "source": "American Petroleum Institute weekly survey (via Seeking Alpha)",
+     "type": "Research house",
+     "view": "API: crude stocks -1.19 mb in the week ended 27 Nov (prior week +0.13 mb); FXStreet reported -0.41 mb",
+     "value": -1.19,
+     "published": "2026-12-01",
+     "link": "https://seekingalpha.com/news/4678431-u-s-crude-stockpiles-fell-1_2m-barrels-last-week-api-says",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 1,
+    "low": -1.19,
+    "high": -1.19,
+    "median": -1.19
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": [],
+   "types": [
+    "Research house"
+   ],
    "dateSources": [
     "desk calendar"
    ],
@@ -998,7 +1040,7 @@
    "previous": -24,
    "previousNote": "Week ended 20 Nov (EIA, 25 Nov): -24 bcf to 3,858 bcf, the first withdrawal of the heating season; 80 bcf above the five-year average of 3,778 bcf and 79 bcf below a year earlier. The week before: +20 bcf to 3,882 bcf. The November STEO expects 1,900 bcf of withdrawals over the 2026-27 heating season.",
    "why": "The natural gas number of the week. Storage above normal caps Henry Hub and MCX natural gas unless December cold arrives; a large early draw changes that.",
-   "coverageNote": "Added 29 Nov. The Reuters and Platts analyst surveys for the week ended 27 Nov publish on 2-3 Dec, after this run, so no estimate exists yet. The desk fills the actual from the EIA Weekly Natural Gas Storage Report (ir.eia.gov/ngs/ngs.html).",
+   "coverageNote": "Updated 2 Dec. NGI's projection (-20 Bcf) read via a republished copy (naturalgasintel.com blocks fetching). Search summaries also mention a Reuters poll near -14 Bcf and an Arc model at -41 Bcf, but no readable page confirmed them. The desk fills the actual from the EIA Weekly Natural Gas Storage Report (ir.eia.gov/ngs/ngs.html).",
    "scenarios": [
     {
      "if": "Withdrawal of 60 bcf or more (cold-driven)",
@@ -1016,12 +1058,29 @@
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
    "days": 1,
-   "views": [],
-   "summary": null,
+   "views": [
+    {
+     "source": "NGI (Natural Gas Intelligence) storage projection",
+     "type": "Research house",
+     "view": "Withdrawal of 20 Bcf for the week ended 27 Nov, half the 40 Bcf five-year average; year-ago draw 12 Bcf",
+     "value": -20,
+     "published": "2026-12-01",
+     "link": "https://peakoil.com/consumption/natural-gas-storage-draw-expected-to-be-half-the-5-year-average",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 1,
+    "low": -20,
+    "high": -20,
+    "median": -20
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": [],
+   "types": [
+    "Research house"
+   ],
    "dateSources": [
     "desk calendar"
    ],
@@ -1189,13 +1248,22 @@
      "published": "2026-11",
      "link": "https://smefutures.com/rbi-mpc-december-2026-25-bps-repo-rate-hike/",
      "old": true
+    },
+    {
+     "source": "BusinessLine poll (11 bank economists)",
+     "type": "Poll of economists",
+     "view": "9 of 11 expect +25 bp to 5.75%, 2 expect +50 bp; terminal repo seen at 6% in FY27; stance kept at calibrated tightening",
+     "value": 25,
+     "published": "2026-11-30",
+     "link": "https://www.tradingview.com/news/moodys:2c6ba042e0641:0-businessline-poll-rbi-seen-raising-repo-rate-by-25-bps-on-dec-4-as-inflation-breaches-comfort-zone/",
+     "old": false
     }
    ],
    "summary": {
-    "n": 8,
+    "n": 9,
     "low": 25,
     "high": 50,
-    "median": 25.0
+    "median": 25
    },
    "actual": null,
    "verdict": null,
@@ -1437,13 +1505,22 @@
      "published": "2026-11-29",
      "link": "https://www.moomoo.com/community/feed/what-to-expect-in-the-week-ahead-november-jobs-report-117698344910854",
      "old": false
+    },
+    {
+     "source": "Reuters/LSEG survey of economists (via Staffing Industry Analysts)",
+     "type": "Poll of economists",
+     "view": "Payrolls +90,000 in November after +165,000; unemployment rate 4.1%",
+     "value": 90,
+     "published": "2026-12",
+     "link": "https://www.staffingindustry.com/news/global-daily-news/us-job-market-likely-extended-a-stretch-of-solid-hiring",
+     "old": false
     }
    ],
    "summary": {
-    "n": 6,
+    "n": 7,
     "low": 76,
     "high": 95,
-    "median": 90.0
+    "median": 90
    },
    "actual": null,
    "verdict": null,
@@ -1536,7 +1613,7 @@
    "previous": 28.7,
    "previousNote": "October: exports +28.7% y/y and imports +34.7% y/y in yuan terms; January-October trade +20% to 44.81 trillion yuan (customs, 10 Nov).",
    "why": "China's export boom is what keeps copper, oil and the yuan bid while its own factories report contraction; a slowdown would hit metals first.",
-   "coverageNote": "Searched 22, 26 and 30 Nov: no Reuters or Bloomberg poll yet for November exports; polls usually publish 4-6 Dec. The one named view is on imports only, so it has no value in the event's unit.",
+   "coverageNote": "Searched 22, 26, 30 Nov and 2 Dec: no Reuters or Bloomberg poll yet for November exports (search results only return earlier years); polls usually publish 4-6 Dec. The one named view is on imports only, so it has no value in the event's unit.",
    "scenarios": [
     {
      "if": "Exports grow 25% or more again, imports 30% or more",
@@ -1658,7 +1735,7 @@
    "previous": 0.7,
    "previousNote": "October: CPI 0.7% y/y (September 0.9%), core 0.8%; PPI +5.7% y/y, the fastest of 2026 (NBS, 11 Nov).",
    "why": "Rising Chinese producer prices feed global goods inflation, which keeps the Fed hiking; a soft CPI would revive stimulus bets instead.",
-   "coverageNote": "Searched 22 and 26 Nov (China data re-checked 30 Nov): no forecast for November CPI or PPI yet. Reuters, Bloomberg and Caixin polls usually publish 7-8 Dec. The desk fills the actual from the NBS release.",
+   "coverageNote": "Searched 22, 26, 30 Nov and 2 Dec: no Reuters, Bloomberg or Caixin poll for November CPI yet (they usually publish 7-8 Dec). One independent PPI m/m nowcast read; its method could not be verified and it has no CPI number. The desk fills the actual from the NBS release.",
    "scenarios": [
     {
      "if": "CPI 1.0% or higher with PPI above 6%",
@@ -1676,12 +1753,23 @@
    "thin": true,
    "countryName": "China",
    "days": 7,
-   "views": [],
+   "views": [
+    {
+     "source": "China PPI forecast monitor (independent nowcast, emmanuelludo.github.io)",
+     "type": "Model",
+     "view": "PPI month on month about -0.23% in November (model range -0.33% to -0.16%); no CPI figure",
+     "published": "2026-12",
+     "link": "https://emmanuelludo.github.io/china-ppi-nowcast/",
+     "old": false
+    }
+   ],
    "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [
+    "Model"
+   ]
   },
   {
    "id": "us-fomc-2026-12",
@@ -1996,6 +2084,16 @@
      "view": "Core 0.21% m/m, headline -0.00% m/m (updated 27 Nov)",
      "value": 0.21,
      "published": "2026-11-27",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "Core 0.21% m/m, headline 0.00% m/m; core 2.87% y/y, headline 3.79% y/y (updated 1 Dec)",
+     "value": 0.21,
+     "published": "2026-12-01",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
     }
@@ -2427,6 +2525,55 @@
    ]
   },
   {
+   "id": "jp-tankan-2026-q4",
+   "date": "2026-12-14",
+   "time": "8:50 am Tokyo (23:50 GMT on 13 Dec); date to be confirmed on the BoJ schedule",
+   "country": "JP",
+   "category": "Activity",
+   "event": "Bank of Japan Tankan survey, December",
+   "metric": "Large manufacturers diffusion index",
+   "unit": "",
+   "previous": 24,
+   "previousNote": "September survey (1 Oct): large manufacturers +24; large non-manufacturers +35 (from +37). Firms forecast +21 and +30 for December.",
+   "why": "The last big data point before the 18 Dec BoJ decision. Firm sentiment and price expectations near multi-year highs would cement a hike to 1.50%.",
+   "coverageNote": "Added 2 Dec. The release date follows the mid-December pattern (15 Dec in 2025) and was not confirmed on the BoJ schedule. The only number found is the firms' own December forecast from the September survey; Reuters and QUICK polls usually publish a few days before release.",
+   "scenarios": [
+    {
+     "if": "Large manufacturers +24 or higher with firm price expectations",
+     "then": "December BoJ hike locked in; yen firmer, JGB yields up; dollar softer against the yen; little direct effect on NIFTY or the rupee."
+    },
+    {
+     "if": "Between +20 and +23 (as firms forecast)",
+     "then": "Hike odds steady near 85-90%; yen and JGBs little moved; markets look to the 18 Dec decision."
+    },
+    {
+     "if": "Below +20 or capex plans cut",
+     "then": "Doubts on a December hike; yen weaker, USD/JPY up, gold slightly firmer; carry-trade flows calm, mildly helpful for Asian equities."
+    }
+   ],
+   "thin": true,
+   "countryName": "Japan",
+   "days": 12,
+   "views": [
+    {
+     "source": "BoJ Tankan September survey (firms' own forecast)",
+     "type": "Central bank",
+     "view": "Large manufacturers forecast +21 for December (from +24); large non-manufacturers +30 (from +35)",
+     "value": 21,
+     "published": "2026-10-01",
+     "link": "https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2609.pdf",
+     "old": true
+    }
+   ],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": [
+    "Central bank"
+   ]
+  },
+  {
    "id": "opec-momr-2026-12",
    "date": "2026-12-14",
    "time": "about 13:00 GMT (Vienna)",
@@ -2604,7 +2751,8 @@
      "view": "About 80% chance of a hike at the 18 Dec decision; USD/JPY near 159.20",
      "published": "2026-11-26",
      "link": "https://www.fxstreet.com/news/japanese-yen-holds-gains-as-boj-policymaker-signals-chance-of-faster-pace-rate-hikes-202611260552",
-     "old": false
+     "stale": true,
+     "old": true
     },
     {
      "source": "Naoki Tamura, BoJ board member",
@@ -2620,7 +2768,8 @@
      "view": "86% chance of a 25 bp hike to 1.50%",
      "published": "2026-11-20",
      "link": "https://www.tradingnews.com/news/usd-jpy-forecast-dollar-slips-to-158-86-from-the-160-ceiling-as-yen-leads-g10-160-00-upside-target-capped",
-     "old": false
+     "stale": true,
+     "old": true
     },
     {
      "source": "LSEG data and BBH (via TMGM)",
@@ -2699,6 +2848,22 @@
      "published": "2026-11-29",
      "link": "https://whbl.com/2026/11/29/boj-likely-to-raise-rates-in-december-may-reach-2-25-next-year-maeda-says/",
      "old": false
+    },
+    {
+     "source": "Overnight index swaps (via Trading and Investment News)",
+     "type": "Market pricing",
+     "view": "About 86% chance of a 25 bp hike to 1.50% after Ueda's 30 Nov Nagoya speech, from below 80% a week earlier",
+     "published": "2026-11-30",
+     "link": "https://www.tradingandinvestmentnews.co.uk/bank-of-japan-rate-hike-market-odds/",
+     "old": false
+    },
+    {
+     "source": "BoJ Governor Kazuo Ueda (Nagoya speech, via Japan Times)",
+     "type": "Central bank",
+     "view": "Policy will be decided at each meeting, including the next one; read by markets as a near pre-announcement of a December hike",
+     "published": "2026-11-30",
+     "link": "https://www.japantimes.co.jp/business/2026/11/30/economy/boj-ueda-december-rate-hike/",
+     "old": false
     }
    ],
    "summary": {
@@ -2735,7 +2900,7 @@
    "previous": 2.2,
    "previousNote": "October: core 2.2% y/y, below the 2.3% forecast and a 14-month low.",
    "why": "Lands the morning of the Bank of Japan decision; a soft print gives the board cover to delay the hike markets price at over 80%.",
-   "coverageNote": "Added 26 Nov from calendar sites (forexfundamentals, financecalendar) that give 18 Dec 8:30 am Tokyo; the Statistics Bureau page found was not updated for this cycle. No forecast exists yet; Reuters polls appear about 2 days before release.",
+   "coverageNote": "Added 26 Nov from calendar sites (forexfundamentals, financecalendar) that give 18 Dec 8:30 am Tokyo; the Statistics Bureau page found was not updated for this cycle. No forecast exists yet; Reuters polls appear about 2 days before release. Re-checked 2 Dec: still no November national forecast found.",
    "scenarios": [
     {
      "if": "Core 2.5% or higher (Tokyo pickup confirmed nationally)",
@@ -3479,6 +3644,7 @@
    "value": 5000,
    "published": "2026-09-19",
    "link": "https://www.businesstoday.in/personal-finance/story/gold-at-5000-by-mid-2027-the-forces-behind-the-longer-term-outlook-556603-2026-09-19",
+   "stale": true,
    "old": true
   },
   {
@@ -3876,26 +4042,113 @@
    "published": "2026-11-03",
    "link": "https://www.boerse-express.com/news/articles/silber-preis-julius-baer-senkt-auf-neutral-958765",
    "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "End 2027",
+   "source": "Commerzbank (via Discovery Alert roundup)",
+   "type": "Bank",
+   "view": "About $4,100",
+   "value": 4100,
+   "published": "2026-11-30",
+   "link": "https://discoveryalert.com/analysis/gold-price-outlook-2027-fed-november-2026/",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "Mid-2027",
+   "source": "J.P. Morgan (via Discovery Alert roundup)",
+   "type": "Bank",
+   "view": "About $4,500 by mid-2027, about $5,000 by end-2027 (cut from $5,000 mid-2027)",
+   "value": 4500,
+   "published": "2026-11-30",
+   "link": "https://discoveryalert.com/analysis/gold-price-outlook-2027-fed-november-2026/",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "6 to 12 months",
+   "source": "Citigroup (via Discovery Alert roundup)",
+   "type": "Bank",
+   "view": "About $5,000",
+   "value": 5000,
+   "published": "2026-11-30",
+   "link": "https://discoveryalert.com/analysis/gold-price-outlook-2027-fed-november-2026/",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "Q2-Q3 2027",
+   "source": "Bank of America (via Discovery Alert roundup)",
+   "type": "Bank",
+   "view": "About $5,000",
+   "value": 5000,
+   "published": "2026-11-30",
+   "link": "https://discoveryalert.com/analysis/gold-price-outlook-2027-fed-november-2026/",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "horizon": "By September 2027",
+   "source": "UBS CIO (via Discovery Alert roundup)",
+   "type": "Bank",
+   "view": "About $5,400",
+   "value": 5400,
+   "published": "2026-11-30",
+   "link": "https://discoveryalert.com/analysis/gold-price-outlook-2027-fed-november-2026/",
+   "old": false
+  },
+  {
+   "asset": "NIFTY 50",
+   "horizon": "End 2027",
+   "source": "J.P. Morgan",
+   "type": "Bank",
+   "view": "Base case 29,000 (about 12% upside from 25,885); bull 31,000, bear 22,000; FII inflows could reach about $100 billion",
+   "value": 29000,
+   "published": "2026-11-27",
+   "link": "https://www.zeebiz.com/market-news/news-nifty-to-rise-to-31000-or-fall-to-22000-jp-morgan-lays-out-bull-vs-bear-case-for-2027-406095",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "horizon": "2027 average",
+   "source": "Bank of America",
+   "type": "Bank",
+   "view": "$80 Brent average in 2027 (WTI $74), kept; about $70 in 2028; $70 if a solid peace deal or an OPEC+ price war",
+   "value": 80,
+   "published": "2026-11-27",
+   "link": "https://www.tradingpedia.com/2026/11/27/bofa-keeps-2027-oil-gas-view-as-geopolitics-dominate/",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "horizon": "Second half 2027",
+   "source": "Deutsche Bank",
+   "type": "Bank",
+   "view": "Brent in the $70s or lower by the second half of 2027 as the supply surplus returns (no single number)",
+   "published": "2026-11",
+   "link": "https://finance.yahoo.com/energy/articles/deutsche-bank-expects-brent-crude-145028385.html",
+   "old": false
   }
  ],
  "byType": {
-  "Bank": 67,
-  "Research house": 20,
-  "Poll of economists": 15,
-  "Central bank": 13,
+  "Bank": 75,
+  "Research house": 22,
+  "Poll of economists": 18,
+  "Central bank": 16,
   "Government": 12,
   "Media": 7,
   "Rating agency": 7,
+  "Model": 6,
+  "Market pricing": 6,
   "Independent analyst": 5,
-  "Model": 5,
-  "Market pricing": 5,
   "Prediction market": 4
  },
  "counts": {
-  "events": 50,
-  "withViews": 19,
-  "thin": 21,
-  "views": 121,
-  "outlooks": 39
+  "events": 51,
+  "withViews": 24,
+  "thin": 22,
+  "views": 131,
+  "outlooks": 47
  }
 }
