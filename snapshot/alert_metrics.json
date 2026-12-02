@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T20:53:21+05:30",
+ "generatedAt": "2026-12-02T21:50:16+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -266,8 +266,8 @@
    "label": "Gold (MCX, Rs/10g)",
    "group": "commodity",
    "unit": "inr",
-   "value": 126800.0,
-   "chgPct": 1.6889,
+   "value": 126730.0,
+   "chgPct": 1.6328,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -306,8 +306,8 @@
    "label": "Silver (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 158184.0,
-   "chgPct": 3.1348,
+   "value": 157472.0,
+   "chgPct": 2.6706,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -336,8 +336,8 @@
    "label": "Copper (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1182.8,
-   "chgPct": 1.5977,
+   "value": 1180.95,
+   "chgPct": 1.4388,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -366,8 +366,8 @@
    "label": "Crude oil (MCX, Rs/bbl)",
    "group": "commodity",
    "unit": "inr",
-   "value": 8190.0,
-   "chgPct": 2.6059,
+   "value": 8141.0,
+   "chgPct": 1.992,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -406,8 +406,8 @@
    "label": "Natural gas (MCX, Rs/mmBtu)",
    "group": "commodity",
    "unit": "inr",
-   "value": 326.6,
-   "chgPct": -0.0306,
+   "value": 326.8,
+   "chgPct": 0.0306,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -476,8 +476,8 @@
    "label": "Aluminium (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 304.1,
-   "chgPct": 0.8456,
+   "value": 303.75,
+   "chgPct": 0.7296,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -496,8 +496,8 @@
    "label": "Zinc (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 374.05,
-   "chgPct": 1.1629,
+   "value": 371.85,
+   "chgPct": 0.568,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
@@ -536,8 +536,8 @@
    "label": "Nickel (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1490.0,
-   "chgPct": 0.2489,
+   "value": 1489.5,
+   "chgPct": 0.2153,
    "asOf": "2026-12-02",
    "term": "Commodity MCX price"
   },
