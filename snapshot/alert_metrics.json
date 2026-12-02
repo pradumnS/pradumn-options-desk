@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T10:46:29+05:30",
+ "generatedAt": "2026-12-02T10:47:27+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -186,9 +186,9 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 15.24,
+   "value": 16.185000000000002,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "Implied volatility (IV)"
   },
   {
@@ -196,9 +196,9 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 77.9,
+   "value": 84.4,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "IV percentile"
   },
   {
@@ -206,9 +206,9 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 68.2,
+   "value": 70.2,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "IV percentile"
   },
   {
@@ -218,7 +218,7 @@
    "unit": "x",
    "value": 0.9131391763442863,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "Put-call OI ratio"
   },
   {
@@ -228,7 +228,7 @@
    "unit": "pts",
    "value": 25000.0,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "Put wall"
   },
   {
@@ -236,9 +236,9 @@
    "label": "NIFTY call wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 27500.0,
+   "value": 27000.0,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "Call wall"
   },
   {
@@ -246,20 +246,10 @@
    "label": "NIFTY max pain (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25950.0,
+   "value": 25700.0,
    "chgPct": null,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "term": "Max pain"
-  },
-  {
-   "id": "flip",
-   "label": "NIFTY gamma flip level",
-   "group": "nifty options",
-   "unit": "pts",
-   "value": 27467.0,
-   "chgPct": null,
-   "asOf": "2026-12-01",
-   "term": "Gamma flip"
   },
   {
    "id": "gold",
