@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-01T23:16:34+00:00",
+ "builtAt": "2026-12-02T00:14:01+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-11-30",
@@ -35,10 +35,10 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.79,
-   "chg20": 1.82,
+   "last": 160.71,
+   "chg20": 1.41,
    "high1y": 163.86,
-   "date": "2026-12-01"
+   "date": "2026-12-02"
   },
   "nikkei": {
    "chg20": -7.1
@@ -86,15 +86,15 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen hits weakest level since July as 160 gives way",
-    "link": "https://www.fxstreet.com/news/japanese-yen-hits-weakest-level-since-july-as-160-gives-way-202612011806",
+    "title": "$97 billion later, the Yen is back where Washington stepped in",
+    "link": "https://www.fxstreet.com/news/97-billion-later-the-yen-is-back-where-washington-stepped-in-202612012311",
     "publisher": "FXStreet",
     "date": "2026-12-01",
     "tier": 2
    },
    {
-    "title": "Japanese Yen nears 160, raising intervention risks",
-    "link": "https://www.fxstreet.com/news/japanese-yen-draws-closer-to-the-key-16000-level-and-boosts-intervention-risks-202612011306",
+    "title": "Japanese Yen hits weakest level since July as 160 gives way",
+    "link": "https://www.fxstreet.com/news/japanese-yen-hits-weakest-level-since-july-as-160-gives-way-202612011806",
     "publisher": "FXStreet",
     "date": "2026-12-01",
     "tier": 2
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6528,
-   "chg20": 0.07,
+   "last": 6.664,
+   "chg20": 0.24,
    "date": "2026-12-01"
   },
   "stocks": {
