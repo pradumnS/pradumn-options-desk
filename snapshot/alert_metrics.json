@@ -1,14 +1,14 @@
 {
- "generatedAt": "2026-12-03T09:16:20+05:30",
+ "generatedAt": "2026-12-03T09:26:17+05:30",
  "metrics": [
   {
    "id": "nifty",
    "label": "NIFTY 50",
    "group": "index",
    "unit": "pts",
-   "value": 25779.85,
-   "chgPct": 0.43,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 25756.45,
+   "chgPct": 0.34,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -16,9 +16,9 @@
    "label": "Bank NIFTY",
    "group": "index",
    "unit": "pts",
-   "value": 64027.6,
-   "chgPct": 0.38,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 63777.75,
+   "chgPct": -0.01,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -26,9 +26,9 @@
    "label": "FIN NIFTY",
    "group": "index",
    "unit": "pts",
-   "value": 28750.15,
-   "chgPct": 0.4,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 28721.9,
+   "chgPct": 0.3,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -36,9 +36,9 @@
    "label": "MIDCAP SELECT",
    "group": "index",
    "unit": "pts",
-   "value": 14478.6,
-   "chgPct": 0.39,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 14441.75,
+   "chgPct": 0.13,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -46,9 +46,9 @@
    "label": "NIFTY NEXT 50",
    "group": "index",
    "unit": "pts",
-   "value": 73692.4,
-   "chgPct": 0.35,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 73649.75,
+   "chgPct": 0.3,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -56,9 +56,9 @@
    "label": "GIFT NIFTY",
    "group": "index",
    "unit": "pts",
-   "value": 25899.0,
-   "chgPct": -0.22,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 25872.5,
+   "chgPct": -0.32,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -66,9 +66,9 @@
    "label": "India VIX",
    "group": "volatility",
    "unit": "pts",
-   "value": 16.1,
-   "chgPct": 2.04,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 15.35,
+   "chgPct": -4.62,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "India VIX"
   },
   {
@@ -76,9 +76,9 @@
    "label": "MIDCAP 100",
    "group": "index",
    "unit": "pts",
-   "value": 62324.3,
-   "chgPct": 0.4,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 62217.95,
+   "chgPct": 0.23,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -86,9 +86,9 @@
    "label": "SMALLCAP 100",
    "group": "index",
    "unit": "pts",
-   "value": 19795.6,
-   "chgPct": 0.32,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 19808.15,
+   "chgPct": 0.39,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -96,9 +96,9 @@
    "label": "NIFTY IT",
    "group": "sector",
    "unit": "pts",
-   "value": 32773.25,
-   "chgPct": 0.69,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 32789.15,
+   "chgPct": 0.74,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -106,9 +106,9 @@
    "label": "NIFTY PHARMA",
    "group": "sector",
    "unit": "pts",
-   "value": 29671.0,
-   "chgPct": 0.2,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 29580.95,
+   "chgPct": -0.11,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -116,9 +116,9 @@
    "label": "NIFTY AUTO",
    "group": "sector",
    "unit": "pts",
-   "value": 28247.35,
-   "chgPct": 0.17,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 28340.05,
+   "chgPct": 0.5,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -126,9 +126,9 @@
    "label": "NIFTY METAL",
    "group": "sector",
    "unit": "pts",
-   "value": 11948.15,
-   "chgPct": 0.43,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 11941.6,
+   "chgPct": 0.38,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -136,9 +136,9 @@
    "label": "NIFTY FMCG",
    "group": "sector",
    "unit": "pts",
-   "value": 49029.95,
-   "chgPct": 0.25,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 48858.8,
+   "chgPct": -0.1,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -146,9 +146,9 @@
    "label": "NIFTY ENERGY",
    "group": "sector",
    "unit": "pts",
-   "value": 37303.6,
-   "chgPct": 0.45,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 37416.3,
+   "chgPct": 0.76,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -156,9 +156,9 @@
    "label": "NIFTY REALTY",
    "group": "sector",
    "unit": "pts",
-   "value": 963.35,
-   "chgPct": 0.49,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 959.55,
+   "chgPct": 0.09,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -166,9 +166,9 @@
    "label": "NIFTY PSU BANK",
    "group": "sector",
    "unit": "pts",
-   "value": 9591.65,
-   "chgPct": 0.1,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 9521.4,
+   "chgPct": -0.64,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -176,9 +176,9 @@
    "label": "NIFTY PRIVATE BANK",
    "group": "sector",
    "unit": "pts",
-   "value": 31684.95,
-   "chgPct": 0.53,
-   "asOf": "2026-12-03T09:15:11+05:30",
+   "value": 31598.45,
+   "chgPct": 0.26,
+   "asOf": "2026-12-03T09:25:14+05:30",
    "term": "Spot"
   },
   {
@@ -186,7 +186,7 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 16.92,
+   "value": 14.504999999999999,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "Implied volatility (IV)"
@@ -196,7 +196,7 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 78.3,
+   "value": 74.1,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "IV percentile"
@@ -206,7 +206,7 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 59.6,
+   "value": 62.0,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "IV percentile"
@@ -216,7 +216,7 @@
    "label": "NIFTY put-call OI ratio",
    "group": "nifty options",
    "unit": "x",
-   "value": 0.753451416278236,
+   "value": 0.8406765152927393,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "Put-call OI ratio"
@@ -246,10 +246,20 @@
    "label": "NIFTY max pain (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25700.0,
+   "value": 25750.0,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "Max pain"
+  },
+  {
+   "id": "flip",
+   "label": "NIFTY gamma flip level",
+   "group": "nifty options",
+   "unit": "pts",
+   "value": 26313.0,
+   "chgPct": null,
+   "asOf": "2026-12-03",
+   "term": "Gamma flip"
   },
   {
    "id": "gold",
