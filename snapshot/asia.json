@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T09:00:47+00:00",
+ "builtAt": "2026-12-03T09:14:42+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.9 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-02",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.92,
-   "chg20": 1.62,
+   "last": 160.77,
+   "chg20": 1.53,
    "high1y": 163.86,
    "date": "2026-12-03"
   },
@@ -86,15 +86,15 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen weakens near 161.00, traders stay alert for potential intervention",
-    "link": "https://www.fxstreet.com/news/japanese-yen-weakens-near-16100-traders-stay-alert-for-potential-intervention-202612030656",
+    "title": "Japanese Yen: Weakness may pause against US Dollar \u2013 UOB",
+    "link": "https://www.fxstreet.com/news/japanese-yen-weakness-may-pause-against-us-dollar-uob-202612030833",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
    },
    {
-    "title": "Japanese Yen: Intervention risks rise ahead of US-Japan talks - Commerzbank",
-    "link": "https://www.fxstreet.com/news/japanese-yen-intervention-risks-rise-ahead-of-us-japan-talks-commerzbank-202612030643",
+    "title": "Japanese Yen weakens near 161.00, traders stay alert for potential intervention",
+    "link": "https://www.fxstreet.com/news/japanese-yen-weakens-near-16100-traders-stay-alert-for-potential-intervention-202612030656",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
@@ -255,13 +255,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6607,
-   "chg20": -0.19,
+   "last": 6.6588,
+   "chg20": -0.21,
    "date": "2026-12-03"
   },
   "stocks": {
    "shanghai": -0.7,
-   "hangseng": -9.24
+   "hangseng": -9.12
   },
   "ust": {
    "month": "2026-09-01",
