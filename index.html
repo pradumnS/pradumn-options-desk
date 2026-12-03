@@ -11003,7 +11003,13 @@ body { letter-spacing: -.003em; }
     "Worked cost example": {
       plain: ["What one lot of today's playbook condor costs to trade: entered and closed early at the profit-take, against held to expiry with every leg worthless.",
         "Closing early doubles the orders and the slippage; on a thin credit that is a large share of what is kept."],
-      how: irHow(function (I) { var X = I.example; return X ? "Closed early " + X.early.pctCredit + "% of credit, held " + X.held.pctCredit + "%." : "No condor in today's playbook."; })
+      how: irHow(function (I) {
+        var X = I.example;
+        if (!X || !X.early || !X.held) return "No condor in today's playbook, so there is no trade to cost out this session.";
+        return "One lot (" + n0(X.lot) + " units) of the " + esc(X.horizon || "") + " condor collects <b>&#8377;" + n0(X.early.creditRs) + "</b>." +
+          "<br>Closed early: " + n0(X.early.orders) + " orders cost <b>&#8377;" + n0(X.early.totalRs) + "</b>, " + X.early.pctCredit + "% of the credit." +
+          "<br>Held to expiry: " + n0(X.held.orders) + " orders cost <b>&#8377;" + n0(X.held.totalRs) + "</b>, " + X.held.pctCredit + "% of the credit.";
+      })
     }
   };
   var IR_ALIAS = {
@@ -16828,7 +16834,10 @@ body { letter-spacing: -.003em; }
                         : '<span style="color:var(--down)">\u2717</span>';
           var res = x.correct == null ? "not yet resolved"
             : (x.actual == null ? (x.correct ? "held" : "missed") : n2(x.actual));
-          return '<tr><td class="lft">' + esc(String(x.claim || "").replace(/_/g, " ")) +
+          /* The claim's display name has a glossary card; the raw key does not. */
+          var ck = String(x.claim || "");
+          var cn = typeof CLAIM_LABEL !== "undefined" && Object.prototype.hasOwnProperty.call(CLAIM_LABEL, ck) ? CLAIM_LABEL[ck] : esc(ck.replace(/_/g, " "));
+          return '<tr><td class="lft">' + cn +
             " \u2014 " + esc(x.stated || "") + '</td><td class="lft">' +
             '<span class="kpi-m">' + res + "</span></td><td>" + mark + "</td></tr>";
         }).join("") + "</tbody></table></div>";
