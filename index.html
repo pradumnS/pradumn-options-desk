@@ -21,12 +21,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
 <script>
 /* The look is chosen before the first paint, so the page never flashes
-   the wrong colours. Default: Cappuccino (light). Stored per device. */
+   the wrong colours. Default: Cappuccino (light). Stored per device.
+   Six night looks set data-theme="dark" plus data-night; the old single
+   "dark" look is Espresso now. */
 (function () {
   var look = "cappuccino";
   try { look = localStorage.getItem("desk-look") || look; } catch (e) {}
+  if (look === "dark") look = "espresso";
+  var NIGHT = { dusk: 1, midnight: 1, graphite: 1, espresso: 1, emerald: 1, obsidian: 1 };
   var r = document.documentElement;
-  if (look === "dark") { r.setAttribute("data-theme", "dark"); }
+  if (NIGHT[look]) { r.setAttribute("data-theme", "dark"); r.setAttribute("data-night", look); }
   else { r.setAttribute("data-theme", "light"); r.setAttribute("data-roast", look); }
 })();
 </script>
@@ -750,7 +754,8 @@ table.evx-t th { white-space: nowrap; }
 .evx-pastbtn { background: none; border: 1px dashed var(--line); color: var(--ink-2); border-radius: 5px; padding: 6px 10px; font: inherit; font-size: 12.5px; cursor: pointer; width: 100%; text-align: left; }
 .evx-pastbtn:hover, .evx-pastbtn:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 .evx-detrow > td { padding: 0 !important; background: var(--bg); white-space: normal !important; text-align: left; }
-.evx-det { padding: 10px 12px 14px; border-left: 3px solid var(--accent); display: grid; gap: 10px; }
+.evx-det { padding: 10px 12px 14px; border-left: 3px solid var(--accent); display: grid; gap: 10px; text-align: left; font-family: var(--font-ui); white-space: normal; }
+.evx-det table.dt td:not(.lft), .evx-det table.dt th:not(.lft) { text-align: right; }
 .ev-card.evx-flat { border: 0; box-shadow: none; background: transparent; }
 .evx-out { display: grid; gap: 4px; }
 .evx-outhd { display: flex; align-items: center; gap: 8px; }
@@ -2362,6 +2367,60 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
 }
 
 /* ============================================================
+   NIGHT LOOKS -- six dark looks. Each only redefines tokens over the
+   dark base in :root. Every text colour scores 4.5:1 or better even
+   on surface-3, the lightest card shade.
+   ============================================================ */
+:root[data-theme="dark"][data-night="dusk"] {
+  --bg: #21252D; --surface: #282D36; --surface-2: #2F3540; --surface-3: #373E4B; --line: #454D5C; --line-soft: #343A46;
+  --ink: #E7EAF0; --ink-2: #BEC5D1; --ink-3: #A2AAB8;
+  --calls: #8DBBF2; --calls-dim: rgba(141,187,242,.15); --puts: #EFB57A; --puts-dim: rgba(239,181,122,.15); --maxpain: #D6A2E2;
+  --up: #86CF9C; --down: #F0948A; --warn: #E5C377; --ok: #86CF9C;
+  --accent: #A8B8FF; --accent-dim: rgba(168,184,255,.14); --on-accent: #1B2350;
+  --hero: #33406B; --hero-2: #4A5A90; --hero-ink: #F0F3FF;
+}
+:root[data-theme="dark"][data-night="midnight"] {
+  --bg: #0A111E; --surface: #0F1829; --surface-2: #152034; --surface-3: #1C2A41; --line: #27375A; --line-soft: #18243A;
+  --ink: #E4EBF6; --ink-2: #AAB8CE; --ink-3: #8797B0;
+  --calls: #5EB8FF; --calls-dim: rgba(94,184,255,.15); --puts: #FFB454; --puts-dim: rgba(255,180,84,.15); --maxpain: #C99BF0;
+  --up: #3DD68C; --down: #FF6E6E; --warn: #FFCB5C; --ok: #3DD68C;
+  --accent: #F5B947; --accent-dim: rgba(245,185,71,.14); --on-accent: #2A1B00;
+  --hero: #0F2F57; --hero-2: #17508A; --hero-ink: #EEF6FF;
+}
+:root[data-theme="dark"][data-night="graphite"] {
+  --bg: #141518; --surface: #1B1C20; --surface-2: #222328; --surface-3: #2A2C32; --line: #363841; --line-soft: #25272D;
+  --ink: #ECECEF; --ink-2: #B9BAC2; --ink-3: #9496A1;
+  --calls: #7FAAFF; --calls-dim: rgba(127,170,255,.15); --puts: #F2A65A; --puts-dim: rgba(242,166,90,.15); --maxpain: #E08DCF;
+  --up: #5BCB8B; --down: #F37A7C; --warn: #E9B949; --ok: #5BCB8B;
+  --accent: #9A8CFF; --accent-dim: rgba(154,140,255,.15); --on-accent: #16123A;
+  --hero: #262246; --hero-2: #3A3373; --hero-ink: #F2EFFF;
+}
+:root[data-theme="dark"][data-night="espresso"] {
+  --bg: #1A1613; --surface: #221D19; --surface-2: #2A241F; --surface-3: #342C26; --line: #43392F; --line-soft: #2E2722;
+  --ink: #EEE4D6; --ink-2: #C7B9A6; --ink-3: #A89A86;
+  --calls: #86B8DE; --calls-dim: rgba(134,184,222,.15); --puts: #E8A95C; --puts-dim: rgba(232,169,92,.15); --maxpain: #D49AC2;
+  --up: #93C78A; --down: #EC8572; --warn: #DDB563; --ok: #93C78A;
+  --accent: #E3B27B; --accent-dim: rgba(227,178,123,.14); --on-accent: #2A1B10;
+  --hero: #3E2C1F; --hero-2: #5A3F2A; --hero-ink: #F8EADA;
+}
+:root[data-theme="dark"][data-night="emerald"] {
+  --bg: #0C1716; --surface: #11201E; --surface-2: #162826; --surface-3: #1D322F; --line: #28443F; --line-soft: #1A2D2A;
+  --ink: #E3EFEB; --ink-2: #A9C4BD; --ink-3: #88A69E;
+  --calls: #72C4EA; --calls-dim: rgba(114,196,234,.15); --puts: #F0B46A; --puts-dim: rgba(240,180,106,.15); --maxpain: #D8A0DA;
+  --up: #62D79E; --down: #F4857C; --warn: #E9C46A; --ok: #62D79E;
+  --accent: #E9C46A; --accent-dim: rgba(233,196,106,.14); --on-accent: #2A1E00;
+  --hero: #0E3F3A; --hero-2: #14625A; --hero-ink: #EAFFF9;
+}
+:root[data-theme="dark"][data-night="obsidian"] {
+  --bg: #040507; --surface: #0B0D11; --surface-2: #12151B; --surface-3: #1A1E26; --line: #2C323E; --line-soft: #191D24;
+  --ink: #F6F8FB; --ink-2: #CDD3DD; --ink-3: #A3ACBB;
+  --calls: #6AA8FF; --calls-dim: rgba(106,168,255,.15); --puts: #FFA94D; --puts-dim: rgba(255,169,77,.15); --maxpain: #EE99F7;
+  --up: #4ED97A; --down: #FF6B6B; --warn: #FFD43B; --ok: #4ED97A;
+  --accent: #2EE6D6; --accent-dim: rgba(46,230,214,.14); --on-accent: #00201D;
+  --hero: #06302E; --hero-2: #0B4F4B; --hero-ink: #E9FFFD;
+}
+
+/* ============================================================
    APP LAYER -- rounder, softer, one clear answer per page.
    Words in Plus Jakarta Sans, numbers in JetBrains Mono so
    columns still line up. Every colour is a token.
@@ -2408,7 +2467,8 @@ body { letter-spacing: -.003em; }
   .mkt-chip { border-radius: 999px; }
 }
 
-/* Look picker: five roasts and dark. */
+/* Look picker: five roasts (day) and six night looks. */
+.look-sep { flex-basis: 100%; height: 0; }
 .look-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .look { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 7px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -2418,7 +2478,7 @@ body { letter-spacing: -.003em; }
 .rail .look { padding: 4px; }
 .rail .look span { display: none; }
 .shell[data-rail="collapsed"] .rail .look-row { display: none; }
-.rail .look-row { gap: 4px; flex-wrap: nowrap; }
+.rail .look-row { gap: 4px; flex-wrap: wrap; }
 .rail .look { padding: 3px; }
 .rail .look i { width: 18px; height: 18px; }
 /* A closed drawer sits just off-screen; its shadow must not show on light roasts. */
@@ -15132,7 +15192,8 @@ body { letter-spacing: -.003em; }
     var s = e.surprise;
     if (!s) return e.actual ? '<span class="evx-chip evx-flat">out</span>' : "";
     var c = s.size === "in line" ? "evx-flat" : s.dir === "above" ? "evx-up" : "evx-dn";
-    var lab = s.size === "in line" ? "in line" : (s.dir === "above" ? "above" : "below") + " &middot; " + (s.z > 0 ? "+" : "") + s.z.toFixed(1) + "&sigma;";
+    var lab = s.size === "in line" ? "in line" : (s.dir === "above" ? "above" : "below") + " &middot; " +
+      (s.z != null ? (s.z > 0 ? "+" : "") + s.z.toFixed(1) + "&sigma;" : esc(s.size));
     return '<span class="evx-chip ' + c + '" title="Actual minus consensus, in units of the forecasters’ spread">' + lab + "</span>";
   }
   function evNum(v, unit) { return v == null ? '<span class="idt-mut">&mdash;</span>' : evVal(v, unit); }
@@ -15167,6 +15228,7 @@ body { letter-spacing: -.003em; }
   }
   function evPersist(r) {
     if (r.d5 == null || !r.d1) return '<span class="idt-mut">&mdash;</span>';
+    if (r.x != null && r.x < 1) return '<span class="idt-mut">small move</span>';
     if ((r.d5 > 0) !== (r.d1 > 0)) return '<span class="evx-tag evx-rev">reversed</span>';
     return Math.abs(r.d5) >= Math.abs(r.d1) ? '<span class="evx-tag evx-ext">extended</span>' : '<span class="evx-tag evx-fade">faded</span>';
   }
@@ -15184,11 +15246,15 @@ body { letter-spacing: -.003em; }
       return h + "<tr" + (big ? ' class="evx-big"' : "") + '><td class="lft">' + esc(r.label) + ' <span class="idt-mut">' + esc(rdrD(r.d1Date)) + "</span></td><td>" + evMove(r.d1, r.unit) +
         "</td><td>" + (r.x != null ? (big ? "<b>" + r.x + "&times;</b>" : r.x + "&times;") : "&mdash;") + "</td><td>" + evMove(r.d5, r.unit) + "</td><td>" + evPersist(r) + "</td></tr>";
     }).join("");
+    var big1 = R.rows.filter(function (r) { return r.x != null && r.x >= 1.5; });
     var moved = R.rows.filter(function (r) { return r.x != null && r.x >= 1 && r.d5 != null; });
     var ext = moved.filter(function (r) { return (r.d5 > 0) === (r.d1 > 0) && Math.abs(r.d5) >= Math.abs(r.d1); }).length;
     var rev = moved.filter(function (r) { return (r.d5 > 0) !== (r.d1 > 0); }).length;
-    var verdict = moved.length ? "Of " + moved.length + " market" + (moved.length > 1 ? "s" : "") + " that moved at least an ordinary day: <b>" + ext + " kept going</b>, " +
-      (moved.length - ext - rev) + " faded, <b>" + rev + " reversed</b> within 5 sessions." : "No market moved more than an ordinary day on the first close.";
+    var verdict = (big1.length ? "<b>" + big1.length + " of " + R.rows.length + "</b> markets moved 1.5 ordinary days or more on the first close. "
+        : "No market moved 1.5 ordinary days or more on the first close: a quiet reaction. ") +
+      (moved.length ? "Of the " + moved.length + " that moved at least an ordinary day and have 5 sessions since: <b>" + ext + " kept going</b>, " +
+        (moved.length - ext - rev) + " faded, <b>" + rev + " reversed</b>."
+        : "The 5-session follow-through fills in as the closes arrive.");
     return '<div class="tablewrap"><table class="dt evx-rt"><thead><tr><th class="lft">Market &middot; first close after</th><th>1 day</th><th title="1-day move against this market’s ordinary day">vs ordinary day</th><th>5 days</th><th>After 5 days</th></tr></thead><tbody>' +
       rows + '</tbody></table></div><p class="rdr-note">' + verdict + (R.biggest && R.biggest.length ? " Biggest relative moves: " + esc(R.biggest.join(", ")) + "." : "") + " " + esc(R.note) + "</p>";
   }
@@ -15201,7 +15267,7 @@ body { letter-spacing: -.003em; }
       '<div><span>Previous</span><b>' + evNum(e.previous, e.unit) + "</b></div>" +
       "<div><span>Consensus" + (S ? " (" + S.n + ")" : "") + "</span><b>" + (S ? evVal(S.median, e.unit) : "&mdash;") + "</b>" + (S ? "<small>range " + evVal(S.low, e.unit) + " &ndash; " + evVal(S.high, e.unit) + "</small>" : "") + "</div>" +
       '<div class="evx-acttile"><span>Actual</span><b>' + (e.actual ? evVal(e.actual.value, e.unit) : "awaited") + "</b>" + (e.actual ? "<small>" + (e.actual.link ? '<a href="' + esc(e.actual.link) + '" target="_blank" rel="noopener">' + esc(String(e.actual.source).split("(")[0]) + "</a>" : esc(e.actual.source || "")) + "</small>" : "") + "</div>" +
-      "<div><span>Surprise</span><b>" + (s ? (s.diff > 0 ? "+" : "") + evVal(+s.diff.toFixed(3), e.unit) : "&mdash;") + "</b>" + (s ? "<small>" + (s.z > 0 ? "+" : "") + s.z.toFixed(1) + " forecast spreads &middot; " + esc(s.size) + (s.outside ? " &middot; outside every forecast" : "") + "</small>" : "") + "</div></div>";
+      "<div><span>Surprise</span><b>" + (s ? (s.diff > 0 ? "+" : "") + evVal(+s.diff.toFixed(3), e.unit) : "&mdash;") + "</b>" + (s ? "<small>" + (s.z != null ? (s.z > 0 ? "+" : "") + s.z.toFixed(1) + " forecast spreads &middot; " : "only " + (S ? S.n : 0) + " forecast" + (S && S.n === 1 ? "" : "s") + ", no spread &middot; ") + esc(s.size) + (s.outside ? " &middot; outside every forecast" : "") + "</small>" : "") + "</div></div>";
     var imp = (O.impacts || []).length ? '<div class="evx-imps">' + EV_AREAS.map(function (a) {
       var x = (O.impacts || []).filter(function (i) { return i.area === a; })[0];
       if (!x) return "";
@@ -15223,7 +15289,11 @@ body { letter-spacing: -.003em; }
       sec(6, "Read the analysis", links) + "</div>";
   }
   function evDetail(e) {
-    var pre = evCard(e).replace('class="card ev-card"', 'class="ev-card evx-flat"');
+    if (e.calendarOnly) {
+      return '<div class="evx-det"><p class="rdr-note">On the desk calendar' + evDateSrc(e) + ". No forecasts collected for this release" + (e.detail ? " &middot; " + esc(e.detail) : "") +
+        ". Lower-impact releases like this are listed so nothing surprises you; the research run covers them when they start to matter.</p></div>";
+    }
+    var pre =evCard(e).replace('class="card ev-card"', 'class="ev-card evx-flat"');
     if (!e.released && !e.actual) return '<div class="evx-det">' + pre + "</div>";
     return '<div class="evx-det">' + evOutcome(e) + '<details class="evx-pre"><summary>What was expected before the release &middot; ' + ((e.views || []).length) + " views, " + ((e.scenarios || []).length) + " scenarios</summary>" + pre + "</details></div>";
   }
@@ -15299,7 +15369,9 @@ body { letter-spacing: -.003em; }
     var bars = '<div class="idt-bar"><span>Country</span>' + [["all", "All"], ["US", "United States"], ["CN", "China"], ["JP", "Japan"], ["IN", "India"], ["WD", "Oil, gold, grain"]].map(function (x) { return btn("data-evc", x[0], c, x[1]); }).join("") + "</div>" +
       '<div class="idt-bar"><span>Impact</span>' + btn("data-evimp", "all", imp, "All") + btn("data-evimp", "med", imp, "Medium and high") + btn("data-evimp", "high", imp, "High only") + "</div>";
     var warn = (stale ? '<div class="caution"><p><b>Research is ' + D.researchAge + " days old.</b> Expectations change quickly before a release; treat older views with care.</p></div>" : "");
-    var head = '<thead><tr><th class="lft">Time</th><th>Impact</th><th></th><th class="lft">Event</th><th>Actual</th><th>Consensus</th><th>Range (n)</th><th>Previous</th><th>Surprise</th></tr></thead>';
+    var head = '<thead><tr>' + [["Time (IST)", "lft"], ["Impact", ""], ["", ""], ["Event", "lft"], ["Actual", ""], ["Consensus", ""], ["Range (n)", ""], ["Previous", ""], ["Surprise", ""]].map(function (h) {
+      return "<th" + (h[1] ? ' class="' + h[1] + '"' : "") + (h[0] ? T : "") + ">" + h[0] + "</th>";
+    }).join("") + "</tr></thead>";
     var section = function (title, sub, list, empty) {
       var body = list.length ? list.map(function (e) {
         var o = !!open[e.id];
@@ -25391,7 +25463,10 @@ body { letter-spacing: -.003em; }
     "Events and expectations": [
       "Each upcoming event lists every published expectation we found: who said it, what kind of source it is (bank, asset manager, hedge fund, research house, rating agency, prediction market, market pricing, poll of economists, government, central bank, model, university, independent analyst or media), when, and a link.",
       "The spread is the low, median and high of the views that carry a number and are no more than 21 days old. When the release is out, the actual sits beside it with whether it came in above, in line with or below the median.",
-      "Views are gathered by web research and refreshed every 7 days; the desk's own calendar adds events in the next 35 days that nobody has published a view on yet, and a released event stays for 14 days. Asset outlooks older than 60 days are greyed. Nothing here is the desk's own forecast."
+      "Views are gathered by web research and refreshed every 7 days; the desk's own calendar adds events in the next 35 days that nobody has published a view on yet, and a released event stays for 14 days. Asset outlooks older than 60 days are greyed. Nothing here is the desk's own forecast.",
+      "The calendar opens on what matters now: just released (last 48 hours), today, the next 7 days, then later. Older released events fold under one button. All times are IST, with a live countdown. Impact: three dots = moves rates, currencies and indices broadly (central banks, inflation, jobs, GDP, OPEC+, US ISM, China PMI); two = moves one market; one = calendar only.",
+      "Consensus = median forecast; Range (n) = lowest to highest and how many. Surprise = actual minus consensus in forecast spreads (sigma): under 0.5 in line, 0.5 to 1.5 small, 1.5 to 3 clear, above 3 big. Good range: inside 0.5 is a non-event; above 2 usually moves markets. The surprise index averages it per country over 90 days: + means data has been beating forecasts.",
+      "Every released event opens to its outcome: expected vs actual, how markets moved on the desk's own closes (1 day and 5 days, and how many ordinary days that 1-day move was; 2x or more is a real reaction), impact by area, how long it should matter, what it changes next and links to the analysis. Until the written analysis is in, the row says 'analysis coming'."
     ],
     "International headline strip": [
       "Ten numbers that move the rest of the world: the dollar index, the US 2-year and 10-year Treasury yields, Japan's 10-year yield, the yen, yuan and rupee against the dollar, gold, Brent oil and Bitcoin.",
@@ -37885,20 +37960,32 @@ body { letter-spacing: -.003em; }
   var learnBtn = document.getElementById("learnBtn");
   if (learnBtn) learnBtn.addEventListener("click", function () { setLearn(!LEARN_MODE, true); });
 
-  /* Looks: five light roasts and dark. Remembered per device. */
+  /* Looks: five light roasts and six night looks. Remembered per device.
+     A stored "dark" from before the night looks opens as Espresso. */
   var LOOKS = [["cappuccino", "Cappuccino", "#EFE3D3", "#6F4326"], ["latte", "Latte", "#F6EFE6", "#C99C73"],
     ["flatwhite", "Flat white", "#FAF7F2", "#4A2F1F"], ["caramel", "Caramel", "#F8EBDB", "#B5692A"],
-    ["mocha", "Mocha", "#EADCCB", "#5A3B28"], ["dark", "Dark", "#1A1714", "#E0B07A"]];
-  var LOOK_BAR = { cappuccino: "#F7EEE2", latte: "#FBF6EF", flatwhite: "#FFFFFF", caramel: "#FDF4E8", mocha: "#F7EEE3", dark: "#1A1714" };
+    ["mocha", "Mocha", "#EADCCB", "#5A3B28"]];
+  var NIGHTS = [["dusk", "Dusk", "#21252D", "#A8B8FF"], ["midnight", "Midnight", "#0A111E", "#F5B947"],
+    ["graphite", "Graphite", "#141518", "#9A8CFF"], ["espresso", "Espresso", "#1A1613", "#E3B27B"],
+    ["emerald", "Emerald", "#0C1716", "#E9C46A"], ["obsidian", "Obsidian", "#040507", "#2EE6D6"]];
+  var LOOK_BAR = { cappuccino: "#F7EEE2", latte: "#FBF6EF", flatwhite: "#FFFFFF", caramel: "#FDF4E8", mocha: "#F7EEE3",
+    dusk: "#21252D", midnight: "#0A111E", graphite: "#141518", espresso: "#1A1613", emerald: "#0C1716", obsidian: "#040507" };
+  function isNight(k) { return NIGHTS.some(function (n) { return n[0] === k; }); }
   function curLook() {
     var r = document.documentElement;
-    return r.getAttribute("data-theme") === "dark" ? "dark" : (r.getAttribute("data-roast") || "cappuccino");
+    if (r.getAttribute("data-theme") === "dark") {
+      var n = r.getAttribute("data-night");
+      return isNight(n) ? n : "espresso";
+    }
+    return r.getAttribute("data-roast") || "cappuccino";
   }
-  var lastRoast = curLook() === "dark" ? "cappuccino" : curLook();
+  var lastRoast = isNight(curLook()) ? "cappuccino" : curLook();
+  var lastNight = isNight(curLook()) ? curLook() : "graphite";
   function setLook(k) {
     var r = document.documentElement;
-    if (k === "dark") { r.setAttribute("data-theme", "dark"); }
-    else { r.setAttribute("data-theme", "light"); r.setAttribute("data-roast", k); lastRoast = k; }
+    if (k === "dark") k = "espresso";
+    if (isNight(k)) { r.setAttribute("data-theme", "dark"); r.setAttribute("data-night", k); r.removeAttribute("data-roast"); lastNight = k; }
+    else { r.setAttribute("data-theme", "light"); r.setAttribute("data-roast", k); r.removeAttribute("data-night"); lastRoast = k; }
     try { localStorage.setItem("desk-look", k); } catch (e) {}
     var metas = document.querySelectorAll ? document.querySelectorAll('meta[name="theme-color"]') : [];
     for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", LOOK_BAR[k] || "#F7EEE2");
@@ -37906,10 +37993,11 @@ body { letter-spacing: -.003em; }
   }
   function renderLooks() {
     var cur = curLook();
-    var html = LOOKS.map(function (l) {
+    function btn(l) {
       return '<button type="button" class="look" data-look="' + l[0] + '" aria-pressed="' + (cur === l[0]) + '" title="' + l[1] + '">' +
         '<i style="background:linear-gradient(135deg,' + l[2] + ' 50%,' + l[3] + ' 50%)"></i><span>' + l[1] + "</span></button>";
-    }).join("");
+    }
+    var html = LOOKS.map(btn).join("") + '<span class="look-sep" aria-hidden="true"></span>' + NIGHTS.map(btn).join("");
     ["sheetLooks", "railLooks"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = html; });
   }
   document.addEventListener("click", function (e) {
@@ -37918,7 +38006,7 @@ body { letter-spacing: -.003em; }
   });
   renderLooks();
   document.getElementById("themeBtn").addEventListener("click", function () {
-    setLook(curLook() === "dark" ? lastRoast : "dark");
+    setLook(isNight(curLook()) ? lastRoast : lastNight);
   });
 
   /* ================= Commodity data layer (cd*, desk-cmd-data) =================

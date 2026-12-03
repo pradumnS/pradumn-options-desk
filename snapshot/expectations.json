@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T21:13:54+00:00",
+ "builtAt": "2026-12-03T21:26:10+00:00",
  "updated": "2026-12-04",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -939,7 +939,7 @@
       "base": "2026-11-26",
       "d1": 1.13,
       "d1Date": "2026-11-27",
-      "d5": 5.08,
+      "d5": 4.65,
       "d5Date": "2026-12-03",
       "x": 1.2
      },
@@ -950,7 +950,7 @@
       "base": "2026-11-26",
       "d1": 4.84,
       "d1Date": "2026-11-27",
-      "d5": -0.97,
+      "d5": -1.02,
       "d5Date": "2026-12-03",
       "x": 2.6
      },
@@ -961,7 +961,7 @@
       "base": "2026-11-26",
       "d1": 1.37,
       "d1Date": "2026-11-27",
-      "d5": 4.62,
+      "d5": 4.52,
       "d5Date": "2026-12-03",
       "x": 1.2
      },
@@ -972,7 +972,7 @@
       "base": "2026-11-25",
       "d1": 1.6,
       "d1Date": "2026-11-27",
-      "d5": 3.02,
+      "d5": 3.11,
       "d5Date": "2026-12-03",
       "x": 3.1
      },
@@ -983,7 +983,7 @@
       "base": "2026-11-25",
       "d1": 2.61,
       "d1Date": "2026-11-27",
-      "d5": 6.02,
+      "d5": 6.0,
       "d5Date": "2026-12-03",
       "x": 3.2
      },
@@ -1213,11 +1213,12 @@
    "released": true,
    "surprise": {
     "diff": 0.0,
-    "z": 0.0,
+    "z": null,
     "size": "in line",
+    "thin": true,
     "dir": "on",
     "outside": false,
-    "spread": 0.1
+    "spread": null
    },
    "reaction": {
     "rows": [
@@ -2315,11 +2316,12 @@
    "released": true,
    "surprise": {
     "diff": 0.4,
-    "z": 4.0,
-    "size": "big",
+    "z": null,
+    "size": "in line",
+    "thin": true,
     "dir": "above",
     "outside": true,
-    "spread": 0.1
+    "spread": null
    },
    "reaction": {
     "rows": [
@@ -2598,11 +2600,12 @@
    "released": true,
    "surprise": {
     "diff": 3.713,
-    "z": 4.78,
+    "z": null,
     "size": "big",
+    "thin": true,
     "dir": "above",
     "outside": true,
-    "spread": 0.7765
+    "spread": null
    },
    "reaction": {
     "rows": [
@@ -2916,11 +2919,12 @@
    "released": true,
    "surprise": {
     "diff": -4.0,
-    "z": -40.0,
+    "z": null,
     "size": "big",
+    "thin": true,
     "dir": "below",
     "outside": true,
-    "spread": 0.1
+    "spread": null
    },
    "reaction": {
     "rows": [
@@ -2962,7 +2966,18 @@
       "label": "Gold",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 2.78,
+      "d1": 2.35,
+      "d1Date": "2026-12-03",
+      "d5": null,
+      "d5Date": null,
+      "x": 2.4
+     },
+     {
+      "group": "Commodities",
+      "label": "Brent crude",
+      "unit": "%",
+      "base": "2026-12-02",
+      "d1": -5.49,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
@@ -2970,43 +2985,32 @@
      },
      {
       "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-02",
-      "d1": -5.43,
-      "d1Date": "2026-12-03",
-      "d5": null,
-      "d5Date": null,
-      "x": 2.7
-     },
-     {
-      "group": "Commodities",
       "label": "Copper",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 1.88,
+      "d1": 1.78,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 1.7
+      "x": 1.6
      },
      {
       "group": "Equities",
       "label": "S&P 500",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": -0.02,
+      "d1": 0.06,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 0.0
+      "x": 0.1
      },
      {
       "group": "Equities",
       "label": "Nasdaq 100",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 0.91,
+      "d1": 0.89,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
@@ -3017,38 +3021,38 @@
       "label": "WTI crude",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": -3.01,
+      "d1": -3.16,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 1.4
+      "x": 1.5
      },
      {
       "group": "Commodities",
       "label": "Natural gas (US)",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": -0.2,
+      "d1": 3.86,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 0.1
+      "x": 1.7
      },
      {
       "group": "Commodities",
       "label": "Silver",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 5.01,
+      "d1": 4.54,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 2.4
+      "x": 2.1
      }
     ],
     "biggest": [
-     "Gold",
      "Brent crude",
+     "Gold",
      "Silver"
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
@@ -6637,8 +6641,8 @@
  },
  "surpriseIndex": {
   "US": {
-   "score": 2.0,
-   "n": 3
+   "score": 1.5,
+   "n": 2
   },
   "CN": {
    "score": -0.12,
@@ -6651,10 +6655,6 @@
   "IN": {
    "score": 1.42,
    "n": 1
-  },
-  "WD": {
-   "score": 0.0,
-   "n": 3
   }
  },
  "counts": {
