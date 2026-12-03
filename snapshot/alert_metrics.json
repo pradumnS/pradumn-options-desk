@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T15:42:44+05:30",
+ "generatedAt": "2026-12-03T15:48:13+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -8,7 +8,7 @@
    "unit": "pts",
    "value": 25648.5,
    "chgPct": -0.08,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -18,7 +18,7 @@
    "unit": "pts",
    "value": 63275.7,
    "chgPct": -0.8,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -28,7 +28,7 @@
    "unit": "pts",
    "value": 28613.0,
    "chgPct": -0.08,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -38,7 +38,7 @@
    "unit": "pts",
    "value": 14411.05,
    "chgPct": -0.08,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -48,7 +48,7 @@
    "unit": "pts",
    "value": 73410.85,
    "chgPct": -0.03,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -57,8 +57,8 @@
    "group": "volatility",
    "unit": "pts",
    "value": 15.33,
-   "chgPct": -4.76,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "chgPct": -4.73,
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "India VIX"
   },
   {
@@ -68,7 +68,7 @@
    "unit": "pts",
    "value": 62048.8,
    "chgPct": -0.04,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -78,7 +78,7 @@
    "unit": "pts",
    "value": 19758.0,
    "chgPct": 0.13,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -88,7 +88,7 @@
    "unit": "pts",
    "value": 32296.95,
    "chgPct": -0.77,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -98,7 +98,7 @@
    "unit": "pts",
    "value": 29890.8,
    "chgPct": 0.94,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -108,7 +108,7 @@
    "unit": "pts",
    "value": 28128.9,
    "chgPct": -0.25,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -118,7 +118,7 @@
    "unit": "pts",
    "value": 11823.8,
    "chgPct": -0.61,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -128,7 +128,7 @@
    "unit": "pts",
    "value": 48801.15,
    "chgPct": -0.22,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -138,7 +138,7 @@
    "unit": "pts",
    "value": 37256.95,
    "chgPct": 0.33,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -148,7 +148,7 @@
    "unit": "pts",
    "value": 953.85,
    "chgPct": -0.51,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -158,7 +158,7 @@
    "unit": "pts",
    "value": 9413.8,
    "chgPct": -1.76,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -168,7 +168,7 @@
    "unit": "pts",
    "value": 31393.3,
    "chgPct": -0.39,
-   "asOf": "2026-12-03T15:41:35+05:30",
+   "asOf": "2026-12-03T15:44:48+05:30",
    "term": "Spot"
   },
   {
@@ -176,7 +176,7 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 14.35,
+   "value": 14.504999999999999,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "Implied volatility (IV)"
@@ -196,7 +196,7 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 62.0,
+   "value": 60.8,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "IV percentile"
@@ -206,7 +206,7 @@
    "label": "NIFTY put-call OI ratio",
    "group": "nifty options",
    "unit": "x",
-   "value": 0.8893932655084176,
+   "value": 0.8910076443084746,
    "chgPct": null,
    "asOf": "2026-12-03",
    "term": "Put-call OI ratio"
@@ -266,8 +266,8 @@
    "label": "Gold (MCX, Rs/10g)",
    "group": "commodity",
    "unit": "inr",
-   "value": 127225.0,
-   "chgPct": 0.111,
+   "value": 128828.0,
+   "chgPct": 1.3723,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -306,8 +306,8 @@
    "label": "Silver (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 160456.0,
-   "chgPct": 1.2609,
+   "value": 162935.0,
+   "chgPct": 2.8254,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -336,8 +336,8 @@
    "label": "Copper (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1185.2,
-   "chgPct": 0.0253,
+   "value": 1187.45,
+   "chgPct": 0.2152,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -366,8 +366,8 @@
    "label": "Crude oil (MCX, Rs/bbl)",
    "group": "commodity",
    "unit": "inr",
-   "value": 8063.0,
-   "chgPct": -0.3707,
+   "value": 7997.0,
+   "chgPct": -1.1862,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -406,8 +406,8 @@
    "label": "Natural gas (MCX, Rs/mmBtu)",
    "group": "commodity",
    "unit": "inr",
-   "value": 327.8,
-   "chgPct": 0.4289,
+   "value": 328.0,
+   "chgPct": 0.4902,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -476,8 +476,8 @@
    "label": "Aluminium (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 302.45,
-   "chgPct": -0.5916,
+   "value": 302.85,
+   "chgPct": -0.4601,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -496,8 +496,8 @@
    "label": "Zinc (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 365.75,
-   "chgPct": -0.8001,
+   "value": 366.5,
+   "chgPct": -0.5967,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -516,8 +516,8 @@
    "label": "Lead (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 192.4,
-   "chgPct": -0.6198,
+   "value": 192.7,
+   "chgPct": -0.4649,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
@@ -536,8 +536,8 @@
    "label": "Nickel (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1492.0,
-   "chgPct": 0.2284,
+   "value": 1485.7,
+   "chgPct": -0.1948,
    "asOf": "2026-12-03",
    "term": "Commodity MCX price"
   },
