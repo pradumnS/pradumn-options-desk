@@ -3141,7 +3141,11 @@ body { letter-spacing: -.003em; }
 
   function renderChrome() {
     renderAppNav(); appLive();
-    var inIndia = state.page === "india-index";
+    /* Learning lives under india-index in the state, but it reads as its own
+       book: none of the Nifty index tabs, view tabs, price strip or alert bar. */
+    var inLearn = state.page === "india-index" && state.view === "learning";
+    var inIndia = state.page === "india-index" && !inLearn;
+    try { document.body.classList.toggle("in-learning", inLearn); } catch (e) { /* tests */ }
     document.getElementById("idxTabs").style.display = inIndia ? "" : "none";
     document.getElementById("aTabs").style.display = inIndia ? "" : "none";
     document.getElementById("stripWrap").style.display = inIndia ? "" : "none";
@@ -3160,7 +3164,7 @@ body { letter-spacing: -.003em; }
 
     document.getElementById("railAnalysis").innerHTML = PAGES.map(function (p) {
       return '<button class="rail-item" data-page="' + p.key + '" aria-current="' +
-        (p.key === state.page) + '" title="' + esc(p.label) +
+        (p.key === state.page && !inLearn) + '" title="' + esc(p.label) +
         '"><span class="rail-txt">' + esc(p.label) + "</span>" +
         '<span class="rail-mono">' + p.mark + "</span></button>";
     }).join("");
@@ -16694,7 +16698,11 @@ body { letter-spacing: -.003em; }
         keys.map(function (k) {
           var v = rel[k] || {};
           var col = v.pct >= 70 ? "var(--up)" : v.pct >= 55 ? "var(--maxpain)" : "var(--down)";
-          return '<tr><td class="lft">' + esc(k.replace(/_/g, " ")) + "</td><td>" +
+          /* The claim's own name, which has a glossary card; the raw key
+             ("gex pin") has none. Unknown keys still print readably. */
+          var known = typeof CLAIM_LABEL !== "undefined" && Object.prototype.hasOwnProperty.call(CLAIM_LABEL, k);
+          var nm = known ? CLAIM_LABEL[k] : esc(k.replace(/_/g, " "));
+          return '<tr><td class="lft">' + nm + "</td><td>" +
             n0(v.n) + "</td><td>" + n0(v.k) + '</td><td style="color:' + col +
             ';font-weight:600">' + n1(v.pct) + '%</td><td class="lft">' +
             '<div class="pbar" style="background:var(--surface-3)"><i style="left:' +
@@ -20899,6 +20907,7 @@ body { letter-spacing: -.003em; }
     var st = document.createElement("style");
     st.id = "lc-book-css";
     st.textContent =
+      "body.in-learning #psBar{display:none!important}" +
       ".lc-root.lc-book{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}" +
       ".lc-toc{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:12px 6px 14px 0;border-right:1px solid var(--line);scrollbar-width:thin}" +
       ".lc-toc-h{font-family:var(--font-num);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 10px 8px}" +
@@ -28569,6 +28578,25 @@ body { letter-spacing: -.003em; }
     return tf.note || null;
   }
 
+  /* note.py empties the driver list when the fitted weights do not add up
+     to the index move (residual over 20% of it). The card then shows the
+     session's own numbers and why no stock is named, rather than nothing. */
+  function _attribWithheld(i) {
+    var mv = typeof i.move === "number" ? i.move : null;
+    var at = typeof i.attributed === "number" ? i.attributed : null;
+    var rs = typeof i.residual === "number" ? i.residual : null;
+    if (mv === null) return "";
+    var out = "The index moved <b>" + sgn(mv, 2) + " points</b> today.";
+    if (at === null || rs === null) {
+      return out + "<br>No weight fit is stored for this session, so no stock is credited with a share of the move.";
+    }
+    return out + " The estimated weights explain <b>" + sgn(at, 2) + "</b> of it, leaving <b>" +
+      n2(Math.abs(rs)) + " points</b> unexplained" +
+      (mv ? " (" + n0(Math.abs(rs / mv * 100)) + "% of the move)" : "") +
+      ".<br>That is more than the tolerance (20% of the move, at least 8 points), so the desk does not name which stocks drove the day: " +
+      "a breakdown that does not add up would point you at the wrong names.";
+  }
+
   var DESK_FACTS = {
     "Recommended structure": _fact("Recommended structure", function (m) {
       var nt = _note(m), st = nt && nt.structure;
@@ -28739,7 +28767,8 @@ body { letter-spacing: -.003em; }
 
     "Weight": _fact("Weight", function (m) {
       var nt = _note(m), i = nt && nt.internals;
-      if (!i || !i.drivers || !i.drivers.length) return "";
+      if (!i) return "";
+      if (!i.drivers || !i.drivers.length) return _attribWithheld(i);
       var d = i.drivers.slice(0, 3);
       return "Today's three largest contributors: " +
         d.map(function (x) {
@@ -28754,7 +28783,8 @@ body { letter-spacing: -.003em; }
 
     "Index points": _fact("Index points", function (m) {
       var nt = _note(m), i = nt && nt.internals;
-      if (!i || !i.drivers) return "";
+      if (!i) return "";
+      if (!i.drivers || !i.drivers.length) return _attribWithheld(i);
       var top = i.drivers[0];
       return "<b>" + esc(top[0]) + "</b> contributed <b>" + sgn(top[1], 2) +
         " index points</b> today, the most of any constituent." +
@@ -33498,7 +33528,7 @@ body { letter-spacing: -.003em; }
     }
   };
   var PS_ALIAS = {
-    "Edit a leg": "Add a leg", "Leg": "Short leg", "Watch": "Alerts", "Alert": "Alerts", "Scenario": "Playbook branch",
+    "Edit a leg": "Add a leg", "Leg": "Short leg", "Watch": "Alerts", "Alert": "Alerts", "Time": "Alerts", "Scenario": "Playbook branch",
     "Rule": "Exit rules", "If": "Playbook branch", "Trigger": "Alerts", "Where it stands": "Exit rules", "Progress": "Exit rules", "Entry": "Mark"
   };
   (function psRegisterTerms() {
