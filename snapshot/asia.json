@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T15:20:41+00:00",
+ "builtAt": "2026-12-03T16:18:48+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.7 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-02",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.67,
-   "chg20": 1.46,
+   "last": 160.79,
+   "chg20": 1.53,
    "high1y": 163.86,
    "date": "2026-12-03"
   },
@@ -65,6 +65,13 @@
   },
   "heads": [
    {
+    "title": "BOJ Officials Are Said to See High Chance of December Hike",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQV84cUtWX29Bb25DdGE4S2t4Z0ZHcFJ4Zkd5M0gtWldnUnBfM0FXWWxYMFVOV2RCSVZwYWJET0JkVjF1UmtkXzZCLUROVkNQc3pIdXhHbUhxNS1COFVvYlZ0eVFwSDU4cFNzenBaRVlLSkloZHpUbmJQNnFzNVgyZDh1emhNUFRLbUhYQ2h5OV9wWUdYX2p6M0FnZHN0azZfS1AyNUJKaXdDNlBCVTYwVkg5UFQ?oc=5",
+    "publisher": "Bloomberg.com",
+    "date": "2026-12-01",
+    "tier": 1
+   },
+   {
     "title": "BOJ\u2019s Ueda Gives Speech That Reinforces December Rate Hike View",
     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTWp6RWVzZlJDcjQzVUtDcm1jVnZGMVoyUUFqakxNbFc5OTJXMW9IZmxYMHA2OVNfakpuMkR5VGsxMDFMWHVQcXBCMmRMOHhLZTUzVktvOE1BckduSHlpandkWHdfc1d5U1pRUk9tdTN4YWxwSnMtcEdiUXJiOGpkOG1TdVM0M252QkdqZ0ZiM1NfWmFic1lveWJlTnNNdXJocG5KeEN6c051NmtFMXlZV29FTEs?oc=5",
     "publisher": "Bloomberg",
@@ -86,15 +93,8 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen: Intervention may curb losses against US Dollar - Commerzbank",
-    "link": "https://www.fxstreet.com/news/japanese-yen-intervention-may-curb-losses-against-us-dollar-commerzbank-202612031403",
-    "publisher": "FXStreet",
-    "date": "2026-12-03",
-    "tier": 2
-   },
-   {
-    "title": "Japanese Yen gains ground ahead of Katayama-Bessent talks",
-    "link": "https://www.fxstreet.com/news/japanese-yen-gains-ground-ahead-of-katayama-bessent-talks-202612031236",
+    "title": "Bessent says US and Japan discussed Yen outlook, FX markets",
+    "link": "https://www.fxstreet.com/news/bessent-says-us-and-japan-discussed-yen-outlook-fx-markets-202612031532",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6591,
-   "chg20": -0.21,
+   "last": 6.6503,
+   "chg20": -0.34,
    "date": "2026-12-03"
   },
   "stocks": {
