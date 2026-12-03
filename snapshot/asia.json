@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T04:00:58+00:00",
+ "builtAt": "2026-12-03T04:16:26+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.77,
-   "chg20": 1.52,
+   "last": 160.8,
+   "chg20": 1.54,
    "high1y": 163.86,
    "date": "2026-12-03"
   },
   "nikkei": {
-   "chg20": -1.16
+   "chg20": -0.71
   },
   "ust": {
    "month": "2026-09-01",
@@ -255,13 +255,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6602,
-   "chg20": -0.19,
+   "last": 6.6507,
+   "chg20": -0.34,
    "date": "2026-12-03"
   },
   "stocks": {
    "shanghai": -0.58,
-   "hangseng": -9.17
+   "hangseng": -9.37
   },
   "ust": {
    "month": "2026-09-01",
@@ -273,6 +273,20 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "PBoC\u2019s Pan says we will assess AI impact, keep policy supportive \u2013 Reuters",
+    "link": "https://www.fxstreet.com/news/pbocs-pan-says-we-will-assess-ai-impact-keep-policy-supportive-reuters-202612030246",
+    "publisher": "FXStreet",
+    "date": "2026-12-03",
+    "tier": 2
+   },
+   {
+    "title": "New Zealand Dollar softens to near 0.5400 despite stronger China's Services PMI data",
+    "link": "https://www.fxstreet.com/news/new-zealand-dollar-softens-to-near-05400-despite-stronger-chinas-services-pmi-data-202612030242",
+    "publisher": "FXStreet",
+    "date": "2026-12-03",
+    "tier": 2
+   },
    {
     "title": "China\u2019s RatingDog Services PMI improves to 51.4 in November",
     "link": "https://www.fxstreet.com/news/chinas-ratingdog-services-pmi-improves-to-514-in-november-202612030146",
@@ -290,20 +304,6 @@
    {
     "title": "China: Stabilization data keep growth put unproven \u2013 BNY",
     "link": "https://www.fxstreet.com/news/china-stabilization-data-keep-growth-put-unproven-bny-202612022241",
-    "publisher": "FXStreet",
-    "date": "2026-12-02",
-    "tier": 2
-   },
-   {
-    "title": "Chinese Yuan: Limited downside against US Dollar \u2013 UOB",
-    "link": "https://www.fxstreet.com/news/chinese-yuan-limited-downside-against-us-dollar-uob-202612022156",
-    "publisher": "FXStreet",
-    "date": "2026-12-02",
-    "tier": 2
-   },
-   {
-    "title": "European Union: China leads critical material supply chains - Rabobank",
-    "link": "https://www.fxstreet.com/news/european-union-china-leads-critical-material-supply-chains-rabobank-202612022113",
     "publisher": "FXStreet",
     "date": "2026-12-02",
     "tier": 2
