@@ -20890,7 +20890,7 @@ body { letter-spacing: -.003em; }
       '<ol class="lc-order-list">' + book.parts.map(function (P) {
         return '<li><div class="lc-order-h"><span class="lc-order-n">' + P.n + "</span><div><b>" + P.t + "</b><p>" + P.d + "</p></div></div>" +
           '<div class="lc-order-ch">' + P.ch.map(function (s, ci) {
-            return '<button type="button" class="lc-chip" data-lctab="' + esc(s.key) + '"><span>' + P.n + "." + (ci + 1) + "</span>" + lcLabel(s) + "</button>";
+            return '<button type="button" class="lc-och" data-lctab="' + esc(s.key) + '"><span>' + P.n + "." + (ci + 1) + "</span>" + lcLabel(s) + "</button>";
           }).join("") + "</div></li>";
       }).join("") + "</ol>", "lc-order");
   }
@@ -20899,7 +20899,7 @@ body { letter-spacing: -.003em; }
     var st = document.createElement("style");
     st.id = "lc-book-css";
     st.textContent =
-      ".lc-book{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}" +
+      ".lc-root.lc-book{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}" +
       ".lc-toc{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:12px 6px 14px 0;border-right:1px solid var(--line);scrollbar-width:thin}" +
       ".lc-toc-h{font-family:var(--font-num);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 10px 8px}" +
       ".lc-tp{margin:0 0 12px}" +
@@ -20928,11 +20928,11 @@ body { letter-spacing: -.003em; }
       ".lc-order-h p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);max-width:78ch}" +
       ".lc-order-n{font-family:var(--font-num);font-size:18px;line-height:1;color:var(--calls);min-width:22px;padding-top:2px}" +
       ".lc-order-ch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 34px}" +
-      ".lc-chip{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer}" +
-      ".lc-chip:hover{border-color:var(--calls);color:var(--ink)}" +
-      ".lc-chip span{font-family:var(--font-num);font-size:10px;color:var(--ink-3)}" +
+      ".lc-och{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer}" +
+      ".lc-och:hover{border-color:var(--calls);color:var(--ink)}" +
+      ".lc-och span{font-family:var(--font-num);font-size:10px;color:var(--ink-3)}" +
       "@media (max-width:900px){" +
-        ".lc-book{grid-template-columns:minmax(0,1fr);gap:10px}" +
+        ".lc-root.lc-book{grid-template-columns:minmax(0,1fr);gap:10px}" +
         ".lc-tocbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);" +
           "padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;position:sticky;top:0;z-index:6}" +
         ".lc-tocbtn small{display:block;color:var(--ink-3);font-size:11px}" +
@@ -21168,6 +21168,7 @@ body { letter-spacing: -.003em; }
   }
   var LC_HOW = {
     "Your next step": function (m) { var t = lcTodayLesson(m), L = lcLesson(t.id); return "Today&rsquo;s pick is <b>" + t.id + "</b> (" + (L ? L.t : "") + "): " + t.why + " IV / RV today " + lcN(lcMk(m).ivrv, 2) + ", snapshot " + lcD(lcMk(m).asOf) + "."; },
+    "Read in this order": function (m) { var S = lcSummary(); return lcSections().length + 1 + " chapters in this book today. Your record: " + S.done + " of " + LC_LESSONS.length + " course lessons done."; },
     "Learning levels": function (m) { return LC_LEVELS.map(function (V) { var Ls = LC_LESSONS.filter(function (x) { return x.lv === V.lv; }); return "Level " + V.lv + ": " + Ls.filter(function (x) { var s = lcStatus(x.id); return s === "done" || s === "mastered"; }).length + " of " + Ls.length; }).join("; ") + "."; },
     "Curriculum": function (m) { var S = lcSummary(); return LC_LESSONS.length + " lessons in " + LC_LEVELS.length + " levels; you have done " + S.done + " and mastered " + S.mast + ". Questions are rebuilt from the " + lcD(lcMk(m).asOf) + " snapshot."; },
     "Practice on today's chain": function (m) { var o = lcMk(m), C = o.condor; return "Today E1 starts from spot " + lcN(o.spot, 2) + " and ATM IV " + lcN(o.iv, 2) + "% (" + lcN(o.sess) + " sessions: &plusmn;" + lcN(o.sd1) + "); E2&rsquo;s desk condor is " + (C ? lcN(C.sPE) + " PE / " + lcN(C.sCE) + " CE for " + lcN(C.credit, 2) + " points" : "not available") + "."; },
@@ -21214,6 +21215,12 @@ body { letter-spacing: -.003em; }
       deep: ["Rules, in order: IV/RV under 0.95 picks the IV against RV lesson; expiry day picks expiry dynamics; a scheduled event before the front expiry picks event premium; VIX up 15% in five sessions picks gap risk; yesterday's range breaking picks coverage.",
         "A mastered lesson is skipped in favour of the next unfinished one, so the pick never repeats something you already know cold.",
         "It is a suggestion, not a gate: every lesson stays open from the Curriculum tab."]
+    },
+    "Read in this order": {
+      plain: ["The whole Learning section as a book: seven parts, each a group of chapters, numbered in the order a beginner should read them.",
+        "Start with the overview and placement test, take the course level by level, then practise, then the judgment chapters. Commodities and agriculture are self-contained parts you can read any time."],
+      deep: ["The same contents sit in the left column on a wide screen and behind the Contents bar on a phone; every chapter ends with Previous and Next.",
+        "Chapter numbers are positions in the book, not difficulty scores. Lesson numbers inside the course (L2.3 and so on) are separate and unchanged."]
     },
     "Learning levels": {
       plain: ["Six levels from orientation to professional: base rates, the contract and rupees, pricing and volatility, selling mechanics and risk, evidence, and sizing, rules, expiry days and tax.",
