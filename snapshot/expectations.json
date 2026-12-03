@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T22:22:22+00:00",
+ "builtAt": "2026-12-03T23:18:17+00:00",
  "updated": "2026-12-04",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -939,7 +939,7 @@
       "base": "2026-11-26",
       "d1": 1.13,
       "d1Date": "2026-11-27",
-      "d5": 4.44,
+      "d5": 4.28,
       "d5Date": "2026-12-03",
       "x": 1.2
      },
@@ -1251,7 +1251,7 @@
       "base": "2026-11-27",
       "d1": 0.02,
       "d1Date": "2026-11-29",
-      "d5": 0.99,
+      "d5": 1.0,
       "d5Date": "2026-12-03",
       "x": 0.1
      },
@@ -2955,11 +2955,11 @@
       "label": "Dollar index",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 0.19,
+      "d1": 0.2,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 0.9
+      "x": 1.0
      },
      {
       "group": "Rates & dollar",
@@ -2977,11 +2977,11 @@
       "label": "Gold",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 2.16,
+      "d1": 1.99,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 2.2
+      "x": 2.0
      },
      {
       "group": "Commodities",
@@ -3032,11 +3032,11 @@
       "label": "WTI crude",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": -3.02,
+      "d1": -2.93,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 1.5
+      "x": 1.4
      },
      {
       "group": "Commodities",
@@ -3054,11 +3054,11 @@
       "label": "Silver",
       "unit": "%",
       "base": "2026-12-02",
-      "d1": 4.25,
+      "d1": 4.08,
       "d1Date": "2026-12-03",
       "d5": null,
       "d5Date": null,
-      "x": 2.0
+      "x": 1.9
      }
     ],
     "biggest": [

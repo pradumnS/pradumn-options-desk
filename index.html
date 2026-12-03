@@ -5217,7 +5217,7 @@ body { letter-spacing: -.003em; }
   getJson("commdesk.json").then(function (d) {
     CM = d && typeof d === "object" ? d : {};
     if (typeof window !== "undefined") window.CM = CM;
-    if ((state.page === "metal-index" || state.page === "energy-index") && MODEL[state.idx]) render();
+    if ((state.page === "metal-index" || state.page === "energy-index" || (state.page === "india-index" && state.view === "learning")) && MODEL[state.idx]) render();
   }).catch(function () { CM = {}; });
   if (typeof window !== "undefined") { window.CM = CM; window.cmInst = cmInst; }
 
@@ -20375,6 +20375,13 @@ body { letter-spacing: -.003em; }
   }
 
   function lcPractice(m) {
+    var mk = lcMkt(), mkts = lcPracMkts();
+    if (mkts.indexOf(mk) < 0) mk = "NIFTY";
+    var pick = mkts.length > 1 ? lcMktPicker(mkts, mk) : "";
+    if (mk !== "NIFTY") return pick + lcCmPractice(mk);
+    return pick + lcPracticeNifty(m);
+  }
+  function lcPracticeNifty(m) {
     var o = lcMk(m);
     var mode = LC_UI.mixed ? "mixed" : "all";
     var right = '<button type="button" class="tgl' + (mode === "all" ? " lc-sel" : "") + '" data-lcmixed="0">All ten</button>' +
@@ -20477,7 +20484,7 @@ body { letter-spacing: -.003em; }
     var iv = fc.filter(function (f) { return f.q === "iv" && (f.res === 0 || f.res === 1); });
     var ivHit = iv.filter(function (f) { return f.res === 1; }).length;
     return {
-      n: bin.length, open: fc.filter(function (f) { return f.res !== 0 && f.res !== 1; }).length,
+      n: bin.length, open: fc.filter(function (f) { return f.res !== 0 && f.res !== 1 && f.res !== "void"; }).length,
       you: lcBrier(you),
       youM: lcBrier(both.map(function (f) { return { p: f.p, o: f.res }; })), model: lcBrier(both.map(function (f) { return { p: f.model, o: f.res }; })), nM: both.length,
       youB: lcBrier(withBase.map(function (f) { return { p: f.p, o: f.res }; })), base: lcBrier(withBase.map(function (f) { return { p: f.base, o: f.res }; })), nB: withBase.length,
@@ -20510,7 +20517,12 @@ body { letter-spacing: -.003em; }
 
   function lcCalibration(m) {
     var o = lcMk(m), db = lcDb();
-    if (lcResolve(db.fc, lcCloses())) lcSave();
+    var ch = lcResolve(db.fc, lcCloses());
+    try { ch += lcCmResolve(db.fc, lcCmRowsOf); } catch (e) { /* commodity data missing */ }
+    if (ch) lcSave();
+    var mk = lcMkt(), mkts = lcCalMkts();
+    if (mkts.indexOf(mk) < 0) mk = "NIFTY";
+    var pick = mkts.length > 1 ? lcMktPicker(mkts, mk) : "";
     var Q = lcFcQuestions(m), open = o.asOf ? lcWindowOpen(o.asOf) : false;
     var rows = Q.map(function (x) {
       var f = lcFcFind(x.q, o.asOf), body;
@@ -20535,7 +20547,7 @@ body { letter-spacing: -.003em; }
       }
       return '<div class="lc-q"><div class="lc-qp">' + x.p + "</div>" + body + "</div>";
     }).join("");
-    var head = lcCard("Calibration trainer", "snapshot " + lcD(o.asOf) + " &middot; " + (open ? "open until 09:15 IST " + lcD(lcNextSession(o.asOf)) : "closed for this snapshot"),
+    var head = mk !== "NIFTY" ? lcCmCalHead(mk) : lcCard("Calibration trainer", "snapshot " + lcD(o.asOf) + " &middot; " + (open ? "open until 09:15 IST " + lcD(lcNextSession(o.asOf)) : "closed for this snapshot"),
       lcSay("Say how likely each outcome is, then lock it. The desk&rsquo;s own number and the base rate appear only <em>after</em> you lock, so they cannot anchor you, and a locked forecast cannot be edited. " +
         "Questions resolve automatically from later closes (expiry questions use the expiry-day close). Calibration training has some of the strongest evidence of anything in this section: under an hour of it improved forecasters&rsquo; Brier scores by 6 to 11% in one study.") +
       (LC_UI.fcMsg ? '<div class="lc-say lc-warn">' + LC_UI.fcMsg + "</div>" : "") +
@@ -20564,10 +20576,10 @@ body { letter-spacing: -.003em; }
     var logT = lcCard("Forecast log", "latest 30 of " + db.fc.length,
       log.length ? '<div class="tablewrap"><table class="lc-t"><thead><tr><th>Forecast date</th><th>Forecast question</th><th>Your forecast</th><th>Desk forecast</th><th>Forecast outcome</th></tr></thead><tbody>' +
         log.map(function (f) {
-          return "<tr><td>" + esc(f.asOf) + "</td><td class='lft'>" + (LC_FCQ[f.q] || esc(f.q)) + "</td><td>" + (f.q === "iv" ? lcN(f.lo) + " &ndash; " + lcN(f.hi) : lcP(f.p, 0)) + "</td><td>" +
-            (f.q === "iv" ? "&mdash;" : lcOk(f.model) ? lcP(f.model, 0) : "&mdash;") + "</td><td>" + (f.res === 1 ? "yes" : f.res === 0 ? "no" : "waiting") + "</td></tr>";
+          return "<tr><td>" + esc(f.asOf) + "</td><td class='lft'>" + lcFcLabel(f.q) + "</td><td>" + (f.q === "iv" ? lcN(f.lo) + " &ndash; " + lcN(f.hi) : lcP(f.p, 0)) + "</td><td>" +
+            (f.q === "iv" ? "&mdash;" : lcOk(f.model) ? lcP(f.model, 0) : "&mdash;") + "</td><td>" + (f.res === 1 ? "yes" : f.res === 0 ? "no" : f.res === "void" ? "void (roll)" : "waiting") + "</td></tr>";
         }).join("") + "</tbody></table></div>" : lcSay("No forecasts yet. Lock today&rsquo;s above; they resolve over the next sessions."));
-    return head + vs + rel + logT;
+    return pick + head + vs + rel + logT;
   }
 
   function lcLockForecast(q) {
@@ -20594,6 +20606,292 @@ body { letter-spacing: -.003em; }
     lcDb().fc.push(rec);
     lcTouchDay();
     lcSave();
+  }
+
+  /* ==========================================================
+     Practice and calibration on MCX metals and energy. The same
+     trainers, fed from the commodity desk (commdesk.json via cmInst)
+     instead of the Nifty chain: a market picker sits on both tabs.
+     Exercises C1-C6 use the desk's own range, vol and spread figures;
+     forecasts use MCX futures settlements, are locked before MCX opens
+     (09:00 IST), and are voided if the futures contract rolls before
+     they can be settled, so a roll never grades as a move.
+     ========================================================== */
+  var LC_MKTS = [["NIFTY", "Nifty"], ["GOLD", "Gold"], ["SILVER", "Silver"], ["COPPER", "Copper"], ["ZINC", "Zinc"], ["CRUDEOIL", "Crude oil"], ["NATURALGAS", "Natural gas"]];
+  var LC_MKTKEY = "deskLearn.mkt";
+  function lcMkt() {
+    if (LC_UI.mkt) return LC_UI.mkt;
+    var v = lcRaw(LC_MKTKEY);
+    LC_UI.mkt = LC_MKTS.some(function (x) { return x[0] === v; }) ? v : "NIFTY";
+    return LC_UI.mkt;
+  }
+  function lcMktName(k) { var x = LC_MKTS.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }
+  function lcCmRows(I) {
+    var H = I && I.history && I.history.mcx, cols = (I && I.history && I.history.cols) || [];
+    var ix = { t: cols.indexOf("t"), c: cols.indexOf("c"), pc: cols.indexOf("pc"), k: cols.indexOf("contract") };
+    if (!H || !Array.isArray(H.rows) || ix.t < 0 || ix.c < 0) return [];
+    return H.rows.map(function (r) {
+      return Array.isArray(r) ? { t: String(r[ix.t] || ""), c: r[ix.c], pc: ix.pc >= 0 ? r[ix.pc] : null, k: ix.k >= 0 ? r[ix.k] : null } : null;
+    }).filter(function (r) { return r && r.t && lcOk(r.c); }).sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
+  }
+  /* One instrument, read once into the shape the trainers use. */
+  function lcCm(key) {
+    var I = null;
+    try { I = typeof cmInst === "function" ? cmInst(key) : null; } catch (e) { I = null; }
+    if (!I) return null;
+    var P = I.price || {}, R = I.range || {}, V = I.implied || {}, S = I.specs || {}, VR = I.vrp || {}, SD = (I.side || {}).rule || {};
+    var spot = lcOk(P.spot) ? P.spot : P.mcx;
+    var o = { key: key, name: lcMktName(key), label: I.label || key, unit: I.unit || "", spot: spot, asOf: String(P.mcxAsOf || P.spotAsOf || "").slice(0, 10),
+      mult: S.multiplier, lot: S.lot || "", sigma: R.sigma, sigSrc: R.source || "", sess: R.sessions, expiry: R.expiry, lo1: R.lo1, hi1: R.hi1, em: R.em,
+      next: R.next || {}, ratio: VR.ratio, iv: VR.iv, rv: VR.rv, rich: lcOk(SD.rich) ? SD.rich : 1.1,
+      vcur: V.cur, vmin: V.min1y, vmax: V.max1y, vrank: V.rank1y, vname: V.name || V.sym || "", ladder: Array.isArray(I.ladder) ? I.ladder : [],
+      ledger: I.ledger || {}, ivr: I.ivr || {}, rows: lcCmRows(I), idea: null };
+    o.ok = lcOk(o.spot) && o.spot > 0 && lcOk(o.sigma) && lcOk(o.sess) && o.sess > 0;
+    var last = o.rows.length ? o.rows[o.rows.length - 1] : null;
+    o.contract = last ? last.k : null;
+    if (last && last.t > o.asOf) o.asOf = last.t;
+    /* The first two-leg credit spread in today's playbook. */
+    var Hs = ((I.playbook || {}).horizons) || [];
+    Hs.some(function (h) {
+      return ((h && h.states) || []).some(function (st) {
+        return ((st && st.ideas) || []).some(function (idea) {
+          var L = (idea && idea.legs) || [];
+          if (L.length !== 2 || idea.netType !== "credit") return false;
+          var s = L.filter(function (x) { return x.act === "SELL"; })[0], b = L.filter(function (x) { return x.act === "BUY"; })[0];
+          if (!s || !b || s.type !== b.type || !lcOk(s.k) || !lcOk(b.k) || !lcOk(s.px) || !lcOk(b.px)) return false;
+          o.idea = { s: s, b: b, type: s.type, net: s.px - b.px, w: Math.abs(b.k - s.k), est: !!(s.est || b.est), expiry: h.optExpiry || o.expiry };
+          return true;
+        });
+      });
+    });
+    return o;
+  }
+  function lcMktPicker(list, cur) {
+    return '<div class="lc-mkt" role="group" aria-label="Market to practise on"><span class="lc-k">Market</span>' + list.map(function (k) {
+      return '<button type="button" class="tgl' + (k === cur ? " lc-sel" : "") + '" data-lcmkt="' + esc(k) + '" aria-pressed="' + (k === cur) + '">' + esc(lcMktName(k)) + "</button>";
+    }).join("") + "</div>";
+  }
+  function lcCalMkts() {
+    return LC_MKTS.map(function (x) { return x[0]; }).filter(function (k) { if (k === "NIFTY") return true; var o = lcCm(k); return !!(o && o.ok && o.rows.length >= 20); });
+  }
+  function lcPracMkts() {
+    return LC_MKTS.map(function (x) { return x[0]; }).filter(function (k) { if (k === "NIFTY") return true; var o = lcCm(k); return !!(o && o.ok); });
+  }
+
+  /* ---------- exercises C1-C6 ---------- */
+  var LC_CX = [
+    { g: "C1", t: "Build a 1-sigma range to an expiry", skill: "futures price &times; vol &times; &radic;(sessions &divide; 252)" },
+    { g: "C2", t: "Next-session range", skill: "the same formula with one session" },
+    { g: "C3", t: "Points to rupees per lot", skill: "a move in the quoted unit times the lot multiplier" },
+    { g: "C4", t: "Is the seller paid?", skill: "implied against forecast realised vol" },
+    { g: "C5", t: "IV rank from the year&rsquo;s range", skill: "where today&rsquo;s implied sits between its 1-year low and high" },
+    { g: "C6", t: "A credit spread: credit, max loss, breakeven", skill: "two legs, the width and the lot multiplier" }
+  ];
+  function lcCxMeta(g) { return LC_CX.filter(function (x) { return x.g === g; })[0] || null; }
+  var LC_CXGEN = {
+    C1: function (o, rnd, id) {
+      var L = o.ladder.filter(function (r) { return r && lcOk(r.sessions) && r.sessions > 0; }), r = lcPick(rnd, L) || { opt: o.expiry, sessions: o.sess };
+      var a = o.spot * o.sigma / 100 * Math.sqrt(r.sessions / 252);
+      return { intro: o.name + " futures <b>" + lcN(o.spot, 2) + "</b> (" + esc(o.unit) + "); options expiring <b>" + lcD(r.opt) + "</b>, " + r.sessions + " sessions away; vol <b>" + lcN(o.sigma, 2) + "%</b> (" + esc(o.sigSrc) + ").",
+        qs: [lcQn(id + "a", "One-sigma move to that expiry, in " + esc(o.unit) + "? Within 3% counts.", a, 0.03, "rel", "",
+          lcN(o.spot, 2) + " &times; " + lcN(o.sigma, 2) + "% &times; &radic;(" + r.sessions + " &divide; 252) = <b>&plusmn;" + lcN(a, a < 100 ? 2 : 0) + "</b>. Range " + lcN(o.spot - a, a < 100 ? 2 : 0) + " &ndash; " + lcN(o.spot + a, a < 100 ? 2 : 0) + ".",
+          function (x) { return "&plusmn;" + lcN(x, x < 100 ? 2 : 0); })] };
+    },
+    C2: function (o, rnd, id) {
+      var a = o.spot * o.sigma / 100 * Math.sqrt(1 / 252);
+      return { intro: o.name + " futures <b>" + lcN(o.spot, 2) + "</b>, vol <b>" + lcN(o.sigma, 2) + "%</b>.",
+        qs: [lcQn(id + "a", "One-sigma move for the next session alone, in " + esc(o.unit) + "? Within 3% counts.", a, 0.03, "rel", "",
+          lcN(o.spot, 2) + " &times; " + lcN(o.sigma, 2) + "% &times; &radic;(1 &divide; 252) = <b>&plusmn;" + lcN(a, a < 100 ? 2 : 0) + "</b>" +
+          (lcOk(o.next.lo1) ? "; the desk&rsquo;s next-session band is " + lcN(o.next.lo1, a < 100 ? 2 : 0) + " &ndash; " + lcN(o.next.hi1, a < 100 ? 2 : 0) : "") +
+          ". On this desk&rsquo;s own record that band has held " + lcCmRate(o, "range_next") + ".", function (x) { return "&plusmn;" + lcN(x, x < 100 ? 2 : 0); })] };
+    },
+    C3: function (o, rnd, id) {
+      if (!lcOk(o.mult) || !(o.mult > 0)) return null;
+      var a = o.spot * o.sigma / 100 * Math.sqrt(o.sess / 252), rs = a * o.mult;
+      return { intro: "A one-sigma move to the " + lcD(o.expiry) + " expiry is &plusmn;<b>" + lcN(a, a < 100 ? 2 : 0) + "</b> " + esc(o.unit) + ". One lot is " + esc(o.lot) + ", so each 1 of the quoted price is worth &#8377;" + lcN(o.mult, 0) + " a lot.",
+        qs: [lcQn(id + "a", "That move in rupees per lot? Within 1% counts.", rs, 0.01, "rel", "rupees",
+          lcN(a, 2) + " &times; " + lcN(o.mult, 0) + " = <b>" + lcRs(rs) + "</b> per lot: the size of an ordinary month for one lot, before any option is involved.", function (x) { return lcRs(x); })] };
+    },
+    C4: function (o, rnd, id) {
+      if (!lcOk(o.ratio) || !lcOk(o.iv) || !lcOk(o.rv)) return null;
+      var v = o.ratio >= o.rich ? 0 : o.ratio < 0.95 ? 2 : 1;
+      return { intro: "Implied vol in rupees <b>" + lcN(o.iv, 2) + "%</b>; the desk&rsquo;s HAR forecast of realised vol <b>" + lcN(o.rv, 2) + "%</b>. The desk sells only above " + lcN(o.rich, 2) + "x.",
+        qs: [lcQc(id + "a", "Is a " + esc(o.name.toLowerCase()) + " option seller being paid today?", ["Yes: implied / forecast at or above " + lcN(o.rich, 2), "Roughly fair: 0.95 to " + lcN(o.rich, 2), "No: below 0.95"], v,
+          lcN(o.iv, 2) + " &divide; " + lcN(o.rv, 2) + " = <b>" + lcN(o.ratio, 2) + "</b>: " + ["paid", "roughly fair", "not compensated"][v] + ". The premium pays only if it exceeds the movement that is coming.")] };
+    },
+    C5: function (o, rnd, id) {
+      if (!lcOk(o.vcur) || !lcOk(o.vmin) || !lcOk(o.vmax) || !(o.vmax > o.vmin)) return null;
+      var a = (o.vcur - o.vmin) / (o.vmax - o.vmin) * 100;
+      return { intro: "<b>" + esc(o.vname) + "</b> is " + lcN(o.vcur, 2) + " today; over the last year it ran from " + lcN(o.vmin, 2) + " to " + lcN(o.vmax, 2) + ".",
+        qs: [lcQn(id + "a", "IV rank: where today sits in that range, in %? Within 2 points counts.", a, 2, "abs", "%",
+          "(" + lcN(o.vcur, 2) + " &minus; " + lcN(o.vmin, 2) + ") &divide; (" + lcN(o.vmax, 2) + " &minus; " + lcN(o.vmin, 2) + ") &times; 100 = <b>" + lcN(a, 1) + "%</b>. Rank looks only at the two extremes; the percentile counts the days below today, so one spike can make them disagree.",
+          function (x) { return lcN(x, 1) + "%"; })] };
+    },
+    C6: function (o, rnd, id) {
+      var I = o.idea;
+      if (!I || !lcOk(o.mult) || !(I.net > 0) || !(I.w > I.net)) return null;
+      var cr = I.net * o.mult, ml = (I.w - I.net) * o.mult, be = I.type === "CE" ? I.s.k + I.net : I.s.k - I.net;
+      return { intro: "From today&rsquo;s " + esc(o.name.toLowerCase()) + " playbook: sell the <b>" + lcN(I.s.k) + " " + I.type + "</b> at " + lcN(I.s.px, 2) + ", buy the <b>" + lcN(I.b.k) + " " + I.type + "</b> at " + lcN(I.b.px, 2) +
+        " (expiry " + lcD(I.expiry) + "); &#8377;" + lcN(o.mult, 0) + " a lot per point" + (I.est ? ". Prices are the desk&rsquo;s Black-76 estimates, not live quotes." : "."),
+        qs: [
+          lcQn(id + "a", "Credit per lot, in rupees? Within 1% counts.", cr, 0.01, "rel", "rupees", "(" + lcN(I.s.px, 2) + " &minus; " + lcN(I.b.px, 2) + ") &times; " + lcN(o.mult, 0) + " = <b>" + lcRs(cr) + "</b>.", function (x) { return lcRs(x); }),
+          lcQn(id + "b", "Maximum loss per lot, in rupees? Within 1% counts.", ml, 0.01, "rel", "rupees", "(width " + lcN(I.w) + " &minus; credit " + lcN(I.net, 2) + ") &times; " + lcN(o.mult, 0) + " = <b>" + lcRs(ml) + "</b>: " + lcN(ml / cr, 1) + " times the credit.", function (x) { return lcRs(x); }),
+          lcQn(id + "c", "Breakeven at expiry, in " + esc(o.unit) + "? Within 0.2% counts.", be, 0.002, "rel", "", lcN(I.s.k) + (I.type === "CE" ? " + " : " &minus; ") + lcN(I.net, 2) + " = <b>" + lcN(be, 2) + "</b>.", function (x) { return lcN(x, 2); })
+        ] };
+    }
+  };
+  function lcCmRate(o, claim) {
+    var T = ((o.ledger || {}).types || []).filter(function (t) { return t && t.claim === claim; })[0];
+    return T && T.graded ? T.hits + " of " + T.graded + " times graded so far (promised 68%)" : "no graded cases yet";
+  }
+  function lcCxCard(g, o) {
+    var meta = lcCxMeta(g), sid = g + ":" + o.key, round = LC_UI.exRound[sid] || 0, it = null;
+    var rnd = lcRng(o.asOf + "|" + sid + "|" + round), id = g + "-" + o.key + "#" + round;
+    try { it = LC_CXGEN[g](o, rnd, id); } catch (e) { it = null; }
+    if (!it || !it.qs || !it.qs.length) it = { intro: "Today&rsquo;s " + esc(o.name.toLowerCase()) + " data does not carry what this exercise needs. Try another.", qs: [] };
+    var st = lcExStats(sid);
+    return '<div class="lc-ex" id="lc-ex-' + esc(sid) + '"><div class="lc-ex-hd"><span class="lc-ex-g">' + g + "</span><b>" + meta.t + "</b>" +
+      '<span class="lc-ex-st" data-tip="' + esc(st.n ? st.n + " attempts, " + Math.round(st.acc * 100) + "% correct (close answers count half)" : "No attempts yet") + '">' +
+      (st.n ? lcN(st.acc * 100, 0) + "% of " + st.n : "new") + "</span></div>" +
+      '<div class="lc-ex-skill">' + meta.skill + "</div>" +
+      '<div class="lc-ex-in">' + it.intro + "</div>" + it.qs.map(function (q) { return lcQHtml(q, "E:" + sid); }).join("") +
+      '<div class="lc-row lc-ex-ft"><button type="button" class="tgl" data-lcexnext="' + esc(sid) + '">Another item</button></div></div>';
+  }
+  function lcCmPractice(key) {
+    var o = lcCm(key);
+    if (!o || !o.ok) return lcCard("Practice on " + esc(lcMktName(key)), "waiting for data",
+      lcSay("The commodity desk file (commdesk.json) does not carry " + esc(lcMktName(key)) + " today, so there is nothing to practise on. Pick another market."));
+    return lcCard("Practice on " + esc(o.name), "MCX settlement " + lcD(o.asOf) + " &middot; answers change every session",
+      lcSay("The same drills as on the Nifty chain, on MCX " + esc(o.name.toLowerCase()) + ": every item uses today&rsquo;s figures from the " + (/crude|gas/i.test(o.name) ? "Energy" : "Metal") +
+        " Index and is graded by the same arithmetic. One lot is " + esc(o.lot) + "; prices are in " + esc(o.unit) + ".") +
+      '<div class="lc-ex-grid">' + LC_CX.map(function (x) { return lcCxCard(x.g, o); }).join("") + "</div>");
+  }
+
+  /* ---------- calibration on MCX futures ---------- */
+  var LC_CMFC = { nx: "settles inside the desk&rsquo;s next-session 1&sigma; band", ex: "settles inside the desk&rsquo;s 1&sigma; band on the option expiry", up: "settles higher next session" };
+  function lcFcLabel(q) {
+    if (LC_FCQ[q]) return LC_FCQ[q];
+    var p = String(q || "").split(":");
+    if (p[0] === "cm" && LC_CMFC[p[2]]) return "MCX " + esc(lcMktName(p[1]).toLowerCase()) + " " + LC_CMFC[p[2]];
+    return esc(q);
+  }
+  /* MCX opens at 09:00 IST, so commodity forecasts lock out then. */
+  function lcCmWindowOpen(asOf, nowIst) {
+    var nx = lcNextSession(asOf);
+    if (!nx) return false;
+    var now = nowIst || lcNowIst();
+    var stamp = lcIsoUtc(now) + " " + (now.getUTCHours() < 10 ? "0" : "") + now.getUTCHours() + ":" + (now.getUTCMinutes() < 10 ? "0" : "") + now.getUTCMinutes();
+    return stamp < nx + " 09:00";
+  }
+  function lcCmQuestions(o) {
+    var out = [];
+    if (!o || !o.ok || !o.asOf || !o.rows.length) return out;
+    var nxt = lcNextSession(o.asOf), T = (o.ledger || {}).types || [];
+    var led = function (c) { var t = T.filter(function (x) { return x && x.claim === c; })[0]; return t && t.graded >= 5 && lcOk(t.rate) ? { r: t.rate, n: t.graded } : null; };
+    var dp = o.spot < 1000 ? 2 : 0;
+    if (lcOk(o.next.lo1) && lcOk(o.next.hi1)) {
+      var b = led("range_next");
+      out.push({ q: "cm:" + o.key + ":nx", tgt: nxt, lo: o.next.lo1, hi: o.next.hi1, model: 0.6827, base: b ? b.r : null, baseN: b ? b.n : null,
+        p: "P(MCX " + esc(o.name.toLowerCase()) + " settles between <b>" + lcN(o.next.lo1, dp) + "</b> and <b>" + lcN(o.next.hi1, dp) + "</b> next session)?",
+        modelNote: "the band is a 68.27% one-sigma range", baseNote: "share of this desk&rsquo;s own next-session " + esc(o.name.toLowerCase()) + " bands that held" });
+    }
+    if (lcOk(o.lo1) && lcOk(o.hi1) && o.expiry) {
+      var b2 = led("range_1sd"), all = ((o.ivr || {}).last250) || {};
+      out.push({ q: "cm:" + o.key + ":ex", tgt: String(o.expiry).slice(0, 10), lo: o.lo1, hi: o.hi1, model: 0.6827,
+        base: b2 ? b2.r : lcOk(all.inside) ? all.inside / 100 : null, baseN: b2 ? b2.n : all.n || null,
+        p: "P(MCX " + esc(o.name.toLowerCase()) + " settles between <b>" + lcN(o.lo1, dp) + "</b> and <b>" + lcN(o.hi1, dp) + "</b> on the " + lcD(o.expiry) + " option expiry)?",
+        modelNote: "the band is a 68.27% one-sigma range", baseNote: b2 ? "share of this desk&rsquo;s own expiry bands that held" : "share of 21-session windows over the last year that stayed inside the implied band" });
+    }
+    var up = 0, n = 0;
+    o.rows.forEach(function (r) { if (lcOk(r.pc) && r.pc > 0) { n++; if (r.c > r.pc) up++; } });
+    var last = o.rows[o.rows.length - 1];
+    out.push({ q: "cm:" + o.key + ":up", tgt: nxt, c0: last.c, model: null, base: n >= 20 ? up / n : null, baseN: n,
+      p: "P(MCX " + esc(o.name.toLowerCase()) + " settles above <b>" + lcN(last.c, dp) + "</b> next session)?",
+      modelNote: "the desk makes no one-day direction forecast", baseNote: "share of stored sessions that settled up" });
+    return out;
+  }
+  /* Settle open commodity forecasts from the stored MCX settlements. Pure
+     on its inputs (forecasts and a key -> rows reader). */
+  function lcCmResolve(fc, rowsOf) {
+    var changed = 0;
+    fc.forEach(function (f) {
+      if (f.res === 0 || f.res === 1 || f.res === "void") return;
+      var p = String(f.q || "").split(":");
+      if (p[0] !== "cm") return;
+      var rows = rowsOf(p[1]) || [], i, r, after = null, atExp = null, seenPast = false;
+      for (i = 0; i < rows.length; i++) {
+        r = rows[i];
+        if (r.t > f.asOf && !after) after = r;
+        if (f.tgt && r.t > f.asOf && r.t <= f.tgt) atExp = r;
+        if (f.tgt && r.t >= f.tgt) seenPast = true;
+      }
+      var settle = function (row, ok) {
+        f.on = row.t; f.act = row.c;
+        if (f.contract && row.k && row.k !== f.contract) { f.res = "void"; f.note = "contract rolled from " + f.contract + " to " + row.k; }
+        else f.res = ok ? 1 : 0;
+        changed++;
+      };
+      if ((p[2] === "nx" || p[2] === "up") && after) settle(after, p[2] === "nx" ? after.c >= f.lo && after.c <= f.hi : after.c > f.c0);
+      else if (p[2] === "ex" && seenPast && atExp) settle(atExp, atExp.c >= f.lo && atExp.c <= f.hi);
+    });
+    return changed;
+  }
+  function lcCmRowsOf(k) { var o = lcCm(k); return o ? o.rows : []; }
+  function lcCmCalHead(key) {
+    var o = lcCm(key), Q = lcCmQuestions(o), open = o && o.asOf ? lcCmWindowOpen(o.asOf) : false;
+    if (!o || !Q.length) return lcCard("Calibration trainer", "MCX " + esc(lcMktName(key).toLowerCase()) + " &middot; waiting for data",
+      lcSay("The commodity desk file does not carry stored MCX " + esc(lcMktName(key).toLowerCase()) + " settlements today, so there is nothing to forecast. Pick another market."));
+    var rows = Q.map(function (x) {
+      var f = lcFcFind(x.q, o.asOf), body;
+      if (f) {
+        body = '<div class="lc-lock" data-tip="' + esc("Locked " + String(f.made || "").replace("T", " ").slice(0, 16) + " IST. It cannot be edited.") + '">Locked: <b>' + lcN(f.p * 100) + "%</b></div>" +
+          '<div class="lc-reveal">Desk model: <b>' + (lcOk(x.model) ? lcP(x.model) : "none") + "</b> (" + x.modelNote + "). Base rate: <b>" + (lcOk(x.base) ? lcP(x.base) : "&mdash;") + "</b>" +
+          (x.baseN ? " (n " + x.baseN + ", " + x.baseNote + ")" : "") + "." +
+          (f.res === "void" ? " Void: " + esc(f.note || "the contract rolled") + "." : f.res === 0 || f.res === 1 ? " Resolved " + lcD(f.on) + ": <b>" + (f.res ? "yes" : "no") + "</b>." : " Resolves " + lcD(x.tgt) + ".") + "</div>";
+      } else if (!open) {
+        body = '<div class="lc-reveal">The window for this settlement has closed (09:00 IST on ' + lcD(lcNextSession(o.asOf)) + ", when MCX opens). New questions open with the next snapshot.</div>";
+      } else {
+        var v = LC_UI.fcDraft[x.q] != null ? LC_UI.fcDraft[x.q] : 50;
+        body = '<div class="lc-row"><input type="range" min="1" max="99" step="1" value="' + v + '" class="lc-range" id="lc-fc-' + esc(x.q) + '" data-lcrange="fc-' + esc(x.q) + '" aria-label="Your probability">' +
+          '<b class="lc-rv" id="lc-rv-fc-' + esc(x.q) + '">' + v + "%</b>" +
+          '<button type="button" class="tgl lc-go-btn" data-lccmfc="' + esc(x.q) + '">Lock</button></div>';
+      }
+      return '<div class="lc-q"><div class="lc-qp">' + x.p + "</div>" + body + "</div>";
+    }).join("");
+    return lcCard("Calibration trainer", "MCX " + esc(o.name.toLowerCase()) + " settlement " + lcD(o.asOf) + " &middot; " + (open ? "open until 09:00 IST " + lcD(lcNextSession(o.asOf)) : "closed for this settlement"),
+      lcSay("Same rules as on Nifty: say how likely each outcome is and lock it; the desk&rsquo;s number and the base rate appear only after. These resolve from MCX futures settlements on the " +
+        esc(o.contract || "current") + " contract; if the contract rolls before a question settles, it is void rather than graded. All markets share one score below.") +
+      (LC_UI.fcMsg ? '<div class="lc-say lc-warn">' + LC_UI.fcMsg + "</div>" : "") + rows);
+  }
+  function lcCmLock(q) {
+    var p = String(q || "").split(":"), o = lcCm(p[1]);
+    LC_UI.fcMsg = "";
+    if (!o || !o.asOf || !lcCmWindowOpen(o.asOf)) { LC_UI.fcMsg = "The forecast window for this settlement has closed."; return; }
+    if (lcFcFind(q, o.asOf)) { LC_UI.fcMsg = "Already locked."; return; }
+    var x = lcCmQuestions(o).filter(function (y) { return y.q === q; })[0];
+    if (!x) return;
+    var el = document.getElementById("lc-fc-" + q), v = el ? Number(el.value) : NaN;
+    if (!(v >= 1 && v <= 99)) { LC_UI.fcMsg = "Pick a probability between 1% and 99%."; return; }
+    var rec = { id: "f" + Date.now().toString(36) + Math.floor(Math.random() * 1e4), q: q, asOf: o.asOf, tgt: x.tgt, p: v / 100, contract: o.contract || null,
+      made: lcNowIst().toISOString().slice(0, 19), model: lcOk(x.model) ? x.model : null, base: lcOk(x.base) ? x.base : null, res: null };
+    if (x.lo != null) { rec.lo = x.lo; rec.hi = x.hi; }
+    if (x.c0 != null) rec.c0 = x.c0;
+    lcDb().fc.push(rec);
+    lcTouchDay();
+    lcSave();
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest("[data-lcmkt], [data-lccmfc]") : null;
+      if (!t) return;
+      if (t.hasAttribute("data-lcmkt")) {
+        LC_UI.mkt = t.getAttribute("data-lcmkt"); LC_UI.fcMsg = "";
+        lcRawSet(LC_MKTKEY, LC_UI.mkt);
+      } else {
+        lcCmLock(t.getAttribute("data-lccmfc"));
+      }
+      lcRerender();
+    });
   }
 
   /* ==========================================================
@@ -21252,6 +21550,8 @@ body { letter-spacing: -.003em; }
       ".lc-och{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer}" +
       ".lc-och:hover{border-color:var(--calls);color:var(--ink)}" +
       ".lc-och span{font-family:var(--font-num);font-size:10px;color:var(--ink-3)}" +
+      ".lc-mkt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 2px}" +
+      ".lc-mkt .lc-k{margin:0 6px 0 0}" +
       ".lc-mlink{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--calls);border-radius:var(--r);background:var(--surface);font-size:12.5px;color:var(--ink-2)}" +
       ".lc-mlink-k{font-family:var(--font-num);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--calls)}" +
       ".lc-mlink-go{margin-left:auto;border:0;background:none;font:inherit;color:var(--calls);cursor:pointer;padding:2px 0;text-align:left}" +
