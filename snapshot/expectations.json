@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T19:18:42+00:00",
+ "builtAt": "2026-12-03T20:26:37+00:00",
  "updated": "2026-12-03",
- "researchAge": 0,
+ "researchAge": 1,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -45,7 +45,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -8,
+   "days": -9,
    "views": [
     {
      "source": "Consensus (Globe and Mail week-ahead calendar)",
@@ -156,7 +156,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -8,
+   "days": -9,
    "views": [
     {
      "source": "RBC Economics",
@@ -446,7 +446,7 @@
    ],
    "thin": false,
    "countryName": "Japan",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "Investing.com economic calendar (consensus)",
@@ -547,7 +547,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -4,
+   "days": -5,
    "views": [
     {
      "source": "OPEC+ delegates (via Reuters)",
@@ -636,7 +636,7 @@
    ],
    "thin": false,
    "countryName": "China",
-   "days": -3,
+   "days": -4,
    "views": [
     {
      "source": "Trading Economics model",
@@ -727,7 +727,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": -3,
+   "days": -4,
    "views": [
     {
      "source": "Reuters poll (43 economists, Nov 13-18)",
@@ -909,7 +909,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Market consensus (as reported by InvestingLive)",
@@ -971,7 +971,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -1,
+   "days": -2,
    "views": [
     {
      "source": "American Petroleum Institute weekly survey (via Seeking Alpha)",
@@ -1011,32 +1011,6 @@
    ]
   },
   {
-   "id": "cal-2026-12-03-US-US PMI",
-   "date": "2026-12-03",
-   "time": null,
-   "country": "US",
-   "countryName": "United States",
-   "category": "Calendar",
-   "event": "US PMI",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 0,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "dateSources": [
-    "ForexFactory"
-   ],
-   "dateConfirmed": false,
-   "detail": "10:00 ET, forecast 54.6, previous 54.5"
-  },
-  {
    "id": "eia-gas-storage-2026-12-03",
    "date": "2026-12-03",
    "time": "10:30 am New York",
@@ -1065,7 +1039,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 0,
+   "days": -1,
    "views": [
     {
      "source": "NGI (Natural Gas Intelligence) storage projection",
@@ -1088,11 +1062,7 @@
    "printGuide": null,
    "types": [
     "Research house"
-   ],
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false
+   ]
   },
   {
    "id": "in-rbi-2026-12",
@@ -1127,7 +1097,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": 1,
+   "days": 0,
    "views": [
     {
      "source": "Reuters poll (61 economists, Nov 13-20)",
@@ -1221,7 +1191,7 @@
      ],
      "published": "2026-11-12",
      "link": "https://www.businesstoday.in/latest/economy/story/rbi-rate-hike-in-december-sbi-now-expects-just-25-bps-despite-inflation-crossing-6-567200-2026-11-12",
-     "old": false
+     "old": true
     },
     {
      "source": "Kotak Mahindra Bank (Upasna Bhardwaj)",
@@ -1309,7 +1279,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1335,7 +1305,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1361,7 +1331,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1387,7 +1357,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1433,7 +1403,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 1,
+   "days": 0,
    "views": [
     {
      "source": "Continuum Economics",
@@ -1568,7 +1538,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1610,7 +1580,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1647,7 +1617,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 4,
+   "days": 3,
    "views": [
     {
      "source": "Orient Golden Credit Rating International (Feng, via China Daily HK)",
@@ -1695,7 +1665,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 5,
+   "days": 4,
    "views": [
     {
      "source": "EIA Short-Term Energy Outlook, November (the number to be revised)",
@@ -1769,7 +1739,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "China PPI forecast monitor (independent nowcast, emmanuelludo.github.io)",
@@ -1821,7 +1791,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "CME FedWatch (via Fox Business, after the October PCE release)",
@@ -2011,7 +1981,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 6,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2057,7 +2027,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 7,
+   "days": 6,
    "views": [
     {
      "source": "Continuum Economics",
@@ -2296,7 +2266,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2338,7 +2308,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2363,7 +2333,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2405,7 +2375,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 8,
+   "days": 7,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -2414,7 +2384,7 @@
      "value": 2.6,
      "published": "2026-11-12",
      "link": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2902942-opec-keeps-oil-demand-outlook-unchanged",
-     "old": false
+     "old": true
     },
     {
      "source": "IEA oil market report, November",
@@ -2436,10 +2406,10 @@
     }
    ],
    "summary": {
-    "n": 2,
+    "n": 1,
     "low": 2.0,
-    "high": 2.6,
-    "median": 2.3
+    "high": 2.0,
+    "median": 2.0
    },
    "actual": null,
    "verdict": null,
@@ -2481,7 +2451,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 11,
+   "days": 10,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -2490,7 +2460,7 @@
      "value": 6.3,
      "published": "2026-11-12",
      "link": "https://www.businesstoday.in/latest/economy/story/rbi-rate-hike-in-december-sbi-now-expects-just-25-bps-despite-inflation-crossing-6-567200-2026-11-12",
-     "old": false
+     "old": true
     },
     {
      "source": "Union Bank of India",
@@ -2537,7 +2507,7 @@
     }
    ],
    "summary": {
-    "n": 2,
+    "n": 1,
     "low": 6.3,
     "high": 6.3,
     "median": 6.3
@@ -2580,7 +2550,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 11,
+   "days": 10,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -2629,7 +2599,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 11,
+   "days": 10,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -2638,7 +2608,7 @@
      "value": 2.6,
      "published": "2026-11-12",
      "link": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2902942-opec-keeps-oil-demand-outlook-unchanged",
-     "old": false
+     "old": true
     },
     {
      "source": "IEA oil market report, November",
@@ -2660,10 +2630,10 @@
     }
    ],
    "summary": {
-    "n": 2,
+    "n": 1,
     "low": 2.0,
-    "high": 2.6,
-    "median": 2.3
+    "high": 2.0,
+    "median": 2.0
    },
    "actual": null,
    "verdict": null,
@@ -2689,7 +2659,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2715,7 +2685,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2761,7 +2731,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 15,
+   "days": 14,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -2944,7 +2914,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2965,7 +2935,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3007,7 +2977,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3048,7 +3018,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 20,
+   "days": 19,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -3238,7 +3208,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3264,7 +3234,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3306,7 +3276,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 22,
+   "days": 21,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3327,7 +3297,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 22,
+   "days": 21,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3369,7 +3339,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 25,
+   "days": 24,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3390,7 +3360,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 26,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3432,7 +3402,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3453,7 +3423,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3479,7 +3449,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3505,7 +3475,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3531,7 +3501,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3557,7 +3527,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3569,6 +3539,32 @@
    ],
    "dateConfirmed": false,
    "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
+  },
+  {
+   "id": "cal-2027-01-08-WD-Baker Hughes rig count",
+   "date": "2027-01-08",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 35,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
   },
   {
    "id": "wgc-gdt-2026-fy",
@@ -3599,7 +3595,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 56,
+   "days": 55,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -3655,7 +3651,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 185,
+   "days": 184,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",

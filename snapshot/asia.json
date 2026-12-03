@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T19:18:42+00:00",
+ "builtAt": "2026-12-03T20:26:37+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.7 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-02",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.68,
-   "chg20": 1.47,
+   "last": 160.8,
+   "chg20": 1.54,
    "high1y": 163.86,
    "date": "2026-12-03"
   },
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6513,
-   "chg20": -0.33,
+   "last": 6.6595,
+   "chg20": -0.2,
    "date": "2026-12-03"
   },
   "stocks": {
@@ -273,6 +273,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Chinese Yuan: Resilience defies yield gap - Societe Generale",
+    "link": "https://www.fxstreet.com/news/chinese-yuan-resilience-defies-yield-gap-societe-generale-202612031852",
+    "publisher": "FXStreet",
+    "date": "2026-12-03",
+    "tier": 2
+   },
    {
     "title": "Chinese Yuan: Range trading against US Dollar \u2013 UOB",
     "link": "https://www.fxstreet.com/news/chinese-yuan-range-trading-against-us-dollar-uob-202612031641",
@@ -297,13 +304,6 @@
    {
     "title": "China\u2019s RatingDog Services PMI improves to 51.4 in November",
     "link": "https://www.fxstreet.com/news/chinas-ratingdog-services-pmi-improves-to-514-in-november-202612030146",
-    "publisher": "FXStreet",
-    "date": "2026-12-03",
-    "tier": 2
-   },
-   {
-    "title": "PBOC sets USD/CNY reference rate at 6.7052 vs. 6.7079 previous",
-    "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67052-vs-67079-previous-202612030115",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
