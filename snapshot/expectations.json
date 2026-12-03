@@ -1,7 +1,7 @@
 {
  "ready": true,
- "builtAt": "2026-12-02T17:22:26+00:00",
- "updated": "2026-12-02",
+ "builtAt": "2026-12-03T03:09:38+00:00",
+ "updated": "2026-12-03",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
@@ -45,7 +45,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "Consensus (Globe and Mail week-ahead calendar)",
@@ -156,7 +156,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "RBC Economics",
@@ -188,7 +188,7 @@
       0.27,
       0.33
      ],
-     "old": false
+     "old": true
     },
     {
      "source": "Goldman Sachs (via Admiral Markets)",
@@ -256,12 +256,10 @@
     }
    ],
    "summary": {
-    "n": 9,
+    "n": 8,
     "low": 0.27,
     "high": 0.31,
-    "median": 0.3,
-    "spanLow": 0.27,
-    "spanHigh": 0.33
+    "median": 0.3
    },
    "actual": {
     "value": 0.3,
@@ -448,7 +446,7 @@
    ],
    "thin": false,
    "countryName": "Japan",
-   "days": -6,
+   "days": -7,
    "views": [
     {
      "source": "Investing.com economic calendar (consensus)",
@@ -549,7 +547,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -3,
+   "days": -4,
    "views": [
     {
      "source": "OPEC+ delegates (via Reuters)",
@@ -638,7 +636,7 @@
    ],
    "thin": false,
    "countryName": "China",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Trading Economics model",
@@ -729,7 +727,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Reuters poll (43 economists, Nov 13-18)",
@@ -769,7 +767,7 @@
      "value": 7.8,
      "published": "2026-11-11",
      "link": "https://www.devdiscourse.com/article/business/4005076-indias-q2-fy27-gdp-growth-pegged-at-78-gva-growth-seen-at-8-82-sbi-research",
-     "old": false
+     "old": true
     },
     {
      "source": "IDFC FIRST Bank",
@@ -860,10 +858,10 @@
     }
    ],
    "summary": {
-    "n": 10,
+    "n": 9,
     "low": 7.0,
     "high": 8.0,
-    "median": 7.55,
+    "median": 7.5,
     "spanLow": 6.6,
     "spanHigh": 8.2
    },
@@ -911,7 +909,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -1,
+   "days": -2,
    "views": [
     {
      "source": "Market consensus (as reported by InvestingLive)",
@@ -952,7 +950,7 @@
    "previous": 1.1,
    "previousNote": "Week ended 20 Nov (EIA, 25 Nov): crude +1.1 mb to 418.9 mb against a Reuters poll of about +1.5 mb; gasoline +1.7 mb to 217.7 mb (in line); distillate +0.7 mb to 105.6 mb (poll +1.3 mb); Cushing -0.5 mb; refinery runs +428 kb/d. The week before: +3.4 mb against +0.06 mb expected.",
    "why": "The weekly number crude trades on. US stocks are about 3% below the five-year average while the IEA says the world market is back in surplus; a run of builds would confirm the surplus and pull Brent toward the $80s.",
-   "coverageNote": "Updated 2 Dec. The API industry estimate (1 Dec) is the only figure read: -1.19 mb per Seeking Alpha and oilprice.com, -0.41 mb per FXStreet. No Reuters poll for the week was found on a readable page. The desk fills the actual from the EIA Weekly Petroleum Status Report (eia.gov/petroleum/supply/weekly).",
+   "coverageNote": "Updated 3 Dec. Two figures read: the API estimate (-1.19 mb) and the Reuters poll (+0.36 mb). Released 2 Dec: a 3.3 mb build, well above both.",
    "scenarios": [
     {
      "if": "Build of 3 mb or more (well above the poll)",
@@ -973,7 +971,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 0,
+   "days": -1,
    "views": [
     {
      "source": "American Petroleum Institute weekly survey (via Seeking Alpha)",
@@ -983,24 +981,34 @@
      "published": "2026-12-01",
      "link": "https://seekingalpha.com/news/4678431-u-s-crude-stockpiles-fell-1_2m-barrels-last-week-api-says",
      "old": false
+    },
+    {
+     "source": "Reuters poll of analysts (via BOE Report)",
+     "type": "Poll of economists",
+     "view": "Crude stocks +0.363 mb in the week ended 27 Nov; gasoline +2.2 mb; distillate +1.6 mb",
+     "value": 0.363,
+     "published": "2026-12-02",
+     "link": "https://boereport.com/2026/12/02/us-crude-stocks-gasoline-and-distillate-inventories-rise-eia-4/",
+     "old": false
     }
    ],
    "summary": {
-    "n": 1,
+    "n": 2,
     "low": -1.19,
-    "high": -1.19,
-    "median": -1.19
+    "high": 0.363,
+    "median": -0.413
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": 3.3,
+    "source": "EIA Weekly Petroleum Status Report, 2 Dec 2026, via Reuters/BOE Report: crude +3.3 mb to 422.2 mb (poll +0.36 mb); gasoline +1.1 mb to 218.8 mb; distillate +1.2 mb to 106.8 mb; Cushing -0.59 mb",
+    "link": "https://boereport.com/2026/12/02/us-crude-stocks-gasoline-and-distillate-inventories-rise-eia-4/"
+   },
+   "verdict": "above expectations",
    "printGuide": null,
    "types": [
+    "Poll of economists",
     "Research house"
-   ],
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false
+   ]
   },
   {
    "id": "cal-2026-12-03-US-US PMI",
@@ -1015,7 +1023,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1057,7 +1065,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 1,
+   "days": 0,
    "views": [
     {
      "source": "NGI (Natural Gas Intelligence) storage projection",
@@ -1119,7 +1127,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": 2,
+   "days": 1,
    "views": [
     {
      "source": "Reuters poll (61 economists, Nov 13-20)",
@@ -1257,13 +1265,22 @@
      "published": "2026-11-30",
      "link": "https://www.tradingview.com/news/moodys:2c6ba042e0641:0-businessline-poll-rbi-seen-raising-repo-rate-by-25-bps-on-dec-4-as-inflation-breaches-comfort-zone/",
      "old": false
+    },
+    {
+     "source": "Moneycontrol survey (14 economists, via NewsBytes)",
+     "type": "Poll of economists",
+     "view": "All 14 expect +25 bp, taking the repo rate from 5.50% to 5.75%",
+     "value": 25,
+     "published": "2026-11-23",
+     "link": "https://www.newsbytesapp.com/news/business/rbi-to-raise-repo-rate-by-25bps-in-december-survey/story",
+     "old": false
     }
    ],
    "summary": {
-    "n": 9,
+    "n": 10,
     "low": 25,
     "high": 50,
-    "median": 25
+    "median": 25.0
    },
    "actual": null,
    "verdict": null,
@@ -1292,7 +1309,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1318,7 +1335,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1344,7 +1361,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1370,7 +1387,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1416,7 +1433,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 2,
+   "days": 1,
    "views": [
     {
      "source": "Continuum Economics",
@@ -1551,7 +1568,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1593,7 +1610,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1630,7 +1647,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 5,
+   "days": 4,
    "views": [
     {
      "source": "Orient Golden Credit Rating International (Feng, via China Daily HK)",
@@ -1678,7 +1695,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "EIA Short-Term Energy Outlook, November (the number to be revised)",
@@ -1752,7 +1769,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 7,
+   "days": 6,
    "views": [
     {
      "source": "China PPI forecast monitor (independent nowcast, emmanuelludo.github.io)",
@@ -1804,7 +1821,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 7,
+   "days": 6,
    "views": [
     {
      "source": "CME FedWatch (via Fox Business, after the October PCE release)",
@@ -1877,7 +1894,7 @@
      "value": 25,
      "published": "2026-11-11",
      "link": "https://www.newsquawk.com/headlines/goldman-sachs-expects-the-fed-to-deliver-25bp-rate-hikes-in-december-and-in-march-vs-prior-forecast-of-a-hike-in-december-this-year",
-     "old": false
+     "old": true
     },
     {
      "source": "Morgan Stanley",
@@ -1961,10 +1978,10 @@
     }
    ],
    "summary": {
-    "n": 13,
+    "n": 12,
     "low": 25,
     "high": 50,
-    "median": 25
+    "median": 25.0
    },
    "actual": null,
    "verdict": null,
@@ -1994,7 +2011,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2038,9 +2055,9 @@
      "then": "First real relief: past cool prints saw gold up 2.76% on average and the dollar down; stocks, NIFTY and the rupee gain."
     }
    ],
-   "thin": false,
+   "thin": true,
    "countryName": "United States",
-   "days": 8,
+   "days": 7,
    "views": [
     {
      "source": "Continuum Economics",
@@ -2068,7 +2085,7 @@
      "value": 0.29,
      "published": "2026-11-11",
      "link": "https://nowflation.com/live",
-     "old": false
+     "old": true
     },
     {
      "source": "Kalshi (via Nowflation)",
@@ -2076,7 +2093,7 @@
      "view": "Implied core 2.90% y/y and headline 3.71% y/y; no monthly core figure",
      "published": "2026-11-11",
      "link": "https://nowflation.com/live",
-     "old": false
+     "old": true
     },
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -2095,14 +2112,24 @@
      "value": 0.21,
      "published": "2026-12-01",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "Core 0.21% m/m, headline -0.06% m/m; core 2.87% y/y, headline 3.73% y/y (updated 2 Dec)",
+     "value": 0.21,
+     "published": "2026-12-02",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
     }
    ],
    "summary": {
-    "n": 3,
+    "n": 2,
     "low": 0.21,
     "high": 0.3,
-    "median": 0.29
+    "median": 0.255
    },
    "actual": null,
    "verdict": null,
@@ -2269,7 +2296,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2311,7 +2338,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2336,7 +2363,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 9,
+   "days": 8,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2378,7 +2405,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 9,
+   "days": 8,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -2423,8 +2450,8 @@
   },
   {
    "id": "in-cpi-2026-11",
-   "date": "2026-12-12",
-   "time": "4:00 pm India (12 Dec is a Saturday; check the MoSPI calendar)",
+   "date": "2026-12-14",
+   "time": "4:00 pm India (Investing.com calendar lists Monday 14 Dec, since 12 Dec is a Saturday; MoSPI calendar not confirmed)",
    "country": "IN",
    "category": "Inflation",
    "event": "India consumer prices, November",
@@ -2454,7 +2481,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 10,
+   "days": 11,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -2553,7 +2580,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 12,
+   "days": 11,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -2602,7 +2629,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 12,
+   "days": 11,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -2662,7 +2689,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2688,7 +2715,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2734,7 +2761,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 16,
+   "days": 15,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -2917,7 +2944,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2938,7 +2965,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2980,7 +3007,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3021,7 +3048,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 21,
+   "days": 20,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -3029,6 +3056,16 @@
      "view": "Core PCE 0.27% m/m, headline PCE 0.14% m/m (updated 27 Nov)",
      "value": 0.27,
      "published": "2026-11-27",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "Core PCE 0.27% m/m, headline 0.10% m/m; core 3.38% y/y, headline 3.75% y/y (updated 2 Dec)",
+     "value": 0.27,
+     "published": "2026-12-02",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
     }
@@ -3201,7 +3238,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3227,7 +3264,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 22,
+   "days": 21,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3269,7 +3306,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 23,
+   "days": 22,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3290,7 +3327,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 23,
+   "days": 22,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3332,7 +3369,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 26,
+   "days": 25,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3353,7 +3390,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3395,7 +3432,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3416,7 +3453,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3442,7 +3479,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 30,
+   "days": 29,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3468,7 +3505,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3494,7 +3531,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3506,6 +3543,32 @@
    ],
    "dateConfirmed": false,
    "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
+   "id": "cal-2027-01-07-WD-EIA natural gas storage",
+   "date": "2027-01-07",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 35,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
   },
   {
    "id": "wgc-gdt-2026-fy",
@@ -3536,7 +3599,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 57,
+   "days": 56,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -3575,7 +3638,7 @@
    "previous": 0,
    "previousNote": "The 29 Nov 2026 meeting deferred the decision here, or earlier if market conditions permit; capacity talks with the consultants run to end-March 2027.",
    "why": "The meeting that sets how much the group pumps for the rest of 2027, using the disputed capacity assessment as the baseline.",
-   "coverageNote": "Six months out: no bank or delegate forecast for this meeting exists yet; the research run adds them as they appear.",
+   "coverageNote": "Six months out: no bank or delegate forecast for this meeting exists yet; the research run adds them as they appear. Update 3 Dec: per GSM Global News (30 Nov), Novak said the seven countries that ran the voluntary cuts (the UAE left OPEC and OPEC+ on 1 May) will end their monthly stand-alone meetings now the cuts are fully unwound; market reviews move to the JMMC, so no first-Sunday meeting is expected in January 2027. Source: https://gsmglobalnews.com/article/d20261130-opecseven1.html",
    "scenarios": [
     {
      "if": "A cut of 1 mb/d or more",
@@ -3592,7 +3655,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 186,
+   "days": 185,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
@@ -4129,13 +4192,24 @@
    "published": "2026-11",
    "link": "https://finance.yahoo.com/energy/articles/deutsche-bank-expects-brent-crude-145028385.html",
    "old": false
+  },
+  {
+   "asset": "NIFTY 50",
+   "horizon": "End 2027",
+   "source": "Axis Securities",
+   "type": "Bank",
+   "view": "Base case 30,230 by December 2027; bull 31,790, bear 25,580; overweight banks and consumption",
+   "value": 30230,
+   "published": "2026-12-02",
+   "link": "https://www.business-standard.com/markets/news/dec-stock-picks-axis-securities-overweight-on-banking-consumption-themes-126120200266_1.html",
+   "old": false
   }
  ],
  "byType": {
-  "Bank": 75,
+  "Bank": 76,
   "Research house": 22,
-  "Poll of economists": 18,
-  "Central bank": 16,
+  "Poll of economists": 20,
+  "Central bank": 18,
   "Government": 12,
   "Media": 7,
   "Rating agency": 7,
@@ -4145,10 +4219,10 @@
   "Prediction market": 4
  },
  "counts": {
-  "events": 51,
+  "events": 52,
   "withViews": 24,
-  "thin": 22,
-  "views": 131,
-  "outlooks": 47
+  "thin": 23,
+  "views": 135,
+  "outlooks": 48
  }
 }
