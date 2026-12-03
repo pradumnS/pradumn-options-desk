@@ -703,6 +703,93 @@ table.ev-t a { color: var(--ink); }
 tr.ev-old td { color: var(--ink-3); }
 tr.ev-grp td { background: var(--surface-2); }
 .ev-week { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 14px 2px 6px; }
+/* Events calendar */
+.evx-kpis { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 8px; margin-bottom: 10px; }
+@media (max-width: 1100px) { .evx-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .evx-kpi-next, .evx-kpi-si { grid-column: 1 / -1; } }
+.evx-kpi { border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; display: grid; gap: 2px; align-content: start; min-width: 0; background: var(--surface); }
+.evx-kpi > span { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.evx-kpi > b { font-size: 18px; font-weight: 650; line-height: 1.25; }
+.evx-kpi-next > b { font-size: 15px; }
+.evx-kpi small { font-size: 12px; color: var(--ink-2); }
+.evx-cdbig { color: var(--accent); font-family: var(--font-num); font-weight: 600; }
+.evx-si { display: grid; gap: 3px; margin-top: 2px; }
+.evx-sir { display: grid; grid-template-columns: 30px minmax(0, 1fr) 36px 18px; gap: 6px; align-items: center; font-size: 12px; }
+.evx-sib { position: relative; height: 6px; background: var(--surface-3); border-radius: 3px; }
+.evx-sib::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--ink-3); }
+.evx-sib i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.evx-sib i.up { background: var(--up); } .evx-sib i.dn { background: var(--down); }
+.evx-sir b { text-align: right; font-size: 12px; }
+.evx-cal { padding: 0; }
+table.evx-t { width: 100%; }
+table.evx-t th { white-space: nowrap; }
+.evx-sh td { background: var(--surface-2); padding-top: 9px; padding-bottom: 7px; font-size: 12px; letter-spacing: .03em; }
+.evx-row { cursor: pointer; }
+.evx-row:hover td, .evx-row:focus-visible td, .evx-row.open td { background: var(--accent-dim); }
+.evx-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.evx-row td { vertical-align: middle; }
+.evx-low td { color: var(--ink-3); }
+.evx-when { white-space: nowrap; text-align: left; }
+.evx-when b { font-size: 13px; }
+.evx-when small { display: block; font-size: 11px; color: var(--ink-3); }
+.evx-name { min-width: 220px; white-space: normal !important; }
+.evx-caret { display: inline-block; width: 14px; color: var(--ink-3); font-size: 11px; }
+.evx-act b { font-family: var(--font-num); color: var(--ink); }
+.evx-rng { white-space: nowrap; }
+.evx-imp { display: inline-flex; gap: 2px; }
+.evx-imp i { width: 7px; height: 7px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--line); }
+.evx-imp-high i.on { background: var(--down); border-color: var(--down); }
+.evx-imp-medium i.on { background: var(--warn); border-color: var(--warn); }
+.evx-imp-low i.on { background: var(--ink-3); border-color: var(--ink-3); }
+.evx-chip { display: inline-block; white-space: nowrap; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); }
+.evx-up { color: var(--up); border-color: var(--up); } .evx-dn { color: var(--down); border-color: var(--down); } .evx-flat { color: var(--ink-2); }
+.evx-st { display: inline-block; font-size: 10.5px; font-weight: 650; padding: 0 6px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+.evx-st-desk { background: var(--calls-dim); color: var(--calls); }
+.evx-st-links { background: var(--surface-3); color: var(--ink-2); }
+.evx-st-pend { border: 1px dashed var(--warn); color: var(--warn); }
+.evx-empty { padding: 8px 12px !important; font-size: 12.5px; }
+.evx-pastbtn { background: none; border: 1px dashed var(--line); color: var(--ink-2); border-radius: 5px; padding: 6px 10px; font: inherit; font-size: 12.5px; cursor: pointer; width: 100%; text-align: left; }
+.evx-pastbtn:hover, .evx-pastbtn:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.evx-detrow > td { padding: 0 !important; background: var(--bg); white-space: normal !important; text-align: left; }
+.evx-det { padding: 10px 12px 14px; border-left: 3px solid var(--accent); display: grid; gap: 10px; }
+.ev-card.evx-flat { border: 0; box-shadow: none; background: transparent; }
+.evx-out { display: grid; gap: 4px; }
+.evx-outhd { display: flex; align-items: center; gap: 8px; }
+.eyebrow-s { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.evx-sec { border-top: 1px solid var(--line-soft); padding: 9px 0 4px; display: grid; gap: 8px; }
+.evx-sec h4 { margin: 0; font-size: 13px; font-weight: 650; display: flex; gap: 8px; align-items: baseline; }
+.evx-sec h4 .num { font-family: var(--font-num); font-size: 11px; color: var(--accent); }
+.evx-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 760px) { .evx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evx-tiles > div { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; display: grid; gap: 1px; min-width: 0; }
+.evx-tiles span { font-size: 11px; color: var(--ink-3); }
+.evx-tiles b { font-family: var(--font-num); font-size: 17px; font-weight: 600; }
+.evx-tiles small { font-size: 11.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.evx-tiles small a { color: var(--calls); }
+.evx-acttile { border-left: 3px solid var(--accent) !important; }
+.evx-scale { position: relative; height: 58px; margin: 2px 40px 0; }
+.evx-rail { position: absolute; left: 0; right: 0; top: 27px; height: 4px; border-radius: 2px; background: var(--surface-3); }
+.evx-band { position: absolute; top: 23px; height: 12px; border-radius: 3px; background: var(--calls-dim); border: 1px solid var(--calls); min-width: 3px; }
+.evx-mk { position: absolute; top: 18px; width: 2px; height: 22px; transform: translateX(-1px); background: var(--ink-3); }
+.evx-lb { position: absolute; top: 42px; transform: translateX(-50%); font-size: 11px; font-family: var(--font-num); white-space: nowrap; color: var(--ink-3); }
+.evx-lb.top { top: 0; }
+.evx-mk.evx-cons { background: var(--calls); } .evx-lb.evx-cons { color: var(--calls); }
+.evx-mk.evx-actm { background: var(--accent); width: 3px; } .evx-lb.evx-actm { color: var(--accent); font-weight: 700; }
+.evx-sum { margin: 2px 0 0; font-size: 13.5px; line-height: 1.55; max-width: 80ch; }
+table.evx-rt td, table.evx-rt th { white-space: nowrap; }
+tr.evx-big td { background: var(--accent-dim); }
+.evx-tag { font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 3px; }
+.evx-ext { color: var(--up); background: rgba(140,192,132,.12); } .evx-fade { color: var(--ink-2); background: var(--surface-3); } .evx-rev { color: var(--down); background: rgba(232,128,111,.12); }
+.evx-imps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.evx-impc { border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; display: grid; gap: 3px; background: var(--surface); }
+.evx-imph { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.evx-impc p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.evx-dir { font-size: 11px; font-weight: 650; white-space: nowrap; }
+.evx-dir-up { color: var(--up); } .evx-dir-down { color: var(--down); } .evx-dir-mixed { color: var(--warn); } .evx-dir-flat { color: var(--ink-3); }
+.evx-dur { display: grid; gap: 3px; } .evx-dur p { margin: 0; font-size: 13px; color: var(--ink-2); }
+.evx-hz { font-size: 12.5px; } .evx-hz b { color: var(--accent); }
+.evx-next, .evx-links { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; }
+.evx-links a { color: var(--calls); } .evx-links .rdr-src { margin-left: 6px; }
+.evx-pre > summary { cursor: pointer; font-size: 12.5px; color: var(--ink-2); padding: 6px 0; }
 .ev-types { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-3); }
 .brf-pad { padding: 12px 14px; display: grid; gap: 10px; }
 .brf-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -15015,8 +15102,247 @@ body { letter-spacing: -.003em; }
       (e.metric ? '<div class="ev-metric">' + esc(e.metric) + "</div>" : "") + prev + (e.why ? '<p class="ev-why">' + esc(e.why) + "</p>" : "") + "</div>" +
       '<div class="ev-side">' + act + spread + "</div></div>" + thin + table + sc + guide + "</article>";
   }
+  /* ---- Events calendar (economic-calendar layout: impact, IST time and
+     countdown, actual / consensus / range / previous, surprise in forecast
+     spreads; released events open to a full outcome: what was expected,
+     what came out, how markets moved on the desk's own prices, impact by
+     area, how long it lasted, what it changes next, and links). */
+  var EV_AREAS = ["Rates & dollar", "Oil & energy", "Metals", "Growth", "Consumption", "Tech", "India", "Story"];
+  function evTs(e) {
+    if (e.releaseAt) return Date.parse(e.releaseAt);
+    return Date.parse(e.date + "T12:00:00Z");
+  }
+  function evIstDate(ms) { return new Date(ms + 330 * 60000).toISOString().slice(0, 10); }
+  function evIsOut(e, now) { return !!(e.released || e.actual) || (e.releaseAt ? evTs(e) <= now : e.date < evIstDate(now)); }
+  function evCountdown(ms) {
+    var s = Math.round(ms / 1000), neg = s < 0; s = Math.abs(s);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    var t = d ? d + "d " + h + "h" : h ? h + "h " + (m < 10 ? "0" : "") + m + "m" : m + "m";
+    return neg ? t + " ago" : "in " + t;
+  }
+  function evTimeIST(e) {
+    return e.releaseAt ? new Date(evTs(e) + 330 * 60000).toISOString().slice(11, 16) : "";
+  }
+  function evDots(imp) {
+    var n = imp === "high" ? 3 : imp === "medium" ? 2 : 1;
+    return '<span class="evx-imp evx-imp-' + esc(imp || "low") + '" title="' + esc(imp || "low") + ' impact">' +
+      [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? "on" : "") + '"></i>'; }).join("") + "</span>";
+  }
+  function evSurpChip(e) {
+    var s = e.surprise;
+    if (!s) return e.actual ? '<span class="evx-chip evx-flat">out</span>' : "";
+    var c = s.size === "in line" ? "evx-flat" : s.dir === "above" ? "evx-up" : "evx-dn";
+    var lab = s.size === "in line" ? "in line" : (s.dir === "above" ? "above" : "below") + " &middot; " + (s.z > 0 ? "+" : "") + s.z.toFixed(1) + "&sigma;";
+    return '<span class="evx-chip ' + c + '" title="Actual minus consensus, in units of the forecasters’ spread">' + lab + "</span>";
+  }
+  function evNum(v, unit) { return v == null ? '<span class="idt-mut">&mdash;</span>' : evVal(v, unit); }
+  function evRow(e, now, open) {
+    var S = e.summary, out = evIsOut(e, now), ts = evTs(e);
+    var when = e.releaseAt ? '<b class="num">' + evTimeIST(e) + "</b>" : '<span class="idt-mut">all day</span>';
+    var cd = out ? (e.actual ? "released" : "released &middot; awaiting number") : (e.releaseAt ? '<span data-evcd="' + ts + '">' + evCountdown(ts - now) + "</span>" : (e.days === 0 ? "today" : e.days === 1 ? "tomorrow" : "in " + e.days + " days"));
+    var st = out ? (e.outcomeStatus === "desk" ? '<span class="evx-st evx-st-desk">analysis</span>' : e.outcomeStatus === "links" ? '<span class="evx-st evx-st-links">linked analysis</span>' : e.calendarOnly ? "" : '<span class="evx-st evx-st-pend">analysis coming</span>') : "";
+    return '<tr class="evx-row' + (open ? " open" : "") + (e.importance === "low" ? " evx-low" : "") + '" data-evopen="' + esc(e.id) + '" tabindex="0" aria-expanded="' + open + '">' +
+      '<td class="evx-when">' + when + '<small>' + cd + "</small></td>" +
+      "<td>" + evDots(e.importance) + "</td>" +
+      '<td><span class="ev-cc ev-' + esc(e.country) + '">' + esc(e.country) + "</span></td>" +
+      '<td class="lft evx-name"><span class="evx-caret">' + (open ? "&#9662;" : "&#9656;") + "</span>" + esc(e.event) + (e.calendarOnly ? ' <span class="idt-mut">&middot; no forecasts collected</span>' : "") + " " + st + "</td>" +
+      '<td class="evx-act">' + (e.actual ? "<b>" + evVal(e.actual.value, e.unit) + "</b>" : '<span class="idt-mut">&mdash;</span>') + "</td>" +
+      "<td>" + (S ? evVal(S.median, e.unit) : '<span class="idt-mut">&mdash;</span>') + "</td>" +
+      '<td class="evx-rng">' + (S ? (S.low === S.high ? evVal(S.low, e.unit) : evVal(S.low, e.unit) + " &ndash; " + evVal(S.high, e.unit)) + ' <span class="idt-mut">(' + S.n + ")</span>" : '<span class="idt-mut">&mdash;</span>') + "</td>" +
+      "<td>" + evNum(e.previous, e.unit) + "</td>" +
+      "<td>" + evSurpChip(e) + "</td></tr>";
+  }
+  function evScale(e) {
+    var S = e.summary, a = e.actual && e.actual.value, u = e.unit;
+    if (!S || a == null) return "";
+    var lo = Math.min(S.spanLow != null ? S.spanLow : S.low, a, e.previous != null ? e.previous : a),
+        hi = Math.max(S.spanHigh != null ? S.spanHigh : S.high, a, e.previous != null ? e.previous : a);
+    var pad = (hi - lo) * 0.12 || Math.abs(a) * 0.05 || 1;
+    lo -= pad; hi += pad;
+    var X = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2) + "%"; };
+    var mk = function (v, cls, lab, top) { return '<i class="evx-mk ' + cls + '" style="left:' + X(v) + '"></i><span class="evx-lb ' + cls + (top ? " top" : "") + '" style="left:' + X(v) + '">' + lab + " " + evVal(v, u) + "</span>"; };
+    return '<div class="evx-scale" role="img" aria-label="Forecast range, consensus, previous and actual">' +
+      '<div class="evx-rail"></div><div class="evx-band" style="left:' + X(S.low) + ";width:calc(" + X(S.high) + " - " + X(S.low) + ')"></div>' +
+      (e.previous != null ? mk(e.previous, "evx-prev", "prev", true) : "") + mk(S.median, "evx-cons", "consensus", false) + mk(a, "evx-actm", "actual", true) + "</div>";
+  }
+  function evPersist(r) {
+    if (r.d5 == null || !r.d1) return '<span class="idt-mut">&mdash;</span>';
+    if ((r.d5 > 0) !== (r.d1 > 0)) return '<span class="evx-tag evx-rev">reversed</span>';
+    return Math.abs(r.d5) >= Math.abs(r.d1) ? '<span class="evx-tag evx-ext">extended</span>' : '<span class="evx-tag evx-fade">faded</span>';
+  }
+  function evMove(v, unit) {
+    if (v == null) return '<span class="idt-mut">&mdash;</span>';
+    return '<span class="' + cls(v) + '">' + (v > 0 ? "+" : "") + (unit === "bp" ? v.toFixed(1) + " bp" : v.toFixed(2) + "%") + "</span>";
+  }
+  function evReaction(R) {
+    if (!R || !(R.rows || []).length) return '<p class="rdr-note">The first close after the release is not in the desk&rsquo;s prices yet.</p>';
+    var grp = null;
+    var rows = R.rows.map(function (r) {
+      var h = r.group !== grp ? '<tr class="ev-grp"><td class="lft" colspan="5"><b>' + esc(r.group) + "</b></td></tr>" : "";
+      grp = r.group;
+      var big = r.x != null && r.x >= 1.5;
+      return h + "<tr" + (big ? ' class="evx-big"' : "") + '><td class="lft">' + esc(r.label) + ' <span class="idt-mut">' + esc(rdrD(r.d1Date)) + "</span></td><td>" + evMove(r.d1, r.unit) +
+        "</td><td>" + (r.x != null ? (big ? "<b>" + r.x + "&times;</b>" : r.x + "&times;") : "&mdash;") + "</td><td>" + evMove(r.d5, r.unit) + "</td><td>" + evPersist(r) + "</td></tr>";
+    }).join("");
+    var moved = R.rows.filter(function (r) { return r.x != null && r.x >= 1 && r.d5 != null; });
+    var ext = moved.filter(function (r) { return (r.d5 > 0) === (r.d1 > 0) && Math.abs(r.d5) >= Math.abs(r.d1); }).length;
+    var rev = moved.filter(function (r) { return (r.d5 > 0) !== (r.d1 > 0); }).length;
+    var verdict = moved.length ? "Of " + moved.length + " market" + (moved.length > 1 ? "s" : "") + " that moved at least an ordinary day: <b>" + ext + " kept going</b>, " +
+      (moved.length - ext - rev) + " faded, <b>" + rev + " reversed</b> within 5 sessions." : "No market moved more than an ordinary day on the first close.";
+    return '<div class="tablewrap"><table class="dt evx-rt"><thead><tr><th class="lft">Market &middot; first close after</th><th>1 day</th><th title="1-day move against this market’s ordinary day">vs ordinary day</th><th>5 days</th><th>After 5 days</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div><p class="rdr-note">' + verdict + (R.biggest && R.biggest.length ? " Biggest relative moves: " + esc(R.biggest.join(", ")) + "." : "") + " " + esc(R.note) + "</p>";
+  }
+  function evOutcome(e) {
+    var O = e.outcome || {}, s = e.surprise, st = e.outcomeStatus;
+    var badge = st === "desk" ? '<span class="evx-st evx-st-desk">desk analysis &middot; ' + esc(rdrD(O.written)) + "</span>"
+      : st === "links" ? '<span class="evx-st evx-st-links">linked analysis</span>' : '<span class="evx-st evx-st-pend">analysis coming</span>';
+    var S = e.summary;
+    var tiles = '<div class="evx-tiles">' +
+      '<div><span>Previous</span><b>' + evNum(e.previous, e.unit) + "</b></div>" +
+      "<div><span>Consensus" + (S ? " (" + S.n + ")" : "") + "</span><b>" + (S ? evVal(S.median, e.unit) : "&mdash;") + "</b>" + (S ? "<small>range " + evVal(S.low, e.unit) + " &ndash; " + evVal(S.high, e.unit) + "</small>" : "") + "</div>" +
+      '<div class="evx-acttile"><span>Actual</span><b>' + (e.actual ? evVal(e.actual.value, e.unit) : "awaited") + "</b>" + (e.actual ? "<small>" + (e.actual.link ? '<a href="' + esc(e.actual.link) + '" target="_blank" rel="noopener">' + esc(String(e.actual.source).split("(")[0]) + "</a>" : esc(e.actual.source || "")) + "</small>" : "") + "</div>" +
+      "<div><span>Surprise</span><b>" + (s ? (s.diff > 0 ? "+" : "") + evVal(+s.diff.toFixed(3), e.unit) : "&mdash;") + "</b>" + (s ? "<small>" + (s.z > 0 ? "+" : "") + s.z.toFixed(1) + " forecast spreads &middot; " + esc(s.size) + (s.outside ? " &middot; outside every forecast" : "") + "</small>" : "") + "</div></div>";
+    var imp = (O.impacts || []).length ? '<div class="evx-imps">' + EV_AREAS.map(function (a) {
+      var x = (O.impacts || []).filter(function (i) { return i.area === a; })[0];
+      if (!x) return "";
+      var arrow = x.dir === "up" ? "&#9650; up" : x.dir === "down" ? "&#9660; down" : x.dir === "mixed" ? "&#8693; mixed" : "&#9644; flat";
+      return '<div class="evx-impc"><div class="evx-imph"><b>' + esc(a) + '</b><span class="evx-dir evx-dir-' + esc(x.dir) + '">' + arrow + "</span></div><p>" + esc(x.text) + "</p></div>";
+    }).join("") + "</div>" : "";
+    var dur = O.duration ? '<div class="evx-dur"><span class="evx-hz">Expected to matter for <b>' + esc(O.duration.horizon) + "</b></span><p>" + esc(O.duration.text) + "</p></div>" : "";
+    var nxt = (O.next || []).length ? "<ul class=\"evx-next\">" + O.next.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "";
+    var links = (O.links || []).length ? '<ul class="evx-links">' + O.links.map(function (l) {
+      return '<li><a href="' + esc(l.link) + '" target="_blank" rel="noopener">' + esc(l.title) + '</a><span class="rdr-src">' + esc(l.publisher) + (l.published ? " &middot; " + esc(rdrD(l.published)) : "") + "</span></li>";
+    }).join("") + "</ul>" : '<p class="rdr-note">No analysis link collected yet. The next research run (daily, 06:30) adds the official release and expert reviews.</p>';
+    var sec = function (n, t, body) { return body ? '<section class="evx-sec"><h4><span class="num">' + n + "</span>" + t + "</h4>" + body + "</section>" : ""; };
+    return '<div class="evx-out"><div class="evx-outhd"><span class="eyebrow-s">Outcome</span>' + badge + "</div>" +
+      sec(1, "Expected vs what came out", tiles + evScale(e) + (O.summary ? '<p class="evx-sum">' + esc(O.summary) + "</p>" : (st === "pending" ? '<p class="rdr-note">The desk&rsquo;s written analysis is not in yet; the numbers above and the market moves below are.</p>' : ""))) +
+      sec(2, "How markets moved", evReaction(e.reaction)) +
+      sec(3, "Impact by area", imp) +
+      sec(4, "How long it matters", dur) +
+      sec(5, "What it changes next", nxt) +
+      sec(6, "Read the analysis", links) + "</div>";
+  }
+  function evDetail(e) {
+    var pre = evCard(e).replace('class="card ev-card"', 'class="ev-card evx-flat"');
+    if (!e.released && !e.actual) return '<div class="evx-det">' + pre + "</div>";
+    return '<div class="evx-det">' + evOutcome(e) + '<details class="evx-pre"><summary>What was expected before the release &middot; ' + ((e.views || []).length) + " views, " + ((e.scenarios || []).length) + " scenarios</summary>" + pre + "</details></div>";
+  }
+  function evSurpIdx(D) {
+    var I = D.surpriseIndex || {};
+    var ks = ["US", "CN", "IN", "JP", "WD"].filter(function (k) { return I[k]; });
+    if (!ks.length) return "";
+    return '<div class="evx-si" title="Average surprise of releases in the last 90 days, in forecast spreads. + = data came in above forecasts.">' + ks.map(function (k) {
+      var v = I[k].score, w = Math.min(50, Math.abs(v) / 3 * 50);
+      return '<div class="evx-sir"><span class="ev-cc ev-' + k + '">' + k + '</span><span class="evx-sib"><i style="' + (v >= 0 ? "left:50%" : "right:50%") + ";width:" + w + '%" class="' + (v >= 0 ? "up" : "dn") + '"></i></span><b class="num ' + cls(v) + '">' + (v > 0 ? "+" : "") + v.toFixed(1) + '</b><small class="idt-mut">' + I[k].n + "</small></div>";
+    }).join("") + "</div>";
+  }
+  var EV_TICK = null;
+  function evTick() {
+    if (EV_TICK || typeof setInterval !== "function" || typeof document === "undefined" || !document.addEventListener) return;
+    document.addEventListener("keydown", function (k) {
+      var r = k.target && k.target.closest && k.target.closest("tr[data-evopen]");
+      if (r && (k.key === "Enter" || k.key === " ")) { k.preventDefault(); r.click(); }
+    });
+    EV_TICK = setInterval(function () {
+      var els = document.querySelectorAll("[data-evcd]");
+      if (!els.length) return;
+      var now = Date.now(), flip = false;
+      els.forEach(function (el) {
+        var t = +el.getAttribute("data-evcd");
+        if (t <= now) flip = true;
+        el.textContent = evCountdown(t - now);
+      });
+      if (flip && typeof render === "function" && !document.querySelector(".evx-det details[open]")) render();
+    }, 30000);
+  }
+
   function viewEvents() {
     var D = EXPECT || {};
+    if (D.ready && D.surpriseIndex !== undefined) return viewEventsCal(D);
+    return viewEventsOld(D);
+  }
+  function viewEventsCal(D) {
+    evTick();
+    var T = ' data-term="Events and expectations"';
+    var now = Date.now(), todayIST = evIstDate(now);
+    var c = state.evCountry || "all", imp = state.evImp || "all";
+    var open = state.evOpen || (state.evOpen = {});
+    var all = (D.events || []).filter(function (e) {
+      return (c === "all" || e.country === c) && (imp === "all" || (imp === "high" ? e.importance === "high" : e.importance !== "low"));
+    });
+    all.sort(function (a, b) { return evTs(a) - evTs(b); });
+    var past = [], just = [], today = [], week = [], later = [];
+    all.forEach(function (e) {
+      var ts = evTs(e);
+      if (evIsOut(e, now)) { (now - ts <= 48 * 3600000 || e.date === todayIST ? just : past).push(e); }
+      else if (evIstDate(ts) === todayIST || e.date === todayIST) today.push(e);
+      else if (ts - now <= 7 * 86400000) week.push(e);
+      else later.push(e);
+    });
+    just.reverse(); past.reverse();
+    var showPast = !!state.evPast;
+    var hi = (D.events || []).filter(function (e) { return e.importance === "high" && !evIsOut(e, now); }).sort(function (a, b) { return evTs(a) - evTs(b); })[0];
+    var rel = (D.events || []).filter(function (e) { return !e.calendarOnly && evIsOut(e, now); });
+    var done = rel.filter(function (e) { return e.outcomeStatus === "desk"; }).length, lk = rel.filter(function (e) { return e.outcomeStatus === "links"; }).length;
+    var tdN = (D.events || []).filter(function (e) { return e.date === todayIST; }), wkN = (D.events || []).filter(function (e) { var t = evTs(e); return t > now && t - now <= 7 * 86400000; });
+    var stale = D.researchAge != null && D.researchAge > 7;
+    var intro = pageIntro("Events &amp; expectations",
+      "The economic calendar for the US, China, Japan and India and the bodies that move oil, gold and grain. Each event shows what forecasters expect and how far apart they are. Once it is out, it shows what came out, how big the surprise was, how markets moved on the desk&rsquo;s own prices, what it means for each area and how long it should matter, with links to the analysis.",
+      D.updated ? "Research updated " + rdrD(D.updated) + (D.researchAge != null ? " &middot; " + D.researchAge + " days ago" : "") + " &middot; all times IST" : "all times IST");
+    var kpis = '<div class="evx-kpis">' +
+      '<div class="evx-kpi evx-kpi-next"><span>Next high-impact</span>' + (hi ? "<b>" + esc(hi.event) + '</b><small><span class="ev-cc ev-' + esc(hi.country) + '">' + esc(hi.country) + "</span> " + (hi.releaseIST ? esc(hi.releaseIST) + " &middot; " : "") + '<span class="evx-cdbig" data-evcd="' + evTs(hi) + '">' + evCountdown(evTs(hi) - now) + "</span></small>" : "<b>&mdash;</b>") + "</div>" +
+      '<div class="evx-kpi"><span>Today</span><b class="num">' + tdN.length + "</b><small>" + tdN.filter(function (e) { return e.importance === "high"; }).length + " high impact</small></div>" +
+      '<div class="evx-kpi"><span>Next 7 days</span><b class="num">' + wkN.length + "</b><small>" + wkN.filter(function (e) { return e.importance === "high"; }).length + " high impact</small></div>" +
+      '<div class="evx-kpi"><span>Outcomes analysed</span><b class="num">' + done + " / " + rel.length + "</b><small>" + lk + " with links only &middot; " + (rel.length - done - lk) + " coming</small></div>" +
+      '<div class="evx-kpi evx-kpi-si"><span' + T + ">Surprise index &middot; 90 days</span>" + evSurpIdx(D) + "</div></div>";
+    var btn = function (attr, v, cur, lab) { return '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + (cur === v) + '">' + lab + "</button>"; };
+    var bars = '<div class="idt-bar"><span>Country</span>' + [["all", "All"], ["US", "United States"], ["CN", "China"], ["JP", "Japan"], ["IN", "India"], ["WD", "Oil, gold, grain"]].map(function (x) { return btn("data-evc", x[0], c, x[1]); }).join("") + "</div>" +
+      '<div class="idt-bar"><span>Impact</span>' + btn("data-evimp", "all", imp, "All") + btn("data-evimp", "med", imp, "Medium and high") + btn("data-evimp", "high", imp, "High only") + "</div>";
+    var warn = (stale ? '<div class="caution"><p><b>Research is ' + D.researchAge + " days old.</b> Expectations change quickly before a release; treat older views with care.</p></div>" : "");
+    var head = '<thead><tr><th class="lft">Time</th><th>Impact</th><th></th><th class="lft">Event</th><th>Actual</th><th>Consensus</th><th>Range (n)</th><th>Previous</th><th>Surprise</th></tr></thead>';
+    var section = function (title, sub, list, empty) {
+      var body = list.length ? list.map(function (e) {
+        var o = !!open[e.id];
+        return evRow(e, now, o) + (o ? '<tr class="evx-detrow"><td colspan="9">' + evDetail(e) + "</td></tr>" : "");
+      }).join("") : '<tr><td colspan="9" class="lft idt-mut evx-empty">' + empty + "</td></tr>";
+      return '<tbody class="evx-sect"><tr class="evx-sh"><td colspan="9" class="lft"><b>' + title + "</b>" + (sub ? ' <span class="idt-mut">' + sub + "</span>" : "") + "</td></tr>" + body + "</tbody>";
+    };
+    var dayLab = function (ms) { var d = new Date(ms + 330 * 60000); return EV_WD[d.getUTCDay()] + " " + d.getUTCDate() + " " + RDR_MON[d.getUTCMonth()]; };
+    var pastBtn = past.length ? '<tbody><tr class="evx-sh"><td colspan="9" class="lft"><button type="button" class="evx-pastbtn" data-evpast="1" aria-expanded="' + showPast + '">' +
+      (showPast ? "&#9662; Hide" : "&#9656; Show") + " " + past.length + " earlier released event" + (past.length > 1 ? "s" : "") + " (" + rdrD(past[past.length - 1].date) + " &ndash; " + rdrD(past[0].date) + "), each with its outcome</button></td></tr></tbody>" : "";
+    var table = '<section class="card evx-cal"><div class="tablewrap"><table class="dt evx-t">' + head +
+      (showPast ? section("Earlier released", "newest first", past, "") : "") + pastBtn +
+      section("Just released", "last 48 hours &middot; open a row for the full outcome", just, "Nothing released in the last 48 hours.") +
+      section("Today &middot; " + dayLab(now), "", today, "Nothing else scheduled today.") +
+      section("Next 7 days", "", week, "Nothing scheduled.") +
+      section("Later", "up to 5 weeks", later, "Nothing scheduled.") +
+      "</table></div></section>";
+    var top = '<section class="card"><div class="card-hd"><h2' + T + '>Events &amp; expectations</h2><span class="sub">' + n0((D.counts || {}).events || 0) + " events &middot; " + n0((D.counts || {}).views || 0) +
+      " forecasts &middot; " + n0((D.counts || {}).outlooks || 0) + ' asset outlooks</span></div><div class="rdr-pad">' + kpis + bars + warn + "</div></section>";
+    var assets = [], byA = {};
+    (D.outlooks || []).forEach(function (o) { if (!byA[o.asset]) { byA[o.asset] = []; assets.push(o.asset); } byA[o.asset].push(o); });
+    var oRows = assets.map(function (a) {
+      var xs = byA[a], nums = xs.filter(function (o) { return typeof o.value === "number"; }).map(function (o) { return o.value; });
+      var rng = nums.length > 1 ? " &middot; range " + n0(Math.min.apply(null, nums)) + " to " + n0(Math.max.apply(null, nums)) : "";
+      return '<tr class="ev-grp"><td class="lft" colspan="5"><b>' + esc(a) + "</b> <span class=\"idt-mut\">" + xs.length + " view" + (xs.length > 1 ? "s" : "") + rng + "</span></td></tr>" + xs.map(function (o) {
+        return '<tr' + (o.old ? ' class="ev-old"' : "") + '><td class="lft"><a href="' + esc(o.link) + '" target="_blank" rel="noopener">' + esc(o.source) + "</a></td><td>" + esc(o.type) +
+          "</td><td>" + esc(o.horizon) + '</td><td class="lft">' + esc(o.view) + "</td><td>" + esc(o.published || "") + (o.old ? ' <span class="idt-mut">old</span>' : "") + "</td></tr>";
+      }).join("");
+    }).join("");
+    var outl = '<section class="card"><div class="card-hd"><h2' + T + '>Asset outlooks</h2><span class="sub">published targets for gold, oil, the dollar, Bitcoin and rates &middot; views older than 60 days are greyed</span></div>' +
+      '<div class="tablewrap"><table class="dt ev-t"><thead><tr><th class="lft"' + T + '>Who</th><th' + T + '>Type</th><th' + T + '>Horizon</th><th class="lft"' + T + '>Expects</th><th' + T + '>Published</th></tr></thead><tbody>' + oRows + "</tbody></table></div></section>";
+    var how = '<details class="nfx-more"><summary>How this page is built</summary><div class="coverage-note">' + esc(D.about || "") +
+      " <b>Impact</b>: three dots move rates, currencies and indices broadly (central banks, inflation, jobs, GDP, OPEC+, US ISM and China PMI); two move one market; one is calendar-only. " +
+      "<b>Consensus</b> is the median of the forecasts the research found with a number; <b>range</b> is lowest to highest, (n) how many. " +
+      "<b>Surprise</b> is actual minus consensus in units of the forecasters&rsquo; own spread (&sigma;): under 0.5 in line, 0.5&ndash;1.5 small, 1.5&ndash;3 clear, above 3 big. " +
+      "The <b>surprise index</b> averages that over each country&rsquo;s releases in the last 90 days (capped at &plusmn;3), in the spirit of the Citi economic surprise indices: + means data has been beating forecasts. " +
+      "<b>Market moves</b> come from the desk&rsquo;s own daily closes: last close before the release to the first close after (1 day) and the fifth (5 days), with each 1-day move set against that market&rsquo;s ordinary day. " +
+      "<b>Outcome analysis</b> (summary, impact by area, how long it matters, what it changes, links) is written by the daily research run from release-day coverage, each with its source; until it is in, the row says &ldquo;analysis coming&rdquo;." +
+      "</div></details>";
+    return intro + top + table + outl + how;
+  }
+
+  function viewEventsOld(D) {
     var T = ' data-term="Events and expectations"';
     var intro = pageIntro("Events &amp; expectations",
       "What is coming up in the US, China, Japan and India, and from the bodies that move oil, gold and grain (OPEC+, the EIA and IEA, the USDA, the World Gold Council, the exchanges); what banks, funds, prediction markets, polls, models and officials expect from each; and what actually came out. Every view names its source.",
@@ -37386,6 +37712,15 @@ body { letter-spacing: -.003em; }
     if (itab) { state.intTab = itab.getAttribute("data-inttab"); render(); return; }
     var evc = e.target.closest("[data-evc]");
     if (evc) { state.evCountry = evc.getAttribute("data-evc"); render(); return; }
+    var evi = e.target.closest("[data-evimp]");
+    if (evi) { state.evImp = evi.getAttribute("data-evimp"); render(); return; }
+    if (e.target.closest("[data-evpast]")) { state.evPast = !state.evPast; render(); return; }
+    var evo = e.target.closest("[data-evopen]");
+    if (evo && !e.target.closest("a")) {
+      var oid = evo.getAttribute("data-evopen"), om = state.evOpen || (state.evOpen = {});
+      if (om[oid]) delete om[oid]; else om[oid] = true;
+      render(); return;
+    }
     var plh = e.target.closest("[data-plh]");
     if (plh) {
       state.plH = plh.getAttribute("data-plh");
