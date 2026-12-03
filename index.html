@@ -12799,6 +12799,291 @@ body { letter-spacing: -.003em; }
   }
   /* =============== end Commodity evidence (ce*, desk-cmd-evidence) =============== */
 
+  /* ================= International lessons (ix*, desk-learn-intl) =================
+     Six Learning chapters on the world outside India, built from the desk's
+     own international.json (Yahoo daily closes, U.S. Treasury par curve) and
+     asia.json (Japan, China, cross-market links). Same machinery as the
+     commodity chapters (ceCard, ceTable, ceQuiz), keys ix-*, orders 150-165.
+     A chapter whose data is missing says so instead of showing blanks. */
+  function ixItem(sym) {
+    var L = (typeof INTERNATIONAL !== "undefined" && INTERNATIONAL && INTERNATIONAL.items) || [];
+    return L.filter(function (x) { return x && x.symbol === sym; })[0] || null;
+  }
+  function ixLast(sym) { var it = ixItem(sym); return it && ceOk(it.last) ? it.last : null; }
+  function ixMove(sym, h) { var it = ixItem(sym); var m = it && it.moves && it.moves[h]; return m && ceOk(m.percent) ? m.percent : null; }
+  function ixRate(tenor) {
+    var R = (typeof INTERNATIONAL !== "undefined" && INTERNATIONAL && INTERNATIONAL.rates) || [];
+    return R.filter(function (r) { return r && r.tenor === tenor; })[0] || null;
+  }
+  function ixAsia() { return typeof ASIA !== "undefined" && ASIA && ASIA.ready ? ASIA : null; }
+  function ixNeed(what) {
+    return ceCard("International lesson", "waiting for data",
+      '<div class="ce-p">This chapter uses today&rsquo;s ' + what + " and it is not loaded yet. It fills in when the snapshot arrives; if it stays empty, run the daily job and export the snapshot.</div>");
+  }
+  function ixLink(page, label) {
+    return (typeof LEARN !== "undefined" && typeof LEARN.link === "function") ? LEARN.link(page, label, "International lessons") : "";
+  }
+  var IX_OZ_G = 31.1035;   /* grams in a troy ounce */
+
+  function ixSecDollar() {
+    var inr = ixLast("INR=X"), dxy = ixLast("DX-Y.NYB"), gold = ixLast("GC=F");
+    if (!ceOk(inr) || !ceOk(dxy) || !ceOk(gold)) return ixNeed("dollar and rupee prices (international.json)");
+    var inr1y = ixMove("INR=X", "1Y"), g10 = gold * inr / IX_OZ_G * 10;
+    var rows = [["INR=X", "USD/INR"], ["DX-Y.NYB", "Dollar index"], ["EURUSD=X", "EUR/USD"], ["JPY=X", "USD/JPY"], ["CNY=X", "USD/CNY"]].map(function (p) {
+      return [p[1], ceN(ixLast(p[0]), p[0] === "DX-Y.NYB" || p[0] === "JPY=X" ? 2 : 3), ceP(ixMove(p[0], "1M"), 2, true), ceP(ixMove(p[0], "1Y"), 2, true)];
+    });
+    var qs = [
+      { t: "Gold is USD " + ceN(gold, 1) + " an ounce and USD/INR is " + ceN(inr, 2) + ". What is gold in rupees per 10 grams, before import duty and GST? (" + IX_OZ_G + " grams to the ounce)", num: g10, tol: 0.01, abs: 50, unit: "rupees",
+        why: "Dollar price x USD/INR / 31.1035 x 10. MCX gold adds the import duty and the local premium on top." },
+      { t: "Over the last year USD/INR moved " + ceP(inr1y, 2, true) + ". What does that say about the rupee?", opts: ["The rupee weakened: each dollar costs more rupees", "The rupee strengthened", "Nothing: USD/INR is about the dollar only"], ans: ceOk(inr1y) && inr1y < 0 ? 1 : 0,
+        why: "USD/INR is rupees per dollar, so a rise is a weaker rupee." },
+      { t: "Gold is unchanged in dollars and USD/INR rises 1%. MCX gold, priced in rupees, does what?", opts: ["Rises about 1%", "Falls about 1%", "Stays the same"], ans: 0,
+        why: "The rupee price is the dollar price times USD/INR, so the currency move passes straight through." }
+    ];
+    return ceCard("The dollar and the rupee", "USD/INR, the dollar index and why they sit inside every Indian price &middot; " + ixLink("international", "See them on the International page"),
+      '<div class="ce-p"><b>USD/INR</b> is how many rupees one dollar buys: today <b>' + ceN(inr, 2) + "</b>, " + ceP(inr1y, 2, true) + " over a year. A higher number is a weaker rupee. " +
+      "The <b>dollar index</b> (DXY, " + ceN(dxy, 2) + ") measures the dollar against six currencies; the euro is about 58% of it and the yen about 14%, so it is mostly a euro story.</div>" +
+      ceTable(["Currency", "Level", "1 month", "1 year"], rows) +
+      '<div class="ce-p"><b>Why a seller in India cares.</b> Foreign portfolio investors count their Nifty returns in dollars: a falling rupee cuts those returns, and a fast fall can turn into selling. ' +
+      "MCX gold, silver and crude are the world price times USD/INR, so the rupee&rsquo;s move is inside every MCX premium: on a day the rupee falls 1%, rupee gold rises about 1% with no move in world gold.</div>") +
+      ceQuiz("ix-dollar", qs);
+  }
+
+  function ixSecYields() {
+    var r2 = ixRate("2Y"), r10 = ixRate("10Y");
+    if (!r2 || !r10 || !ceOk(r2.yieldPct) || !ceOk(r10.yieldPct)) return ixNeed("U.S. Treasury curve (international.json)");
+    var spread = (r10.yieldPct - r2.yieldPct) * 100;
+    var R = (INTERNATIONAL.rates || []).filter(function (r) { return r && ceOk(r.yieldPct); });
+    var rows = R.map(function (r) {
+      var c = r.changesBp || {};
+      return [esc(r.tenor), ceN(r.yieldPct, 2) + "%", ceOk(c["1M"]) ? ceF(Math.round(c["1M"]), 0) + " bp" : "&mdash;", ceOk(c["1Y"]) ? ceF(Math.round(c["1Y"]), 0) + " bp" : "&mdash;"];
+    });
+    var qs = [
+      { t: "The 10-year yields " + ceN(r10.yieldPct, 2) + "% and the 2-year " + ceN(r2.yieldPct, 2) + "%. What is the 10-year minus 2-year spread, in basis points? (1% = 100 bp)", num: spread, tol: 0, abs: 1.5, unit: "bp",
+        why: "(10-year - 2-year) x 100." },
+      { t: "So is the curve today normal or inverted?", opts: ["Normal: longer loans pay more", "Inverted: short loans pay more than long ones"], ans: spread >= 0 ? 0 : 1,
+        why: "A negative 10-year minus 2-year spread is an inverted curve; it has often come before U.S. recessions, with a long and variable lag." },
+      { t: "Why do rising U.S. yields tend to weigh on Indian shares?", opts: ["Dollar assets pay more, so some foreign money leaves emerging markets", "They change Nifty's lot size", "They lower India VIX", "There is no channel at all"], ans: 0,
+        why: "A tendency, not a rule: flows also follow growth, earnings and the rupee." }
+    ];
+    return ceCard("U.S. yields: the world&rsquo;s price of money", "the Treasury curve and what it pulls on &middot; " + ixLink("international", "See the curve on the International page"),
+      '<div class="ce-p">A Treasury <b>yield</b> is what the U.S. government pays to borrow for that long. Because the dollar is the world&rsquo;s main currency, these yields set the floor that every other investment is compared with. ' +
+      "Today the curve runs from " + ceN((R[0] || {}).yieldPct, 2) + "% (" + esc((R[0] || {}).tenor || "") + ") to " + ceN((R[R.length - 1] || {}).yieldPct, 2) + "% (" + esc((R[R.length - 1] || {}).tenor || "") + "), as of " + ceD(r10.asOf) + ".</div>" +
+      ceTable(["Tenor", "Yield", "1 month change", "1 year change"], rows) +
+      '<div class="ce-p"><b>Reading it.</b> When long yields sit above short ones the curve is <b>normal</b>; when short ones are higher it is <b>inverted</b>, which markets read as the bond market expecting rate cuts. ' +
+      "Higher U.S. yields make dollar assets more attractive, strengthen the dollar and tighten money for emerging markets like India; gold, which pays nothing, usually feels it too (see the gold chapter).</div>") +
+      ceQuiz("ix-yields", qs);
+  }
+
+  function ixSecJapan() {
+    var A = ixAsia(), J = A && A.japan;
+    if (!J || !J.jgb || !J.gap || !ceOk(J.jgb.y10) || !ceOk(J.gap.us10)) return ixNeed("Japan data (asia.json)");
+    var gapBp = (J.gap.us10 - J.jgb.y10) * 100, yen = J.yen || {};
+    var rows = [["Japan 10-year yield", ceN(J.jgb.y10, 3) + "%", ceD(J.jgb.date)],
+      ["U.S. 10-year yield", ceN(J.gap.us10, 2) + "%", ceD(J.gap.usDate)],
+      ["U.S. minus Japan", ceN(gapBp, 0) + " bp", ceOk(J.gap.chg20) ? ceF(J.gap.chg20, 0) + " bp in 20 sessions" : ""],
+      ["Bank of Japan rate", ceN((J.boj || {}).rate, 3) + "%", ceD((J.boj || {}).month)],
+      ["USD/JPY", ceN(yen.last, 2), "1-year high " + ceN(yen.high1y, 2)]];
+    var qs = [
+      { t: "The U.S. 10-year yields " + ceN(J.gap.us10, 2) + "% and Japan&rsquo;s " + ceN(J.jgb.y10, 3) + "%. What is the gap, in basis points?", num: gapBp, tol: 0, abs: 2, unit: "bp",
+        why: "(U.S. - Japan) x 100. The wider it is, the more a yen-funded position earns." },
+      { t: "When Japan&rsquo;s own yields rise, what tends to happen to U.S. yields?", opts: ["They rise too, as Japanese investors bring money home", "They fall", "Nothing: the markets are separate"], ans: 0,
+        why: "Japan is one of the largest foreign holders of Treasuries; better yields at home mean less need to buy abroad." },
+      { t: "A yen carry-trade unwind usually looks like", opts: ["A sharply stronger yen and falling risk assets on the same days", "A weaker yen and rising stocks", "A move in India VIX only"], ans: 0,
+        why: "Borrowers buy back yen to repay, which lifts the yen, and sell what they bought with it." }
+    ];
+    return ceCard("Japan, the yen and the carry trade", "why a Tokyo rate decision can move Nifty &middot; " + ixLink("international", "See China &amp; Japan on the International page"),
+      '<div class="ce-p">For years Japan kept rates near zero, so investors borrowed cheap <b>yen</b> and bought higher-yielding assets elsewhere: U.S. bonds, U.S. tech, emerging markets. That is the <b>carry trade</b>. ' +
+      "It pays while the gap between yields is wide and the yen is calm, and it reverses fast when the Bank of Japan raises rates or the yen jumps. On 5 August 2024, days after a Bank of Japan hike and a weak U.S. jobs report, the Nikkei fell 12.4% in one session and Nifty about 2.7%.</div>" +
+      ceTable(["Measure", "Now", "Date or change"], rows) +
+      (J.headline ? '<div class="ce-p"><b>The desk&rsquo;s read today:</b> ' + esc(J.headline) + ".</div>" : "") +
+      ((J.means || []).length ? '<div class="ce-p">' + J.means.map(esc).join(" ") + "</div>" : "")) +
+      ceQuiz("ix-japan", qs);
+  }
+
+  var IX_CN = [["pmi", "Factory PMI"], ["pmiServices", "Services PMI"], ["cpi", "Consumer prices, yearly"], ["core", "Core consumer prices"],
+    ["ppi", "Factory-gate prices"], ["retail", "Retail sales, yearly"], ["ip", "Industrial output, yearly"], ["fai", "Fixed investment, year to date"], ["property", "Property investment, year to date"]];
+  function ixSecChina() {
+    var A = ixAsia(), C = A && A.china, L = (C && C.latest) || {};
+    if (!L.pmi || !ceOk(L.pmi.value)) return ixNeed("China data (asia.json)");
+    var pmi = L.pmi.value, cpi = (L.cpi || {}).value, ppi = (L.ppi || {}).value;
+    var rows = IX_CN.filter(function (p) { return L[p[0]] && ceOk(L[p[0]].value); }).map(function (p) {
+      return [p[1], esc(L[p[0]].period || ""), ceN(L[p[0]].value, 1) + (/pmi/i.test(p[0]) ? "" : "%")];
+    });
+    var qs = [
+      { t: "China&rsquo;s factory PMI is " + ceN(pmi, 1) + ". Is manufacturing expanding or shrinking?", opts: ["Expanding: above 50", "Shrinking: below 50"], ans: pmi >= 50 ? 0 : 1,
+        why: "A PMI is a survey: 50 means as many firms report growth as decline." },
+      { t: "Factory-gate prices are " + ceP(ppi, 1, true) + " a year and consumer prices " + ceP(cpi, 1, true) + ". What is the gap, in percentage points?", num: ceOk(ppi) && ceOk(cpi) ? ppi - cpi : 0, tol: 0, abs: 0.06, unit: "points",
+        why: "Factory-gate minus consumer inflation. A wide gap squeezes the firms between them." },
+      { t: "Which MCX contracts are most exposed to China&rsquo;s factory cycle?", opts: ["Copper and zinc", "Nifty weekly options", "Cardamom", "Natural gas"], ans: 0,
+        why: "China uses about half the world&rsquo;s refined base metals (a widely cited estimate); the base-metals chapter measures the PMI-day effect." }
+    ];
+    return ceCard("China&rsquo;s cycle: factories, prices and property", "the demand behind metals &middot; " + ixLink("international", "See China &amp; Japan on the International page"),
+      '<div class="ce-p">China is the largest buyer of most industrial commodities, so its monthly releases move metals, Asian stocks and sometimes the rupee. The <b>PMI</b> (Purchasing Managers&rsquo; Index) comes first each month and is the one markets watch: above 50 is expansion, below 50 contraction.</div>' +
+      ceTable(["Release", "Period", "Reading"], rows) +
+      ((C.flags || []).length ? '<div class="ce-p"><b>What stands out:</b> ' + C.flags.map(esc).join("; ") + ".</div>" : "") +
+      '<div class="ce-p"><b>For a seller.</b> A weak China is a headwind for copper and zinc on MCX and a mixed one for India: cheaper commodities help India&rsquo;s import bill, weaker Asian demand hurts exporters. The base-metals chapter tests whether PMI days actually move the metals more than ordinary days.</div>') +
+      ceQuiz("ix-china", qs);
+  }
+
+  function ixSecOil() {
+    var br = ixLast("BZ=F"), inr = ixLast("INR=X");
+    if (!ceOk(br) || !ceOk(inr)) return ixNeed("Brent and USD/INR prices (international.json)");
+    var b1 = ixMove("BZ=F", "1Y"), i1 = ixMove("INR=X", "1Y");
+    var rs = br * inr, both = ceOk(b1) && ceOk(i1) ? ((1 + b1 / 100) * (1 + i1 / 100) - 1) * 100 : null;
+    var rows = [["Brent crude, USD a barrel", ceN(br, 2), ceP(b1, 1, true)], ["USD/INR", ceN(inr, 2), ceP(i1, 2, true)], ["Brent in rupees a barrel", ceRs(rs), ceP(both, 1, true)]];
+    var qs = [
+      { t: "Brent is USD " + ceN(br, 2) + " a barrel and USD/INR " + ceN(inr, 2) + ". What does a barrel cost in rupees?", num: rs, tol: 0.005, abs: 5, unit: "rupees",
+        why: "Dollar price x USD/INR." },
+      { t: "Over the year Brent moved " + ceP(b1, 1, true) + " and USD/INR " + ceP(i1, 2, true) + ". By how much did a barrel&rsquo;s rupee cost change, in %?", num: ceOk(both) ? both : 0, tol: 0, abs: 0.3, unit: "%",
+        why: "Moves multiply: (1 + oil move) x (1 + currency move) - 1." },
+      { t: "Why does costlier oil matter to India&rsquo;s markets?", opts: ["India imports most of its crude, so the import bill, inflation and the rupee all feel it", "India is a large oil exporter", "It does not: fuel prices are fixed"], ans: 0,
+        why: "Oil is India&rsquo;s largest import; a sustained rise widens the trade deficit and pressures the rupee." }
+    ];
+    return ceCard("Oil, the rupee and India&rsquo;s import bill", "two prices that multiply &middot; " + ixLink("energy-index", "See crude on the Energy Index"),
+      '<div class="ce-p">India buys most of its crude abroad (over four-fifths, a widely cited figure), paying in dollars. So what matters at home is the <b>rupee price of a barrel</b>: the dollar price times USD/INR. ' +
+      "Oil up and the rupee down hit at once; oil up while the rupee strengthens partly cancel.</div>" +
+      ceTable(["Price", "Now", "1 year"], rows) +
+      '<div class="ce-p"><b>For a seller.</b> A sharp oil spike is one of the few global moves that reaches Nifty through several doors at once: inflation and rate expectations, the rupee, and the oil marketing and paint stocks in the index. It is also why MCX crude premiums carry the rupee&rsquo;s volatility as well as oil&rsquo;s.</div>') +
+      ceQuiz("ix-oil", qs);
+  }
+
+  function ixSecLinks() {
+    var A = ixAsia(), K = A && A.links;
+    if (!K || !(K.rows || []).length || !(K.cols || []).length) return ixNeed("cross-market links (asia.json)");
+    var cols = K.cols, cells = [];
+    var rows = K.rows.map(function (r) {
+      return [esc(r.label)].concat((r.cells || []).map(function (c, j) {
+        if (c && ceOk(c.corr)) cells.push({ row: r.label, col: cols[j], corr: c.corr, s: c.strength });
+        return c && ceOk(c.corr) ? ceF(c.corr, 2) : "&mdash;";
+      }));
+    });
+    if (!cells.length) return ixNeed("cross-market links (asia.json)");
+    var nif = cells.filter(function (c) { return /nifty/i.test(c.col); }).sort(function (a, b) { return Math.abs(b.corr) - Math.abs(a.corr); })[0] || cells[0];
+    var none = cells.filter(function (c) { return c.s === "no link"; }).length;
+    var qs = [
+      { t: esc(nif.row) + " and " + esc(nif.col) + " have a correlation of " + ceF(nif.corr, 2) + ". What share of one&rsquo;s moves does that line up with, in %? (r squared)", num: nif.corr * nif.corr * 100, tol: 0, abs: 1, unit: "%",
+        why: "r x r x 100. Even a medium correlation lines up with a small share of the moves." },
+      { t: "A correlation of 0.3 between two markets&rsquo; 20-session changes means", opts: ["They tended to move together a little; most moves are unexplained", "One causes the other", "A 30% chance the second rises tomorrow"], ans: 0,
+        why: "Correlation is about the past co-movement of changes; it is neither cause nor forecast." },
+      { t: "How many of the " + cells.length + " pairs in the table does the desk label &ldquo;no link&rdquo;?", num: none, tol: 0, abs: 0.5, unit: "pairs",
+        why: "Count the pairs labelled no link on the International page." }
+    ];
+    return ceCard("Global links: correlation is not a forecast", "how far Asia&rsquo;s markets actually move with the ones you trade &middot; " + ixLink("international", "See the links table on the International page"),
+      '<div class="ce-p">Headlines say &ldquo;Japan&rsquo;s yields hit Nifty&rdquo;. The desk checks: it correlates the <b>20-session changes</b> of each pair over the last three years (' + ceN(K.n) + " sessions since " + ceD(K.since) + "). " +
+      "A correlation of 1 is lockstep, 0 is no relation, &minus;1 is mirror image.</div>" +
+      ceTable(["Asia market"].concat(cols.map(esc)), rows) +
+      '<div class="ce-p"><b>How to read a number.</b> Square it for the share of moves it lines up with: 0.35 is about 12%, so 88% of the moves come from elsewhere. ' +
+      "And past correlation drifts: in a crisis most risk assets move together for a while, then drift apart. Use these links to ask &ldquo;what else is moving?&rdquo;, never as a trade signal.</div>") +
+      ceQuiz("ix-links", qs);
+  }
+
+  var IX_SECTIONS = [
+    { key: "ix-dollar", label: "The dollar and the rupee", order: 150, render: ixSecDollar },
+    { key: "ix-yields", label: "U.S. yields: the world&rsquo;s price of money", order: 153, render: ixSecYields },
+    { key: "ix-oil", label: "Oil, the rupee and India&rsquo;s import bill", order: 156, render: ixSecOil },
+    { key: "ix-japan", label: "Japan, the yen and the carry trade", order: 159, render: ixSecJapan },
+    { key: "ix-china", label: "China&rsquo;s cycle: factories, prices and property", order: 162, render: ixSecChina },
+    { key: "ix-links", label: "Global links: correlation is not a forecast", order: 165, render: ixSecLinks }
+  ];
+  (function ixRegisterLearning() {
+    var L = (typeof window !== "undefined" ? window : {}).__LEARN =
+      (typeof window !== "undefined" && window.__LEARN) || { sections: [], hostReady: false };
+    if (!L.sections || typeof L.sections.push !== "function") L.sections = [];
+    IX_SECTIONS.forEach(function (s) {
+      if (L.sections.some(function (x) { return x && x.key === s.key; })) return;
+      L.sections.push({ key: s.key, label: s.label, order: s.order,
+        render: function (m) { try { return s.render(m); } catch (e) { return ceCard("International lesson", "error", '<div class="ce-p">This lesson could not be built: ' + esc(e.message || String(e)) + "</div>"); } },
+        after: function () { /* answers go through the delegated ce listener (data-ceq) */ } });
+    });
+  })();
+
+  function ixHow(fn) {
+    return function () {
+      try { var s = fn(); return s || "Not loaded in this snapshot (0 figures)."; } catch (e) { return "Not loaded in this snapshot (0 figures)."; }
+    };
+  }
+  var IX_TERMS = {
+    "International lessons": {
+      plain: ["Six Learning chapters on the world outside India: the dollar and rupee, U.S. yields, oil, Japan, China and how far global markets really move together.",
+        "Every number comes from the desk&rsquo;s own international and Asia snapshots, so the questions change with the data."],
+      deep: ["Sources: Yahoo Finance daily closes and the U.S. Treasury par curve (international.json); Japan, China and the links table from asia.json.",
+        "These chapters explain channels, not trades: a global move is context for an Indian option position, not a signal."],
+      how: ixHow(function () { return "USD/INR " + ceN(ixLast("INR=X"), 2) + ", dollar index " + ceN(ixLast("DX-Y.NYB"), 2) + ", Brent USD " + ceN(ixLast("BZ=F"), 2) + " as of " + ceD((INTERNATIONAL || {}).asOf) + "."; })
+    },
+    "The dollar and the rupee": {
+      plain: ["USD/INR is rupees per dollar: up means a weaker rupee. The dollar index (DXY) is the dollar against six currencies, mostly the euro.",
+        "Every MCX metal and energy price is the world price times USD/INR, so the rupee&rsquo;s move sits inside it."],
+      deep: ["Foreign investors count Nifty returns in dollars, so a falling rupee cuts their return and can turn into selling.",
+        "Rupee gold per 10 grams = USD per ounce x USD/INR / 31.1035 x 10, before duty and GST."],
+      how: ixHow(function () { return "USD/INR " + ceN(ixLast("INR=X"), 2) + " (" + ceP(ixMove("INR=X", "1Y"), 2, true) + " in a year); dollar index " + ceN(ixLast("DX-Y.NYB"), 2) + " (" + ceP(ixMove("DX-Y.NYB", "1Y"), 2, true) + ")."; })
+    },
+    "U.S. yields": {
+      plain: ["What the U.S. government pays to borrow, by maturity. The 10-year is the world&rsquo;s reference rate.",
+        "Long above short is a normal curve; short above long is inverted."],
+      deep: ["Higher U.S. yields tend to strengthen the dollar and pull money from emerging markets; gold, which pays nothing, usually feels them too.",
+        "The 10-year minus 2-year spread in basis points is the usual one-number summary of the curve."],
+      how: ixHow(function () { var a = ixRate("2Y"), b = ixRate("10Y"); return a && b ? "2-year " + ceN(a.yieldPct, 2) + "%, 10-year " + ceN(b.yieldPct, 2) + "%: spread " + ceF((b.yieldPct - a.yieldPct) * 100, 0) + " bp on " + ceD(b.asOf) + "." : ""; })
+    },
+    "Oil and the rupee": {
+      plain: ["India imports most of its crude, so what matters at home is the rupee price of a barrel: Brent in dollars times USD/INR.",
+        "Oil up and rupee down compound; oil up and rupee up partly cancel."],
+      deep: ["A sustained oil rise reaches Nifty through inflation and rate expectations, the rupee and the oil-sensitive stocks in the index.",
+        "Percentage moves multiply: (1 + oil) x (1 + currency) - 1."],
+      how: ixHow(function () { var b = ixLast("BZ=F"), i = ixLast("INR=X"); return ceOk(b) && ceOk(i) ? "Brent USD " + ceN(b, 2) + " x USD/INR " + ceN(i, 2) + " = " + ceRs(b * i) + " a barrel." : ""; })
+    },
+    "Yen carry trade": {
+      plain: ["Borrowing cheap yen to buy higher-yielding assets elsewhere. It pays while the yield gap is wide and the yen is calm.",
+        "It unwinds fast when the Bank of Japan raises rates or the yen jumps: the yen strengthens and risk assets fall together."],
+      deep: ["5 August 2024: days after a Bank of Japan hike and a weak U.S. jobs report, the Nikkei fell 12.4% in a session and Nifty about 2.7%.",
+        "The desk tracks the U.S.-Japan 10-year gap, the Bank of Japan rate and USD/JPY on the International page."],
+      how: ixHow(function () { var J = (ixAsia() || {}).japan || {}; return J.jgb && J.gap ? "Japan 10-year " + ceN(J.jgb.y10, 3) + "%, U.S. 10-year " + ceN(J.gap.us10, 2) + "%: gap " + ceN((J.gap.us10 - J.jgb.y10) * 100, 0) + " bp; USD/JPY " + ceN((J.yen || {}).last, 2) + "." :
+        "USD/JPY " + ceN(ixLast("JPY=X"), 2) + " (" + ceP(ixMove("JPY=X", "1Y"), 2, true) + " in a year) and the U.S. 10-year " + ceN(ixLast("^TNX"), 2) + "%; the Japan figures load with asia.json."; })
+    },
+    "China cycle": {
+      plain: ["China&rsquo;s monthly releases: the factory PMI first (above 50 expanding), then prices, retail sales, output, investment and property.",
+        "China is the largest buyer of most industrial commodities, so these move copper and zinc on MCX."],
+      deep: ["Factory-gate (PPI) minus consumer (CPI) inflation shows the squeeze on the firms between them.",
+        "The base-metals chapter measures whether PMI days move each metal more than ordinary days."],
+      how: ixHow(function () { var L = (((ixAsia() || {}).china) || {}).latest || {}; return L.pmi ? "Factory PMI " + ceN(L.pmi.value, 1) + " (" + esc(L.pmi.period) + "); consumer prices " + ceP((L.cpi || {}).value, 1, true) + ", factory-gate " + ceP((L.ppi || {}).value, 1, true) + "." :
+        "USD/CNY " + ceN(ixLast("CNY=X"), 3) + " and COMEX copper USD " + ceN(ixLast("HG=F"), 3) + " a pound (" + ceP(ixMove("HG=F", "1Y"), 1, true) + " in a year); the China releases load with asia.json."; })
+    },
+    "Global links": {
+      plain: ["How closely two markets&rsquo; 20-session changes moved together over three years: 1 lockstep, 0 unrelated, &minus;1 mirror image.",
+        "Square the number for the share of moves it lines up with: 0.35 is about 12%."],
+      deep: ["Correlation is neither cause nor forecast, and it drifts: in a crisis most risk assets move together for a while.",
+        "Use it to ask what else is moving, never as a signal on its own."],
+      how: ixHow(function () { var K = (ixAsia() || {}).links; return K ? (K.rows || []).length + " Asia markets x " + (K.cols || []).length + " markets, " + ceN(K.n) + " sessions since " + ceD(K.since) + "." :
+        "Over the last year USD/INR moved " + ceP(ixMove("INR=X", "1Y"), 2, true) + ", the dollar index " + ceP(ixMove("DX-Y.NYB", "1Y"), 2, true) + " and Brent " + ceP(ixMove("BZ=F", "1Y"), 1, true) + "; the links table loads with asia.json."; })
+    }
+  };
+  var IX_ALIAS = {
+    "U.S. yields: the world&rsquo;s price of money": "U.S. yields", "U.S. yields: the world's price of money": "U.S. yields",
+    "Oil, the rupee and India&rsquo;s import bill": "Oil and the rupee", "Oil, the rupee and India's import bill": "Oil and the rupee",
+    "Japan, the yen and the carry trade": "Yen carry trade",
+    "China&rsquo;s cycle: factories, prices and property": "China cycle", "China's cycle: factories, prices and property": "China cycle",
+    "Global links: correlation is not a forecast": "Global links", "International lesson": "International lessons",
+    "Currency": "The dollar and the rupee", "Level": "The dollar and the rupee", "1 month": "The dollar and the rupee", "1 year": "Oil and the rupee",
+    "Tenor": "U.S. yields", "Yield": "U.S. yields", "1 month change": "U.S. yields", "1 year change": "U.S. yields",
+    "Measure": "Yen carry trade", "Now": "Oil and the rupee", "Date or change": "Yen carry trade",
+    "Release": "China cycle", "Period": "China cycle", "Reading": "China cycle",
+    "Price": "Oil and the rupee", "Asia market": "Global links"
+  };
+  function ixRegisterTerms() {
+    var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    Object.keys(IX_TERMS).forEach(function (k) {
+      var t = IX_TERMS[k];
+      if (!has(DEEP, k)) DEEP[k] = t.deep || t.plain;
+      if (!has(PLAIN, k)) PLAIN[k] = t.plain;
+      if (!has(TERMS, k)) TERMS[k] = { deep: k, how: t.how };
+    });
+    Object.keys(IX_ALIAS).forEach(function (k) {
+      if (!has(TERM_ALIAS, k) && !has(TERMS, k)) TERM_ALIAS[k] = IX_ALIAS[k];
+    });
+    if (typeof _termIndex !== "undefined") _termIndex = null;
+  }
+  /* =============== end International lessons (ix*, desk-learn-intl) =============== */
+
   /* ================= Agricultural evidence (ae*, desk-cx-agri-evidence) =================
      Track record content and Learning lessons for the agricultural futures:
      WHEAT, CORN, SOYBEANS, SOYMEAL, SOYOIL, RICE, OATS, SUGAR, COFFEE, COCOA,
@@ -20834,19 +21119,37 @@ body { letter-spacing: -.003em; }
   var LC_PARTS = [
     { id: "start", t: "Start here", d: "Where you stand, where to begin, and one short lesson for today.",
       keys: ["home", "lp-placement", "lp-lesson"] },
-    { id: "course", t: "The course", d: "34 lessons in six levels, from the contract to professional sizing, and the spaced review that makes them stick.",
+    { id: "course", t: "Nifty options course", d: "34 lessons in six levels on index options, from the contract to professional sizing, and the spaced review that makes them stick.",
       keys: ["path", "lp-review"] },
-    { id: "practice", t: "Practice", d: "Drills on today&rsquo;s chain, probability forecasts, replays of past sessions and exam-style questions.",
+    { id: "practice", t: "Practice", d: "Drills on today&rsquo;s Nifty chain, probability forecasts, replays of past sessions and exam-style questions.",
       keys: ["practice", "calibrate", "replay", "exam"] },
-    { id: "judgment", t: "Judgment", d: "Real episodes, popular claims tested against data, the mistakes sellers repeat, and how the rules changed.",
+    { id: "judgment", t: "Judgment", d: "Real episodes, popular claims tested against data, the mistakes sellers repeat, and how India&rsquo;s F&amp;O rules changed.",
       keys: ["cases", "myths", "lp-habits", "lp-rules"] },
-    { id: "comm", t: "Commodities", d: "How MCX options work, futures curves, inventory and positioning reports, metals and energy.",
-      match: /^(ce|cx)-/ },
+    { id: "cbasics", t: "Commodity basics", d: "How MCX options work, futures curves and the roll, and reading who is positioned.",
+      keys: ["ce-mcx", "ce-curve", "ce-cftc"] },
+    { id: "metals", t: "Metals", d: "Gold against yields and the dollar, two metal crashes replayed, platinum and palladium, and base metals with China.",
+      keys: ["ce-gold", "ce-metal", "cx-pgm", "cx-base"] },
+    { id: "energy", t: "Energy", d: "Inventory reports, refinery crack spreads, and the day crude went below zero.",
+      keys: ["ce-eia", "cx-crack", "ce-neg"] },
     { id: "agri", t: "Agriculture", d: "Crop reports, weather and the monsoon, storage costs, softs and livestock.",
       match: /^ag-/ },
+    { id: "intl", t: "International", d: "The dollar and the rupee, U.S. yields, oil, Japan, China, and how far global markets really move together.",
+      match: /^ix-/ },
     { id: "ref", t: "Reference", d: "Every term in plain words, and your own record.",
       keys: ["glossary", "progress", "progress-signals"] }
   ];
+  /* Each market page links to its own part of the book. */
+  var LC_MARKET_PART = { "india-index": "course", "metal-index": "metals", "energy-index": "energy", "agri-index": "agri", international: "intl" };
+  function lcMarketLink(page) {
+    var pid = LC_MARKET_PART[page];
+    if (!pid) return "";
+    try {
+      var book = lcBook(lcSections()), P = book.parts.filter(function (x) { return x.id === pid; })[0];
+      if (!P || !P.ch.length) return "";
+      return '<div class="lc-mlink"><span class="lc-mlink-k">Learn</span><span>Part ' + P.n + " &middot; <b>" + P.t + "</b>: " + P.ch.length + " chapter" + (P.ch.length === 1 ? "" : "s") +
+        '</span><button type="button" class="lc-mlink-go" data-lctab="' + esc(P.ch[0].key) + '">Start with ' + lcLabel(P.ch[0]) + " &rarr;</button></div>";
+    } catch (e) { return ""; }
+  }
   /* Shorter names for the contents list, where the tab label repeats the part. */
   var LC_SHORT = { home: "Overview", "ce-mcx": "How MCX options work" };
   function lcLabel(s) {
@@ -20949,6 +21252,10 @@ body { letter-spacing: -.003em; }
       ".lc-och{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer}" +
       ".lc-och:hover{border-color:var(--calls);color:var(--ink)}" +
       ".lc-och span{font-family:var(--font-num);font-size:10px;color:var(--ink-3)}" +
+      ".lc-mlink{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--calls);border-radius:var(--r);background:var(--surface);font-size:12.5px;color:var(--ink-2)}" +
+      ".lc-mlink-k{font-family:var(--font-num);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--calls)}" +
+      ".lc-mlink-go{margin-left:auto;border:0;background:none;font:inherit;color:var(--calls);cursor:pointer;padding:2px 0;text-align:left}" +
+      ".lc-mlink-go:hover{text-decoration:underline}" +
       "@media (max-width:900px){" +
         ".lc-root.lc-book{grid-template-columns:minmax(0,1fr);gap:10px}" +
         ".lc-tocbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);" +
@@ -21235,8 +21542,8 @@ body { letter-spacing: -.003em; }
         "It is a suggestion, not a gate: every lesson stays open from the Curriculum tab."]
     },
     "Read in this order": {
-      plain: ["The whole Learning section as a book: seven parts, each a group of chapters, numbered in the order a beginner should read them.",
-        "Start with the overview and placement test, take the course level by level, then practise, then the judgment chapters. Commodities and agriculture are self-contained parts you can read any time."],
+      plain: ["The whole Learning section as a book: parts for each market and skill, each a group of chapters, numbered in the order a beginner should read them.",
+        "Start with the overview and placement test, take the Nifty course level by level, then practise, then the judgment chapters. Commodities, metals, energy, agriculture and international are self-contained parts you can read any time."],
       deep: ["The same contents sit in the left column on a wide screen and behind the Contents bar on a phone; every chapter ends with Previous and Next.",
         "Chapter numbers are positions in the book, not difficulty scores. Lesson numbers inside the course (L2.3 and so on) are separate and unchanged."]
     },
@@ -36835,7 +37142,13 @@ body { letter-spacing: -.003em; }
     navWriteHash();
     var renderer = state.page === "india-index" ? RENDER[state.view] : RENDER[state.page];
     var head = state.page === "india-index" ? DESK_HEAD[state.view] : null;
-    document.getElementById("content").innerHTML = (head ? nfxSafe(head, m) : "") + renderer(m);
+    /* A one-line way into the Learning part for this market (Nifty: on Today only). */
+    var learn = "";
+    try {
+      if (typeof lcMarketLink === "function" && (state.page !== "india-index" || state.view === "today"))
+        learn = lcMarketLink(state.page);
+    } catch (e) { learn = ""; }
+    document.getElementById("content").innerHTML = learn + (head ? nfxSafe(head, m) : "") + renderer(m);
     attachHovers();
     if (state.page === "india-index" && state.view === "learning" && typeof lcAfter === "function") lcAfter();
     centreOnAtm();
@@ -37838,7 +38151,7 @@ body { letter-spacing: -.003em; }
       }).catch(function () { INFL = {}; });
       getJson("asia.json").then(function (d) {
         ASIA = d || {};
-        if (state.page === "international") render();
+        if (state.page === "international" || (state.page === "india-index" && state.view === "learning")) render();
       }).catch(function () { ASIA = {}; });
       getJson("swing.json").then(function (d) {
         SWING = d || {}; SWING.ready = !!(d && d.markets);
@@ -39637,6 +39950,7 @@ body { letter-spacing: -.003em; }
   if (typeof rlRegisterTerms === "function") rlRegisterTerms();   /* Rule research glossary (desk-rulelab) */
   if (typeof cdRegisterTerms === "function") cdRegisterTerms();   /* Commodity data layer glossary (desk-cmd-data) */
   if (typeof ceRegisterTerms === "function") ceRegisterTerms();   /* Commodity evidence glossary (desk-cmd-evidence) */
+  if (typeof ixRegisterTerms === "function") ixRegisterTerms();   /* International lessons glossary (desk-learn-intl) */
   if (typeof aeRegisterTerms === "function") aeRegisterTerms();   /* Agricultural evidence glossary (desk-cx-agri-evidence) */
   if (typeof auRegisterTerms === "function") auRegisterTerms();   /* Agri universe glossary (desk-cx-agri-universe) */
   if (typeof agRegisterTerms === "function") agRegisterTerms();   /* Agri Index glossary (desk-cx-agri) */
