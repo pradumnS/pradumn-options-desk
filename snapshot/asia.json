@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T22:13:04+00:00",
+ "builtAt": "2026-12-03T22:22:21+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.9 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-02",
@@ -24,19 +24,19 @@
    }
   },
   "gap": {
-   "us10": 5.06,
-   "usDate": "2026-12-01",
+   "us10": 5.07,
+   "usDate": "2026-12-02",
    "jgb10": 2.783,
-   "bp": 228,
-   "chg20": 15
+   "bp": 229,
+   "chg20": 18
   },
   "boj": {
    "rate": 1.227,
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.86,
-   "chg20": 1.58,
+   "last": 160.8,
+   "chg20": 1.54,
    "high1y": 163.86,
    "date": "2026-12-03"
   },
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.66,
-   "chg20": -0.2,
+   "last": 6.6513,
+   "chg20": -0.33,
    "date": "2026-12-03"
   },
   "stocks": {
@@ -341,11 +341,11 @@
       "strength": "no link"
      },
      {
-      "corr": 0.35,
+      "corr": 0.36,
       "strength": "medium"
      },
      {
-      "corr": -0.33,
+      "corr": -0.34,
       "strength": "medium"
      }
     ]
@@ -419,11 +419,11 @@
       "strength": "no link"
      },
      {
-      "corr": 0.21,
+      "corr": 0.22,
       "strength": "weak"
      },
      {
-      "corr": 0.2,
+      "corr": 0.19,
       "strength": "weak"
      }
     ]
@@ -456,7 +456,7 @@
    }
   ],
   "n": 756,
-  "since": "2022-09-20"
+  "since": "2022-09-21"
  },
  "notes": {
   "sources": "China: National Bureau of Statistics releases (PMI, CPI, PPI, retail sales, industrial output, investment, property). Japan: Ministry of Finance JGB yield curve, METI industrial production; Bank of Japan call rate, reserves and US Treasury holdings via FRED. Japan CPI and PMI come from headlines. Prices from Yahoo daily closes.",
