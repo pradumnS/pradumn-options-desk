@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T05:01:55+00:00",
+ "builtAt": "2026-12-03T05:15:03+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.9 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-02",
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.8,
-   "chg20": 1.54,
+   "last": 160.88,
+   "chg20": 1.59,
    "high1y": 163.86,
    "date": "2026-12-03"
   },
   "nikkei": {
-   "chg20": -0.71
+   "chg20": -0.72
   },
   "ust": {
    "month": "2026-09-01",
@@ -86,15 +86,15 @@
     "tier": 1
    },
    {
-    "title": "Japan\u2019s Kihara: Won't comment on forex moves",
-    "link": "https://www.fxstreet.com/news/japans-kihara-wont-comment-on-forex-moves-202612030222",
-    "publisher": "FXStreet",
+    "title": "Dollar hits 20-mth high on rate hike bets; yen on intervention watch",
+    "link": "https://www.investing.com/news/forex-news/dollar-hits-20mth-high-on-rate-hike-bets-yen-on-intervention-watch-5063219",
+    "publisher": "Investing.com",
     "date": "2026-12-03",
     "tier": 2
    },
    {
-    "title": "Japan\u2019s Katayama and US Treasury Bessent to hold online talks on Thursday",
-    "link": "https://www.fxstreet.com/news/japans-katayama-and-us-treasury-bessent-to-hold-online-talks-on-thursday-202612030208",
+    "title": "Japan\u2019s Kihara: Won't comment on forex moves",
+    "link": "https://www.fxstreet.com/news/japans-kihara-wont-comment-on-forex-moves-202612030222",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
@@ -255,12 +255,12 @@
    }
   ],
   "yuan": {
-   "last": 6.6507,
-   "chg20": -0.34,
+   "last": 6.6605,
+   "chg20": -0.19,
    "date": "2026-12-03"
   },
   "stocks": {
-   "shanghai": -0.58,
+   "shanghai": -0.6,
    "hangseng": -9.37
   },
   "ust": {
