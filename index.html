@@ -794,6 +794,24 @@ tr.evx-big td { background: var(--accent-dim); }
 .evx-hz { font-size: 12.5px; } .evx-hz b { color: var(--accent); }
 .evx-next, .evx-links { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; }
 .evx-links a { color: var(--calls); } .evx-links .rdr-src { margin-left: 6px; }
+.evx-day { cursor: pointer; }
+.evx-day td { background: var(--surface-2); padding-top: 9px !important; padding-bottom: 9px !important; white-space: normal !important; border-top: 2px solid var(--line); }
+.evx-day:hover td, .evx-day:focus-visible td { background: var(--accent-dim); }
+.evx-day:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.evx-today td { border-left: 3px solid var(--accent); }
+.evx-dlab { font-size: 13.5px; margin-right: 8px; }
+.evx-drel { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-right: 10px; }
+.evx-dcount { font-size: 12px; color: var(--ink-2); margin-right: 10px; }
+.evx-dnames { font-size: 12px; color: var(--ink-3); }
+.evx-dress { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 5px 0 0 14px; }
+.evx-dres { font-size: 12px; color: var(--ink-2); }
+.evx-hint { padding: 9px 12px; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px solid var(--line-soft); }
+.evx-ba { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.evx-ba > summary { cursor: pointer; padding: 8px 12px; font-size: 13px; list-style-position: inside; }
+.evx-ba[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.evx-before > summary b { color: var(--calls); }
+.evx-after > summary b { color: var(--accent); }
+.evx-ba > .evx-out, .evx-ba > p { padding: 4px 12px 10px; }
 .evx-pre > summary { cursor: pointer; font-size: 12.5px; color: var(--ink-2); padding: 6px 0; }
 .ev-types { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-3); }
 .brf-pad { padding: 12px 14px; display: grid; gap: 10px; }
@@ -15194,7 +15212,7 @@ body { letter-spacing: -.003em; }
     var c = s.size === "in line" ? "evx-flat" : s.dir === "above" ? "evx-up" : "evx-dn";
     var lab = s.size === "in line" ? "in line" : (s.dir === "above" ? "above" : "below") + " &middot; " +
       (s.z != null ? (s.z > 0 ? "+" : "") + s.z.toFixed(1) + "&sigma;" : esc(s.size));
-    return '<span class="evx-chip ' + c + '" title="Actual minus consensus, in units of the forecasters’ spread">' + lab + "</span>";
+    return '<span class="evx-chip ' + c + '" title="Actual minus consensus, in units of the forecasters&rsquo; spread">' + lab + "</span>";
   }
   function evNum(v, unit) { return v == null ? '<span class="idt-mut">&mdash;</span>' : evVal(v, unit); }
   function evRow(e, now, open) {
@@ -15255,7 +15273,7 @@ body { letter-spacing: -.003em; }
       (moved.length ? "Of the " + moved.length + " that moved at least an ordinary day and have 5 sessions since: <b>" + ext + " kept going</b>, " +
         (moved.length - ext - rev) + " faded, <b>" + rev + " reversed</b>."
         : "The 5-session follow-through fills in as the closes arrive.");
-    return '<div class="tablewrap"><table class="dt evx-rt"><thead><tr><th class="lft">Market &middot; first close after</th><th>1 day</th><th title="1-day move against this market’s ordinary day">vs ordinary day</th><th>5 days</th><th>After 5 days</th></tr></thead><tbody>' +
+    return '<div class="tablewrap"><table class="dt evx-rt"><thead><tr><th class="lft">Market &middot; first close after</th><th>1 day</th><th title="1-day move against this market&rsquo;s ordinary day">vs ordinary day</th><th>5 days</th><th>After 5 days</th></tr></thead><tbody>' +
       rows + '</tbody></table></div><p class="rdr-note">' + verdict + (R.biggest && R.biggest.length ? " Biggest relative moves: " + esc(R.biggest.join(", ")) + "." : "") + " " + esc(R.note) + "</p>";
   }
   function evOutcome(e) {
@@ -15293,9 +15311,17 @@ body { letter-spacing: -.003em; }
       return '<div class="evx-det"><p class="rdr-note">On the desk calendar' + evDateSrc(e) + ". No forecasts collected for this release" + (e.detail ? " &middot; " + esc(e.detail) : "") +
         ". Lower-impact releases like this are listed so nothing surprises you; the research run covers them when they start to matter.</p></div>";
     }
-    var pre =evCard(e).replace('class="card ev-card"', 'class="ev-card evx-flat"');
-    if (!e.released && !e.actual) return '<div class="evx-det">' + pre + "</div>";
-    return '<div class="evx-det">' + evOutcome(e) + '<details class="evx-pre"><summary>What was expected before the release &middot; ' + ((e.views || []).length) + " views, " + ((e.scenarios || []).length) + " scenarios</summary>" + pre + "</details></div>";
+    var pre = evCard(e).replace('class="card ev-card"', 'class="ev-card evx-flat"');
+    var S = e.summary, out = !!(e.released || e.actual);
+    var beforeSum = "<b>Before the release</b> &middot; what was expected: " + (S ? "consensus " + evVal(S.median, e.unit) + " from " + S.n + " forecast" + (S.n > 1 ? "s" : "") : "no forecast with a number yet") +
+      " &middot; " + (e.views || []).length + " view" + ((e.views || []).length === 1 ? "" : "s") + " &middot; " + (e.scenarios || []).length + " scenario" + ((e.scenarios || []).length === 1 ? "" : "s");
+    var before = '<details class="evx-ba evx-before" open><summary>' + beforeSum + "</summary>" + pre + "</details>";
+    var after = out
+      ? '<details class="evx-ba evx-after" open><summary><b>After the release</b> &middot; what happened: ' + (e.actual ? "actual " + evVal(e.actual.value, e.unit) + " " : "number awaited ") + evSurpChip(e) +
+        (e.outcomeStatus === "desk" ? " &middot; analysis, market moves, impact, links" : e.outcomeStatus === "links" ? " &middot; market moves and links" : " &middot; market moves; analysis coming") + "</summary>" + evOutcome(e) + "</details>"
+      : '<details class="evx-ba evx-after"><summary><b>After the release</b> &middot; fills in once it is out</summary><p class="rdr-note">When ' + esc(e.event) +
+        " is released, this part shows the actual against the consensus, the surprise, how markets moved on the desk&rsquo;s prices (1 day and 5 days), the impact on rates and the dollar, oil, metals, growth, consumption, tech and India, how long it should matter, what it changes next, and links to the analysis.</p></details>";
+    return '<div class="evx-det">' + before + after + "</div>";
   }
   function evSurpIdx(D) {
     var I = D.surpriseIndex || {};
@@ -15310,7 +15336,7 @@ body { letter-spacing: -.003em; }
   function evTick() {
     if (EV_TICK || typeof setInterval !== "function" || typeof document === "undefined" || !document.addEventListener) return;
     document.addEventListener("keydown", function (k) {
-      var r = k.target && k.target.closest && k.target.closest("tr[data-evopen]");
+      var r = k.target && k.target.closest && k.target.closest("tr[data-evopen], tr[data-evday]");
       if (r && (k.key === "Enter" || k.key === " ")) { k.preventDefault(); r.click(); }
     });
     EV_TICK = setInterval(function () {
@@ -15341,15 +15367,13 @@ body { letter-spacing: -.003em; }
       return (c === "all" || e.country === c) && (imp === "all" || (imp === "high" ? e.importance === "high" : e.importance !== "low"));
     });
     all.sort(function (a, b) { return evTs(a) - evTs(b); });
-    var past = [], just = [], today = [], week = [], later = [];
-    all.forEach(function (e) {
-      var ts = evTs(e);
-      if (evIsOut(e, now)) { (now - ts <= 48 * 3600000 || e.date === todayIST ? just : past).push(e); }
-      else if (evIstDate(ts) === todayIST || e.date === todayIST) today.push(e);
-      else if (ts - now <= 7 * 86400000) week.push(e);
-      else later.push(e);
-    });
-    just.reverse(); past.reverse();
+    var dayOf = function (e) { return e.releaseAt ? evIstDate(evTs(e)) : e.date; };
+    var dayMs = function (d) { return Date.parse(d + "T00:00:00Z"); };
+    var cutoff = evIstDate(dayMs(todayIST) - 2 * 86400000 + 1);
+    var byDay = {}, dayList = [];
+    all.forEach(function (e) { var d = dayOf(e); if (!byDay[d]) { byDay[d] = []; dayList.push(d); } byDay[d].push(e); });
+    dayList.sort();
+    var past = dayList.filter(function (d) { return d < cutoff; }), cur = dayList.filter(function (d) { return d >= cutoff; });
     var showPast = !!state.evPast;
     var hi = (D.events || []).filter(function (e) { return e.importance === "high" && !evIsOut(e, now); }).sort(function (a, b) { return evTs(a) - evTs(b); })[0];
     var rel = (D.events || []).filter(function (e) { return !e.calendarOnly && evIsOut(e, now); });
@@ -15372,22 +15396,36 @@ body { letter-spacing: -.003em; }
     var head = '<thead><tr>' + [["Time (IST)", "lft"], ["Impact", ""], ["", ""], ["Event", "lft"], ["Actual", ""], ["Consensus", ""], ["Range (n)", ""], ["Previous", ""], ["Surprise", ""]].map(function (h) {
       return "<th" + (h[1] ? ' class="' + h[1] + '"' : "") + (h[0] ? T : "") + ">" + h[0] + "</th>";
     }).join("") + "</tr></thead>";
-    var section = function (title, sub, list, empty) {
-      var body = list.length ? list.map(function (e) {
-        var o = !!open[e.id];
-        return evRow(e, now, o) + (o ? '<tr class="evx-detrow"><td colspan="9">' + evDetail(e) + "</td></tr>" : "");
-      }).join("") : '<tr><td colspan="9" class="lft idt-mut evx-empty">' + empty + "</td></tr>";
-      return '<tbody class="evx-sect"><tr class="evx-sh"><td colspan="9" class="lft"><b>' + title + "</b>" + (sub ? ' <span class="idt-mut">' + sub + "</span>" : "") + "</td></tr>" + body + "</tbody>";
+    var days = state.evDays || (state.evDays = {});
+    var dayLab = function (d) { var x = new Date(dayMs(d)); return EV_WD[x.getUTCDay()] + " " + x.getUTCDate() + " " + RDR_MON[x.getUTCMonth()]; };
+    var relDay = function (d) {
+      var n = Math.round((dayMs(d) - dayMs(todayIST)) / 86400000);
+      return n === 0 ? "Today" : n === 1 ? "Tomorrow" : n === -1 ? "Yesterday" : n < 0 ? -n + " days ago" : "in " + n + " days";
     };
-    var dayLab = function (ms) { var d = new Date(ms + 330 * 60000); return EV_WD[d.getUTCDay()] + " " + d.getUTCDate() + " " + RDR_MON[d.getUTCMonth()]; };
+    var dayBlock = function (d) {
+      var list = byDay[d], isOpen = state.evDaysAll || (days[d] !== undefined ? days[d] : d === todayIST);
+      var hiN = list.filter(function (e) { return e.importance === "high"; });
+      var outN = list.filter(function (e) { return evIsOut(e, now); });
+      var res = outN.filter(function (e) { return e.actual && !e.calendarOnly; }).slice(0, 4).map(function (e) {
+        return '<span class="evx-dres">' + esc(e.event.split(",")[0].replace(/^(US|India|China|Japan) /, "")) + " <b>" + evVal(e.actual.value, e.unit) + "</b> " + evSurpChip(e) + "</span>";
+      }).join("");
+      var names = hiN.filter(function (e) { return !evIsOut(e, now); }).slice(0, 3).map(function (e) { return esc(e.event.split(",")[0]) + (e.releaseAt ? " " + evTimeIST(e) : ""); }).join(" &middot; ");
+      var hdr = '<tr class="evx-day' + (isOpen ? " open" : "") + (d === todayIST ? " evx-today" : "") + '" data-evday="' + d + '" tabindex="0" aria-expanded="' + isOpen + '"><td colspan="9" class="lft">' +
+        '<span class="evx-caret">' + (isOpen ? "&#9662;" : "&#9656;") + '</span><b class="evx-dlab">' + dayLab(d) + '</b><span class="evx-drel">' + relDay(d) + "</span>" +
+        '<span class="evx-dcount">' + list.length + " event" + (list.length > 1 ? "s" : "") + (hiN.length ? " &middot; " + hiN.length + " high impact" : "") + (outN.length ? " &middot; " + outN.length + " released" : "") + "</span>" +
+        (names ? '<span class="evx-dnames">' + names + "</span>" : "") + (res ? '<span class="evx-dress">' + res + "</span>" : "") + "</td></tr>";
+      var body = isOpen ? list.map(function (e) {
+        var o = !!open[e.id];
+        return evRow(e, now, o).replace("<tr ", '<tr data-evd="' + d + '" ') + (o ? '<tr class="evx-detrow" data-evd="' + d + '"><td colspan="9">' + evDetail(e) + "</td></tr>" : "");
+      }).join("") : "";
+      return '<tbody class="evx-sect">' + hdr + body + "</tbody>";
+    };
+    var pastN = past.reduce(function (n, d) { return n + byDay[d].length; }, 0);
     var pastBtn = past.length ? '<tbody><tr class="evx-sh"><td colspan="9" class="lft"><button type="button" class="evx-pastbtn" data-evpast="1" aria-expanded="' + showPast + '">' +
-      (showPast ? "&#9662; Hide" : "&#9656; Show") + " " + past.length + " earlier released event" + (past.length > 1 ? "s" : "") + " (" + rdrD(past[past.length - 1].date) + " &ndash; " + rdrD(past[0].date) + "), each with its outcome</button></td></tr></tbody>" : "";
-    var table = '<section class="card evx-cal"><div class="tablewrap"><table class="dt evx-t">' + head +
-      (showPast ? section("Earlier released", "newest first", past, "") : "") + pastBtn +
-      section("Just released", "last 48 hours &middot; open a row for the full outcome", just, "Nothing released in the last 48 hours.") +
-      section("Today &middot; " + dayLab(now), "", today, "Nothing else scheduled today.") +
-      section("Next 7 days", "", week, "Nothing scheduled.") +
-      section("Later", "up to 5 weeks", later, "Nothing scheduled.") +
+      (showPast ? "&#9662; Hide" : "&#9656; Show") + " " + past.length + " earlier day" + (past.length > 1 ? "s" : "") + " (" + pastN + " events, " + rdrD(past[0]) + " &ndash; " + rdrD(past[past.length - 1]) + "), each event with its before and after</button></td></tr></tbody>" : "";
+    var table = '<section class="card evx-cal"><div class="evx-hint">Click a day to open it, then an event to see <b>Before</b> (what was expected) and <b>After</b> (what happened and what it did to markets).</div><div class="tablewrap"><table class="dt evx-t">' + head +
+      pastBtn + (showPast ? past.map(dayBlock).join("") : "") +
+      (cur.length ? cur.map(dayBlock).join("") : '<tbody><tr><td colspan="9" class="lft idt-mut evx-empty">Nothing scheduled for this filter.</td></tr></tbody>') +
       "</table></div></section>";
     var top = '<section class="card"><div class="card-hd"><h2' + T + '>Events &amp; expectations</h2><span class="sub">' + n0((D.counts || {}).events || 0) + " events &middot; " + n0((D.counts || {}).views || 0) +
       " forecasts &middot; " + n0((D.counts || {}).outlooks || 0) + ' asset outlooks</span></div><div class="rdr-pad">' + kpis + bars + warn + "</div></section>";
@@ -20772,6 +20810,149 @@ body { letter-spacing: -.003em; }
     if (typeof state !== "undefined") state.lcTab = k;
     lcRawSet(LC_TABKEY, k);
   }
+  /* ---------- the book: sections grouped into parts, read in order ----------
+     Every registered section lands in exactly one part. Parts list keys in
+     reading order; a part with `match` takes any key the pattern fits; a
+     section nobody claims goes to "More", so a new section is never lost. */
+  var LC_PARTS = [
+    { id: "start", t: "Start here", d: "Where you stand, where to begin, and one short lesson for today.",
+      keys: ["home", "lp-placement", "lp-lesson"] },
+    { id: "course", t: "The course", d: "34 lessons in six levels, from the contract to professional sizing, and the spaced review that makes them stick.",
+      keys: ["path", "lp-review"] },
+    { id: "practice", t: "Practice", d: "Drills on today&rsquo;s chain, probability forecasts, replays of past sessions and exam-style questions.",
+      keys: ["practice", "calibrate", "replay", "exam"] },
+    { id: "judgment", t: "Judgment", d: "Real episodes, popular claims tested against data, the mistakes sellers repeat, and how the rules changed.",
+      keys: ["cases", "myths", "lp-habits", "lp-rules"] },
+    { id: "comm", t: "Commodities", d: "How MCX options work, futures curves, inventory and positioning reports, metals and energy.",
+      match: /^(ce|cx)-/ },
+    { id: "agri", t: "Agriculture", d: "Crop reports, weather and the monsoon, storage costs, softs and livestock.",
+      match: /^ag-/ },
+    { id: "ref", t: "Reference", d: "Every term in plain words, and your own record.",
+      keys: ["glossary", "progress", "progress-signals"] }
+  ];
+  /* Shorter names for the contents list, where the tab label repeats the part. */
+  var LC_SHORT = { home: "Overview", "ce-mcx": "How MCX options work" };
+  function lcLabel(s) {
+    var l = LC_SHORT[s.key] || String(s.label || s.key);
+    return esc(l).replace(/&amp;([a-z]+;)/g, "&$1");
+  }
+  function lcBook(secs) {
+    var all = [{ key: "home", label: "Overview" }].concat(secs), used = {}, parts = [];
+    LC_PARTS.forEach(function (P) {
+      var ch = [];
+      if (P.keys) P.keys.forEach(function (k) {
+        var s = all.filter(function (x) { return x.key === k; })[0];
+        if (s && !used[k]) { ch.push(s); used[k] = 1; }
+      });
+      if (P.match) all.forEach(function (s) { if (!used[s.key] && P.match.test(s.key)) { ch.push(s); used[s.key] = 1; } });
+      if (ch.length) parts.push({ id: P.id, t: P.t, d: P.d, ch: ch });
+    });
+    var rest = all.filter(function (s) { return !used[s.key]; });
+    if (rest.length) parts.push({ id: "more", t: "More", d: "Further sections.", ch: rest });
+    var flat = [];
+    parts.forEach(function (P, pi) {
+      P.n = pi + 1;
+      P.ch.forEach(function (s, ci) { flat.push({ s: s, p: P, n: P.n + "." + (ci + 1), ci: ci }); });
+    });
+    return { parts: parts, flat: flat };
+  }
+  function lcToc(book, tab) {
+    return '<nav class="lc-toc" aria-label="Learning contents"><div class="lc-toc-h">Contents</div>' +
+      '<div role="tablist" aria-orientation="vertical" aria-label="Learning sections">' +
+      book.parts.map(function (P) {
+        var here = P.ch.some(function (s) { return s.key === tab; });
+        return '<div class="lc-tp' + (here ? " lc-tp-here" : "") + '"><div class="lc-tp-h"><span>' + P.n + "</span>" + P.t + "</div>" +
+          P.ch.map(function (s, ci) {
+            return '<button type="button" role="tab" class="lc-ti" data-lctab="' + esc(s.key) + '" aria-selected="' + (s.key === tab) + '">' +
+              '<span class="lc-ti-n">' + P.n + "." + (ci + 1) + "</span><span>" + lcLabel(s) + "</span></button>";
+          }).join("") + "</div>";
+      }).join("") + "</div></nav>";
+  }
+  function lcChapterHead(book, tab) {
+    var i = book.flat.map(function (f) { return f.s.key; }).indexOf(tab), f = book.flat[i];
+    if (!f) return "";
+    return '<div class="lc-crumb"><span class="lc-k">Part ' + f.p.n + " &middot; " + f.p.t + " &middot; chapter " + (f.ci + 1) + " of " + f.p.ch.length + "</span></div>";
+  }
+  function lcPager(book, tab) {
+    var keys = book.flat.map(function (f) { return f.s.key; }), i = keys.indexOf(tab);
+    if (i < 0) return "";
+    var pv = book.flat[i - 1], nx = book.flat[i + 1];
+    var cell = function (f, dir) {
+      if (!f) return "<span></span>";
+      return '<button type="button" class="lc-pg lc-pg-' + dir + '" data-lctab="' + esc(f.s.key) + '"><span class="lc-k">' +
+        (dir === "prev" ? "&larr; Previous" : "Next &rarr;") + " &middot; " + f.n + "</span><b>" + lcLabel(f.s) + "</b></button>";
+    };
+    return '<nav class="lc-pager" aria-label="Chapter navigation">' + cell(pv, "prev") + cell(nx, "next") + "</nav>";
+  }
+  /* On the overview: the whole book on one card, part by part. */
+  function lcReadingOrder(book) {
+    return lcCard("Read in this order", book.parts.length + " parts, " + book.flat.length + " chapters",
+      '<ol class="lc-order-list">' + book.parts.map(function (P) {
+        return '<li><div class="lc-order-h"><span class="lc-order-n">' + P.n + "</span><div><b>" + P.t + "</b><p>" + P.d + "</p></div></div>" +
+          '<div class="lc-order-ch">' + P.ch.map(function (s, ci) {
+            return '<button type="button" class="lc-chip" data-lctab="' + esc(s.key) + '"><span>' + P.n + "." + (ci + 1) + "</span>" + lcLabel(s) + "</button>";
+          }).join("") + "</div></li>";
+      }).join("") + "</ol>", "lc-order");
+  }
+  (function lcBookStyles() {
+    if (typeof document === "undefined" || !document.createElement || document.getElementById("lc-book-css")) return;
+    var st = document.createElement("style");
+    st.id = "lc-book-css";
+    st.textContent =
+      ".lc-book{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}" +
+      ".lc-toc{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:12px 6px 14px 0;border-right:1px solid var(--line);scrollbar-width:thin}" +
+      ".lc-toc-h{font-family:var(--font-num);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 10px 8px}" +
+      ".lc-tp{margin:0 0 12px}" +
+      ".lc-tp-h{display:flex;gap:8px;align-items:baseline;font-size:12px;font-weight:650;color:var(--ink);padding:4px 10px}" +
+      ".lc-tp-h span{font-family:var(--font-num);font-size:10px;color:var(--ink-3);min-width:14px}" +
+      ".lc-ti{display:flex;gap:8px;width:100%;text-align:left;border:0;border-left:2px solid transparent;background:none;font:inherit;font-size:12.5px;line-height:1.35;" +
+        "color:var(--ink-2);padding:5px 10px 5px 8px;cursor:pointer;border-radius:0 var(--r) var(--r) 0}" +
+      ".lc-ti:hover{background:var(--surface-2);color:var(--ink)}" +
+      ".lc-ti[aria-selected=true]{border-left-color:var(--calls);background:var(--surface-2);color:var(--ink);font-weight:600}" +
+      ".lc-ti-n{font-family:var(--font-num);font-size:10px;color:var(--ink-3);min-width:24px;padding-top:2px;flex:none}" +
+      ".lc-page{min-width:0;max-width:1000px;display:flex;flex-direction:column;gap:14px}" +
+      ".lc-page p{line-height:1.62}" +
+      ".lc-page .card > p,.lc-page .lc-say,.lc-page .lc-intro p{max-width:78ch}" +
+      ".lc-crumb{padding:2px 2px 0}" +
+      ".lc-crumb .lc-k{margin:0}" +
+      ".lc-tocbtn{display:none}" +
+      ".lc-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}" +
+      ".lc-pg{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}" +
+      ".lc-pg:hover{border-color:var(--calls)}" +
+      ".lc-pg b{font-size:13.5px;font-weight:600}" +
+      ".lc-pg-next{text-align:right;grid-column:2}" +
+      ".lc-order-list{list-style:none;margin:0;padding:6px 14px 14px;display:flex;flex-direction:column}" +
+      ".lc-order-list > li{padding:12px 0;border-top:1px solid var(--line-soft)}" +
+      ".lc-order-list > li:first-child{border-top:0}" +
+      ".lc-order-h{display:flex;gap:12px;align-items:flex-start}" +
+      ".lc-order-h p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);max-width:78ch}" +
+      ".lc-order-n{font-family:var(--font-num);font-size:18px;line-height:1;color:var(--calls);min-width:22px;padding-top:2px}" +
+      ".lc-order-ch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 34px}" +
+      ".lc-chip{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer}" +
+      ".lc-chip:hover{border-color:var(--calls);color:var(--ink)}" +
+      ".lc-chip span{font-family:var(--font-num);font-size:10px;color:var(--ink-3)}" +
+      "@media (max-width:900px){" +
+        ".lc-book{grid-template-columns:minmax(0,1fr);gap:10px}" +
+        ".lc-tocbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);" +
+          "padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;position:sticky;top:0;z-index:6}" +
+        ".lc-tocbtn small{display:block;color:var(--ink-3);font-size:11px}" +
+        ".lc-toc{display:none;position:static;max-height:none;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 6px}" +
+        ".lc-book.lc-toc-open .lc-toc{display:block}" +
+        ".lc-pager{grid-template-columns:minmax(0,1fr)}" +
+        ".lc-pg-next{grid-column:1}" +
+        ".lc-order-ch{margin-left:0}" +
+      "}";
+    (document.head || document.documentElement).appendChild(st);
+  })();
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-lctoc]") : null;
+      if (!b) return;
+      var bk = b.closest(".lc-book");
+      if (bk) { var open = bk.classList.toggle("lc-toc-open"); b.setAttribute("aria-expanded", String(open)); }
+    });
+  }
+
   function viewLearning(m) {
     LEARN.hostReady = true;
     LC_QREG = {};
@@ -20779,20 +20960,21 @@ body { letter-spacing: -.003em; }
     var cur = tab === "home" ? null : secs.filter(function (s) { return s.key === tab; })[0];
     if (tab !== "home" && !cur) { tab = "home"; LC_UI.tab = "home"; }
     if (typeof state !== "undefined") state.lcTab = tab;
-    var tabs = '<div class="lc-tabs" role="tablist" aria-label="Learning sections">' +
-      [{ key: "home", label: "Home" }].concat(secs).map(function (s) {
-        return '<button type="button" role="tab" class="lc-tab" data-lctab="' + esc(s.key) + '" aria-selected="' + (s.key === tab) + '">' + esc(String(s.label || s.key)).replace(/&amp;([a-z]+;)/g, "&$1") + "</button>";
-      }).join("") + "</div>";
+    var book = lcBook(secs);
+    var here = book.flat.filter(function (f) { return f.s.key === tab; })[0];
+    var tocBtn = '<button type="button" class="lc-tocbtn" data-lctoc="1" aria-expanded="false"><span><small>Contents' +
+      (here ? " &middot; Part " + here.p.n + " " + here.p.t : "") + "</small><b>" + (here ? here.n + " " + lcLabel(here.s) : "Overview") + "</b></span><span aria-hidden=\"true\">&#9662;</span></button>";
     var body;
-    try { body = tab === "home" ? lcHome(m, secs) : (cur.render(m) || ""); }
+    try { body = tab === "home" ? lcHome(m, secs) + lcReadingOrder(book) : (cur.render(m) || ""); }
     catch (e) {
       body = '<section class="card"><div class="caution"><p><b>This section failed to render.</b> ' + esc(e && e.message ? e.message : String(e)) + "</p></div></section>";
     }
     var warn = "";
     if (LC_STORE.corrupt) warn += '<div class="lc-banner lc-warn">The saved learning record could not be read, so it was set aside and a fresh one started. Import a backup from the Progress tab to restore it.</div>';
     if (LC_STORE.ok === false) warn += '<div class="lc-banner lc-warn">Storage is unavailable in this browser: progress lasts for this visit only.</div>';
-    return '<div class="lc-root">' + tabs + warn + body +
-      '<div class="lc-honest" data-tip="SEBI study of individual F&amp;O traders, FY25 (press reports, July 2025). Nothing on this page is investment advice.">' + LC_HONEST + "</div></div>";
+    return '<div class="lc-root lc-book">' + tocBtn + lcToc(book, tab) +
+      '<div class="lc-page">' + (tab === "home" ? "" : lcChapterHead(book, tab)) + warn + body + lcPager(book, tab) +
+      '<div class="lc-honest" data-tip="SEBI study of individual F&amp;O traders, FY25 (press reports, July 2025). Nothing on this page is investment advice.">' + LC_HONEST + "</div></div></div>";
   }
   function lcAfter() {
     var root = document.getElementById("content");
@@ -20881,6 +21063,11 @@ body { letter-spacing: -.003em; }
       lcSetTab(a("data-lctab")); LC_UI.resetArm = false;
       if (state.view !== "learning") { state.page = "india-index"; state.view = "learning"; }
       render();
+      /* A new chapter starts at its top, like turning a page. */
+      try {
+        var lr = document.querySelector(".lc-book");
+        if (lr && lr.getBoundingClientRect().top < 0) lr.scrollIntoView({ block: "start" });
+      } catch (e) { /* tests */ }
       return;
     }
     if (t.hasAttribute("data-lcopen")) {
@@ -37790,6 +37977,12 @@ body { letter-spacing: -.003em; }
     var evi = e.target.closest("[data-evimp]");
     if (evi) { state.evImp = evi.getAttribute("data-evimp"); render(); return; }
     if (e.target.closest("[data-evpast]")) { state.evPast = !state.evPast; render(); return; }
+    var evd = e.target.closest("tr[data-evday]");
+    if (evd) {
+      var dd = evd.getAttribute("data-evday"), dm = state.evDays || (state.evDays = {});
+      dm[dd] = evd.getAttribute("aria-expanded") !== "true";
+      render(); return;
+    }
     var evo = e.target.closest("[data-evopen]");
     if (evo && !e.target.closest("a")) {
       var oid = evo.getAttribute("data-evopen"), om = state.evOpen || (state.evOpen = {});
