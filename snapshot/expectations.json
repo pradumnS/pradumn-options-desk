@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-04T06:22:48+00:00",
+ "builtAt": "2026-12-04T07:21:54+00:00",
  "updated": "2026-12-04",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -1273,7 +1273,7 @@
       "base": "2026-11-27",
       "d1": 0.72,
       "d1Date": "2026-11-30",
-      "d5": 0.78,
+      "d5": 0.58,
       "d5Date": "2026-12-04",
       "x": 0.7
      },
@@ -1284,7 +1284,7 @@
       "base": "2026-11-27",
       "d1": 0.23,
       "d1Date": "2026-11-30",
-      "d5": -6.02,
+      "d5": -5.77,
       "d5Date": "2026-12-04",
       "x": 0.1
      },
@@ -1295,7 +1295,7 @@
       "base": "2026-11-27",
       "d1": -1.0,
       "d1Date": "2026-11-30",
-      "d5": 0.24,
+      "d5": 0.02,
       "d5Date": "2026-12-04",
       "x": 0.9
      },
@@ -1361,7 +1361,7 @@
       "base": "2026-11-27",
       "d1": -0.82,
       "d1Date": "2026-11-30",
-      "d5": 1.01,
+      "d5": 1.29,
       "d5Date": "2026-12-04",
       "x": 0.4
      },
@@ -1383,7 +1383,7 @@
       "base": "2026-11-27",
       "d1": -0.58,
       "d1Date": "2026-11-30",
-      "d5": 0.83,
+      "d5": 0.38,
       "d5Date": "2026-12-04",
       "x": 0.3
      },
@@ -1587,7 +1587,7 @@
       "base": "2026-11-29",
       "d1": 0.34,
       "d1Date": "2026-11-30",
-      "d5": 1.02,
+      "d5": 1.1,
       "d5Date": "2026-12-04",
       "x": 1.7
      },
@@ -1598,7 +1598,7 @@
       "base": "2026-11-29",
       "d1": 0.01,
       "d1Date": "2026-11-30",
-      "d5": 0.03,
+      "d5": -0.01,
       "d5Date": "2026-12-04",
       "x": 0.0
      },
@@ -1609,7 +1609,7 @@
       "base": "2026-11-27",
       "d1": 0.72,
       "d1Date": "2026-11-30",
-      "d5": 0.78,
+      "d5": 0.58,
       "d5Date": "2026-12-04",
       "x": 0.7
      },
@@ -1620,7 +1620,7 @@
       "base": "2026-11-27",
       "d1": 0.23,
       "d1Date": "2026-11-30",
-      "d5": -6.02,
+      "d5": -5.77,
       "d5Date": "2026-12-04",
       "x": 0.1
      },
@@ -1631,7 +1631,7 @@
       "base": "2026-11-27",
       "d1": -1.0,
       "d1Date": "2026-11-30",
-      "d5": 0.24,
+      "d5": 0.02,
       "d5Date": "2026-12-04",
       "x": 0.9
      },
@@ -1708,7 +1708,7 @@
       "base": "2026-11-27",
       "d1": 0.92,
       "d1Date": "2026-11-30",
-      "d5": -1.74,
+      "d5": -2.04,
       "d5Date": "2026-12-04",
       "x": 1.1
      },
@@ -1719,7 +1719,7 @@
       "base": "2026-11-29",
       "d1": 0.29,
       "d1Date": "2026-11-30",
-      "d5": 0.33,
+      "d5": 0.38,
       "d5Date": "2026-12-04",
       "x": 5.8
      },
@@ -1936,7 +1936,7 @@
       "base": "2026-11-29",
       "d1": 0.34,
       "d1Date": "2026-11-30",
-      "d5": 1.02,
+      "d5": 1.1,
       "d5Date": "2026-12-04",
       "x": 1.7
      },
@@ -1947,7 +1947,7 @@
       "base": "2026-11-29",
       "d1": 0.01,
       "d1Date": "2026-11-30",
-      "d5": 0.03,
+      "d5": -0.01,
       "d5Date": "2026-12-04",
       "x": 0.0
      },
@@ -1958,7 +1958,7 @@
       "base": "2026-11-27",
       "d1": 0.72,
       "d1Date": "2026-11-30",
-      "d5": 0.78,
+      "d5": 0.58,
       "d5Date": "2026-12-04",
       "x": 0.7
      },
@@ -1969,7 +1969,7 @@
       "base": "2026-11-27",
       "d1": 0.23,
       "d1Date": "2026-11-30",
-      "d5": -6.02,
+      "d5": -5.77,
       "d5Date": "2026-12-04",
       "x": 0.1
      },
@@ -1980,7 +1980,7 @@
       "base": "2026-11-27",
       "d1": -1.0,
       "d1Date": "2026-11-30",
-      "d5": 0.24,
+      "d5": 0.02,
       "d5Date": "2026-12-04",
       "x": 0.9
      },
@@ -3198,60 +3198,61 @@
       "label": "Dollar index",
       "unit": "%",
       "base": "2026-12-03",
-      "d1": 0.05,
+      "d1": 0.13,
       "d1Date": "2026-12-04",
       "d5": null,
       "d5Date": null,
-      "x": 0.2
+      "x": 0.7
      },
      {
       "group": "Rates & dollar",
       "label": "USD/INR",
       "unit": "%",
       "base": "2026-12-03",
-      "d1": 0.03,
+      "d1": -0.01,
       "d1Date": "2026-12-04",
       "d5": null,
       "d5Date": null,
-      "x": 0.1
+      "x": 0.0
      },
      {
       "group": "Commodities",
       "label": "Gold",
       "unit": "%",
       "base": "2026-12-03",
-      "d1": -2.73,
+      "d1": -2.92,
       "d1Date": "2026-12-04",
       "d5": null,
       "d5Date": null,
-      "x": 2.7
+      "x": 2.9
      },
      {
       "group": "Commodities",
       "label": "Brent crude",
       "unit": "%",
       "base": "2026-12-03",
-      "d1": -3.5,
+      "d1": -3.24,
       "d1Date": "2026-12-04",
       "d5": null,
       "d5Date": null,
-      "x": 1.8
+      "x": 1.6
      },
      {
       "group": "Commodities",
       "label": "Copper",
       "unit": "%",
       "base": "2026-12-03",
-      "d1": -1.57,
+      "d1": -1.78,
       "d1Date": "2026-12-04",
       "d5": null,
       "d5Date": null,
-      "x": 1.4
+      "x": 1.6
      }
     ],
     "biggest": [
      "Gold",
-     "Brent crude"
+     "Brent crude",
+     "Copper"
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
