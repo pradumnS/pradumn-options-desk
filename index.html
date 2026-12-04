@@ -20627,7 +20627,9 @@ body { letter-spacing: -.003em; }
   }
   function lcMktName(k) { var x = LC_MKTS.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }
   function lcCmRows(I) {
+    /* Stored MCX history first; else the settlements the prediction ledger keeps (copper, zinc, natural gas). */
     var H = I && I.history && I.history.mcx, cols = (I && I.history && I.history.cols) || [];
+    if ((!H || !Array.isArray(H.rows) || !H.rows.length) && I && I.settle && Array.isArray(I.settle.rows)) { H = I.settle; cols = I.settle.cols || []; }
     var ix = { t: cols.indexOf("t"), c: cols.indexOf("c"), pc: cols.indexOf("pc"), k: cols.indexOf("contract") };
     if (!H || !Array.isArray(H.rows) || ix.t < 0 || ix.c < 0) return [];
     return H.rows.map(function (r) {
