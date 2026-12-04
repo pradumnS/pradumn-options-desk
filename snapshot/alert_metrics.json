@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T07:52:13+05:30",
+ "generatedAt": "2026-12-04T08:52:06+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -256,8 +256,8 @@
    "label": "Gold (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3753.199951171875,
-   "chgPct": -0.8768210444788038,
+   "value": 3723.10009765625,
+   "chgPct": -1.2675967521118991,
    "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
@@ -276,9 +276,9 @@
    "label": "Gold implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 27.49891861392847,
+   "value": 28.397660454603223,
    "chgPct": null,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "term": "Commodity implied vol"
   },
   {
@@ -286,9 +286,9 @@
    "label": "Gold IV rank (1y)",
    "group": "commodity",
    "unit": "pct",
-   "value": 32.82904738974944,
+   "value": 36.308624007415865,
    "chgPct": null,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "term": "Commodity IV rank"
   },
   {
@@ -296,8 +296,8 @@
    "label": "Silver (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 45.779998779296875,
-   "chgPct": -1.410579465107742,
+   "value": 44.85499954223633,
+   "chgPct": -2.3320105737703267,
    "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
@@ -326,8 +326,8 @@
    "label": "Copper (world, USD/lb)",
    "group": "commodity",
    "unit": "usd",
-   "value": 5.672999858856201,
-   "chgPct": 0.291699754015573,
+   "value": 5.601500034332275,
+   "chgPct": -0.29369875570796067,
    "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
@@ -356,8 +356,8 @@
    "label": "Crude oil (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 84.23999786376953,
-   "chgPct": -0.507854392907614,
+   "value": 83.66000366210938,
+   "chgPct": -0.8297735220218705,
    "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
@@ -376,9 +376,9 @@
    "label": "Crude oil implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 45.38677384999416,
+   "value": 44.28589690662244,
    "chgPct": null,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "term": "Commodity implied vol"
   },
   {
@@ -386,9 +386,9 @@
    "label": "Crude oil IV rank (1y)",
    "group": "commodity",
    "unit": "pct",
-   "value": 15.641550838694208,
+   "value": 14.441679947078345,
    "chgPct": null,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "term": "Commodity IV rank"
   },
   {
@@ -396,9 +396,9 @@
    "label": "Natural gas (world, USD/MMBtu)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3.5450000762939453,
-   "chgPct": -0.19707121036627306,
-   "asOf": "2026-12-03",
+   "value": 3.6989998817443848,
+   "chgPct": 1.0931938433662136,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -426,9 +426,9 @@
    "label": "Platinum (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 1354.5999755859375,
-   "chgPct": 2.42721932596881,
-   "asOf": "2026-12-03",
+   "value": 1315.300048828125,
+   "chgPct": -2.9155593870967667,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -446,9 +446,9 @@
    "label": "Palladium (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 957.0,
-   "chgPct": -0.5404294472106441,
-   "asOf": "2026-12-03",
+   "value": 936.5,
+   "chgPct": -0.6471436180704004,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -466,8 +466,8 @@
    "label": "Aluminium (world, USD/t)",
    "group": "commodity",
    "unit": "usd",
-   "value": 2873.5,
-   "chgPct": 1.7258164439330814,
+   "value": 2862.0,
+   "chgPct": -2.4373615135503623,
    "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
@@ -486,9 +486,9 @@
    "label": "Zinc (world, USD per ETC unit)",
    "group": "commodity",
    "unit": "usd",
-   "value": 12.479999542236328,
-   "chgPct": -0.08006588522891933,
-   "asOf": "2026-12-03",
+   "value": 12.489999771118164,
+   "chgPct": -1.0105054961268012,
+   "asOf": "2026-12-02",
    "term": "Commodity world price"
   },
   {
@@ -506,9 +506,9 @@
    "label": "Lead (world, USD per ETC unit)",
    "group": "commodity",
    "unit": "usd",
-   "value": 15.515000343322754,
-   "chgPct": 0.55087515531973,
-   "asOf": "2026-12-03",
+   "value": 15.430000305175781,
+   "chgPct": -0.24244013863129465,
+   "asOf": "2026-12-02",
    "term": "Commodity world price"
   },
   {
@@ -526,9 +526,9 @@
    "label": "Nickel (world, USD per ETC unit)",
    "group": "commodity",
    "unit": "usd",
-   "value": 13.6850004196167,
-   "chgPct": -0.4908137635058263,
-   "asOf": "2026-12-03",
+   "value": 13.7524995803833,
+   "chgPct": -0.7756138452871819,
+   "asOf": "2026-12-02",
    "term": "Commodity world price"
   },
   {
@@ -546,9 +546,9 @@
    "label": "Iron ore (world, USD/t)",
    "group": "commodity",
    "unit": "usd",
-   "value": 91.94999694824219,
-   "chgPct": 0.7340032623853077,
-   "asOf": "2026-12-02",
+   "value": 92.58000183105469,
+   "chgPct": 0.6851603085610947,
+   "asOf": "2026-12-03",
    "term": "Commodity world price"
   },
   {
@@ -556,8 +556,8 @@
    "label": "Brent (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 90.16000366210938,
-   "chgPct": -0.2323769813989518,
+   "value": 89.5,
+   "chgPct": -3.7013152044782727,
    "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
@@ -576,9 +576,9 @@
    "label": "Heating oil (ULSD) (world, USD/gal)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3.6424999237060547,
-   "chgPct": -3.2099492512365324,
-   "asOf": "2026-12-03",
+   "value": 3.551500082015991,
+   "chgPct": -1.0751780568577285,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -586,9 +586,9 @@
    "label": "Gasoline (RBOB) (world, USD/gal)",
    "group": "commodity",
    "unit": "usd",
-   "value": 2.51990008354187,
-   "chgPct": -2.135998688137586,
-   "asOf": "2026-12-03",
+   "value": 2.498300075531006,
+   "chgPct": -0.5770416607247086,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
