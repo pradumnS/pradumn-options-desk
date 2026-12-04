@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-04T08:17:02+00:00",
+ "builtAt": "2026-12-04T09:18:18+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 161.0 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.1 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-03",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.97,
-   "chg20": 2.2,
+   "last": 161.05,
+   "chg20": 2.26,
    "high1y": 163.86,
    "date": "2026-12-04"
   },
@@ -86,15 +86,15 @@
     "tier": 1
    },
    {
-    "title": "161.50: USD/JPY\u2019s rally pauses near this level amid Japan intervention risks",
-    "link": "https://www.fxstreet.com/news/16150-usd-jpys-rally-pauses-near-this-level-amid-japan-intervention-risks-202612040342",
-    "publisher": "FXStreet",
-    "date": "2026-12-04",
-    "tier": 2
+    "title": "Tokyo core inflation at 16-month high, bolsters case for BOJ hike",
+    "link": "https://www.reuters.com/markets/asia/core-inflation-japans-capital-accelerates-november-2026-11-26/",
+    "publisher": "Reuters",
+    "date": "2026-11-26",
+    "tier": 1
    },
    {
-    "title": "Japan\u2019s Katayama vows action against excessive Yen moves after US talks",
-    "link": "https://www.fxstreet.com/news/japans-katayama-vows-action-against-excessive-yen-moves-after-us-talks-202612040139",
+    "title": "161.50: USD/JPY\u2019s rally pauses near this level amid Japan intervention risks",
+    "link": "https://www.fxstreet.com/news/16150-usd-jpys-rally-pauses-near-this-level-amid-japan-intervention-risks-202612040342",
     "publisher": "FXStreet",
     "date": "2026-12-04",
     "tier": 2
@@ -255,13 +255,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6698,
-   "chg20": -0.27,
+   "last": 6.6687,
+   "chg20": -0.29,
    "date": "2026-12-04"
   },
   "stocks": {
    "shanghai": -0.84,
-   "hangseng": -9.21
+   "hangseng": -9.02
   },
   "ust": {
    "month": "2026-09-01",
