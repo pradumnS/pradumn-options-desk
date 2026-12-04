@@ -611,7 +611,7 @@ body {
 .pos-row { display: grid; gap: 3px; border-top: 1px solid var(--line-soft); padding-top: 7px; font-size: 12.5px; }
 .pos-meter { display: flex; align-items: center; gap: 10px; }
 .pos-gauge { position: relative; flex: 1; min-width: 80px; height: 8px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--down) 0 10%, var(--warn) 10% 30%, var(--surface-3) 30% 70%, var(--warn) 70% 90%, var(--down) 90% 100%); opacity: .9; }
+  background: linear-gradient(90deg, var(--down) 0 10%, var(--warn) 10% 30%, var(--surface-3) 30% 70%, var(--warn) 70% 90%, var(--down) 90% 100%); }
 .pos-gauge i { position: absolute; top: -4px; width: 3px; height: 16px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; }
 .pos-ix { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 650; min-width: 52px; text-align: right; }
 .pos-ix small { font-size: 10px; color: var(--ink-3); font-weight: 400; }
@@ -1210,7 +1210,7 @@ h2.has-term { text-decoration: none; cursor: pointer; }
 
 .so {
   margin-left: 5px; font-size: 9px; cursor: pointer;
-  color: var(--ink-3); opacity: .45;
+  color: var(--ink-3);
 }
 .so:hover, .so.on { opacity: 1; color: var(--calls); }
 .so:focus-visible { outline: 2px solid var(--calls); outline-offset: 2px; }
@@ -1812,7 +1812,7 @@ table.gap { min-width: 560px; }
 .bandrow-bar { position: relative; height: 13px; background: var(--surface-2); border-radius: 3px; }
 .bandrow-bar span {
   position: absolute; top: 0; bottom: 0; border-radius: 3px;
-  background: var(--calls); opacity: .78;
+  background: var(--calls);
 }
 .bandrow-v {
   font-family: var(--font-num); font-size: 11.5px; text-align: right;
@@ -2058,8 +2058,8 @@ table.ledger { min-width: 800px; }
 .mtl-zero { stroke: var(--ink-3); stroke-width: 1; }
 .mtl-ax { fill: var(--ink-3); font: 10px var(--font-num); }
 .mtl-ax-px { fill: var(--puts); }
-.mtl-bar-up { fill: var(--up); opacity: .55; }
-.mtl-bar-dn { fill: var(--down); opacity: .55; }
+.mtl-bar-up { fill: var(--up); opacity: .85; }
+.mtl-bar-dn { fill: var(--down); opacity: .85; }
 .mtl-line-px { fill: none; stroke: var(--puts); stroke-width: 2; }
 .mtl-line-l { fill: none; stroke: var(--up); stroke-width: 1.8; }
 .mtl-line-s { fill: none; stroke: var(--down); stroke-width: 1.8; }
@@ -2067,7 +2067,7 @@ table.ledger { min-width: 800px; }
 .mtl-legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 16px 6px; font-size: 11px; color: var(--ink-3); }
 .mtl-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .mtl-sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
-.mtl-sw-up { background: var(--up); opacity: .6; } .mtl-sw-dn { background: var(--down); opacity: .6; }
+.mtl-sw-up { background: var(--up); } .mtl-sw-dn { background: var(--down); }
 .mtl-sw-px { background: var(--puts); height: 3px; } .mtl-sw-ep { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--calls); }
 .mtl-sw-l { background: var(--up); height: 3px; } .mtl-sw-s { background: var(--down); height: 3px; }
 .mtl-corr { position: relative; height: 6px; margin-top: 5px; background: var(--surface-3); border-radius: 3px; min-width: 90px; }
@@ -2249,8 +2249,7 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
   .rail { display: none !important; }
   .appbar { display: flex; align-items: center; gap: 10px; position: fixed; top: 0; left: 0; right: 0; z-index: 60;
     height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0;
-    background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+    background: var(--surface); border-bottom: 1px solid var(--line); }
   .appbar-brand { display: flex; align-items: center; gap: 8px; flex: none; }
   .appbar-brand img { border-radius: 7px; }
   .appbar-brand b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
@@ -2258,12 +2257,12 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
   .appbar-title::before { content: "/"; margin-right: 8px; color: var(--line); }
   .appbar-live { flex: none; font-family: var(--font-num); font-size: 11px; color: var(--ink-3); }
   .appbar-live .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); margin-right: 5px; vertical-align: 1px; }
+  .appbar-live.on { color: var(--up); font-weight: 600; }
   .appbar-live.on .dot { background: var(--up); box-shadow: 0 0 0 3px color-mix(in srgb, var(--up) 25%, transparent); }
   /* Every market, always one swipe away: no page hides behind "More". */
   .mktstrip { display: flex; gap: 6px; position: fixed; left: 0; right: 0; z-index: 59; top: calc(52px + env(safe-area-inset-top));
     height: 46px; align-items: center; padding: 0 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+    background: var(--surface); border-bottom: 1px solid var(--line); }
   .mktstrip::-webkit-scrollbar { display: none; }
   .mkt-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px;
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12.5px; white-space: nowrap;
@@ -2271,8 +2270,7 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
   .mkt-chip svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .mkt-chip[aria-current="true"] { border-color: var(--calls); background: var(--calls-dim); color: var(--ink); font-weight: 650; }
   .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    padding: 4px 4px env(safe-area-inset-bottom); background: color-mix(in srgb, var(--surface) 94%, transparent);
-    backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-top: 1px solid var(--line); }
+    padding: 4px 4px env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line); }
   .tab { display: grid; justify-items: center; gap: 2px; padding: 7px 2px 6px; min-height: 54px; background: none; border: 0;
     color: var(--ink-3); font: inherit; font-size: 10.5px; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
   .tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -2465,9 +2463,9 @@ body { letter-spacing: -.003em; }
 
 /* The answer card: "Today's call" sits on a coffee-coloured hero. */
 .dh .dh-main { background: linear-gradient(150deg, var(--hero), var(--hero-2)); color: var(--hero-ink); border-right: 0; border-radius: 16px 0 0 16px; }
-.dh .dh-eyebrow, .dh .dh-asof { color: var(--hero-ink); opacity: .78; }
+.dh .dh-eyebrow, .dh .dh-asof { color: var(--hero-ink); }
 .dh .dh-call { color: var(--hero-ink) !important; font-weight: 800; }
-.dh .dh-why, .dh .dh-why b { color: var(--hero-ink); opacity: .92; }
+.dh .dh-why, .dh .dh-why b { color: var(--hero-ink); }
 @media (max-width: 860px) { .dh .dh-main { border-radius: 16px 16px 0 0; border-bottom: 0; } }
 
 /* Morning-brief market tiles: rounded, tinted from the theme. */
@@ -2481,7 +2479,7 @@ body { letter-spacing: -.003em; }
 
 /* Phone chrome follows the roast. */
 @media (max-width: 860px) {
-  .appbar, .tabbar, .mktstrip { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+  .appbar, .tabbar, .mktstrip { background: var(--surface); }
   .mkt-chip { border-radius: 999px; }
 }
 
@@ -2508,10 +2506,11 @@ body { letter-spacing: -.003em; }
 .lv-title { font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
 .lv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
 .lv-dot.on { background: var(--up); box-shadow: 0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); }
-.lv-state { font-size: 11.5px; color: var(--ink-3); font-family: var(--font-num); }
+.lv-state { font-size: 11.5px; color: var(--ink-2); font-family: var(--font-num); }
 .lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .lv-tile { display: grid; gap: 3px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-soft); min-width: 0; }
-.lv-tile.lv-old { opacity: .55; }
+.lv-tile.lv-old { border-style: dashed; border-color: var(--line); }
+.lv-tile.lv-old .lv-foot i { color: var(--warn); font-weight: 600; }
 .lv-name { font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lv-last { font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
 .lv-last small { font-size: 10px; color: var(--ink-3); font-weight: 500; }
@@ -7137,7 +7136,7 @@ body { letter-spacing: -.003em; }
       ".pb-note{padding:0 14px 12px;font-size:12px;color:var(--ink-3);line-height:1.5}" +
       ".pbm-idea{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--surface)}" +
       ".pbm-idea b{color:var(--ink)} .pbm-idea p{margin:6px 0 0;font-size:12px}" +
-      ".pbm-idea.skip{opacity:.7}" +
+      ".pbm-idea.skip{border-style:dashed;background:var(--surface-2)}" +
       ".pbm-leg{display:flex;gap:8px;align-items:baseline;font-family:var(--font-num);font-size:12.5px;margin-top:3px}" +
       ".pbm-act{min-width:36px;font-weight:700;font-size:11px}.pbm-act.s{color:var(--puts)}.pbm-act.b{color:var(--calls)}" +
       ".pbm-k{color:var(--ink);min-width:78px}.pbm-px{color:var(--ink-2)}" +
@@ -7175,7 +7174,7 @@ body { letter-spacing: -.003em; }
       var t = r.t || {}, l = r.l || {};
       var edge = (t.pEvent != null && t.pBase != null) ? t.pEvent - t.pBase : null;
       var thin = l.liquid === false;
-      return '<tr' + (thin ? ' style="opacity:.55" title="Fails the liquidity floor the Strategy page uses"' : "") +
+      return '<tr' + (thin ? ' style="background:var(--surface-2);color:var(--ink-3)" title="Fails the liquidity floor the Strategy page uses"' : "") +
         '><td class="lft">' + r.name + "</td><td>" + pbN(l.k) + (thin ? " (thin)" : "") + "</td>" +
         '<td class="' + (r.up ? "pos" : "neg") + '">' + (t.dist > 0 ? "+" : "") + pbN(t.dist) + "</td>" +
         "<td><b>" + pbP(t.pEvent) + "</b></td><td>" + pbP(t.pBase) + "</td>" +
@@ -9463,7 +9462,7 @@ body { letter-spacing: -.003em; }
       return '<div class="fp-row"><span class="fp-g"><span class="fp-dot" data-tip="' + esc(r.g + ": " + FP_GD[r.g]) +
         '" style="background:' + FP_GC[r.g] + '"></span>' + esc(r.g) + "</span>" +
         '<div class="fp-track" data-tip="' + esc(tip) + '"><div class="fp-mid"></div><div class="fp-fill" style="left:' + left.toFixed(1) +
-        "%;width:" + Math.max(w, 0.4).toFixed(1) + "%;background:" + col + (v < 0 ? "" : ";opacity:.45") + '"></div></div>' +
+        "%;width:" + Math.max(w, 0.4).toFixed(1) + "%;background:" + col + (v < 0 ? "" : ";background:color-mix(in srgb, " + col + " 62%, var(--surface))") + '"></div></div>' +
         '<span class="fp-v">' + vpS(v, 0) + "</span></div>";
     }).join("");
   }
@@ -13084,6 +13083,301 @@ body { letter-spacing: -.003em; }
   }
   /* =============== end International lessons (ix*, desk-learn-intl) =============== */
 
+  /* ================= Market history casebook (hb*, desk-learn-history) =================
+     Real past episodes, one chapter per market part (India, Energy, Metals,
+     International). The words come from casebook/cases.json (curated, and
+     appended by the research job with sources); every number comes from
+     snapshot/casebook.json, which casebook.py computes from the desk's own
+     stored daily closes. Each case: setup and the dashboard the day before,
+     a decide-first question, then the reveal (what happened, the chart,
+     the reaction, the seller test, what to watch, the lesson).
+     casebook.json is fetched the first time a chapter is opened. */
+  var HB = null, HB_ERR = "", HB_BUSY = false, HB_SEL = {};
+  var HB_PARTS = {
+    india: { key: "hb-india", label: "Market history: India", order: 41, name: "India" },
+    energy: { key: "hb-energy", label: "Market history: Energy", order: 117, name: "Energy" },
+    metals: { key: "hb-metals", label: "Market history: Metals", order: 119, name: "Metals" },
+    intl: { key: "hb-intl", label: "Market history: International", order: 166, name: "International" }
+  };
+  function hbLoad() {
+    if (HB || HB_BUSY || typeof getJson !== "function") return;
+    HB_BUSY = true;
+    getJson("casebook.json").then(function (d) {
+      HB = d && Array.isArray(d.cases) ? d : { cases: [] };
+      HB_BUSY = false;
+      try { if (typeof state !== "undefined" && state.page === "india-index" && state.view === "learning") render(); } catch (e) { /* tests */ }
+    }).catch(function (e) { HB = { cases: [] }; HB_ERR = String(e && e.message || e); HB_BUSY = false; });
+  }
+  function hbCases(part) { return ((HB && HB.cases) || []).filter(function (c) { return c && c.part === part && c.m; }); }
+  function hbSelKey(part) { return "deskLearn.hb." + part; }
+  function hbSel(part, list) {
+    var id = HB_SEL[part] || null;
+    if (!id) try { id = localStorage.getItem(hbSelKey(part)); } catch (e) { id = null; }
+    var hit = list.filter(function (c) { return c.id === id; })[0];
+    return hit || list[0] || null;
+  }
+  function hbSetSel(part, id) { HB_SEL[part] = id; try { localStorage.setItem(hbSelKey(part), id); } catch (e) { /* private mode */ } }
+  function hbMv(v, level, d) { return level ? (ceOk(v) ? (v > 0 ? "+" : v < 0 ? "&minus;" : "") + ceN(Math.abs(v), d == null ? 2 : d) + " pts" : "&mdash;") : ceP(v, d == null ? 1 : d, true); }
+  function hbPx(v) { return !ceOk(v) ? "&mdash;" : ceN(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 20 ? 2 : 3); }
+  function hbCls(v) { return !ceOk(v) ? "" : v > 0 ? "pos" : v < 0 ? "neg" : ""; }
+  function hbAnswered(sec) { try { var r = ceDb().a[sec + ":0"]; return !!r; } catch (e) { return false; } }
+
+  /* Price path around the event: reference close, event day, and the seller's 1-sigma strikes. */
+  function hbSvg(m) {
+    var P = (m.path || []).filter(function (r) { return r && ceOk(r[1]); });
+    if (P.length < 3) return "";
+    var S = m.seller || null, W = 640, H = 210, L = 8, R = 70, T = 10, B = 22;
+    var vals = P.map(function (r) { return r[1]; });
+    if (S && ceOk(S.lo) && ceOk(S.hi)) vals = vals.concat([S.lo, S.hi]);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.06 || 1;
+    lo -= pad; hi += pad;
+    var x = function (i) { return L + i / (P.length - 1) * (W - L - R); }, y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var ei = -1, ri = -1;
+    P.forEach(function (r, i) { if (r[0] === m.day) ei = i; if (r[0] === m.ref) ri = i; });
+    var g = "";
+    if (S && ceOk(S.lo) && ceOk(S.hi) && ri >= 0) {
+      var x1 = x(ri), x2 = x(Math.min(P.length - 1, ri + ((HB && HB.method && HB.method.sellH) || 21)));
+      g += '<rect class="hb-band" x="' + x1.toFixed(1) + '" y="' + y(S.hi).toFixed(1) + '" width="' + (x2 - x1).toFixed(1) + '" height="' + (y(S.lo) - y(S.hi)).toFixed(1) + '"></rect>';
+      [["hi", "1&sigma; call"], ["lo", "1&sigma; put"]].forEach(function (k) {
+        g += '<line class="lc-strike" x1="' + x1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + y(S[k[0]]).toFixed(1) + '" y2="' + y(S[k[0]]).toFixed(1) + '"></line>' +
+          '<text class="axis" x="' + (x2 + 4).toFixed(1) + '" y="' + (y(S[k[0]]) + 3).toFixed(1) + '">' + k[1] + "</text>";
+      });
+    }
+    if (ri >= 0) g += '<line class="hb-ref" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(m.c0).toFixed(1) + '" y2="' + y(m.c0).toFixed(1) + '"></line>' +
+      '<text class="axis" x="' + (W - R + 4) + '" y="' + (y(m.c0) + 3).toFixed(1) + '">before ' + hbPx(m.c0) + "</text>";
+    if (ei >= 0) g += '<line class="hb-ev" x1="' + x(ei).toFixed(1) + '" x2="' + x(ei).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"></line>' +
+      '<text class="axis" x="' + (x(ei) + 4).toFixed(1) + '" y="' + (H - 8) + '">' + ceD(m.day) + "</text>";
+    g += '<text class="axis" x="' + L + '" y="' + (H - 8) + '">' + ceD(P[0][0]) + "</text>" +
+      '<text class="axis" x="' + (W - R - 64) + '" y="' + (H - 8) + '">' + ceD(P[P.length - 1][0]) + "</text>";
+    g += '<polyline class="lc-path" points="' + P.map(function (r, i) { return x(i).toFixed(1) + "," + y(r[1]).toFixed(1); }).join(" ") + '"></polyline>';
+    var tip = esc(m.label + " daily closes, " + (P.length) + " sessions around the event. The flat line is the close before; the shaded box is the one-month 1-sigma range a seller would have sold.");
+    return '<div class="ce-chart"><svg class="ce-svg hb-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + tip + '" data-tip="' + tip + '">' + g + "</svg></div>";
+  }
+
+  /* What a trader could have seen the day before. */
+  function hbBefore(m) {
+    var p = m.pre || {}, iv = m.iv || null, t = [];
+    t.push(ceTile("Close before", hbPx(m.c0), esc(m.unit) + " on " + ceD(m.ref), "The last close before the first session that reacted."));
+    if (ceOk(p.p20)) t.push(ceTile("Last 20 sessions", '<span class="' + hbCls(p.p20) + '">' + hbMv(p.p20, m.level) + "</span>", "about one month of trend going in", "Change over the 20 sessions before the event."));
+    if (ceOk(p.p60)) t.push(ceTile("Last 60 sessions", '<span class="' + hbCls(p.p60) + '">' + hbMv(p.p60, m.level) + "</span>", "about three months", "Change over the 60 sessions before the event."));
+    if (ceOk(p.fromHigh)) t.push(ceTile("From 1-year high", hbMv(p.fromHigh, false), p.fromHigh > -3 ? "at or near the top" : p.fromHigh > -10 ? "a pullback" : "deep below the high", "How far the close before stood below the highest close of the previous year."));
+    if (ceOk(p.vsMa200)) t.push(ceTile("Vs 200-day average", hbMv(p.vsMa200, false), Math.abs(p.vsMa200) > 15 ? "stretched far from its average" : "within its normal distance", "Distance from the average close of the previous 200 sessions. Far above it means a stretched rally."));
+    if (ceOk(m.rv20)) t.push(ceTile("Realised vol, 20 days", ceN(m.rv20, 1) + "%", "how much it had actually been moving (annualised)", "Annualised standard deviation of daily moves over the 20 sessions before."));
+    if (iv && ceOk(iv.before)) t.push(ceTile(esc(iv.label || "Implied vol"), ceN(iv.before, 1), ceOk(iv.pct1y) ? "higher than " + ceN(iv.pct1y) + "% of the previous year" : "the options market's price of movement",
+      "The implied-volatility index the day before. The percentile compares it with the previous year's readings."));
+    return '<div class="ce-tiles">' + t.join("") + "</div>";
+  }
+
+  function hbAfter(m) {
+    var t = [];
+    t.push(ceTile("On the day", '<span class="' + hbCls(m.dayMove) + '">' + hbMv(m.dayMove, m.level, 2) + "</span>",
+      ceOk(m.daySigma) ? ceF(Math.abs(m.daySigma), 1) + " times a normal day's move" : ceD(m.day), "Close of the first reacting session against the close before. A normal day is one daily standard deviation of the previous 20 sessions."));
+    if (ceOk(m.m5)) t.push(ceTile("5 sessions later", '<span class="' + hbCls(m.m5) + '">' + hbMv(m.m5, m.level) + "</span>", "from the close before", "Change from the close before to five sessions after it."));
+    if (ceOk(m.m20)) t.push(ceTile("20 sessions later", '<span class="' + hbCls(m.m20) + '">' + hbMv(m.m20, m.level) + "</span>", "about a month", "Change from the close before to twenty sessions after it."));
+    if (ceOk(m.m60)) t.push(ceTile("60 sessions later", '<span class="' + hbCls(m.m60) + '">' + hbMv(m.m60, m.level) + "</span>", "about three months", "Change from the close before to sixty sessions after it."));
+    if (m.low && ceOk(m.low.chg)) t.push(ceTile("Lowest close after", hbMv(m.low.chg, m.level), "on " + ceD(m.low.t), "The lowest close in the sessions after the event, against the close before."));
+    if (m.high && ceOk(m.high.chg)) t.push(ceTile("Highest close after", hbMv(m.high.chg, m.level), "on " + ceD(m.high.t), "The highest close in the sessions after the event, against the close before."));
+    var b = m.back || {};
+    t.push(ceTile("Back to the close before", ceOk(b.sessions) ? ceN(b.sessions) + " sessions" : "not yet", ceOk(b.sessions) ? "on " + ceD(b.t) : "not regained in the " + ceN(b.after) + " stored sessions since",
+      "How many sessions until the price closed back at the level before the event (above it after a fall, below it after a rise)."));
+    var iv = m.iv;
+    if (iv && ceOk(iv.peak)) t.push(ceTile(esc(iv.label) + " peak", ceN(iv.peak, 1), "on " + ceD(iv.peakOn) + ", from " + ceN(iv.before, 1), "The highest implied-volatility reading in the sessions after the event."));
+    if (ceOk(m.rv20After)) t.push(ceTile("Realised vol after", ceN(m.rv20After, 1) + "%", "20 sessions after, from " + ceN(m.rv20, 1) + "% before", "Annualised realised volatility over the 20 sessions after the event."));
+    return '<div class="ce-tiles">' + t.join("") + "</div>";
+  }
+
+  function hbSeller(m) {
+    var S = m.seller;
+    if (!S) return '<div class="ce-p">No seller test for this case: ' + esc(m.label) + " is quoted as a level (a yield or a volatility index), so a percentage strangle does not apply.</div>";
+    var verdict = S.breached2 ? "went through <b>two</b> standard deviations" : S.breached ? "was <b>breached</b>" : "<b>held</b>";
+    return '<div class="ce-tiles">' +
+      ceTile("Sold at", ceN(S.sigma, 1) + "% vol", S.src === "implied" ? "the implied-vol index the day before" : "20-day realised vol (no implied index)", "The annual volatility used to place the strikes.") +
+      ceTile("1&sigma; strikes", hbPx(S.lo) + " / " + hbPx(S.hi), "one month out, &plusmn;" + hbPx(S.one), "Close before plus and minus one standard deviation over 21 sessions: volatility x price x square root of 21/252.") +
+      ceTile("Worst close", '<span class="' + hbCls(S.worst) + '">' + (S.worst > 0 ? "+" : "&minus;") + ceN(Math.abs(S.worst), 2) + "&sigma;</span>", "on " + ceD(S.worstOn), "The furthest close from the entry within the month, in standard deviations. Beyond 1 means a short strike was in the money.") +
+      ceTile("At expiry", (S.end > 0 ? "+" : S.end < 0 ? "&minus;" : "") + ceN(Math.abs(S.end), 2) + "&sigma;", "on " + ceD(S.endOn), "Where the price closed after 21 sessions, in standard deviations.") +
+      "</div>" + ceSay("A one-month strangle sold one standard deviation out at the close before " + verdict +
+        (S.firstBreach ? " (first close outside on " + ceD(S.firstBreach) + ")" : "") + ". " +
+        (S.breached ? "Under a normal month about one in three such strangles is breached at expiry; what matters is how far and how fast." :
+          "Under a normal month about two in three such strangles finish inside; this one did, even through the event."));
+  }
+
+  function hbCompare(c) {
+    var L = c.compare || [];
+    if (!L.length) return "";
+    return '<div class="ce-p"><b>Elsewhere the same days.</b></div><div class="ce-tiles">' + L.map(function (x) {
+      return ceTile(esc(x.label), '<span class="' + hbCls(x.dayMove) + '">' + hbMv(x.dayMove, x.level, 2) + "</span>",
+        "on " + ceD(x.day) + (ceOk(x.m20) ? "; " + hbMv(x.m20, x.level) + " after 20 sessions" : ""), x.label + " (" + x.unit + "): move on the first reacting day, and 20 sessions after the close before.");
+    }).join("") + "</div>";
+  }
+
+  function hbQs(c) {
+    return (c.questions || []).map(function (q) { return { t: esc(q.t), opts: q.opts.map(esc), ans: q.ans, why: esc(q.why || "") }; });
+  }
+  function hbNumQs(c) {
+    var m = c.m, qs = [];
+    if (ceOk(m.dayMove)) qs.push({ t: "From the tiles above: how much did " + esc(m.label) + " move on " + ceD(m.day) + "? (" + (m.level ? "points" : "%") + ", a minus sign for a fall)",
+      num: m.dayMove, tol: 0.05, abs: m.level ? 0.02 : 0.1, unit: m.level ? "pts" : "%", dp: 2, why: "Close on the day against the close before: " + hbPx(m.ce) + " against " + hbPx(m.c0) + "." });
+    if (m.seller && ceOk(m.seller.worst)) qs.push({ t: "Was the one-month 1-sigma strangle sold at the close before breached?", opts: ["Yes", "No"], ans: m.seller.breached ? 0 : 1,
+      why: "The worst close was " + ceN(Math.abs(m.seller.worst), 2) + " standard deviations from the entry; beyond 1 is a breach." });
+    return qs;
+  }
+
+  function hbCase(c, list) {
+    var m = c.m, sec = "hb-" + c.id, done = hbAnswered(sec), i = list.indexOf(c);
+    var head = '<section class="card hb-case"><div class="card-hd"><div class="hb-h">' + esc(c.title) + '</div><span class="sub">' + ceD(m.day) + " &middot; " + esc(m.label) +
+      (c.tags && c.tags.length ? " &middot; " + c.tags.map(esc).join(", ") : "") + "</span></div>" +
+      '<div class="hb-hook">' + esc(c.hook) + "</div>" +
+      '<div class="ce-p"><b>The setup.</b> ' + esc(c.setup) + "</div>" +
+      '<div class="ce-p"><b>What a trader could see the day before.</b></div>' + hbBefore(m) + "</section>";
+    var decide = (c.questions || []).length ? '<div class="hb-decide">' + ceQuiz(sec, hbQs(c)) + "</div>" : "";
+    var watch = (c.watch || []).map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("");
+    var src = (c.sources || []).filter(function (s) { return s && /^https?:\/\//.test(s.url || ""); }).map(function (s) {
+      return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + "</a>" + (s.date ? " (" + esc(s.date) + ")" : "") + "</li>";
+    }).join("");
+    var reveal = '<section class="card hb-case"><details class="hb-rev"' + (done || !(c.questions || []).length ? " open" : "") + '><summary>' +
+      (done ? "What happened" : "Decide first, then show what happened") + "</summary>" +
+      '<div class="ce-p"><b>What happened.</b> ' + esc(c.event) + "</div>" + hbSvg(m) +
+      '<div class="ce-p"><b>How the market reacted.</b> ' + esc(c.reaction) + "</div>" + hbAfter(m) + hbCompare(c) +
+      '<div class="ce-p"><b>The seller test.</b> ' + esc(c.seller) + "</div>" + hbSeller(m) +
+      (c.couldHave ? '<div class="ce-p"><b>What could have been done.</b> ' + esc(c.couldHave) + "</div>" : "") +
+      (watch ? '<div class="ce-p"><b>What to watch next time.</b><ul class="hb-ul">' + watch + "</ul></div>" : "") +
+      '<div class="hb-lesson"><b>The lesson.</b> ' + esc(c.lesson) + "</div>" +
+      (src ? '<div class="ce-p"><b>Sources.</b><ul class="hb-ul">' + src + "</ul></div>" : "") +
+      '<div class="ce-p hb-note">Numbers: ' + esc(m.label) + " daily closes stored by the desk; reference = close on " + ceD(m.ref) + "." +
+      (c.added ? " Case " + esc(String(c.added)) + "." : "") + "</div></details></section>";
+    var nums = done ? ceQuiz("hbx-" + c.id, hbNumQs(c)) : "";
+    var pv = list[i - 1], nx = list[i + 1];
+    var nav = '<div class="hb-nav">' + (pv ? '<button type="button" class="tgl" data-hbcase="' + esc(c.part + ":" + pv.id) + '">&larr; ' + esc(pv.title.split(":")[0]) + "</button>" : "<span></span>") +
+      (nx ? '<button type="button" class="tgl" data-hbcase="' + esc(c.part + ":" + nx.id) + '">' + esc(nx.title.split(":")[0]) + " &rarr;</button>" : "") + "</div>";
+    return head + decide + reveal + nums + nav;
+  }
+
+  function hbIndex(part, list, cur) {
+    var br = list.filter(function (c) { return c.m.seller; }), nb = br.filter(function (c) { return c.m.seller.breached; }).length;
+    var rows = list.map(function (c) {
+      var on = c === cur, d = c.m.dayMove;
+      return '<button type="button" class="hb-item' + (on ? " hb-on" : "") + '" data-hbcase="' + esc(part + ":" + c.id) + '" aria-pressed="' + on + '">' +
+        '<span class="hb-yr">' + esc(String(c.m.day).slice(0, 4)) + "</span>" +
+        '<span class="hb-tt">' + esc((function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })(c.title.indexOf(": ") > 0 ? c.title.slice(c.title.indexOf(": ") + 2) : c.title)) + "</span>" +
+        '<span class="hb-mv ' + hbCls(d) + '">' + hbMv(d, c.m.level, 1) + "</span></button>";
+    }).join("");
+    return '<div class="ce-p">' + list.length + " real episodes, oldest first. Each one: the setup and what a trader could see the day before, a decision for you to make, then what happened, " +
+      "how the market reacted, how an option seller would have fared, and what to watch next time. The words are written up from the record; <b>every number is computed from the desk&rsquo;s own stored prices</b>.</div>" +
+      (br.length ? ceSay("Across these " + br.length + " cases, a one-month strangle sold one standard deviation out at the close before was breached in <b>" + nb + "</b>. " +
+        "In ordinary months about one in three is. Events are where sellers are tested.") : "") +
+      '<div class="hb-list" role="group" aria-label="Cases">' + rows + "</div>";
+  }
+
+  function hbChapter(part) {
+    var P = HB_PARTS[part];
+    hbLoad();
+    if (!HB) return ceCard(P.label, "loading the casebook", '<div class="ce-p">Loading the stored cases (casebook.json)&hellip;</div>');
+    var list = hbCases(part);
+    if (!list.length) return ceCard(P.label, "no cases in this snapshot", '<div class="ce-p">The casebook (casebook.json) has no ' + esc(P.name) + " cases" +
+      (HB_ERR ? " (" + esc(HB_ERR) + ")" : "") + ". Run python casebook.py to build it.</div>");
+    var cur = hbSel(part, list);
+    return ceCard(P.label, list.length + " cases &middot; " + ceD(list[0].m.day).replace(/^\d+ /, "") + " to " + ceD(list[list.length - 1].m.day).replace(/^\d+ /, ""), hbIndex(part, list, cur)) +
+      hbCase(cur, list);
+  }
+
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (ev) {
+      var t = ev && ev.target && ev.target.closest ? ev.target.closest("[data-hbcase]") : null;
+      if (!t) return;
+      var p = String(t.getAttribute("data-hbcase") || "").split(":");
+      if (!HB_PARTS[p[0]] || !p[1]) return;
+      hbSetSel(p[0], p[1]);
+      try { render(); } catch (e) { /* tests */ }
+      try { var el = document.querySelector(".hb-case"); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); } catch (e) { /* old browsers */ }
+    });
+  }
+
+  (function hbStyles() {
+    if (typeof document === "undefined" || !document.head || document.getElementById("hb-css")) return;
+    var st = document.createElement("style");
+    st.id = "hb-css";
+    st.textContent =
+      ".hb-h{font-size:16px;font-weight:650;color:var(--ink);line-height:1.35}" +
+      ".hb-hook{margin:2px 14px 10px;font-size:14px;line-height:1.55;color:var(--ink);font-weight:550}" +
+      ".hb-list{display:flex;flex-direction:column;gap:4px;padding:4px 14px 14px}" +
+      ".hb-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:var(--r);padding:7px 10px;font-size:13px;cursor:pointer}" +
+      ".hb-item:hover{border-color:var(--ink-3)}" +
+      ".hb-item.hb-on{border-color:var(--calls);background:var(--surface-2);color:var(--ink)}" +
+      ".hb-yr{font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:12px}" +
+      ".hb-tt{overflow-wrap:anywhere}" +
+      ".hb-mv{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}" +
+      ".hb-rev>summary{cursor:pointer;padding:12px 14px;font-weight:650;color:var(--ink);font-size:14px}" +
+      ".hb-rev[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}" +
+      ".hb-ul{margin:6px 0 0 18px;padding:0}" +
+      ".hb-ul li{margin:3px 0}" +
+      ".hb-lesson{margin:6px 14px 12px;padding:10px 12px;border:1px solid var(--calls);border-radius:var(--r);font-size:13.5px;line-height:1.55;color:var(--ink)}" +
+      ".hb-note{font-size:11.5px;color:var(--ink-3)}" +
+      ".hb-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 14px}" +
+      ".hb-nav .tgl{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      ".hb-band{fill:var(--calls);opacity:.08}" +
+      ".hb-ref{stroke:var(--ink-3);stroke-dasharray:2 3;stroke-width:1}" +
+      ".hb-ev{stroke:var(--puts);stroke-width:1.2;opacity:.7}" +
+      "@media (max-width:600px){.hb-item{grid-template-columns:36px minmax(0,1fr);}.hb-mv{grid-column:2}}";
+    document.head.appendChild(st);
+  })();
+
+  (function hbRegisterLearning() {
+    var L = (typeof window !== "undefined" ? window : {}).__LEARN =
+      (typeof window !== "undefined" && window.__LEARN) || { sections: [], hostReady: false };
+    if (!L.sections || typeof L.sections.push !== "function") L.sections = [];
+    Object.keys(HB_PARTS).forEach(function (part) {
+      var P = HB_PARTS[part];
+      if (L.sections.some(function (x) { return x && x.key === P.key; })) return;
+      L.sections.push({ key: P.key, label: P.label, order: P.order,
+        render: function () { try { return hbChapter(part); } catch (e) { return ceCard("Market history", "error", '<div class="ce-p">This chapter could not be built: ' + esc(e.message || String(e)) + "</div>"); } },
+        after: function () { /* clicks go through the delegated hb and ce listeners */ } });
+    });
+  })();
+
+  function hbHow(part) {
+    return function () {
+      var L = hbCases(part), b = L.filter(function (c) { return c.m.seller && c.m.seller.breached; }).length, s = L.filter(function (c) { return c.m.seller; }).length;
+      return L.length ? L.length + " cases from " + String(L[0].m.day).slice(0, 4) + " to " + String(L[L.length - 1].m.day).slice(0, 4) + "; a one-month 1-sigma strangle sold the day before was breached in " + b + " of " + s + "." :
+        "0 cases loaded yet: the casebook (casebook.json) loads when a Market history chapter is opened; 41 curated episodes in 4 parts at the first build.";
+    };
+  }
+  var HB_TERMS = {
+    "Market history": {
+      plain: ["Real past episodes written up as lessons: what a trader could see before, what happened, how the market reacted, how an option seller fared, and what to watch next time.",
+        "The words come from the record; every number on the page is computed from the desk&rsquo;s own stored daily closes."],
+      deep: ["Reference close = the session before the first session that reacted. The seller test sells a one-month strangle one standard deviation out at that close, using the implied-volatility index where one exists, else 20-day realised volatility.",
+        "Cases come from casebook/cases.json; casebook.py measures them and the research job adds new ones with sources."],
+      how: function () {
+        var L = (HB && HB.cases) || [], b = L.filter(function (c) { return c.m && c.m.seller && c.m.seller.breached; }).length, s = L.filter(function (c) { return c.m && c.m.seller; }).length;
+        return L.length ? L.length + " cases loaded; the one-month 1-sigma strangle was breached in " + b + " of " + s + " (about 1 in 3 in ordinary months)." :
+          "0 cases loaded yet; the casebook loads when a Market history chapter is opened (41 curated episodes in 4 parts at the first build).";
+      }
+    },
+    "Market history: India": { plain: ["Nifty, Bank Nifty and Indian shares through crashes, elections, budgets, policy surprises and foreign selling, from 2008 on."],
+      deep: ["Each case shows India VIX before and after where it was stored (from March 2008)."], how: hbHow("india") },
+    "Market history: Energy": { plain: ["Crude oil and natural gas through OPEC decisions, wars, attacks, storms and demand shocks."],
+      deep: ["The seller test uses the crude oil volatility index (OVX) where it exists, else realised volatility. MCX crude and natural gas follow these world futures times USD/INR."], how: hbHow("energy") },
+    "Market history: Metals": { plain: ["Gold, silver, copper and nickel through tops, crashes, squeezes and tariff shocks."],
+      deep: ["Gold cases use the gold volatility index (GVZ); silver, copper and nickel use realised volatility. The nickel chart is a London-listed tracker, not the LME contract."], how: hbHow("metals") },
+    "Market history: International": { plain: ["World events that reached Indian markets: China&rsquo;s devaluation, Brexit, the volatility crash of 2018, the Fed, a bank run, the yen carry unwind and tariffs."],
+      deep: ["Each case compares the world market with Nifty on the same days, so you can see how much reached India."], how: hbHow("intl") }
+  };
+  var HB_ALIAS = { "Market history case": "Market history" };
+  function hbRegisterTerms() {
+    var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    Object.keys(HB_TERMS).forEach(function (k) {
+      var t = HB_TERMS[k];
+      if (!has(DEEP, k)) DEEP[k] = t.deep || t.plain;
+      if (!has(PLAIN, k)) PLAIN[k] = t.plain;
+      if (!has(TERMS, k)) TERMS[k] = { deep: k, how: t.how };
+    });
+    Object.keys(HB_ALIAS).forEach(function (k) {
+      if (!has(TERM_ALIAS, k) && !has(TERMS, k)) TERM_ALIAS[k] = HB_ALIAS[k];
+    });
+    if (typeof _termIndex !== "undefined") _termIndex = null;
+  }
+  /* =============== end Market history casebook (hb*, desk-learn-history) =============== */
+
   /* ================= Agricultural evidence (ae*, desk-cx-agri-evidence) =================
      Track record content and Learning lessons for the agricultural futures:
      WHEAT, CORN, SOYBEANS, SOYMEAL, SOYOIL, RICE, OATS, SUGAR, COFFEE, COCOA,
@@ -13875,7 +14169,7 @@ body { letter-spacing: -.003em; }
       ".ag-q{flex:1 1 220px;min-width:0;max-width:360px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px}" +
       ".ag-chip{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}" +
       ".ag-chip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}" +
-      ".ag-gchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}.ag-gchip span{opacity:.65;margin-left:3px}" +
+      ".ag-gchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}.ag-gchip span{font-weight:500;margin-left:3px}" +
       ".ag-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px;max-height:340px;overflow-y:auto;padding-right:2px}" +
       ".ag-item{display:flex;align-items:center;gap:6px;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:4px 8px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;min-width:0}" +
       ".ag-item:hover{border-color:var(--ink-3)}.ag-item[aria-pressed=true]{border-color:var(--calls);box-shadow:inset 0 0 0 1px var(--calls)}" +
@@ -21423,18 +21717,18 @@ body { letter-spacing: -.003em; }
       keys: ["path", "lp-review"] },
     { id: "practice", t: "Practice", d: "Drills on today&rsquo;s Nifty chain, probability forecasts, replays of past sessions and exam-style questions.",
       keys: ["practice", "calibrate", "replay", "exam"] },
-    { id: "judgment", t: "Judgment", d: "Real episodes, popular claims tested against data, the mistakes sellers repeat, and how India&rsquo;s F&amp;O rules changed.",
-      keys: ["cases", "myths", "lp-habits", "lp-rules"] },
+    { id: "judgment", t: "Judgment", d: "Real episodes from the desk&rsquo;s backtest and from India&rsquo;s market history since 2008, popular claims tested against data, the mistakes sellers repeat, and how India&rsquo;s F&amp;O rules changed.",
+      keys: ["cases", "hb-india", "myths", "lp-habits", "lp-rules"] },
     { id: "cbasics", t: "Commodity basics", d: "How MCX options work, futures curves and the roll, and reading who is positioned.",
       keys: ["ce-mcx", "ce-curve", "ce-cftc"] },
-    { id: "metals", t: "Metals", d: "Gold against yields and the dollar, two metal crashes replayed, platinum and palladium, and base metals with China.",
-      keys: ["ce-gold", "ce-metal", "cx-pgm", "cx-base"] },
-    { id: "energy", t: "Energy", d: "Inventory reports, refinery crack spreads, and the day crude went below zero.",
-      keys: ["ce-eia", "cx-crack", "ce-neg"] },
+    { id: "metals", t: "Metals", d: "Gold against yields and the dollar, two metal crashes replayed, platinum and palladium, base metals with China, and nine real episodes from 2008 to 2025.",
+      keys: ["ce-gold", "ce-metal", "cx-pgm", "cx-base", "hb-metals"] },
+    { id: "energy", t: "Energy", d: "Inventory reports, refinery crack spreads, the day crude went below zero, and eleven real episodes from OPEC, wars, storms and shocks.",
+      keys: ["ce-eia", "cx-crack", "ce-neg", "hb-energy"] },
     { id: "agri", t: "Agriculture", d: "Crop reports, weather and the monsoon, storage costs, softs and livestock.",
       match: /^ag-/ },
-    { id: "intl", t: "International", d: "The dollar and the rupee, U.S. yields, oil, Japan, China, and how far global markets really move together.",
-      match: /^ix-/ },
+    { id: "intl", t: "International", d: "The dollar and the rupee, U.S. yields, oil, Japan, China, how far global markets really move together, and world shocks that reached India.",
+      match: /^ix-|^hb-intl$/ },
     { id: "ref", t: "Reference", d: "Every term in plain words, and your own record.",
       keys: ["glossary", "progress", "progress-signals"] }
   ];
@@ -21451,7 +21745,7 @@ body { letter-spacing: -.003em; }
     } catch (e) { return ""; }
   }
   /* Shorter names for the contents list, where the tab label repeats the part. */
-  var LC_SHORT = { home: "Overview", "ce-mcx": "How MCX options work" };
+  var LC_SHORT = { home: "Overview", "ce-mcx": "How MCX options work", "hb-india": "Market history: India", "hb-energy": "Market history", "hb-metals": "Market history", "hb-intl": "Market history" };
   function lcLabel(s) {
     var l = LC_SHORT[s.key] || String(s.label || s.key);
     return esc(l).replace(/&amp;([a-z]+;)/g, "&$1");
@@ -23030,7 +23324,7 @@ body { letter-spacing: -.003em; }
       ".lr-chart{padding:6px 14px 4px}" +
       ".lr-svg{width:100%;height:auto;display:block}" +
       ".lr-svg text{font-size:11px;fill:var(--ink-3);font-family:var(--font-num)}" +
-      ".lr-dim{opacity:.45}";
+      ".lr-dim td{color:var(--ink-3)}";
     var el = document.createElement("style");
     el.id = "lr-css";
     el.textContent = css;
@@ -40253,6 +40547,7 @@ body { letter-spacing: -.003em; }
   if (typeof cdRegisterTerms === "function") cdRegisterTerms();   /* Commodity data layer glossary (desk-cmd-data) */
   if (typeof ceRegisterTerms === "function") ceRegisterTerms();   /* Commodity evidence glossary (desk-cmd-evidence) */
   if (typeof ixRegisterTerms === "function") ixRegisterTerms();   /* International lessons glossary (desk-learn-intl) */
+  if (typeof hbRegisterTerms === "function") hbRegisterTerms();   /* Market history casebook glossary (desk-learn-history) */
   if (typeof aeRegisterTerms === "function") aeRegisterTerms();   /* Agricultural evidence glossary (desk-cx-agri-evidence) */
   if (typeof auRegisterTerms === "function") auRegisterTerms();   /* Agri universe glossary (desk-cx-agri-universe) */
   if (typeof agRegisterTerms === "function") agRegisterTerms();   /* Agri Index glossary (desk-cx-agri) */
