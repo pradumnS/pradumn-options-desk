@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-04T09:44:31+00:00",
+ "builtAt": "2026-12-04T09:59:06+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 161.1 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.0 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-03",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 161.05,
-   "chg20": 2.26,
+   "last": 161.03,
+   "chg20": 2.24,
    "high1y": 163.86,
    "date": "2026-12-04"
   },
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6598,
-   "chg20": -0.42,
+   "last": 6.6591,
+   "chg20": -0.43,
    "date": "2026-12-04"
   },
   "stocks": {
