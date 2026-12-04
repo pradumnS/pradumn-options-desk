@@ -2383,49 +2383,50 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
 }
 
 /* ============================================================
-   NIGHT LOOKS -- six dark looks. Each only redefines tokens over the
-   dark base in :root. Every text colour scores 4.5:1 or better even
-   on surface-3, the lightest card shade.
+   NIGHT LOOKS -- six dark looks, all built on one recipe: near-black
+   ground, near-white ink, pure (not pastel) data colours. Each look
+   keeps its own tint, accent and hero. Every text colour scores 7:1
+   or better even on surface-3, the lightest card shade.
    ============================================================ */
 :root[data-theme="dark"][data-night="dusk"] {
-  --bg: #21252D; --surface: #282D36; --surface-2: #2F3540; --surface-3: #373E4B; --line: #454D5C; --line-soft: #343A46;
-  --ink: #E7EAF0; --ink-2: #BEC5D1; --ink-3: #A2AAB8;
-  --calls: #8DBBF2; --calls-dim: rgba(141,187,242,.15); --puts: #EFB57A; --puts-dim: rgba(239,181,122,.15); --maxpain: #D6A2E2;
-  --up: #86CF9C; --down: #F0948A; --warn: #E5C377; --ok: #86CF9C;
-  --accent: #A8B8FF; --accent-dim: rgba(168,184,255,.14); --on-accent: #1B2350;
-  --hero: #33406B; --hero-2: #4A5A90; --hero-ink: #F0F3FF;
+  --bg: #06090F; --surface: #0C111A; --surface-2: #131A25; --surface-3: #1B2331; --line: #2F3A4D; --line-soft: #18202C;
+  --ink: #F5F7FC; --ink-2: #D0D7E5; --ink-3: #A7B2C6;
+  --calls: #6AA8FF; --calls-dim: rgba(106,168,255,.15); --puts: #FFA94D; --puts-dim: rgba(255,169,77,.15); --maxpain: #EE99F7;
+  --up: #4ED97A; --down: #FF6B6B; --warn: #FFD43B; --ok: #4ED97A;
+  --accent: #8FA8FF; --accent-dim: rgba(143,168,255,.14); --on-accent: #0A1440;
+  --hero: #111C42; --hero-2: #1F3275; --hero-ink: #EEF2FF;
 }
 :root[data-theme="dark"][data-night="midnight"] {
-  --bg: #0A111E; --surface: #0F1829; --surface-2: #152034; --surface-3: #1C2A41; --line: #27375A; --line-soft: #18243A;
-  --ink: #E4EBF6; --ink-2: #AAB8CE; --ink-3: #8797B0;
-  --calls: #5EB8FF; --calls-dim: rgba(94,184,255,.15); --puts: #FFB454; --puts-dim: rgba(255,180,84,.15); --maxpain: #C99BF0;
-  --up: #3DD68C; --down: #FF6E6E; --warn: #FFCB5C; --ok: #3DD68C;
-  --accent: #F5B947; --accent-dim: rgba(245,185,71,.14); --on-accent: #2A1B00;
-  --hero: #0F2F57; --hero-2: #17508A; --hero-ink: #EEF6FF;
+  --bg: #020713; --surface: #070F20; --surface-2: #0D172D; --surface-3: #14203A; --line: #26375C; --line-soft: #111B30;
+  --ink: #F3F8FF; --ink-2: #C8D5EA; --ink-3: #A0B1CE;
+  --calls: #6AA8FF; --calls-dim: rgba(106,168,255,.15); --puts: #FFA94D; --puts-dim: rgba(255,169,77,.15); --maxpain: #EE99F7;
+  --up: #4ED97A; --down: #FF6B6B; --warn: #FFD43B; --ok: #4ED97A;
+  --accent: #FFC247; --accent-dim: rgba(255,194,71,.14); --on-accent: #2A1B00;
+  --hero: #07264B; --hero-2: #0E427C; --hero-ink: #EEF6FF;
 }
 :root[data-theme="dark"][data-night="graphite"] {
-  --bg: #141518; --surface: #1B1C20; --surface-2: #222328; --surface-3: #2A2C32; --line: #363841; --line-soft: #25272D;
-  --ink: #ECECEF; --ink-2: #B9BAC2; --ink-3: #9496A1;
-  --calls: #7FAAFF; --calls-dim: rgba(127,170,255,.15); --puts: #F2A65A; --puts-dim: rgba(242,166,90,.15); --maxpain: #E08DCF;
-  --up: #5BCB8B; --down: #F37A7C; --warn: #E9B949; --ok: #5BCB8B;
-  --accent: #9A8CFF; --accent-dim: rgba(154,140,255,.15); --on-accent: #16123A;
-  --hero: #262246; --hero-2: #3A3373; --hero-ink: #F2EFFF;
+  --bg: #050506; --surface: #0C0C0E; --surface-2: #141417; --surface-3: #1C1C21; --line: #303037; --line-soft: #19191D;
+  --ink: #F7F7F9; --ink-2: #D2D2D8; --ink-3: #AAAAB4;
+  --calls: #6AA8FF; --calls-dim: rgba(106,168,255,.15); --puts: #FFA94D; --puts-dim: rgba(255,169,77,.15); --maxpain: #EE99F7;
+  --up: #4ED97A; --down: #FF6B6B; --warn: #FFD43B; --ok: #4ED97A;
+  --accent: #A594FF; --accent-dim: rgba(165,148,255,.14); --on-accent: #16123A;
+  --hero: #1D1842; --hero-2: #302873; --hero-ink: #F2EFFF;
 }
 :root[data-theme="dark"][data-night="espresso"] {
-  --bg: #1A1613; --surface: #221D19; --surface-2: #2A241F; --surface-3: #342C26; --line: #43392F; --line-soft: #2E2722;
-  --ink: #EEE4D6; --ink-2: #C7B9A6; --ink-3: #A89A86;
-  --calls: #86B8DE; --calls-dim: rgba(134,184,222,.15); --puts: #E8A95C; --puts-dim: rgba(232,169,92,.15); --maxpain: #D49AC2;
-  --up: #93C78A; --down: #EC8572; --warn: #DDB563; --ok: #93C78A;
-  --accent: #E3B27B; --accent-dim: rgba(227,178,123,.14); --on-accent: #2A1B10;
-  --hero: #3E2C1F; --hero-2: #5A3F2A; --hero-ink: #F8EADA;
+  --bg: #080605; --surface: #110D0A; --surface-2: #191410; --surface-3: #221B16; --line: #3B3028; --line-soft: #1E1813;
+  --ink: #FCF5EB; --ink-2: #DFD0BD; --ink-3: #BBA993;
+  --calls: #6AA8FF; --calls-dim: rgba(106,168,255,.15); --puts: #FFA94D; --puts-dim: rgba(255,169,77,.15); --maxpain: #EE99F7;
+  --up: #4ED97A; --down: #FF6B6B; --warn: #FFD43B; --ok: #4ED97A;
+  --accent: #F2B46C; --accent-dim: rgba(242,180,108,.14); --on-accent: #2A1700;
+  --hero: #2E1D10; --hero-2: #4B301A; --hero-ink: #FBEBD8;
 }
 :root[data-theme="dark"][data-night="emerald"] {
-  --bg: #0C1716; --surface: #11201E; --surface-2: #162826; --surface-3: #1D322F; --line: #28443F; --line-soft: #1A2D2A;
-  --ink: #E3EFEB; --ink-2: #A9C4BD; --ink-3: #88A69E;
-  --calls: #72C4EA; --calls-dim: rgba(114,196,234,.15); --puts: #F0B46A; --puts-dim: rgba(240,180,106,.15); --maxpain: #D8A0DA;
-  --up: #62D79E; --down: #F4857C; --warn: #E9C46A; --ok: #62D79E;
-  --accent: #E9C46A; --accent-dim: rgba(233,196,106,.14); --on-accent: #2A1E00;
-  --hero: #0E3F3A; --hero-2: #14625A; --hero-ink: #EAFFF9;
+  --bg: #030B0A; --surface: #081412; --surface-2: #0E1C1A; --surface-3: #152624; --line: #25423D; --line-soft: #11201D;
+  --ink: #F1FBF8; --ink-2: #C5DFD8; --ink-3: #9EBFB6;
+  --calls: #6AA8FF; --calls-dim: rgba(106,168,255,.15); --puts: #FFA94D; --puts-dim: rgba(255,169,77,.15); --maxpain: #EE99F7;
+  --up: #4ED97A; --down: #FF6B6B; --warn: #FFD43B; --ok: #4ED97A;
+  --accent: #FFD15C; --accent-dim: rgba(255,209,92,.14); --on-accent: #2A1E00;
+  --hero: #063A33; --hero-2: #0B5B50; --hero-ink: #EAFFF9;
 }
 :root[data-theme="dark"][data-night="obsidian"] {
   --bg: #040507; --surface: #0B0D11; --surface-2: #12151B; --surface-3: #1A1E26; --line: #2C323E; --line-soft: #191D24;
@@ -39117,7 +39118,7 @@ body { letter-spacing: -.003em; }
     ["graphite", "Graphite", "#141518", "#9A8CFF"], ["espresso", "Espresso", "#1A1613", "#E3B27B"],
     ["emerald", "Emerald", "#0C1716", "#E9C46A"], ["obsidian", "Obsidian", "#040507", "#2EE6D6"]];
   var LOOK_BAR = { cappuccino: "#F7EEE2", latte: "#FBF6EF", flatwhite: "#FFFFFF", caramel: "#FDF4E8", mocha: "#F7EEE3",
-    dusk: "#21252D", midnight: "#0A111E", graphite: "#141518", espresso: "#1A1613", emerald: "#0C1716", obsidian: "#040507" };
+    dusk: "#06090F", midnight: "#020713", graphite: "#050506", espresso: "#080605", emerald: "#030B0A", obsidian: "#040507" };
   function isNight(k) { return NIGHTS.some(function (n) { return n[0] === k; }); }
   function curLook() {
     var r = document.documentElement;
