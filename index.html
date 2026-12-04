@@ -15801,8 +15801,8 @@ body { letter-spacing: -.003em; }
     if (!s) return e.actual ? '<span class="evx-chip evx-flat">out</span>' : "";
     var c = s.size === "in line" ? "evx-flat" : s.dir === "above" ? "evx-up" : "evx-dn";
     var lab = s.size === "in line" ? "in line" : (s.dir === "above" ? "above" : "below") + " &middot; " +
-      (s.z != null ? (s.z > 0 ? "+" : "") + s.z.toFixed(1) + "&sigma;" : esc(s.size));
-    return '<span class="evx-chip ' + c + '" title="Actual minus consensus, in units of the forecasters&rsquo; spread">' + lab + "</span>";
+      (s.z != null ? (Math.abs(s.z) > 5 ? (s.z > 0 ? "+" : "&minus;") + "5&sigma; or more" : (s.z > 0 ? "+" : "") + s.z.toFixed(1) + "&sigma;") : esc(s.size));
+    return '<span class="evx-chip ' + c + '" title="Actual minus consensus, in units of the forecasters&rsquo; spread' + (s.z != null ? " (" + s.z.toFixed(1) + ")" : "") + '">' + lab + "</span>";
   }
   function evNum(v, unit) { return v == null ? '<span class="idt-mut">&mdash;</span>' : evVal(v, unit); }
   function evRow(e, now, open) {
