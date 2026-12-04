@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-04T14:10:05+00:00",
+ "builtAt": "2026-12-04T14:19:57+00:00",
  "updated": "2026-12-04",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -3234,7 +3234,14 @@
    "releaseIST": "Fri 04 Dec, 10:00 IST",
    "importance": "high",
    "released": true,
-   "surprise": null,
+   "surprise": {
+    "diff": 25.0,
+    "z": 3.48,
+    "size": "big",
+    "dir": "above",
+    "outside": false,
+    "spread": 7.187
+   },
    "reaction": {
     "rows": [
      {
@@ -3355,8 +3362,83 @@
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
-   "outcome": null,
-   "outcomeStatus": "pending",
+   "outcome": {
+    "written": "2026-12-04",
+    "summary": "RBI hiked 50 bp to 6.00% against a 25 bp consensus (31 of 40 in Bloomberg's survey), its first 50 bp move since 2022. Drivers: October CPI 6.09% above the band, inflation seen near 6% for three quarters, and Q2 GDP 7.9% giving room. Stance stays calibrated tightening: 'either a pause or a hike'.",
+    "impacts": [
+     {
+      "area": "Rates & dollar",
+      "dir": "up",
+      "text": "Repo 6.00%, bank rate 6.25%; short-end Indian yields reprice higher. Terminal views split: HSBC sees a long pause, SBI MF and Morgan Stanley 6.5%, CareEdge 6.25-6.50%."
+     },
+     {
+      "area": "India",
+      "dir": "mixed",
+      "text": "NIFTY dipped on the surprise then closed higher, banks leading as margins benefit; autos, durables, cement and realty sold. Rupee choppy near 92.85 per dollar despite a wider rate gap."
+     },
+     {
+      "area": "Growth",
+      "dir": "mixed",
+      "text": "RBI lifted FY27 growth to 7.5%, so it sees room to tighten; higher borrowing costs weigh on housing, MSME and floating-rate borrowers into 2027."
+     },
+     {
+      "area": "Consumption",
+      "dir": "down",
+      "text": "Home, auto and consumer-loan EMIs rise as banks pass on 50 bp; affordable housing and rate-sensitive durables most exposed."
+     },
+     {
+      "area": "Oil & energy",
+      "dir": "flat",
+      "text": "No effect on crude; the RBI names volatile oil as an upside inflation risk, so a crude spike would raise February hike odds and pressure OMCs and the rupee."
+     },
+     {
+      "area": "Story",
+      "dir": "up",
+      "text": "India moves from 'gradual 25 bp steps' to front-loaded tightening; the debate is now pause at 6% versus a final hike to 6.25-6.50% in February."
+     }
+    ],
+    "duration": {
+     "horizon": "weeks",
+     "text": "Sets India rates until the February MPC; November CPI on 14 Dec and crude decide whether February is a pause or another hike."
+    },
+    "next": [
+     "India CPI (14 Dec): a print back below 6% supports a February pause; above 6% revives a hike to 6.25-6.50%.",
+     "FOMC (9 Dec): with US payrolls at -6k, a Fed that signals a pause after December widens the India-US gap and helps the rupee."
+    ],
+    "links": [
+     {
+      "title": "RBI hikes repo rate by 50 bps to 6%; retains calibrated tightening stance",
+      "publisher": "Business Standard",
+      "published": "2026-12-04",
+      "link": "https://www.business-standard.com/amp/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html"
+     },
+     {
+      "title": "Borrowers beware: RBI just raised repo rate by 50 bps and there could be more coming",
+      "publisher": "Business Today",
+      "published": "2026-12-04",
+      "link": "https://www.businesstoday.in/latest/economy/story/borrowers-beware-rbi-just-raised-repo-rate-by-50-bps-and-there-could-be-more-coming-571369-2026-12-04"
+     },
+     {
+      "title": "RBI MPC LIVE: Governor Sanjay Malhotra to announce rate decision today",
+      "publisher": "Forbes India",
+      "published": "2026-12-04",
+      "link": "https://www.forbesindia.com/business/economy/rbi-mpc-live-repo-rate-inflation-gdp-december-2026-governor-sanjay-malhotra-rate-decision-liveblog/3001352"
+     },
+     {
+      "title": "Indian Rupee trades choppy even as RBI delivers outsize rate hike",
+      "publisher": "FXStreet",
+      "published": "2026-12-04",
+      "link": "https://www.fxstreet.com/news/usd-inr-edges-down-to-near-9285-as-rbi-unexpectedly-raise-repo-rate-by-50-bps-to-6-202612040444"
+     },
+     {
+      "title": "RBI's 50-bps rate hike reflects resolve to curb inflation, bond market measures to support credit growth: Experts",
+      "publisher": "The Hawk",
+      "published": "2026-12-04",
+      "link": "https://www.thehawk.in/news/economy-and-business/banking/rbis-50-bps-rate-hike-reflects-resolve-to-curb-inflation-bond-market-measures-to-support-credit-growth-experts"
+     }
+    ]
+   },
+   "outcomeStatus": "desk",
    "scenarios": [
     {
      "if": "Hike of 50 bp to 6.00% (surprise)",
@@ -3541,8 +3623,12 @@
     "high": 50,
     "median": 25
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": 50,
+    "source": "RBI MPC, 4 Dec 2026: repo rate +50 bp to 6.00% (vote reported 5-1 by Forbes India, unanimous by Business Standard); stance kept at calibrated tightening; FY27 CPI forecast 5.3% from 5.2%, GDP 7.5% from 7.1%",
+    "link": "https://www.business-standard.com/amp/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html"
+   },
+   "verdict": "above expectations",
    "printGuide": null,
    "types": [
     "Bank",
@@ -3692,7 +3778,14 @@
    "releaseIST": "Fri 04 Dec, 19:00 IST",
    "importance": "high",
    "released": true,
-   "surprise": null,
+   "surprise": {
+    "diff": -96.0,
+    "z": -16.35,
+    "size": "big",
+    "dir": "below",
+    "outside": true,
+    "spread": 5.8723
+   },
    "reaction": {
     "rows": [
      {
@@ -3767,8 +3860,89 @@
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
-   "outcome": null,
-   "outcomeStatus": "pending",
+   "outcome": {
+    "written": "2026-12-04",
+    "summary": "Payrolls fell 6k against about 80-90k expected, with 78k of downward revisions (October to 144k). Unemployment still fell to 4.0% from 4.1% and pay rose only 0.2% m/m (3.0% y/y): a shrinking labour force from retirements and tighter immigration, not layoffs. Couriers (-22k), retail and finance shed jobs; health care and manufacturing added.",
+    "impacts": [
+     {
+      "area": "Rates & dollar",
+      "dir": "down",
+      "text": "A 25 bp hike on 9 Dec stays priced (Polymarket about 93%), but the miss and soft wages hit January hike odds; long Treasuries rallied, yields eased, dollar softer."
+     },
+     {
+      "area": "Growth",
+      "dir": "down",
+      "text": "Hiring has stalled - prior 12-month average 67k - but breakeven job growth is now only about 0-40k, so demand from consumers and AI investment still looks firm."
+     },
+     {
+      "area": "Consumption",
+      "dir": "mixed",
+      "text": "No payroll growth and 0.2% pay growth cap income gains, but the unemployment rate at 4.0% and fewer part-timers for economic reasons limit the damage to spending."
+     },
+     {
+      "area": "Metals",
+      "dir": "mixed",
+      "text": "Lower January hike odds help gold and silver at the margin, yet a December hike still locked in keeps real yields high; no clear one-way move."
+     },
+     {
+      "area": "Tech",
+      "dir": "mixed",
+      "text": "Lower yields help long-duration tech in principle, but the Nasdaq traded weaker on the day; AI is cited as one reason firms are slow to fill jobs."
+     },
+     {
+      "area": "India",
+      "dir": "up",
+      "text": "A softer dollar and fewer Fed hikes after December ease pressure on the rupee and FPI outflows; mild support for NIFTY, the same day as the RBI decision."
+     },
+     {
+      "area": "Story",
+      "dir": "mixed",
+      "text": "Shifts from 'tight labour market, Fed keeps hiking' toward 'low hire, low fire with a shrinking workforce': December hike seen as possibly the last of the cycle."
+     }
+    ],
+    "duration": {
+     "horizon": "days",
+     "text": "Lasts until CPI on 10 Dec and the 9 Dec FOMC statement; a hot CPI or hawkish dot plot would restore January hike pricing quickly."
+    },
+    "next": [
+     "FOMC (9 Dec): the 25 bp hike stays expected; watch whether the statement and dots soften guidance for January.",
+     "US CPI (10 Dec): with wages at 3.0% y/y, an in-line core print would cement a pause after December.",
+     "RBI and rupee: a softer dollar gives the RBI room after its 4 Dec decision."
+    ],
+    "links": [
+     {
+      "title": "The Employment Situation - November 2026",
+      "publisher": "US Bureau of Labor Statistics",
+      "published": "2026-12-04",
+      "link": "https://www.bls.gov/news.release/empsit.nr0.htm"
+     },
+     {
+      "title": "US economy unexpectedly shed jobs in November; unemployment rate falls to 4.0%",
+      "publisher": "Reuters via Yahoo Finance",
+      "published": "2026-12-04",
+      "link": "https://finance.yahoo.com/economy/articles/us-economy-unexpectedly-shed-jobs-134117983.html"
+     },
+     {
+      "title": "Employers lost 6,000 jobs in November, short of the 80,000 forecast",
+      "publisher": "Unusual Whales",
+      "published": "2026-12-04",
+      "link": "https://unusualwhales.com/news/november-jobs-report-payrolls-fall-below-forecast-2026-12-04"
+     },
+     {
+      "title": "November Jobs Report: Payrolls Decline 6,000, Unemployment Rate Holds at 4.0%",
+      "publisher": "IndexBox",
+      "published": "2026-12-04",
+      "link": "https://www.indexbox.io/blog/us-labor-market-holds-steady-in-november-payrolls-down-6000-unemployment-at-40/"
+     },
+     {
+      "title": "November US Jobs Report: 6,000 Fall in Payrolls, Sharply Below Forecasts",
+      "publisher": "Morningstar",
+      "published": "2026-12-04",
+      "link": "https://www.morningstar.com/economy/november-us-jobs-report-6000-fall-payrolls-sharply-below-forecasts"
+     }
+    ]
+   },
+   "outcomeStatus": "desk",
    "scenarios": [
     {
      "if": "150k or more, unemployment 4.0-4.1%",
@@ -3904,8 +4078,12 @@
     "high": 95,
     "median": 90.0
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": -6,
+    "source": "BLS Employment Situation, November 2026 (4 Dec): payrolls -6k; unemployment 4.0%; hourly earnings +0.2% m/m, +3.0% y/y; September and October revised down 78k combined (October to 144k)",
+    "link": "https://www.bls.gov/news.release/empsit.nr0.htm"
+   },
+   "verdict": "below expectations",
    "printGuide": null,
    "types": [
     "Bank",
@@ -6888,8 +7066,8 @@
  },
  "surpriseIndex": {
   "US": {
-   "score": 1.5,
-   "n": 2
+   "score": 0.0,
+   "n": 3
   },
   "CN": {
    "score": -0.12,
@@ -6900,8 +7078,8 @@
    "n": 1
   },
   "IN": {
-   "score": 1.42,
-   "n": 1
+   "score": 2.21,
+   "n": 2
   }
  },
  "counts": {
