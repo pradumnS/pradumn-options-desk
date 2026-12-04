@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T04:49:42+05:30",
+ "generatedAt": "2026-12-04T05:49:56+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -256,9 +256,9 @@
    "label": "Gold (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3786.39990234375,
-   "chgPct": 2.905283390236435,
-   "asOf": "2026-12-03",
+   "value": 3757.5,
+   "chgPct": -0.7632554164672678,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -296,9 +296,9 @@
    "label": "Silver (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 46.435001373291016,
-   "chgPct": 4.968695629978237,
-   "asOf": "2026-12-03",
+   "value": 46.0,
+   "chgPct": -0.9367962968150678,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -326,9 +326,9 @@
    "label": "Copper (world, USD/lb)",
    "group": "commodity",
    "unit": "usd",
-   "value": 5.656499862670898,
-   "chgPct": 1.2077229358663955,
-   "asOf": "2026-12-03",
+   "value": 5.678500175476074,
+   "chgPct": 0.388938625285995,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {
@@ -356,9 +356,9 @@
    "label": "Crude oil (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 84.66999816894531,
-   "chgPct": -2.666972929988398,
-   "asOf": "2026-12-03",
+   "value": 84.44000244140625,
+   "chgPct": -0.2716378085660831,
+   "asOf": "2026-12-04",
    "term": "Commodity world price"
   },
   {

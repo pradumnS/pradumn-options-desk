@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-03T23:18:16+00:00",
+ "builtAt": "2026-12-04T00:18:32+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.9 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-02",
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.91,
-   "chg20": 1.61,
+   "last": 160.82,
+   "chg20": 2.11,
    "high1y": 163.86,
-   "date": "2026-12-03"
+   "date": "2026-12-04"
   },
   "nikkei": {
-   "chg20": -0.93
+   "chg20": 1.16
   },
   "ust": {
    "month": "2026-09-01",
@@ -86,15 +86,15 @@
     "tier": 1
    },
    {
-    "title": "Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices",
-    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5Td0IxNEt0TEVvZ0JXcUNTTmpma3BSZ0JIUF9fdXl5R0hjMUhqUVpxTHYtWmpOLW5WcTJtaEE4YUdlQkZjUjhCRjdWRFBISHpnWjFOSW1md2N6VzFsXzR2MWl5V3lKMWZzZWhzUGtmSG9VUdIBd0FVX3lxTE5OUm5oSTVYNXI0aUxZSTNYcU9td0RYeHBOZVlUMEw2bEs3OGxfZjlKZDFZLTgxVVBvMXhYc25aZVNySW5QTFdGbHVuZHdlbTNQM3p5cDJtYndZMmhtQ0xLM2xvZTBmbVVKVnFKR29JbkhoQm1nd1Rr?oc=5",
-    "publisher": "CNBC",
-    "date": "2026-11-19",
-    "tier": 1
-   },
-   {
     "title": "Bessent says US and Japan discussed Yen outlook, FX markets",
     "link": "https://www.fxstreet.com/news/bessent-says-us-and-japan-discussed-yen-outlook-fx-markets-202612031532",
+    "publisher": "FXStreet",
+    "date": "2026-12-03",
+    "tier": 2
+   },
+   {
+    "title": "Japan\u2019s Katayama signals bold FX action after talks with Bessent",
+    "link": "https://www.fxstreet.com/news/japans-katayama-signals-bold-fx-action-after-talks-with-bessent-202612031457",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6513,
-   "chg20": -0.33,
+   "last": 6.6606,
+   "chg20": -0.19,
    "date": "2026-12-03"
   },
   "stocks": {
