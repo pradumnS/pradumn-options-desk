@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-04T17:11:51+00:00",
+ "builtAt": "2026-12-05T08:01:51+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.5 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.9 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-03",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.54,
-   "chg20": 1.93,
+   "last": 160.93,
+   "chg20": 2.18,
    "high1y": 163.86,
    "date": "2026-12-04"
   },
@@ -93,8 +93,8 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen: Intervention risk limits losses against US Dollar - OCBC",
-    "link": "https://www.fxstreet.com/news/japanese-yen-intervention-risk-limits-losses-against-us-dollar-ocbc-202612041628",
+    "title": "Japan: Wage and price data could support BoJ normalisation - ING",
+    "link": "https://www.fxstreet.com/news/japan-wage-and-price-data-could-support-boj-normalisation-ing-202612041943",
     "publisher": "FXStreet",
     "date": "2026-12-04",
     "tier": 2
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6538,
-   "chg20": -0.51,
+   "last": 6.66,
+   "chg20": -0.42,
    "date": "2026-12-04"
   },
   "stocks": {
@@ -273,6 +273,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Chinese Yuan: Appreciation to slow throughout 2027 - Commerzbank",
+    "link": "https://www.fxstreet.com/news/chinese-yuan-appreciation-to-slow-throughout-2027-commerzbank-202612041812",
+    "publisher": "FXStreet",
+    "date": "2026-12-04",
+    "tier": 2
+   },
    {
     "title": "PBOC sets USD/CNY reference rate at 6.7050 vs. 6.7052 previous",
     "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67050-vs-67052-previous-202612040115",
@@ -297,13 +304,6 @@
    {
     "title": "PBoC\u2019s Pan says we will assess AI impact, keep policy supportive \u2013 Reuters",
     "link": "https://www.fxstreet.com/news/pbocs-pan-says-we-will-assess-ai-impact-keep-policy-supportive-reuters-202612030246",
-    "publisher": "FXStreet",
-    "date": "2026-12-03",
-    "tier": 2
-   },
-   {
-    "title": "New Zealand Dollar softens to near 0.5400 despite stronger China's Services PMI data",
-    "link": "https://www.fxstreet.com/news/new-zealand-dollar-softens-to-near-05400-despite-stronger-chinas-services-pmi-data-202612030242",
     "publisher": "FXStreet",
     "date": "2026-12-03",
     "tier": 2
