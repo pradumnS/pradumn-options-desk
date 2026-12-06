@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-06T02:10:02+00:00",
- "updated": "2026-12-05",
- "researchAge": 1,
+ "builtAt": "2026-12-06T02:36:07+00:00",
+ "updated": "2026-12-06",
+ "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -4039,7 +4039,7 @@
    "previous": null,
    "previousNote": "MCX gold (1 kg), gold mini and silver (30 kg) December contracts expire on 4 Dec 2026, because the contractual 5th falls on a Saturday; gold options on the December future expired 27 Nov. Silver mini's next expiry is 30 Nov and then 26 Feb 2027. Crude oil options expire 16 Dec and the future 18 Dec; natural gas options 23 Dec and the future 28 Dec.",
    "why": "Delivery-month pressure and rollover into February gold and March silver; the tender period runs 2-4 Dec. The same day carries the RBI decision and US payrolls, so rupee-driven swings land on a thin expiring contract.",
-   "coverageNote": "Added 29 Nov from AlgoTest's MCX expiry table, which reproduces MCX's contract launch calendar; MCX can revise dates by circular and the December option dates for gold and silver were not yet verified on the site. An expiry has no forecasts; the row exists so the Plans window shows the date. 5 Dec: searched for the Due Date Rate and the 4 Dec close; the last open-page price is about Rs 1,24,524/10g on 1 Dec (Univest), so no actual or outcome yet. Zerodha confirms the 4 Dec staggered-delivery expiry and an extra 1% margin from 2 Dec.",
+   "coverageNote": "Added 29 Nov from AlgoTest's MCX expiry table. An expiry has no forecasts; the row exists so the Plans window shows the date. 6 Dec: no official MCX settlement (Due Date Rate) found on open pages, so no actual and no outcome. Expiry-day coverage: MCX gold fell about 2.5% to near Rs 1.26 lakh/10g intraday (low Rs 1,26,050 from Rs 1,29,813) and silver about 5% after the RBI's 50 bp hike (Upstox, Goodreturns, 4 Dec).",
    "releaseAt": "2026-12-04T23:30:00+05:30",
    "releaseIST": "Fri 04 Dec, 23:30 IST",
    "importance": "medium",
@@ -4214,7 +4214,7 @@
    "previous": 28.7,
    "previousNote": "October: exports +28.7% y/y and imports +34.7% y/y in yuan terms; January-October trade +20% to 44.81 trillion yuan (customs, 10 Nov).",
    "why": "China's export boom is what keeps copper, oil and the yuan bid while its own factories report contraction; a slowdown would hit metals first.",
-   "coverageNote": "Searched 22, 26, 30 Nov and 2 Dec: no Reuters or Bloomberg poll yet for November exports (search results only return earlier years); polls usually publish 4-6 Dec. The one named view is on imports only, so it has no value in the event's unit. 5 Dec: re-searched; still no Reuters or Bloomberg poll for November 2026 (results return 2022-2025 only).",
+   "coverageNote": "Searched 22, 26, 30 Nov and 2, 5 and 6 Dec: no Reuters or Bloomberg poll for November 2026 exports found (results return 2018-2025 only); Marc to Market's 5 Dec week-ahead names the release but gives no forecast. The one named view is on imports only, so it has no value in the event's unit.",
    "releaseAt": "2026-12-07T11:00:00+08:00",
    "releaseIST": "Mon 07 Dec, 08:30 IST",
    "importance": "high",
@@ -4257,6 +4257,51 @@
    "types": [
     "Rating agency"
    ]
+  },
+  {
+   "id": "jp-gdp-2026q3-2",
+   "date": "2026-12-08",
+   "time": "8:50 am Tokyo (23:50 GMT on 7 Dec)",
+   "country": "JP",
+   "category": "Growth",
+   "event": "Japan GDP, July-September (second estimate)",
+   "metric": "Real GDP, annualised",
+   "unit": "%",
+   "previous": -0.1,
+   "previousNote": "First estimate -0.1% annualised, about flat on the quarter (Cabinet Office, 16 Nov), the first contraction in four quarters as imports rose and household spending fell; Reuters poll had +0.3%, Bloomberg median +0.2%.",
+   "why": "The last growth number before the 18 Dec BoJ decision: an upward revision on business investment backs a hike to 1.50%, a deeper contraction gives the doves an argument and weighs on the yen.",
+   "coverageNote": "Added 6 Dec from the Cabinet Office schedule. No Reuters or Bloomberg forecast for the revision found yet (searched 6 Dec). Previous number from release-day coverage.",
+   "releaseAt": "2026-12-08T08:50:00+09:00",
+   "releaseIST": "Tue 08 Dec, 05:20 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "Revised up to positive growth (0.5% or more annualised)",
+     "then": "BoJ December hike odds firm above 80%: yen stronger, JGB yields up; the dollar slightly softer, gold supported; little direct effect on NIFTY or the rupee."
+    },
+    {
+     "if": "Little changed near -0.1% to +0.4%",
+     "then": "No change to BoJ pricing; the yen trades on the Fed decision and US CPI later in the week."
+    },
+    {
+     "if": "Revised down to -0.5% or weaker",
+     "then": "Hike doubts grow: yen weaker past 160, JGB yields ease, the dollar firmer; mild pressure on gold and Asian currencies including the rupee."
+    }
+   ],
+   "thin": true,
+   "countryName": "Japan",
+   "days": 2,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "eia-steo-2026-12",
@@ -4600,10 +4645,46 @@
      "published": "2026-12-04",
      "link": "https://finance.yahoo.com/economy/articles/us-economy-unexpectedly-shed-jobs-134117983.html",
      "old": false
+    },
+    {
+     "source": "Reuters poll of 93 economists (via IBTimes)",
+     "type": "Poll of economists",
+     "view": "All 93 expect +25 bp to 4.00-4.25%; 52 expect at least one more hike after December, most by end-March (polled 30 Nov-2 Dec)",
+     "value": 25,
+     "published": "2026-12-03",
+     "link": "https://www.ibtimes.com/economists-expect-fed-december-rate-hike-3810442",
+     "old": false
+    },
+    {
+     "source": "Bloomberg survey of economists",
+     "type": "Poll of economists",
+     "view": "+25 bp in December and another in March, then on hold for the rest of 2027",
+     "value": 25,
+     "published": "2026-12-04",
+     "link": "https://bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey",
+     "old": false
+    },
+    {
+     "source": "Wells Fargo Economics",
+     "type": "Bank",
+     "view": "+25 bp without an overly hawkish message; 2027 median dot to rise to 4.375%",
+     "value": 25,
+     "published": "2026-12-04",
+     "link": "https://www.fxstreet.com/analysis/economics-week-ahead-202612041927",
+     "old": false
+    },
+    {
+     "source": "Fed funds futures (via Marc to Market)",
+     "type": "Market pricing",
+     "view": "+25 bp to 4.00-4.25% seen as near certain; three hikes fully priced by end-H1 2027, about 37 bp in Q1 2027",
+     "value": 25,
+     "published": "2026-12-05",
+     "link": "https://www.marctomarket.com/2026/12/week-ahead-fed-to-hike-after-economy.html",
+     "old": false
     }
    ],
    "summary": {
-    "n": 13,
+    "n": 17,
     "low": 25,
     "high": 50,
     "median": 25
@@ -4615,6 +4696,7 @@
     "Bank",
     "Central bank",
     "Market pricing",
+    "Poll of economists",
     "Prediction market",
     "Research house"
    ],
@@ -4684,7 +4766,7 @@
    "previous": 0.3,
    "previousNote": "Core 0.3% in August, September and October. Out the day after the 9 Dec Fed decision.",
    "why": "A fourth 0.3 supports the dollar's path to 105; a 0.2 or lower is the likeliest trigger for a turn.",
-   "coverageNote": "Searched 26 Nov: still too early for the Bloomberg and Reuters consensus; banks usually publish after the 4 Dec jobs report. BLS has said it will not publish 12-month changes for some October indexes, so the November annual rate may be incomplete. 5 Dec: the Cleveland Fed nowcast updated 4 Dec is unchanged from 2 Dec (core 0.21% m/m). Kalshi's November core ladder (search snippets: above 0.1% 87%, above 0.2% 45-50%, above 0.3% 13%, median 0.2%) could not be dated; the live page returned 429, so it is not entered. No Bloomberg or Reuters consensus found yet.",
+   "coverageNote": "6 Dec: Bloomberg median (core 0.2, headline -0.1) read via Marc to Market; Wells Fargo and RBC week-ahead notes read. Cleveland Fed nowcast updated 4 Dec unchanged (core 0.21% m/m). BLS has said some October 12-month changes will be missing, so the November annual rate may be incomplete. Kalshi's November core ladder could not be read (429).",
    "releaseAt": "2026-12-10T08:30:00-05:00",
    "releaseIST": "Thu 10 Dec, 19:00 IST",
    "importance": "high",
@@ -4711,7 +4793,7 @@
      "then": "First real relief: past cool prints saw gold up 2.76% on average and the dollar down; stocks, NIFTY and the rupee gain."
     }
    ],
-   "thin": true,
+   "thin": false,
    "countryName": "United States",
    "days": 4,
    "views": [
@@ -4779,13 +4861,49 @@
      "published": "2026-12-02",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
+    },
+    {
+     "source": "Bloomberg survey of economists (via Marc to Market)",
+     "type": "Poll of economists",
+     "view": "Median core +0.2% m/m, headline -0.1% m/m",
+     "value": 0.2,
+     "published": "2026-12-05",
+     "link": "https://www.marctomarket.com/2026/12/week-ahead-fed-to-hike-after-economy.html",
+     "old": false
+    },
+    {
+     "source": "Wells Fargo Economics",
+     "type": "Bank",
+     "view": "Core +0.17% m/m, headline -0.2% m/m",
+     "value": 0.17,
+     "published": "2026-12-04",
+     "link": "https://www.fxstreet.com/analysis/economics-week-ahead-202612041927",
+     "old": false
+    },
+    {
+     "source": "RBC Economics",
+     "type": "Bank",
+     "view": "Core +0.3% m/m, headline -0.1% m/m; headline about 3.7% y/y",
+     "value": 0.3,
+     "published": "2026-12-04",
+     "link": "https://www.rbc.com/en/economics/us-week-ahead/us-week-ahead-fed-hike-wont-solve-the-inflation-problem/",
+     "old": false
+    },
+    {
+     "source": "CMC Markets",
+     "type": "Media",
+     "view": "Core +0.2% m/m expected",
+     "value": 0.2,
+     "published": "2026-12-04",
+     "link": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings",
+     "old": false
     }
    ],
    "summary": {
-    "n": 2,
-    "low": 0.21,
+    "n": 6,
+    "low": 0.17,
     "high": 0.3,
-    "median": 0.255
+    "median": 0.205
    },
    "actual": null,
    "verdict": null,
@@ -4827,7 +4945,7 @@
      {
       "prints": "0.3",
       "needs": "0.25 to 0.34",
-      "vs": "in line with forecasts",
+      "vs": "hotter than forecasts",
       "group": "Core 0.3 or more",
       "n": 9,
       "assets": [
@@ -4860,7 +4978,7 @@
      {
       "prints": "0.2",
       "needs": "0.15 to 0.24",
-      "vs": "cooler than forecasts",
+      "vs": "in line with forecasts",
       "group": "Core 0.2",
       "n": 9,
       "assets": [
@@ -4933,8 +5051,11 @@
     "note": "History: every US core CPI report since January 2025, average move from the day before to the day after, and how often it rose. 0.3 and 0.4 share the hot group. Core PCE comes after CPI, so much of it is already known and its moves are usually smaller; markets react to the surprise against forecasts, not the level."
    },
    "types": [
+    "Bank",
     "Central bank",
+    "Media",
     "Model",
+    "Poll of economists",
     "Prediction market",
     "Research house"
    ]
@@ -5226,6 +5347,7 @@
      "view": "6.0% average for October-December (quarterly, not November alone)",
      "published": "2026-11-13",
      "link": "https://www.5paisa.com/blog/october-inflation-6-09-percent-december-rate-hike-expectations",
+     "stale": true,
      "old": true
     },
     {
@@ -5236,6 +5358,22 @@
      "published": "2026-11",
      "link": "https://startupfortune.com/indias-finance-ministry-flags-more-inflation-risk-days-before-rbi-rate-call/",
      "old": true
+    },
+    {
+     "source": "Reserve Bank of India (Q3 FY27 projection, 4 Dec policy)",
+     "type": "Central bank",
+     "view": "6.3% average for October-December, raised from 6.0%; Q4 6.1%; above or close to 6% for three quarters (quarterly, not November alone)",
+     "published": "2026-12-04",
+     "link": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
+     "old": false
+    },
+    {
+     "source": "Nomura (Sonal Varma)",
+     "type": "Bank",
+     "view": "October-December inflation now tracking 6.3% (expected about 6%); above 6% for three straight quarters",
+     "published": "2026-12-04",
+     "link": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
+     "old": false
     }
    ],
    "summary": null,
@@ -5260,7 +5398,7 @@
    "previous": 24,
    "previousNote": "September survey (1 Oct): large manufacturers +24; large non-manufacturers +35 (from +37). Firms forecast +21 and +30 for December.",
    "why": "The last big data point before the 18 Dec BoJ decision. Firm sentiment and price expectations near multi-year highs would cement a hike to 1.50%.",
-   "coverageNote": "Added 2 Dec. The release date follows the mid-December pattern (15 Dec in 2025) and was not confirmed on the BoJ schedule. The only number found is the firms' own December forecast from the September survey; Reuters and QUICK polls usually publish a few days before release. 5 Dec: searched for a December think-tank average or Reuters poll; none yet (the September forecast average was +26).",
+   "coverageNote": "6 Dec: no Reuters or QUICK poll for the December Tankan found yet (they usually publish the week before). Two calendar model forecasts (22 and 24) and the firms' own September forecast (21) are entered.",
    "releaseAt": "2026-12-14T08:50:00+09:00",
    "releaseIST": "Mon 14 Dec, 05:20 IST",
    "importance": "medium",
@@ -5295,14 +5433,38 @@
      "published": "2026-10-01",
      "link": "https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2609.pdf",
      "old": true
+    },
+    {
+     "source": "Trading Economics (model forecast)",
+     "type": "Model",
+     "view": "Large manufacturers index 22 in Q4 (from 24)",
+     "value": 22,
+     "published": "2026-12",
+     "link": "https://tradingeconomics.com/japan/business-confidence/forecast",
+     "old": false
+    },
+    {
+     "source": "MetaTrader economic calendar (forecast)",
+     "type": "Model",
+     "view": "Large manufacturers index 24 (unchanged from September)",
+     "value": 24,
+     "published": "2026-12",
+     "link": "https://www.metatrader.com/en/economic-calendar/japan/tankan-large-manufacturing-index",
+     "old": false
     }
    ],
-   "summary": null,
+   "summary": {
+    "n": 2,
+    "low": 22,
+    "high": 24,
+    "median": 23.0
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
-    "Central bank"
+    "Central bank",
+    "Model"
    ]
   },
   {
@@ -5421,6 +5583,51 @@
    ],
    "thin": true,
    "countryName": "China",
+   "days": 9,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
+  },
+  {
+   "id": "us-ppi-2026-11",
+   "date": "2026-12-15",
+   "time": "8:30 am New York",
+   "country": "US",
+   "category": "Inflation",
+   "event": "US producer prices, November",
+   "metric": "PPI final demand, year on year",
+   "unit": "%",
+   "previous": 6.5,
+   "previousNote": "October final-demand PPI reported at 6.5% y/y, a four-year high (headline in news search results; the BLS release itself was not read). BLS date per Financecalendar and Market Chameleon calendars, not confirmed on bls.gov.",
+   "why": "Pipeline inflation running near 6.5% is what made Fed officials call the data disturbing; a hot print after the 9 Dec hike keeps a March move priced.",
+   "coverageNote": "Added 6 Dec. No consensus for November PPI found yet (searched 6 Dec); the Bloomberg and Reuters medians usually appear the week of release.",
+   "releaseAt": "2026-12-15T08:30:00-05:00",
+   "releaseIST": "Tue 15 Dec, 19:00 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "PPI 7% y/y or more",
+     "then": "March hike odds rise: 2-year yields and the dollar up, gold and NIFTY softer, the rupee weaker."
+    },
+    {
+     "if": "PPI 6% to 6.9% (near October)",
+     "then": "Little change: confirms sticky pipeline prices; the dollar and yields hold, gold trades on real yields and Asia flows."
+    },
+    {
+     "if": "PPI below 6% y/y",
+     "then": "Pipeline easing: yields and the dollar dip, gold firmer, NIFTY and the rupee slightly stronger."
+    }
+   ],
+   "thin": true,
+   "countryName": "United States",
    "days": 9,
    "views": [],
    "summary": null,
@@ -5714,6 +5921,24 @@
      "value": 25,
      "published": "2026-12-01",
      "link": "https://www.businesstoday.com.my/2026/12/01/boj-likely-to-increase-rates-later-this-month/",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Overnight index swaps (via Marc to Market)",
+     "type": "Market pricing",
+     "view": "About 80% chance of a hike at the 18 Dec decision (as of 4 Dec close)",
+     "published": "2026-12-05",
+     "link": "https://www.marctomarket.com/2026/12/week-ahead-fed-to-hike-after-economy.html",
+     "old": false
+    },
+    {
+     "source": "BoJ sources (Reuters, via The Standard)",
+     "type": "Media",
+     "view": "+25 bp to 1.50% on 18 Dec described as all but certain; officials focus on upside price risks but see little chance of a wage-price spiral; market sees 1.75-2.0% by June 2027",
+     "value": 25,
+     "published": "2026-12-04",
+     "link": "https://www.thestandard.com.hk/finance/article/350463/BOJ-sees-rising-inflation-risks-but-no-wage-price-spiral-sources-say",
      "old": false
     }
    ],
@@ -5731,6 +5956,7 @@
     "Central bank",
     "Independent analyst",
     "Market pricing",
+    "Media",
     "Poll of economists",
     "Research house"
    ],
@@ -7239,18 +7465,51 @@
    "published": "2026-09-29",
    "link": "https://investinglive.com/commodities/deutsche-bank-sees-a-copper-crunch-coming-and-says-10-lb-may-be-needed-to-fix-it/",
    "old": true
+  },
+  {
+   "asset": "Copper",
+   "source": "J.P. Morgan (via Wisevoter)",
+   "type": "Bank",
+   "horizon": "2027 average",
+   "view": "$11,750/t average in 2027, cut from $14,675 on expected US destocking; low of $11,250 in Q2 2027",
+   "value": 11750,
+   "published": "2026-11-29",
+   "link": "https://wisevoter.com/world/2026/11/29/jp-morgan-cuts-2027-copper-forecast",
+   "old": false
+  },
+  {
+   "asset": "Copper",
+   "source": "Bank of America (via MINING.COM)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "Copper back to $16,000/t by end-2027 (23 Nov outlook)",
+   "value": 16000,
+   "published": "2026-11-23",
+   "link": "https://www.mining.com/copper-shortage-or-surplus-banks-split-on-2027-outlook/",
+   "old": false
+  },
+  {
+   "asset": "Copper",
+   "source": "Goldman Sachs (via Yahoo Finance)",
+   "type": "Bank",
+   "horizon": "December 2027",
+   "view": "LME copper $15,600/t by December 2027; main risk is positioning, not physical demand",
+   "value": 15600,
+   "published": "2026-11",
+   "link": "https://finance.yahoo.com/markets/commodities/articles/goldman-sachs-forecasts-copper-prices-101203384.html",
+   "old": false
   }
  ],
  "byType": {
-  "Bank": 79,
-  "Poll of economists": 22,
+  "Bank": 86,
+  "Poll of economists": 25,
   "Research house": 22,
-  "Central bank": 18,
+  "Central bank": 19,
   "Government": 12,
-  "Market pricing": 8,
-  "Media": 7,
+  "Market pricing": 10,
+  "Media": 9,
+  "Model": 8,
   "Rating agency": 7,
-  "Model": 6,
   "Independent analyst": 5,
   "Prediction market": 4
  },
@@ -7273,10 +7532,10 @@
   }
  },
  "counts": {
-  "events": 50,
+  "events": 52,
   "withViews": 24,
-  "thin": 27,
-  "views": 139,
-  "outlooks": 51
+  "thin": 28,
+  "views": 153,
+  "outlooks": 54
  }
 }
