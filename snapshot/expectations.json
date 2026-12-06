@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-06T05:09:59+00:00",
+ "builtAt": "2026-12-06T06:10:06+00:00",
  "updated": "2026-12-06",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -4701,9 +4701,10 @@
     "Research house"
    ],
    "dateSources": [
-    "Federal Reserve"
+    "Federal Reserve",
+    "ForexFactory"
    ],
-   "dateConfirmed": false
+   "dateConfirmed": true
   },
   {
    "id": "eia-petroleum-2026-12-09",
@@ -5058,7 +5059,11 @@
     "Poll of economists",
     "Prediction market",
     "Research house"
-   ]
+   ],
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false
   },
   {
    "id": "eia-gas-storage-2026-12-10",
@@ -5157,6 +5162,36 @@
     "desk calendar"
    ],
    "dateConfirmed": false
+  },
+  {
+   "id": "cal-2026-12-11-US-FOMC rate decision",
+   "date": "2026-12-11",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "FOMC rate decision",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 5,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "importance": "low",
+   "released": false,
+   "releaseAt": null,
+   "releaseIST": null,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "14:00 ET"
   },
   {
    "id": "cal-2026-12-11-WD-Baker Hughes rig count",
@@ -7532,7 +7567,7 @@
   }
  },
  "counts": {
-  "events": 52,
+  "events": 53,
   "withViews": 24,
   "thin": 28,
   "views": 153,
