@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T06:56:16+05:30",
+ "generatedAt": "2026-12-07T07:48:11+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -246,8 +246,8 @@
    "label": "Gold (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3820.10009765625,
-   "chgPct": 0.9726970727453654,
+   "value": 3790.0,
+   "chgPct": 0.17709277840520787,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -266,7 +266,7 @@
    "label": "Gold implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 29.449165164224002,
+   "value": 29.44878370484878,
    "chgPct": null,
    "asOf": "2026-12-04",
    "term": "Commodity implied vol"
@@ -286,8 +286,8 @@
    "label": "Silver (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 46.56999969482422,
-   "chgPct": 0.9691446470178944,
+   "value": 46.22999954223633,
+   "chgPct": 0.23198499892647106,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -316,8 +316,8 @@
    "label": "Copper (world, USD/lb)",
    "group": "commodity",
    "unit": "usd",
-   "value": 5.65500020980835,
-   "chgPct": -0.00883609490809345,
+   "value": 5.623000144958496,
+   "chgPct": -0.5746581303919251,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -346,8 +346,8 @@
    "label": "Crude oil (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 83.33000183105469,
-   "chgPct": 0.21647661079087221,
+   "value": 83.93000030517578,
+   "chgPct": 0.9380622549406858,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -366,7 +366,7 @@
    "label": "Crude oil implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 44.024862356651965,
+   "value": 44.02443925838249,
    "chgPct": null,
    "asOf": "2026-12-04",
    "term": "Commodity implied vol"
@@ -456,9 +456,9 @@
    "label": "Aluminium (world, USD/t)",
    "group": "commodity",
    "unit": "usd",
-   "value": 2882.25,
-   "chgPct": 0.10419380046886584,
-   "asOf": "2026-12-06",
+   "value": 2861.25,
+   "chgPct": -0.7285974499089298,
+   "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
   {
@@ -546,8 +546,8 @@
    "label": "Brent (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 91.83000183105469,
-   "chgPct": 0.4704598446358066,
+   "value": 92.47000122070312,
+   "chgPct": 1.1706779835460424,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
