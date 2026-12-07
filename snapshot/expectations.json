@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-07T09:12:47+00:00",
+ "builtAt": "2026-12-07T10:10:48+00:00",
  "updated": "2026-12-07",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -2013,8 +2013,8 @@
       "base": "2026-11-30",
       "d1": -0.98,
       "d1Date": "2026-12-01",
-      "d5": null,
-      "d5Date": null,
+      "d5": -1.16,
+      "d5Date": "2026-12-07",
       "x": 1.8
      },
      {
@@ -2024,8 +2024,8 @@
       "base": "2026-11-30",
       "d1": -0.45,
       "d1Date": "2026-12-01",
-      "d5": null,
-      "d5Date": null,
+      "d5": 2.87,
+      "d5Date": "2026-12-07",
       "x": 0.5
      },
      {
@@ -2035,8 +2035,8 @@
       "base": "2026-11-30",
       "d1": -0.96,
       "d1Date": "2026-12-01",
-      "d5": null,
-      "d5Date": null,
+      "d5": -1.11,
+      "d5Date": "2026-12-07",
       "x": 1.7
      },
      {
@@ -2046,8 +2046,8 @@
       "base": "2026-11-30",
       "d1": -2.41,
       "d1Date": "2026-12-01",
-      "d5": null,
-      "d5Date": null,
+      "d5": -7.49,
+      "d5Date": "2026-12-07",
       "x": 0.7
      }
     ],
@@ -3784,12 +3784,45 @@
       "d5": null,
       "d5Date": null,
       "x": 3.1
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY 50",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": 0.58,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.1
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY IT",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": 4.5,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 5.1
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY Bank",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": -0.08,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.1
      }
     ],
     "biggest": [
+     "NIFTY IT",
      "USD/INR",
-     "Nasdaq 100",
-     "S&P 500"
+     "Nasdaq 100"
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
@@ -4136,6 +4169,39 @@
       "x": 3.1
      },
      {
+      "group": "Equities",
+      "label": "NIFTY 50",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": 0.58,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.1
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY IT",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": 4.5,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 5.1
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY Bank",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": -0.08,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.1
+     },
+     {
       "group": "Commodities",
       "label": "WTI crude",
       "unit": "%",
@@ -4167,12 +4233,23 @@
       "d5": null,
       "d5Date": null,
       "x": 0.2
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY Energy",
+      "unit": "%",
+      "base": "2026-12-04",
+      "d1": 0.01,
+      "d1Date": "2026-12-07",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.0
      }
     ],
     "biggest": [
+     "NIFTY IT",
      "USD/INR",
-     "Nasdaq 100",
-     "S&P 500"
+     "Nasdaq 100"
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
