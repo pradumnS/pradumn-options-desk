@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-07T06:13:29+00:00",
+ "builtAt": "2026-12-07T07:11:12+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-04",
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.81,
-   "chg20": 1.59,
+   "last": 160.74,
+   "chg20": 1.55,
    "high1y": 163.86,
    "date": "2026-12-07"
   },
   "nikkei": {
-   "chg20": 3.84
+   "chg20": 3.81
   },
   "ust": {
    "month": "2026-09-01",
@@ -93,8 +93,8 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen weakens as bulls shrug off BoJ rate hike signals amid reviving USD demand",
-    "link": "https://www.fxstreet.com/news/japanese-yen-weakens-as-bulls-shrug-off-boj-rate-hike-signals-amid-reviving-usd-demand-202612070203",
+    "title": "Japanese Yen weakens ahead of Fed rate decision, intervention risks in focus",
+    "link": "https://www.fxstreet.com/news/japanese-yen-weakens-ahead-of-fed-rate-decision-intervention-risks-in-focus-202612070636",
     "publisher": "FXStreet",
     "date": "2026-12-07",
     "tier": 2
@@ -255,13 +255,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6657,
+   "last": 6.6658,
    "chg20": -0.15,
    "date": "2026-12-07"
   },
   "stocks": {
-   "shanghai": -2.11,
-   "hangseng": -8.81
+   "shanghai": -1.72,
+   "hangseng": -8.46
   },
   "ust": {
    "month": "2026-09-01",
