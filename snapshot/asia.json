@@ -1,20 +1,20 @@
 {
  "ready": true,
- "builtAt": "2026-12-07T00:20:52+00:00",
+ "builtAt": "2026-12-07T01:12:47+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.8 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 160.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
-   "date": "2026-12-03",
-   "y1": 1.714,
-   "y2": 1.862,
-   "y10": 2.81,
-   "y30": 4.039,
-   "chg20": -4,
+   "date": "2026-12-04",
+   "y1": 1.706,
+   "y2": 1.852,
+   "y10": 2.783,
+   "y30": 4.043,
+   "chg20": -2,
    "chg250": 99,
    "high60": {
     "level": 3.11,
@@ -26,8 +26,8 @@
   "gap": {
    "us10": 5.08,
    "usDate": "2026-12-03",
-   "jgb10": 2.81,
-   "bp": 227,
+   "jgb10": 2.783,
+   "bp": 230,
    "chg20": 15
   },
   "boj": {
@@ -35,13 +35,13 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.76,
-   "chg20": 1.56,
+   "last": 160.71,
+   "chg20": 1.53,
    "high1y": 163.86,
    "date": "2026-12-07"
   },
   "nikkei": {
-   "chg20": -1.86
+   "chg20": 4.38
   },
   "ust": {
    "month": "2026-09-01",
@@ -93,9 +93,9 @@
     "tier": 1
    },
    {
-    "title": "Bank of Japan tells government it will raise rates to 1.5%, Kyodo reports",
-    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZGZ6YmpxVWJmWU9ZMUJsSmhkSEVid3A0aFNQamZzTmlWcVJtaW9LNl9aQ0pzaE5DRmZzTk50QS1UM0ltbk1CYzh2bTdlUTlmbjU1NDE1OWxfZ3AzNjlPaThyTDhwWkI3XzM0WWw0RjBLYXBrZEVpUl9OazloNlRkQTB6cEFDNUJGLUp3QUlxejlVZldvbDJwSUtKM2V3Y2c?oc=5",
-    "publisher": "Startup Fortune",
+    "title": "BoJ\u00a0tells Japan government it plans to raise rate to 1.5% next week \u2014 Kyodo News",
+    "link": "https://www.fxstreet.com/news/boj-tells-japan-government-it-plans-to-raise-rate-to-15-next-week-kyodo-news-202612062357",
+    "publisher": "FXStreet",
     "date": "2026-12-06",
     "tier": 2
    }
@@ -255,9 +255,9 @@
    }
   ],
   "yuan": {
-   "last": 6.66,
-   "chg20": -0.42,
-   "date": "2026-12-04"
+   "last": 6.6696,
+   "chg20": -0.1,
+   "date": "2026-12-07"
   },
   "stocks": {
    "shanghai": -0.84,

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T05:56:48+05:30",
+ "generatedAt": "2026-12-07T06:48:45+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -246,8 +246,8 @@
    "label": "Gold (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3835.699951171875,
-   "chgPct": 1.3850316302557397,
+   "value": 3820.10009765625,
+   "chgPct": 0.9726970727453654,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -266,7 +266,7 @@
    "label": "Gold implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 29.439740844365964,
+   "value": 29.449165164224002,
    "chgPct": null,
    "asOf": "2026-12-04",
    "term": "Commodity implied vol"
@@ -286,8 +286,8 @@
    "label": "Silver (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 47.064998626708984,
-   "chgPct": 2.0423595725302723,
+   "value": 46.56999969482422,
+   "chgPct": 0.9691446470178944,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -316,8 +316,8 @@
    "label": "Copper (world, USD/lb)",
    "group": "commodity",
    "unit": "usd",
-   "value": 5.695000171661377,
-   "chgPct": 0.6984393415996326,
+   "value": 5.65500020980835,
+   "chgPct": -0.00883609490809345,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -346,8 +346,8 @@
    "label": "Crude oil (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 83.01000213623047,
-   "chgPct": -0.1683696777863175,
+   "value": 83.33000183105469,
+   "chgPct": 0.21647661079087221,
    "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
@@ -366,7 +366,7 @@
    "label": "Crude oil implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 44.01156239578579,
+   "value": 44.024862356651965,
    "chgPct": null,
    "asOf": "2026-12-04",
    "term": "Commodity implied vol"
@@ -546,9 +546,9 @@
    "label": "Brent (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 91.4000015258789,
-   "chgPct": -0.2510048394992026,
-   "asOf": "2026-12-06",
+   "value": 91.83000183105469,
+   "chgPct": 0.4704598446358066,
+   "asOf": "2026-12-07",
    "term": "Commodity world price"
   },
   {
