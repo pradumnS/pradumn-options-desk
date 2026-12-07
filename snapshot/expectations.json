@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-07T02:19:52+00:00",
- "updated": "2026-12-06",
- "researchAge": 1,
+ "builtAt": "2026-12-07T02:33:44+00:00",
+ "updated": "2026-12-07",
+ "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -4204,19 +4204,19 @@
   },
   {
    "id": "cn-trade-2026-11",
-   "date": "2026-12-07",
-   "time": "about 11:00 am Beijing (customs usually publishes on the 7th)",
+   "date": "2026-12-08",
+   "time": "about 11:00 am Beijing (03:00 GMT; Trading Economics and etnet list Tuesday 8 Dec)",
    "country": "CN",
    "category": "Activity",
    "event": "China trade, November",
    "metric": "Exports, year on year",
    "unit": "%",
-   "previous": 28.7,
-   "previousNote": "October: exports +28.7% y/y and imports +34.7% y/y in yuan terms; January-October trade +20% to 44.81 trillion yuan (customs, 10 Nov).",
+   "previous": 35.2,
+   "previousNote": "October: exports +35.2% y/y and imports +41.6% y/y in dollar terms, surplus $105.3 bn (Trading Economics; etnet via Longbridge). In yuan terms exports +28.7% and imports +34.7%; January-October trade +20% to 44.81 trillion yuan (customs, 10 Nov). Forecasts below are in dollar terms.",
    "why": "China's export boom is what keeps copper, oil and the yuan bid while its own factories report contraction; a slowdown would hit metals first.",
-   "coverageNote": "Searched 22, 26, 30 Nov and 2, 5 and 6 Dec: no Reuters or Bloomberg poll for November 2026 exports found (results return 2018-2025 only); Marc to Market's 5 Dec week-ahead names the release but gives no forecast. The one named view is on imports only, so it has no value in the event's unit.",
-   "releaseAt": "2026-12-07T11:00:00+08:00",
-   "releaseIST": "Mon 07 Dec, 08:30 IST",
+   "coverageNote": "Searched 22, 26, 30 Nov and 2, 5 and 6 Dec: no Reuters or Bloomberg poll for November 2026 exports found (results return 2018-2025 only); Marc to Market's 5 Dec week-ahead names the release but gives no forecast. The one named view is on imports only, so it has no value in the event's unit. 7 Dec: ING's Asia week ahead gives exports +31% and imports +43% in dollar terms (the one numeric view); Trading Economics and etnet (via Longbridge, 7 Dec) show no consensus for the release, which both list for 8 Dec, so the date moved from 7 to 8 Dec.",
+   "releaseAt": "2026-12-08T11:00:00+08:00",
+   "releaseIST": "Tue 08 Dec, 08:30 IST",
    "importance": "high",
    "released": false,
    "surprise": null,
@@ -4239,7 +4239,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 0,
+   "days": 1,
    "views": [
     {
      "source": "Orient Golden Credit Rating International (Feng, via China Daily HK)",
@@ -4248,13 +4248,28 @@
      "published": "2026-11-13",
      "link": "https://www.chinadailyhk.com/article/642668",
      "old": true
+    },
+    {
+     "source": "ING (Deepali Bhargava, Lynn Song; Asia week ahead)",
+     "type": "Bank",
+     "view": "Exports +31.0% y/y (slight moderation), imports +43.0%, implied surplus $117.4 bn",
+     "value": 31.0,
+     "published": "2026-12-04",
+     "link": "https://think.ing.com/articles/asia-week-ahead-041226",
+     "old": false
     }
    ],
-   "summary": null,
+   "summary": {
+    "n": 1,
+    "low": 31.0,
+    "high": 31.0,
+    "median": 31.0
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
+    "Bank",
     "Rating agency"
    ]
   },
@@ -4270,7 +4285,7 @@
    "previous": -0.1,
    "previousNote": "First estimate -0.1% annualised, about flat on the quarter (Cabinet Office, 16 Nov), the first contraction in four quarters as imports rose and household spending fell; Reuters poll had +0.3%, Bloomberg median +0.2%.",
    "why": "The last growth number before the 18 Dec BoJ decision: an upward revision on business investment backs a hike to 1.50%, a deeper contraction gives the doves an argument and weighs on the yen.",
-   "coverageNote": "Added 6 Dec from the Cabinet Office schedule. No Reuters or Bloomberg forecast for the revision found yet (searched 6 Dec). Previous number from release-day coverage.",
+   "coverageNote": "Added 6 Dec from the Cabinet Office schedule. 7 Dec: Dai-ichi Life Research Institute forecasts -0.3% annualised (title of its second-estimate preview; the page itself returned 403, so the day of publication is unknown); the MOF survey (1 Dec) showed capex +5.4% y/y. No Reuters, Bloomberg or QUICK poll for the revision found (searched 6 and 7 Dec in English and Japanese); ING's and XM's week-ahead notes do not forecast it. Previous number from release-day coverage.",
    "releaseAt": "2026-12-08T08:50:00+09:00",
    "releaseIST": "Tue 08 Dec, 05:20 IST",
    "importance": "high",
@@ -4296,12 +4311,38 @@
    "thin": true,
    "countryName": "Japan",
    "days": 1,
-   "views": [],
-   "summary": null,
+   "views": [
+    {
+     "source": "Dai-ichi Life Research Institute",
+     "type": "Research house",
+     "view": "-0.3% annualised (-0.1% q/q), a small downward revision from -0.1%: capex revised up to +1.8% q/q from +1.6% on the MOF survey, outweighed by lower inventories",
+     "value": -0.3,
+     "published": "2026-12",
+     "link": "https://www.dlri.co.jp/report/macro/684067.html",
+     "old": false
+    },
+    {
+     "source": "Ministry of Finance corporate survey (via Xinhua)",
+     "type": "Government",
+     "view": "Capital spending +5.4% y/y and +2.2% q/q seasonally adjusted in July-September (from +1.6% y/y in April-June), the input for the revision; no GDP figure",
+     "published": "2026-12-01",
+     "link": "https://english.news.cn/20261201/e02f7c2b0eaf4a1299f7d0141bd06184/c.html",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 1,
+    "low": -0.3,
+    "high": -0.3,
+    "median": -0.3
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [
+    "Government",
+    "Research house"
+   ]
   },
   {
    "id": "eia-steo-2026-12",
@@ -4397,7 +4438,7 @@
    "previous": 0.7,
    "previousNote": "October: CPI 0.7% y/y (September 0.9%), core 0.8%; PPI +5.7% y/y, the fastest of 2026 (NBS, 11 Nov).",
    "why": "Rising Chinese producer prices feed global goods inflation, which keeps the Fed hiking; a soft CPI would revive stimulus bets instead.",
-   "coverageNote": "Searched 22, 26, 30 Nov and 2 Dec: no Reuters, Bloomberg or Caixin poll for November CPI yet (they usually publish 7-8 Dec). One independent PPI m/m nowcast read; its method could not be verified and it has no CPI number. The desk fills the actual from the NBS release.",
+   "coverageNote": "Searched 22, 26, 30 Nov, 2 and 7 Dec. 7 Dec: ING forecasts 0.6% and the etnet consensus (via Longbridge) 0.9%, so the two named views straddle October's 0.7%; no Reuters, Bloomberg or Caixin poll found yet (they usually publish 8 Dec) and no named PPI consensus. One independent PPI m/m nowcast read; its method could not be verified and it has no CPI number. The desk fills the actual from the NBS release.",
    "releaseAt": "2026-12-09T09:30:00+08:00",
    "releaseIST": "Wed 09 Dec, 07:00 IST",
    "importance": "high",
@@ -4431,14 +4472,39 @@
      "published": "2026-12",
      "link": "https://emmanuelludo.github.io/china-ppi-nowcast/",
      "old": false
+    },
+    {
+     "source": "ING (Deepali Bhargava, Lynn Song; Asia week ahead)",
+     "type": "Bank",
+     "view": "CPI 0.6% y/y in November, down from 0.7%, as energy prices fell on the month; no PPI figure",
+     "value": 0.6,
+     "published": "2026-12-04",
+     "link": "https://think.ing.com/articles/asia-week-ahead-041226",
+     "old": false
+    },
+    {
+     "source": "etnet consensus (via Longbridge weekly strategy)",
+     "type": "Poll of economists",
+     "view": "CPI +0.9% y/y (previous +0.7%), +0.1% m/m (previous 0.0%); no PPI consensus given",
+     "value": 0.9,
+     "published": "2026-12-07",
+     "link": "https://longbridge.com/en/news/307874169",
+     "old": false
     }
    ],
-   "summary": null,
+   "summary": {
+    "n": 2,
+    "low": 0.6,
+    "high": 0.9,
+    "median": 0.75
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
-    "Model"
+    "Bank",
+    "Model",
+    "Poll of economists"
    ]
   },
   {
@@ -4453,7 +4519,7 @@
    "previous": 0,
    "previousNote": "Held at 3.75-4.00% on 28 Oct (two dissents for a hike). FedWatch odds of a December hike rose from about 71% (2 Nov) to about 94% after the 25 Nov PCE release.",
    "why": "A hike is priced in; the dollar and gold will move on what the Fed signals for 2027.",
-   "coverageNote": "FedWatch odds differ by source and time (88-99%); the live CME page was not read directly. Citi, Wells Fargo, RBC, TD, Nomura and ING December calls were not found on open pages. 5 Dec: Reuters' jobs-report story says a 9 Dec hike stays expected but only two 2027 hikes are priced (three before payrolls); no fresh FedWatch percentage was readable.",
+   "coverageNote": "FedWatch odds differ by source and time (88-99%); the live CME page was not read directly. Citi, Wells Fargo, RBC, TD, Nomura and ING December calls were not found on open pages. 5 Dec: Reuters' jobs-report story says a 9 Dec hike stays expected but only two 2027 hikes are priced (three before payrolls); no fresh FedWatch percentage was readable. 7 Dec: FedWatch 92.6% after payrolls (4 Dec) and 95.6% / 4.4% for 50 bp (6 Dec, via GSM Global News); XM puts 50 bp near 10%.",
    "releaseAt": "2026-12-09T14:00:00-05:00",
    "releaseIST": "Thu 10 Dec, 00:30 IST",
    "importance": "high",
@@ -4491,7 +4557,8 @@
      "value": 25,
      "published": "2026-11-25",
      "link": "https://www.foxbusiness.com/economy/october-2026-pce-inflation",
-     "old": false
+     "stale": true,
+     "old": true
     },
     {
      "source": "CME FedWatch (via MLQ.ai)",
@@ -4681,10 +4748,47 @@
      "published": "2026-12-05",
      "link": "https://www.marctomarket.com/2026/12/week-ahead-fed-to-hike-after-economy.html",
      "old": false
+    },
+    {
+     "source": "CME FedWatch (via BigGo Finance, 9:06 am ET 4 Dec after payrolls fell 6k)",
+     "type": "Market pricing",
+     "view": "92.6% for a 25 bp hike on 9 Dec; unchanged by the negative payrolls print",
+     "value": 25,
+     "published": "2026-12-04",
+     "link": "https://finance.biggo.com/news/e60e64ba-c58e-4480-8130-5d2047c02df8",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "CME FedWatch (via GSM Global News, 6 Dec)",
+     "type": "Market pricing",
+     "view": "95.6% for a 25 bp hike to 4.00-4.25%, 4.4% for 50 bp (no timestamp given)",
+     "value": 25,
+     "published": "2026-12-06",
+     "link": "https://gsmglobalnews.com/article/d20261206-sub10518-fedpreview1.html",
+     "old": false
+    },
+    {
+     "source": "XM (Raffi Boyadjian), via FXStreet",
+     "type": "Independent analyst",
+     "view": "A hike is set in stone; about 10% odds of 50 bp; 25 bp with a median dot of two more 2027 hikes, in line with futures, would cheer markets",
+     "value": 25,
+     "published": "2026-12-04",
+     "link": "https://www.fxstreet.com/analysis/week-ahead-five-central-banks-decide-but-us-cpi-might-steal-the-show-202612041203",
+     "old": false
+    },
+    {
+     "source": "etnet consensus (via Longbridge weekly strategy)",
+     "type": "Poll of economists",
+     "view": "+25 bp on 9 Dec (previous: no change); futures confident of a quarter point, some hawkish officials floated 50 bp",
+     "value": 25,
+     "published": "2026-12-07",
+     "link": "https://longbridge.com/en/news/307874169",
+     "old": false
     }
    ],
    "summary": {
-    "n": 16,
+    "n": 18,
     "low": 25,
     "high": 50,
     "median": 25.0
@@ -4695,6 +4799,7 @@
    "types": [
     "Bank",
     "Central bank",
+    "Independent analyst",
     "Market pricing",
     "Poll of economists",
     "Prediction market",
@@ -4718,7 +4823,7 @@
    "previous": 3.3,
    "previousNote": "Week ended 27 Nov (EIA, 2 Dec): crude +3.3 mb to 422.2 mb against a Reuters poll of +0.36 mb and an API draw of 1.19 mb, the fourth straight build; gasoline +1.1 mb, distillate +1.2 mb; Cushing -0.59 mb.",
    "why": "Four straight builds back the 2027 surplus story while Hormuz tanker attacks hold a risk premium in Brent. A fifth build on FOMC day would test that premium.",
-   "coverageNote": "Added 4 Dec. The API estimate and the Reuters poll publish on 8-9 Dec, after this run; no forecast exists yet. The desk reads the actual from the EIA Weekly Petroleum Status Report.",
+   "coverageNote": "Added 4 Dec. The API estimate and the Reuters poll publish on 8-9 Dec, after this run; no forecast exists yet. The desk reads the actual from the EIA Weekly Petroleum Status Report. 7 Dec: no API figure or Reuters poll yet.",
    "releaseAt": "2026-12-09T10:30:00-05:00",
    "releaseIST": "Wed 09 Dec, 21:00 IST",
    "importance": "medium",
@@ -4861,7 +4966,8 @@
      "value": 0.21,
      "published": "2026-12-02",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "old": false
+     "stale": true,
+     "old": true
     },
     {
      "source": "Bloomberg survey of economists (via Marc to Market)",
@@ -4898,13 +5004,39 @@
      "published": "2026-12-04",
      "link": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings",
      "old": false
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "Core 0.21% m/m, headline -0.06% m/m; core 2.87% y/y, headline 3.73% y/y (updated 4 Dec)",
+     "value": 0.21,
+     "published": "2026-12-04",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "old": false
+    },
+    {
+     "source": "etnet consensus (via Longbridge weekly strategy)",
+     "type": "Poll of economists",
+     "view": "Core +0.2% m/m (previous +0.3%), headline 0.0% m/m (previous +0.4%); headline 3.8% y/y, core 2.9% y/y",
+     "value": 0.2,
+     "published": "2026-12-07",
+     "link": "https://longbridge.com/en/news/307874169",
+     "old": false
+    },
+    {
+     "source": "XM (Raffi Boyadjian), via FXStreet",
+     "type": "Independent analyst",
+     "view": "Headline to hold at 3.7% y/y; core y/y to rise from 2.6% to 2.9% per the Cleveland Fed nowcast; no monthly core figure; CPI the week's biggest market risk",
+     "published": "2026-12-04",
+     "link": "https://www.fxstreet.com/analysis/week-ahead-five-central-banks-decide-but-us-cpi-might-steal-the-show-202612041203",
+     "old": false
     }
    ],
    "summary": {
-    "n": 6,
+    "n": 7,
     "low": 0.17,
     "high": 0.3,
-    "median": 0.205
+    "median": 0.2
    },
    "actual": null,
    "verdict": null,
@@ -5054,6 +5186,7 @@
    "types": [
     "Bank",
     "Central bank",
+    "Independent analyst",
     "Media",
     "Model",
     "Poll of economists",
@@ -5126,7 +5259,7 @@
    "previous": 1758,
    "previousNote": "November (10 Nov): corn 1,758 million bu (October 1,849; trade 1,826) on a yield cut to 179.6 bu/acre (181.2; trade 180.5); soybeans 300 million (315; trade 336) on exports +25 million; wheat 743 million (740; trade 747), still 19% below a year earlier. Corn futures rallied on the surprise.",
    "why": "The grain report of the month. December updates demand, not yield, so moves are usually smaller; tighter corn and soybean stocks feed into Indian edible-oil and feed costs and the food part of CPI.",
-   "coverageNote": "Added 29 Nov. The Reuters and Bloomberg trade-estimate surveys for the December report publish about 7-8 Dec, after this run, so no estimate exists yet. The USDA page confirms 10 Dec at 12:00 pm ET (usda.gov/wasde). The actual comes from the WASDE text (esmis.nal.usda.gov). 5 Dec: searched for Reuters or Bloomberg trade estimates for December ending stocks; none published yet.",
+   "coverageNote": "Added 29 Nov. The Reuters and Bloomberg trade-estimate surveys for the December report publish about 7-8 Dec, after this run, so no estimate exists yet. The USDA page confirms 10 Dec at 12:00 pm ET (usda.gov/wasde). The actual comes from the WASDE text (esmis.nal.usda.gov). 5 Dec: searched for Reuters or Bloomberg trade estimates for December ending stocks; none published yet. 7 Dec: still no Reuters or Bloomberg survey on open pages; Agsist's 'what the trade expects' table restates USDA's November numbers, so it was not entered.",
    "releaseAt": "2026-12-10T12:00:00-05:00",
    "releaseIST": "Thu 10 Dec, 22:30 IST",
    "importance": "medium",
@@ -5310,7 +5443,7 @@
    "previous": 6.09,
    "previousNote": "October: 6.09% (up from 5.54%), a two-year high and above the RBI's 6% ceiling. Released after the 4 Dec RBI decision, so it mainly shapes February.",
    "why": "Decides whether the RBI keeps hiking in February.",
-   "coverageNote": "Re-searched 26 Nov: Union Bank's 6.3% is still the only November-specific number; Reuters, Bloomberg and Mint polls usually appear around 8-10 Dec. Bank of Baroda and Kotak commented without a November number. 30 Nov: Nomura's 6.4% added. Search snippets also cite India Ratings at about 6.0% (Deccan Herald, returned 403) and a Finance Ministry 6.4%; the Ministry's Monthly Economic Review as reported gives only upside risks, no number. 5 Dec: re-searched; no new November-specific forecast beyond SBI, Union Bank, Barclays and Nomura.",
+   "coverageNote": "Re-searched 26 Nov: Union Bank's 6.3% is still the only November-specific number; Reuters, Bloomberg and Mint polls usually appear around 8-10 Dec. Bank of Baroda and Kotak commented without a November number. 30 Nov: Nomura's 6.4% added. Search snippets also cite India Ratings at about 6.0% (Deccan Herald, returned 403) and a Finance Ministry 6.4%; the Ministry's Monthly Economic Review as reported gives only upside risks, no number. 5 Dec: re-searched; no new November-specific forecast beyond SBI, Union Bank, Barclays and Nomura. 7 Dec: searched for a November poll; only pre-RBI calls found (Union Bank 6.3%, SBI 6.3% revised from 6.7-6.8%, Elara above 6% average). Reuters and Bloomberg polls usually appear 10-11 Dec.",
    "releaseAt": "2026-12-14T16:00:00+05:30",
    "releaseIST": "Mon 14 Dec, 16:00 IST",
    "importance": "high",
@@ -5409,6 +5542,14 @@
      "published": "2026-12-04",
      "link": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
      "old": false
+    },
+    {
+     "source": "Elara Securities (Garima Kapoor)",
+     "type": "Research house",
+     "view": "CPI to average above 6% from November to March on El Nino food risks; two more 25 bp RBI hikes (no single November figure)",
+     "published": "2026-11-20",
+     "link": "https://www.indiamarketlens.com/newsroom/economy/2026-11-20-spectre-el-nino-cpi-average-above-6",
+     "old": false
     }
    ],
    "summary": null,
@@ -5418,7 +5559,8 @@
    "types": [
     "Bank",
     "Central bank",
-    "Poll of economists"
+    "Poll of economists",
+    "Research house"
    ]
   },
   {
@@ -6180,6 +6322,16 @@
      "value": 0.27,
      "published": "2026-12-02",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "Core PCE 0.27% m/m, headline 0.10% m/m; core 3.38% y/y, headline 3.75% y/y (updated 4 Dec)",
+     "value": 0.27,
+     "published": "2026-12-04",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
     }
    ],
@@ -6654,6 +6806,51 @@
    "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
   },
   {
+   "id": "us-ism-mfg-2026-12",
+   "date": "2027-01-04",
+   "time": "10:00 am New York (first business day of the month, since 1 Jan is a holiday; ISM calendar not confirmed)",
+   "country": "US",
+   "category": "Activity",
+   "event": "US ISM Manufacturing PMI, December",
+   "metric": "ISM Manufacturing PMI",
+   "unit": "",
+   "previous": 55.4,
+   "previousNote": "November: 55.4 (October 55.5; consensus 55.0), an 11th month of expansion; new orders 56.9, production 54.8, employment 54.2, prices paid 70.2 from 75.2 (ISM, 1 Dec).",
+   "why": "The first hard read on December activity, four days before the December payrolls and three weeks before the 27 Jan FOMC. Prices paid near 70 keeps a January or March hike priced; a fall in new orders would be the first sign the 2026 hikes are biting.",
+   "coverageNote": "Added 7 Dec. No consensus exists yet; the Bloomberg and Reuters medians appear the week before release. The S&P Global flash PMI (mid-December) is the first steer.",
+   "releaseAt": "2027-01-04T10:00:00-05:00",
+   "releaseIST": "Mon 04 Jan, 20:30 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "PMI 56 or higher with prices paid above 72",
+     "then": "Dollar and 2-year yields up, gold slips, January hike odds firm; NIFTY softer, the rupee weaker."
+    },
+    {
+     "if": "PMI 54 to 56 (steady)",
+     "then": "Little reaction; markets wait for the 8 Jan payrolls; dollar and gold range-bound."
+    },
+    {
+     "if": "PMI below 54 or new orders below 52",
+     "then": "Yields and the dollar ease, gold and silver gain, copper dips; the rupee and NIFTY get relief as the pause story gains."
+    }
+   ],
+   "thin": true,
+   "countryName": "United States",
+   "days": 28,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
+  },
+  {
    "id": "cal-2027-01-06-WD-EIA Short-Term Energy Outlook",
    "date": "2027-01-06",
    "time": null,
@@ -7048,6 +7245,7 @@
    "value": 4813,
    "published": "2026-10-13",
    "link": "https://fxnx.com/en/blog/gold-price-forecasts-2027-every-published-bank-target-dated",
+   "stale": true,
    "old": false
   },
   {
@@ -7563,19 +7761,63 @@
    "published": "2026-11",
    "link": "https://finance.yahoo.com/markets/commodities/articles/goldman-sachs-forecasts-copper-prices-101203384.html",
    "old": false
+  },
+  {
+   "asset": "Gold",
+   "source": "UBS (via Kitco)",
+   "type": "Bank",
+   "horizon": "2027 average",
+   "view": "2027 average cut to $4,600 from $4,800 after a disappointing 2026; end-2027 $5,000 kept; 2028 average raised 11%",
+   "value": 4600,
+   "published": "2026-12-01",
+   "link": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "source": "UBS (via Kitco)",
+   "type": "Bank",
+   "horizon": "End 2026",
+   "view": "Year-end 2026 target cut to $4,250 from $4,500",
+   "value": 4250,
+   "published": "2026-12-01",
+   "link": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "source": "Bank of America (via ad-hoc-news)",
+   "type": "Bank",
+   "horizon": "2027 average",
+   "view": "2027 average cut 7.8% to $4,438 from $4,813; $5,000 not regained until late 2027 or 2028",
+   "value": 4438,
+   "published": "2026-12",
+   "link": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/bofa-pushes-gold-s-recovery-out-to-2028-as-ubs-trims-averages-but-keeps-its-year-end-marker/70645147",
+   "old": false
+  },
+  {
+   "asset": "Gold",
+   "source": "Bank of America (via ad-hoc-news)",
+   "type": "Bank",
+   "horizon": "2028 average",
+   "view": "2028 average raised 20% to $5,250",
+   "value": 5250,
+   "published": "2026-12",
+   "link": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/bofa-pushes-gold-s-recovery-out-to-2028-as-ubs-trims-averages-but-keeps-its-year-end-marker/70645147",
+   "old": false
   }
  ],
  "byType": {
-  "Bank": 86,
-  "Poll of economists": 25,
-  "Research house": 22,
-  "Central bank": 19,
-  "Government": 12,
-  "Market pricing": 10,
+  "Bank": 92,
+  "Poll of economists": 28,
+  "Research house": 24,
+  "Central bank": 21,
+  "Government": 13,
+  "Market pricing": 12,
   "Media": 9,
   "Model": 8,
+  "Independent analyst": 7,
   "Rating agency": 7,
-  "Independent analyst": 5,
   "Prediction market": 4
  },
  "surpriseIndex": {
@@ -7597,10 +7839,10 @@
   }
  },
  "counts": {
-  "events": 54,
-  "withViews": 24,
-  "thin": 28,
-  "views": 153,
-  "outlooks": 54
+  "events": 55,
+  "withViews": 25,
+  "thin": 29,
+  "views": 167,
+  "outlooks": 58
  }
 }
