@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-10T16:48:30+00:00",
+ "builtAt": "2026-12-10T17:16:26+00:00",
  "updated": "2026-12-10",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -6232,11 +6232,11 @@
    "releaseAt": "2026-12-10T12:00:00-05:00",
    "releaseIST": "Thu 10 Dec, 22:30 IST",
    "importance": "medium",
-   "released": false,
+   "released": true,
    "surprise": null,
    "reaction": null,
    "outcome": null,
-   "outcomeStatus": null,
+   "outcomeStatus": "pending",
    "scenarios": [
     {
      "if": "Corn stocks cut below 1,700 million bu or soybeans below 280 million",
