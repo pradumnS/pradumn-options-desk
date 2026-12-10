@@ -1,12 +1,12 @@
 {
  "ready": true,
- "builtAt": "2026-12-10T18:13:26+00:00",
+ "builtAt": "2026-12-10T19:12:41+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 161.6 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.5 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-09",
@@ -35,8 +35,8 @@
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 161.55,
-   "chg20": 1.14,
+   "last": 161.5,
+   "chg20": 1.1,
    "high1y": 163.86,
    "date": "2026-12-10"
   },
@@ -255,8 +255,8 @@
    }
   ],
   "yuan": {
-   "last": 6.667,
-   "chg20": -0.05,
+   "last": 6.6776,
+   "chg20": 0.11,
    "date": "2026-12-10"
   },
   "stocks": {
@@ -273,6 +273,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Chinese Yuan: Cooling inflation leaves room for PBoC easing - Commerzbank",
+    "link": "https://www.fxstreet.com/news/chinese-yuan-cooling-inflation-leaves-room-for-pboc-easing-commerzbank-202612101756",
+    "publisher": "FXStreet",
+    "date": "2026-12-10",
+    "tier": 2
+   },
    {
     "title": "China signals further monetary easing at Central Economic Work Conference",
     "link": "https://www.fxstreet.com/news/china-signals-further-monetary-easing-at-central-economic-work-conference-202612101025",
@@ -299,13 +306,6 @@
     "link": "https://investinglive.com/news/china-inflation-preview-cpi-seen-slipping-toward-0-5-as-oil-keeps-factory-prices-hot/",
     "publisher": "ForexLive",
     "date": "2026-12-08",
-    "tier": 2
-   },
-   {
-    "title": "PBOC sets USD/CNY reference rate at 6.7073 vs. 6.7050 previous",
-    "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67073-vs-67050-previous-202612070115",
-    "publisher": "FXStreet",
-    "date": "2026-12-07",
     "tier": 2
    }
   ],
