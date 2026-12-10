@@ -1,21 +1,21 @@
 {
  "ready": true,
- "builtAt": "2026-12-07T17:14:38+00:00",
+ "builtAt": "2026-12-10T16:18:12+00:00",
  "japan": {
   "state": "red",
   "headline": "Japan is adding pressure to US bond yields",
   "flags": [
    "Japan has cut its US bond holdings 5 months in a row",
-   "the yen is weak at 160.3 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.6 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
-   "date": "2026-12-04",
-   "y1": 1.706,
-   "y2": 1.852,
-   "y10": 2.783,
-   "y30": 4.043,
-   "chg20": -2,
-   "chg250": 99,
+   "date": "2026-12-09",
+   "y1": 1.687,
+   "y2": 1.822,
+   "y10": 2.694,
+   "y30": 3.951,
+   "chg20": -5,
+   "chg250": 89,
    "high60": {
     "level": 3.11,
     "since": "1996-08-27",
@@ -24,24 +24,24 @@
    }
   },
   "gap": {
-   "us10": 5.08,
-   "usDate": "2026-12-03",
-   "jgb10": 2.783,
-   "bp": 230,
-   "chg20": 15
+   "us10": 4.92,
+   "usDate": "2026-12-09",
+   "jgb10": 2.694,
+   "bp": 223,
+   "chg20": 6
   },
   "boj": {
    "rate": 1.227,
    "month": "2026-10-01"
   },
   "yen": {
-   "last": 160.29,
-   "chg20": 1.26,
+   "last": 161.58,
+   "chg20": 1.15,
    "high1y": 163.86,
-   "date": "2026-12-07"
+   "date": "2026-12-10"
   },
   "nikkei": {
-   "chg20": 3.81
+   "chg20": -1.83
   },
   "ust": {
    "month": "2026-09-01",
@@ -65,6 +65,13 @@
   },
   "heads": [
    {
+    "title": "Pictet Wealth Bullish on Japan Bonds for First Time in a Decade",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDZuYTFqWWZBMTNURXBXMmJDWTZDNGxKYVZoRHdQcTFIWExQNHoyQ09BVExyREFxZHFFX3FYUC1IdEFfYUdzU0k3SkxFSUxfWkQza2VKbDd3b3RUTUk4ZmZwbEpWd3VfcnNBSVd1RURWZlFUbHUyNFpCandNNjgyQjJDbEFpTUFHZFVET0NUYm5vck9LVkkwS2pGVHhqUm1vQUt1U3R1R0d6Wk1yY1R6VFV1a1Y?oc=5",
+    "publisher": "Bloomberg.com",
+    "date": "2026-12-10",
+    "tier": 1
+   },
+   {
     "title": "BOJ Officials Are Said to See High Chance of December Hike",
     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQV84cUtWX29Bb25DdGE4S2t4Z0ZHcFJ4Zkd5M0gtWldnUnBfM0FXWWxYMFVOV2RCSVZwYWJET0JkVjF1UmtkXzZCLUROVkNQc3pIdXhHbUhxNS1COFVvYlZ0eVFwSDU4cFNzenBaRVlLSkloZHpUbmJQNnFzNVgyZDh1emhNUFRLbUhYQ2h5OV9wWUdYX2p6M0FnZHN0azZfS1AyNUJKaXdDNlBCVTYwVkg5UFQ?oc=5",
     "publisher": "Bloomberg.com",
@@ -79,24 +86,17 @@
     "tier": 1
    },
    {
-    "title": "Core inflation in Japan's capital accelerates in November",
-    "link": "https://www.msn.com/en-us/news/other/core-inflation-in-japans-capital-accelerates-in-november/ar-AA2ijOCP",
-    "publisher": "Reuters on MSN",
-    "date": "2026-11-26",
-    "tier": 1
-   },
-   {
-    "title": "Tokyo core inflation at 16-month high, bolsters case for BOJ hike",
-    "link": "https://www.reuters.com/markets/asia/core-inflation-japans-capital-accelerates-november-2026-11-26/",
-    "publisher": "Reuters",
-    "date": "2026-11-26",
-    "tier": 1
-   },
-   {
-    "title": "Japanese Yen: Recovery against US Dollar needs more than intervention - HSBC",
-    "link": "https://www.fxstreet.com/news/japanese-yen-recovery-against-us-dollar-needs-more-than-intervention-hsbc-202612071349",
+    "title": "Japanese Yen weakens as US CPI data validates Fed\u2019s restrictive policy stance",
+    "link": "https://www.fxstreet.com/news/japanese-yen-weakens-as-us-cpi-data-validates-feds-restrictive-policy-stance-202612101448",
     "publisher": "FXStreet",
-    "date": "2026-12-07",
+    "date": "2026-12-10",
+    "tier": 2
+   },
+   {
+    "title": "Japanese Yen: Risks of renewed weakness against US Dollar \u2013 UOB",
+    "link": "https://www.fxstreet.com/news/japanese-yen-risks-of-renewed-weakness-against-us-dollar-uob-202612101120",
+    "publisher": "FXStreet",
+    "date": "2026-12-10",
     "tier": 2
    }
   ],
@@ -255,13 +255,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6558,
-   "chg20": -0.3,
-   "date": "2026-12-07"
+   "last": 6.6672,
+   "chg20": -0.05,
+   "date": "2026-12-10"
   },
   "stocks": {
-   "shanghai": -1.64,
-   "hangseng": -8.58
+   "shanghai": -1.24,
+   "hangseng": -7.7
   },
   "ust": {
    "month": "2026-09-01",
@@ -274,38 +274,38 @@
   },
   "heads": [
    {
+    "title": "China signals further monetary easing at Central Economic Work Conference",
+    "link": "https://www.fxstreet.com/news/china-signals-further-monetary-easing-at-central-economic-work-conference-202612101025",
+    "publisher": "FXStreet",
+    "date": "2026-12-10",
+    "tier": 2
+   },
+   {
+    "title": "Gold jewellery prices fall for the first time since 2022 as China's CPI settles at 0.6%",
+    "link": "https://investinglive.com/news/gold-jewellery-prices-fall-for-the-first-time-since-2022-as-china-s-cpi-settles-at-0-6/",
+    "publisher": "ForexLive",
+    "date": "2026-12-09",
+    "tier": 2
+   },
+   {
+    "title": "China November CPI 0.6% y/y (expected 0.6%, prior 0.7%)",
+    "link": "https://investinglive.com/news/china-november-cpi-0-6-y-y-expected-0-6-prior-0-7/",
+    "publisher": "ForexLive",
+    "date": "2026-12-09",
+    "tier": 2
+   },
+   {
+    "title": "China inflation preview: CPI seen slipping toward 0.5% as oil keeps factory prices hot",
+    "link": "https://investinglive.com/news/china-inflation-preview-cpi-seen-slipping-toward-0-5-as-oil-keeps-factory-prices-hot/",
+    "publisher": "ForexLive",
+    "date": "2026-12-08",
+    "tier": 2
+   },
+   {
     "title": "PBOC sets USD/CNY reference rate at 6.7073 vs. 6.7050 previous",
     "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67073-vs-67050-previous-202612070115",
     "publisher": "FXStreet",
     "date": "2026-12-07",
-    "tier": 2
-   },
-   {
-    "title": "Chinese Yuan: Appreciation to slow throughout 2027 - Commerzbank",
-    "link": "https://www.fxstreet.com/news/chinese-yuan-appreciation-to-slow-throughout-2027-commerzbank-202612041812",
-    "publisher": "FXStreet",
-    "date": "2026-12-04",
-    "tier": 2
-   },
-   {
-    "title": "PBOC sets USD/CNY reference rate at 6.7050 vs. 6.7052 previous",
-    "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67050-vs-67052-previous-202612040115",
-    "publisher": "FXStreet",
-    "date": "2026-12-04",
-    "tier": 2
-   },
-   {
-    "title": "Chinese Yuan: Resilience defies yield gap - Societe Generale",
-    "link": "https://www.fxstreet.com/news/chinese-yuan-resilience-defies-yield-gap-societe-generale-202612031852",
-    "publisher": "FXStreet",
-    "date": "2026-12-03",
-    "tier": 2
-   },
-   {
-    "title": "Chinese Yuan: Range trading against US Dollar \u2013 UOB",
-    "link": "https://www.fxstreet.com/news/chinese-yuan-range-trading-against-us-dollar-uob-202612031641",
-    "publisher": "FXStreet",
-    "date": "2026-12-03",
     "tier": 2
    }
   ],
@@ -329,23 +329,23 @@
     "label": "Japan 10-year yield",
     "cells": [
      {
-      "corr": 0.36,
+      "corr": 0.37,
       "strength": "medium"
      },
      {
-      "corr": 0.12,
+      "corr": 0.11,
       "strength": "no link"
      },
      {
-      "corr": 0.04,
+      "corr": 0.05,
       "strength": "no link"
      },
      {
-      "corr": 0.36,
+      "corr": 0.37,
       "strength": "medium"
      },
      {
-      "corr": -0.34,
+      "corr": -0.35,
       "strength": "medium"
      }
     ]
@@ -355,15 +355,15 @@
     "label": "USD/JPY",
     "cells": [
      {
-      "corr": 0.65,
+      "corr": 0.64,
       "strength": "strong"
      },
      {
-      "corr": 0.78,
+      "corr": 0.77,
       "strength": "strong"
      },
      {
-      "corr": -0.33,
+      "corr": -0.32,
       "strength": "medium"
      },
      {
@@ -371,8 +371,8 @@
       "strength": "no link"
      },
      {
-      "corr": -0.16,
-      "strength": "weak"
+      "corr": -0.14,
+      "strength": "no link"
      }
     ]
    },
@@ -381,23 +381,23 @@
     "label": "USD/CNY",
     "cells": [
      {
-      "corr": 0.57,
+      "corr": 0.54,
       "strength": "strong"
      },
      {
-      "corr": 0.55,
+      "corr": 0.53,
       "strength": "strong"
      },
      {
-      "corr": -0.32,
+      "corr": -0.3,
       "strength": "medium"
      },
      {
-      "corr": -0.29,
+      "corr": -0.28,
       "strength": "weak"
      },
      {
-      "corr": -0.04,
+      "corr": -0.02,
       "strength": "no link"
      }
     ]
@@ -407,11 +407,11 @@
     "label": "Nikkei 225",
     "cells": [
      {
-      "corr": -0.03,
+      "corr": -0.01,
       "strength": "no link"
      },
      {
-      "corr": 0.03,
+      "corr": 0.04,
       "strength": "no link"
      },
      {
@@ -423,7 +423,7 @@
       "strength": "weak"
      },
      {
-      "corr": 0.19,
+      "corr": 0.16,
       "strength": "weak"
      }
     ]
@@ -433,11 +433,11 @@
     "label": "Shanghai Composite",
     "cells": [
      {
-      "corr": -0.05,
+      "corr": -0.03,
       "strength": "no link"
      },
      {
-      "corr": -0.12,
+      "corr": -0.1,
       "strength": "no link"
      },
      {
@@ -449,14 +449,14 @@
       "strength": "medium"
      },
      {
-      "corr": -0.09,
+      "corr": -0.1,
       "strength": "no link"
      }
     ]
    }
   ],
   "n": 756,
-  "since": "2022-09-22"
+  "since": "2022-09-29"
  },
  "notes": {
   "sources": "China: National Bureau of Statistics releases (PMI, CPI, PPI, retail sales, industrial output, investment, property). Japan: Ministry of Finance JGB yield curve, METI industrial production; Bank of Japan call rate, reserves and US Treasury holdings via FRED. Japan CPI and PMI come from headlines. Prices from Yahoo daily closes.",

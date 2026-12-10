@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-10T16:12:21+00:00",
+ "builtAt": "2026-12-10T16:18:21+00:00",
  "updated": "2026-12-10",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -5693,7 +5693,14 @@
    "releaseIST": "Thu 10 Dec, 19:00 IST",
    "importance": "high",
    "released": true,
-   "surprise": null,
+   "surprise": {
+    "diff": 0.0,
+    "z": 0.0,
+    "size": "in line",
+    "dir": "on",
+    "outside": false,
+    "spread": 0.1
+   },
    "reaction": null,
    "outcome": {
     "written": "2026-12-10",
@@ -5951,8 +5958,12 @@
     "high": 0.3,
     "median": 0.2
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": 0.2,
+    "source": "US Bureau of Labor Statistics",
+    "link": "https://www.bls.gov/cpi/"
+   },
+   "verdict": "in line",
    "printGuide": {
     "rows": [
      {
@@ -9034,8 +9045,8 @@
  },
  "surpriseIndex": {
   "US": {
-   "score": -1.5,
-   "n": 2
+   "score": -1.0,
+   "n": 3
   },
   "CN": {
    "score": -0.12,

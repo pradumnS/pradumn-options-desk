@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-07T17:14:37+00:00",
+ "builtAt": "2026-12-10T16:18:11+00:00",
  "from": "2024-12",
  "assets": [
   {
@@ -21,6 +21,65 @@
   }
  ],
  "rows": [
+  {
+   "month": "2026-11",
+   "release": "2026-12-10",
+   "head": -0.1,
+   "headY": 3.7,
+   "core": 0.2,
+   "coreY": 2.9,
+   "energy": -4.6,
+   "food": 0.5,
+   "tag": "warm",
+   "headPace": -1.2,
+   "corePace": 2.4,
+   "days": [
+    "2026-12-09",
+    "2026-12-10",
+    null
+   ],
+   "fedGap": 89,
+   "dollar20": 1.7,
+   "px": {
+    "GC=F": {
+     "p": [
+      3801.8,
+      3758.8,
+      null
+     ],
+     "day": -1.13,
+     "move": null
+    },
+    "SI=F": {
+     "p": [
+      45.47,
+      44.38,
+      null
+     ],
+     "day": -2.4,
+     "move": null
+    },
+    "BTC-USD": {
+     "p": [
+      50420.13,
+      47380.43,
+      null
+     ],
+     "day": -6.03,
+     "move": null
+    },
+    "DX-Y.NYB": {
+     "p": [
+      104.65,
+      105.53,
+      null
+     ],
+     "day": 0.84,
+     "move": null
+    }
+   },
+   "pending": true
+  },
   {
    "month": "2026-10",
    "release": "2026-11-10",
@@ -1404,16 +1463,13 @@
    }
   }
  ],
- "next": {
-  "month": "2026-11",
-  "release": "2026-12-10"
- },
+ "next": null,
  "latest": {
-  "month": "2026-10",
-  "core": 0.3,
-  "corePace": 3.6,
-  "coreY": null,
-  "hotStreak": 3
+  "month": "2026-11",
+  "core": 0.2,
+  "corePace": 2.4,
+  "coreY": 2.9,
+  "hotStreak": 0
  },
  "notes": {
   "source": "US Bureau of Labor Statistics indexes via FRED (St. Louis Fed), checked against the BLS data service. Monthly change is seasonally adjusted; the 12-month change is not, as BLS prints them. BLS revises seasonal factors each February, so a few monthly figures before the latest year can differ by 0.1 from the day they were printed.",
