@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-10T19:12:50+00:00",
+ "builtAt": "2026-12-10T20:16:50+00:00",
  "updated": "2026-12-10",
- "researchAge": 0,
+ "researchAge": 1,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -12,339 +12,6 @@
   "WD": "Oil, gold and grain bodies"
  },
  "events": [
-  {
-   "id": "jp-tokyo-cpi-2026-11",
-   "date": "2026-11-26",
-   "time": "23:30 GMT (27 Nov in Tokyo)",
-   "country": "JP",
-   "category": "Inflation",
-   "event": "Tokyo consumer prices, November",
-   "metric": "Tokyo core CPI, year on year",
-   "unit": "%",
-   "previous": 2.6,
-   "previousNote": "October 2.6% (in line), down from 2.7% in September; the first slowdown in 5 months. Core excluding fresh food and energy 2.6%.",
-   "why": "The first look at Japan's November inflation, three weeks before the Bank of Japan meets.",
-   "coverageNote": "Re-searched 26 Nov: no Reuters, Bloomberg or QUICK poll could be opened; calendar consensus ranges 2.8% to 3.0% by provider and one note has 3.1%. Trading Economics shows October at 2.8% where the official core figure was 2.6%, so its model may track a different index. Released 27 Nov: Tokyo core 2.9% y/y, up from 2.6% and just under the 3.0% that Trading Economics quotes as consensus; the Statistics Bureau table page could not be read directly, so the actual is cited from Trading Economics.",
-   "releaseAt": "2026-11-26T23:30:00+00:00",
-   "releaseIST": "Fri 27 Nov, 05:00 IST",
-   "importance": "medium",
-   "released": true,
-   "surprise": {
-    "diff": 0.0,
-    "z": 0.0,
-    "size": "in line",
-    "dir": "on",
-    "outside": false,
-    "spread": 0.102
-   },
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-11-25",
-      "d1": 8.0,
-      "d1Date": "2026-11-27",
-      "d5": 25.0,
-      "d5Date": "2026-12-03",
-      "x": 2.7
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-11-25",
-      "d1": 8.8,
-      "d1Date": "2026-11-27",
-      "d5": 22.8,
-      "d5Date": "2026-12-03",
-      "x": 3.0
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 0.22,
-      "d1Date": "2026-11-27",
-      "d5": 1.02,
-      "d5Date": "2026-12-02",
-      "x": 1.1
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 0.23,
-      "d1Date": "2026-11-27",
-      "d5": 0.03,
-      "d5Date": "2026-12-01",
-      "x": 1.0
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 1.13,
-      "d1Date": "2026-11-27",
-      "d5": 4.78,
-      "d5Date": "2026-12-03",
-      "x": 1.2
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 4.84,
-      "d1Date": "2026-11-27",
-      "d5": 2.1,
-      "d5Date": "2026-12-03",
-      "x": 2.6
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 1.37,
-      "d1Date": "2026-11-27",
-      "d5": 3.22,
-      "d5Date": "2026-12-03",
-      "x": 1.2
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-11-25",
-      "d1": 1.6,
-      "d1Date": "2026-11-27",
-      "d5": 3.11,
-      "d5Date": "2026-12-03",
-      "x": 3.1
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-11-25",
-      "d1": 2.61,
-      "d1Date": "2026-11-27",
-      "d5": 6.0,
-      "d5Date": "2026-12-03",
-      "x": 3.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": -1.07,
-      "d1Date": "2026-11-27",
-      "d5": -0.91,
-      "d5Date": "2026-12-03",
-      "x": 2.0
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": -1.88,
-      "d1Date": "2026-11-27",
-      "d5": -3.26,
-      "d5Date": "2026-12-03",
-      "x": 2.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": -0.78,
-      "d1Date": "2026-11-27",
-      "d5": -0.41,
-      "d5Date": "2026-12-03",
-      "x": 1.3
-     },
-     {
-      "group": "Equities",
-      "label": "Nikkei 225",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 2.11,
-      "d1Date": "2026-11-27",
-      "d5": 7.15,
-      "d5Date": "2026-12-03",
-      "x": 2.0
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/JPY",
-      "unit": "%",
-      "base": "2026-11-26",
-      "d1": 0.04,
-      "d1Date": "2026-11-27",
-      "d5": 0.25,
-      "d5Date": "2026-12-01",
-      "x": 0.2
-     }
-    ],
-    "biggest": [
-     "Nasdaq 100",
-     "S&P 500",
-     "US 10-year yield"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": {
-    "written": "2026-12-04",
-    "summary": "Tokyo core CPI rose to 2.9% y/y, a 16-month high, from 2.6%: in line with the 2.9% calendar consensus, a touch under the 3.0% Reuters median. Energy drove the jump; the BoJ-watched core-core measure (ex fresh food and energy) eased to 2.5%.",
-    "impacts": [
-     {
-      "area": "Rates & dollar",
-      "dir": "up",
-      "text": "Firms the case for a BoJ hike to 1.5% on 17-18 Dec; Reuters poll majority expects December plus another by March. Yen reaction muted near 160 per dollar."
-     },
-     {
-      "area": "Oil & energy",
-      "dir": "up",
-      "text": "Energy prices, after war-driven crude spikes and fading subsidies, did most of the lifting; headline inflation exposed to Brent."
-     },
-     {
-      "area": "Consumption",
-      "dir": "down",
-      "text": "Higher energy and food costs squeeze Japanese household real incomes even as underlying services inflation cools."
-     },
-     {
-      "area": "India",
-      "dir": "flat",
-      "text": "Little direct effect; a BoJ hike that lifts the yen could trim carry trades and add mild volatility to EM currencies including the rupee."
-     },
-     {
-      "area": "Story",
-      "dir": "mixed",
-      "text": "Japan inflation stays above target, but easing core-core shows it is energy-led; supports gradual, not aggressive, BoJ normalisation."
-     }
-    ],
-    "duration": {
-     "horizon": "weeks",
-     "text": "Feeds into the 18 Dec BoJ decision; national CPI for November (18 Dec) and the Tankan (14 Dec) will refresh the picture."
-    },
-    "next": [
-     "BoJ (18 Dec): the 2.9% print supports the expected 25 bp hike to 1.5%.",
-     "Japan national CPI (18 Dec): Tokyo signals a firmer headline but softer core-core."
-    ],
-    "links": [
-     {
-      "title": "Core inflation in Tokyo hits 16-month high, bolsters case for BOJ hike",
-      "publisher": "The Star (Reuters)",
-      "published": "2026-11-27",
-      "link": "https://www.thestar.com.my/business/2026/11/27/core-inflation-in-tokyo-hits-16-month-high-bolsters-case-for-boj-hike"
-     },
-     {
-      "title": "Tokyo core inflation hits 16-month high of 2.9%, firming the case for a December BoJ hike",
-      "publisher": "InvestingLive",
-      "published": "2026-11-27",
-      "link": "https://investinglive.com/central-banks/tokyo-core-inflation-hits-16-month-high-of-2-9-firming-the-case-for-a-december-boj-hike/"
-     },
-     {
-      "title": "Tokyo Core Inflation Tops Forecasts in November",
-      "publisher": "Trading Economics",
-      "published": "2026-11-27",
-      "link": "https://tradingeconomics.com/japan/tokyo-core-cpi/news/505577"
-     }
-    ]
-   },
-   "outcomeStatus": "desk",
-   "scenarios": [
-    {
-     "if": "Tokyo core 3.0% or higher (above the 2.9% consensus)",
-     "then": "Locks in a December BoJ hike; USD/JPY dips toward 157-158; Japan's 10-year yield tests 2.95-3.0%; gold firm on a softer dollar."
-    },
-    {
-     "if": "2.8% to 2.9% (in line)",
-     "then": "December hike pricing (72-86%) holds; USD/JPY stays near 159-160 with intervention risk; little spillover to NIFTY or the rupee."
-    },
-    {
-     "if": "2.6% or lower (no pickup)",
-     "then": "December hike odds slip; the yen weakens through 160, raising Ministry of Finance intervention risk; Japan's 10-year eases toward 2.80%."
-    }
-   ],
-   "thin": false,
-   "countryName": "Japan",
-   "days": -14,
-   "views": [
-    {
-     "source": "Investing.com economic calendar (consensus)",
-     "type": "Media",
-     "view": "Consensus 2.9% y/y (previous 2.6%)",
-     "value": 2.9,
-     "published": "2026-11-22",
-     "link": "https://www.investing.com/economic-calendar/tokyo-core-cpi-328",
-     "old": false
-    },
-    {
-     "source": "Danske Bank (via Tradingpedia)",
-     "type": "Bank",
-     "view": "Consensus for Tokyo core (ex fresh food) 3.0% y/y, from 2.6%",
-     "value": 3.0,
-     "published": "2026-11-26",
-     "link": "https://www.tradingpedia.com/2026/11/26/eur-jpy-steadies-as-markets-await-tokyo-inflation-data/",
-     "old": false
-    },
-    {
-     "source": "Trading Economics model",
-     "type": "Model",
-     "view": "Tokyo CPI 2.9% y/y (calendar consensus 2.8%)",
-     "value": 2.9,
-     "published": "2026-11-26",
-     "link": "https://tradingeconomics.com/japan/tokyo-cpi",
-     "old": false
-    },
-    {
-     "source": "MetaTrader economic calendar (consensus)",
-     "type": "Media",
-     "view": "Consensus 2.8% y/y (previous 2.6%)",
-     "value": 2.8,
-     "published": "2026-11-26",
-     "link": "https://www.metatrader.com/en/economic-calendar/japan/tokyo-consumer-price-index-ex-fresh-food-yy",
-     "old": false
-    },
-    {
-     "source": "Falkenstein FX note (Substack)",
-     "type": "Independent analyst",
-     "view": "Forecast 3.1% from 2.6%",
-     "value": 3.1,
-     "published": "2026-11-25",
-     "link": "https://falkenstein.substack.com/p/tariffs-a-tech-bear-market-and-a",
-     "old": false
-    }
-   ],
-   "summary": {
-    "n": 5,
-    "low": 2.8,
-    "high": 3.1,
-    "median": 2.9
-   },
-   "actual": {
-    "value": 2.9,
-    "source": "Statistics Bureau of Japan, Tokyo Ku-area CPI preliminary for November 2026, as reported by Trading Economics (27 Nov): core CPI ex fresh food +2.9% y/y (October 2.6%)",
-    "link": "https://tradingeconomics.com/japan/tokyo-core-cpi"
-   },
-   "verdict": "in line",
-   "printGuide": null,
-   "types": [
-    "Bank",
-    "Independent analyst",
-    "Media",
-    "Model"
-   ]
-  },
   {
    "id": "opec-2026-11-29",
    "date": "2026-11-29",
@@ -626,7 +293,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -11,
+   "days": -12,
    "views": [
     {
      "source": "OPEC+ delegates (via Reuters)",
@@ -973,7 +640,7 @@
    ],
    "thin": false,
    "countryName": "China",
-   "days": -10,
+   "days": -11,
    "views": [
     {
      "source": "Trading Economics model",
@@ -1288,7 +955,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": -10,
+   "days": -11,
    "views": [
     {
      "source": "Reuters poll (43 economists, Nov 13-18)",
@@ -1689,7 +1356,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -9,
+   "days": -10,
    "views": [
     {
      "source": "Market consensus (as reported by InvestingLive)",
@@ -2009,7 +1676,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -8,
+   "days": -9,
    "views": [
     {
      "source": "American Petroleum Institute weekly survey (via Seeking Alpha)",
@@ -2336,7 +2003,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "NGI (Natural Gas Intelligence) storage projection",
@@ -2640,7 +2307,7 @@
    ],
    "thin": false,
    "countryName": "India",
-   "days": -6,
+   "days": -7,
    "views": [
     {
      "source": "Reuters poll (61 economists, Nov 13-20)",
@@ -3088,7 +2755,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -6,
+   "days": -7,
    "views": [
     {
      "source": "Continuum Economics",
@@ -3441,7 +3108,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -6,
+   "days": -7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3747,7 +3414,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Orient Golden Credit Rating International (Feng, via China Daily HK)",
@@ -4078,7 +3745,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Dai-ichi Life Research Institute",
@@ -4403,7 +4070,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "EIA Short-Term Energy Outlook, November (the number to be revised)",
@@ -4728,7 +4395,7 @@
    ],
    "thin": false,
    "countryName": "China",
-   "days": -1,
+   "days": -2,
    "views": [
     {
      "source": "China PPI forecast monitor (independent nowcast, emmanuelludo.github.io)",
@@ -5050,7 +4717,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -1,
+   "days": -2,
    "views": [
     {
      "source": "CME FedWatch (via Fox Business, after the October PCE release)",
@@ -5099,7 +4766,7 @@
      "value": 25,
      "published": "2026-11-19",
      "link": "https://mlq.ai/news/jpmorgan-now-expects-fed-rate-hikes-at-the-next-three-meetings-as-jefferson-says-the-ai-buildout-is-pushing-up-inflation/",
-     "old": false
+     "old": true
     },
     {
      "source": "Deutsche Bank",
@@ -5108,7 +4775,7 @@
      "value": 25,
      "published": "2026-11-19",
      "link": "https://mlq.ai/news/jpmorgan-now-expects-fed-rate-hikes-at-the-next-three-meetings-as-jefferson-says-the-ai-buildout-is-pushing-up-inflation/",
-     "old": false
+     "old": true
     },
     {
      "source": "BofA Global Research",
@@ -5345,7 +5012,7 @@
     }
    ],
    "summary": {
-    "n": 18,
+    "n": 16,
     "low": 25,
     "high": 25,
     "median": 25.0
@@ -5647,7 +5314,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -1,
+   "days": -2,
    "views": [
     {
      "source": "Reuters poll of analysts (via EnergyNow)",
@@ -5794,7 +5461,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 0,
+   "days": -1,
    "views": [
     {
      "source": "Continuum Economics",
@@ -6116,11 +5783,7 @@
     "Poll of economists",
     "Prediction market",
     "Research house"
-   ],
-   "dateSources": [
-    "ForexFactory"
-   ],
-   "dateConfirmed": false
+   ]
   },
   {
    "id": "eia-gas-storage-2026-12-10",
@@ -6200,7 +5863,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 0,
+   "days": -1,
    "views": [],
    "summary": null,
    "actual": {
@@ -6210,11 +5873,7 @@
    },
    "verdict": null,
    "printGuide": null,
-   "types": [],
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false
+   "types": []
   },
   {
    "id": "usda-wasde-2026-12",
@@ -6253,17 +5912,13 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 0,
+   "days": -1,
    "views": [],
    "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": [],
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false
+   "types": []
   },
   {
    "id": "cal-2026-12-11-US-FOMC rate decision",
@@ -6278,7 +5933,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6308,7 +5963,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6362,7 +6017,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 1,
+   "days": 0,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -6441,7 +6096,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 4,
+   "days": 3,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -6593,7 +6248,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 4,
+   "days": 3,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -6674,7 +6329,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 4,
+   "days": 3,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -6753,7 +6408,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 5,
+   "days": 4,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6798,7 +6453,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 5,
+   "days": 4,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6843,7 +6498,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "National Retail Federation (holiday forecast)",
@@ -6900,7 +6555,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 6,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6930,7 +6585,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6988,7 +6643,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 8,
+   "days": 7,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -7048,7 +6703,7 @@
      "view": "Expects to keep raising rates; conditions still accommodative; underlying inflation could overshoot 2%",
      "published": "2026-11-19",
      "link": "https://investinglive.com/central-banks/boj-s-ueda-expects-to-keep-raising-rates-warning-inflation-could-overshoot-2-target/",
-     "old": false
+     "old": true
     },
     {
      "source": "BoJ board (Takata, Tamura, Koeda)",
@@ -7208,7 +6863,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7229,7 +6884,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7283,7 +6938,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7332,7 +6987,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 13,
+   "days": 12,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -7541,7 +7196,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7571,7 +7226,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7625,7 +7280,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7646,7 +7301,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7700,7 +7355,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 18,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7721,7 +7376,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7775,7 +7430,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7796,7 +7451,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7826,7 +7481,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 22,
+   "days": 21,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7880,7 +7535,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 25,
+   "days": 24,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7901,7 +7556,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 26,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7931,7 +7586,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 26,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7961,7 +7616,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8015,7 +7670,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8036,7 +7691,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8066,7 +7721,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 32,
+   "days": 31,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8096,7 +7751,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 33,
+   "days": 32,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8126,7 +7781,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8156,7 +7811,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8186,7 +7841,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -8202,6 +7857,36 @@
    ],
    "dateConfirmed": false,
    "detail": "The consuming countries' view of the oil balance, mid-month; often the counter to OPEC's."
+  },
+  {
+   "id": "cal-2027-01-15-WD-Baker Hughes rig count",
+   "date": "2027-01-15",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 35,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "importance": "low",
+   "released": false,
+   "releaseAt": null,
+   "releaseIST": null,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
   },
   {
    "id": "wgc-gdt-2026-fy",
@@ -8240,7 +7925,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 49,
+   "days": 48,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -8312,7 +7997,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 178,
+   "days": 177,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
@@ -9030,15 +8715,15 @@
   }
  ],
  "byType": {
-  "Bank": 91,
+  "Bank": 90,
   "Poll of economists": 31,
   "Research house": 25,
   "Central bank": 23,
   "Government": 14,
   "Market pricing": 12,
-  "Media": 10,
-  "Model": 10,
-  "Independent analyst": 8,
+  "Model": 9,
+  "Media": 8,
+  "Independent analyst": 7,
   "Rating agency": 7,
   "Prediction market": 6,
   "University": 1
@@ -9052,10 +8737,6 @@
    "score": -0.12,
    "n": 1
   },
-  "JP": {
-   "score": 0.0,
-   "n": 1
-  },
   "IN": {
    "score": 2.5,
    "n": 1
@@ -9063,9 +8744,9 @@
  },
  "counts": {
   "events": 57,
-  "withViews": 25,
+  "withViews": 24,
   "thin": 30,
-  "views": 175,
+  "views": 170,
   "outlooks": 63
  }
 }

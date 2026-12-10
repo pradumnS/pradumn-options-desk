@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T00:48:49+05:30",
+ "generatedAt": "2026-12-11T01:55:58+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -316,7 +316,7 @@
    "label": "Silver implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 58.48,
+   "value": 58.72,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
@@ -346,7 +346,7 @@
    "label": "Copper implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 34.46,
+   "value": 34.75,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
@@ -416,7 +416,7 @@
    "label": "Natural gas implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 81.29,
+   "value": 79.47,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
@@ -436,7 +436,7 @@
    "label": "Platinum implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 50.27,
+   "value": 47.65,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
@@ -456,7 +456,7 @@
    "label": "Palladium implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 47.17,
+   "value": 44.84,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
@@ -566,7 +566,7 @@
    "label": "Brent implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 34.62,
+   "value": 34.67,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
@@ -596,7 +596,7 @@
    "label": "Gasoline (RBOB) implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 37.01,
+   "value": 36.94,
    "chgPct": null,
    "asOf": "2026-12-10",
    "term": "Commodity implied vol"
