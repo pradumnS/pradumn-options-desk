@@ -1,69 +1,75 @@
 {
  "ready": true,
- "builtAt": "2026-12-10T20:16:39+00:00",
+ "builtAt": "2026-12-18T16:36:21+00:00",
  "japan": {
-  "state": "red",
-  "headline": "Japan is adding pressure to US bond yields",
+  "state": "amber",
+  "headline": "Japan is worth watching",
   "flags": [
-   "Japan has cut its US bond holdings 5 months in a row",
    "the yen is weak at 161.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
-   "date": "2026-12-09",
-   "y1": 1.687,
-   "y2": 1.822,
-   "y10": 2.694,
-   "y30": 3.951,
-   "chg20": -5,
-   "chg250": 89,
+   "date": "2026-12-17",
+   "y1": 1.755,
+   "y2": 1.865,
+   "y10": 2.701,
+   "y30": 3.939,
+   "chg20": -21,
+   "chg250": 75,
    "high60": {
     "level": 3.11,
     "since": "1996-08-27",
     "sinceLevel": 3.18,
-    "months": 363
+    "months": 364
    }
   },
   "gap": {
-   "us10": 4.92,
-   "usDate": "2026-12-09",
-   "jgb10": 2.694,
-   "bp": 223,
-   "chg20": 6
+   "us10": 4.99,
+   "usDate": "2026-12-17",
+   "jgb10": 2.701,
+   "bp": 229,
+   "chg20": 11
   },
   "boj": {
-   "rate": 1.227,
-   "month": "2026-10-01"
+   "rate": 1.228,
+   "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.72,
+   "last": 161.68,
    "chg20": 1.24,
    "high1y": 163.86,
-   "date": "2026-12-10"
+   "date": "2026-12-18"
   },
   "nikkei": {
-   "chg20": -1.83
+   "chg20": 1.26
   },
   "ust": {
-   "month": "2026-09-01",
-   "bn": 1063.1,
-   "chg1": -5.1,
-   "chg12": -126.1,
-   "streak": 5,
+   "month": "2026-10-01",
+   "bn": 1094.0,
+   "chg1": 30.9,
+   "chg12": -106.0,
+   "streak": 0,
    "peak": 1325.5,
    "peakMonth": "2021-11-01"
   },
   "reserves": {
-   "month": "2026-10-01",
-   "bn": 1072.9,
-   "chg1": 8.1
+   "month": "2026-11-01",
+   "bn": 1069.9,
+   "chg1": -2.8
   },
   "ip": {
    "month": "2026-10",
-   "mom": -1.6,
-   "yoy": -1.1,
+   "mom": -1.4,
+   "yoy": -0.9,
    "link": "https://www.meti.go.jp/english/statistics/tyo/iip/index.html"
   },
   "heads": [
+   {
+    "title": "Japan's Nikkei extends gains, yen remains firm after BOJ rate hike",
+    "link": "https://www.msn.com/en-us/money/economy/japan-s-nikkei-extends-gains-yen-remains-firm-after-boj-rate-hike/ar-AA2jPQIk",
+    "publisher": "Reuters on MSN",
+    "date": "2026-12-17",
+    "tier": 1
+   },
    {
     "title": "Pictet Wealth Bullish on Japan Bonds for First Time in a Decade",
     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDZuYTFqWWZBMTNURXBXMmJDWTZDNGxKYVZoRHdQcTFIWExQNHoyQ09BVExyREFxZHFFX3FYUC1IdEFfYUdzU0k3SkxFSUxfWkQza2VKbDd3b3RUTUk4ZmZwbEpWd3VfcnNBSVd1RURWZlFUbHUyNFpCandNNjgyQjJDbEFpTUFHZFVET0NUYm5vck9LVkkwS2pGVHhqUm1vQUt1U3R1R0d6Wk1yY1R6VFV1a1Y?oc=5",
@@ -72,31 +78,24 @@
     "tier": 1
    },
    {
-    "title": "BOJ Officials Are Said to See High Chance of December Hike",
-    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQV84cUtWX29Bb25DdGE4S2t4Z0ZHcFJ4Zkd5M0gtWldnUnBfM0FXWWxYMFVOV2RCSVZwYWJET0JkVjF1UmtkXzZCLUROVkNQc3pIdXhHbUhxNS1COFVvYlZ0eVFwSDU4cFNzenBaRVlLSkloZHpUbmJQNnFzNVgyZDh1emhNUFRLbUhYQ2h5OV9wWUdYX2p6M0FnZHN0azZfS1AyNUJKaXdDNlBCVTYwVkg5UFQ?oc=5",
-    "publisher": "Bloomberg.com",
-    "date": "2026-12-01",
-    "tier": 1
-   },
-   {
-    "title": "BOJ\u2019s Ueda Gives Speech That Reinforces December Rate Hike View",
-    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTWp6RWVzZlJDcjQzVUtDcm1jVnZGMVoyUUFqakxNbFc5OTJXMW9IZmxYMHA2OVNfakpuMkR5VGsxMDFMWHVQcXBCMmRMOHhLZTUzVktvOE1BckduSHlpandkWHdfc1d5U1pRUk9tdTN4YWxwSnMtcEdiUXJiOGpkOG1TdVM0M252QkdqZ0ZiM1NfWmFic1lveWJlTnNNdXJocG5KeEN6c051NmtFMXlZV29FTEs?oc=5",
-    "publisher": "Bloomberg",
-    "date": "2026-11-30",
-    "tier": 1
-   },
-   {
-    "title": "Japanese Yen weakens as US CPI data validates Fed\u2019s restrictive policy stance",
-    "link": "https://www.fxstreet.com/news/japanese-yen-weakens-as-us-cpi-data-validates-feds-restrictive-policy-stance-202612101448",
+    "title": "Japanese Yen: Limited upside against US Dollar despite BoJ hike - ING",
+    "link": "https://www.fxstreet.com/news/japanese-yen-limited-upside-against-us-dollar-despite-boj-hike-ing-202612181331",
     "publisher": "FXStreet",
-    "date": "2026-12-10",
+    "date": "2026-12-18",
     "tier": 2
    },
    {
-    "title": "Japanese Yen: Risks of renewed weakness against US Dollar \u2013 UOB",
-    "link": "https://www.fxstreet.com/news/japanese-yen-risks-of-renewed-weakness-against-us-dollar-uob-202612101120",
+    "title": "investingLive European news wrap: BoJ Ueda disappoints hawks, ECB policymakers keep 2027 hike on the table",
+    "link": "https://investinglive.com/news/investinglive-european-news-wrap-boj-ueda-disappoints-hawks-ecb-policymakers-keep-2027-hike-on-the-table/",
+    "publisher": "ForexLive",
+    "date": "2026-12-18",
+    "tier": 2
+   },
+   {
+    "title": "Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank",
+    "link": "https://www.fxstreet.com/news/japanese-yen-further-boj-rate-hike-expected-in-march-deutsche-bank-202612181201",
     "publisher": "FXStreet",
-    "date": "2026-12-10",
+    "date": "2026-12-18",
     "tier": 2
    }
   ],
@@ -111,9 +110,9 @@
   "headline": "China's home demand is weak",
   "flags": [
    "factory activity (PMI) is below 50 at 49.4",
-   "shop sales are growing only 0.4% a year",
+   "shop sales are growing only 0.5% a year",
    "core inflation is just 0.8%, a sign of weak demand at home",
-   "property investment is down 21.6% this year"
+   "property investment is down 22.1% this year"
   ],
   "latest": {
    "pmi": {
@@ -127,24 +126,24 @@
     "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html"
    },
    "cpi": {
-    "period": "2026-10",
-    "value": 0.7,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html"
+    "period": "2026-11",
+    "value": 0.6,
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html"
    },
    "core": {
-    "period": "2026-10",
+    "period": "2026-11",
     "value": 0.8,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html"
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html"
    },
    "ppi": {
-    "period": "2026-10",
-    "value": 5.7,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965806.html"
+    "period": "2026-11",
+    "value": 5.3,
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html"
    },
    "retail": {
-    "period": "2026-10",
-    "value": 0.4,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965878.html"
+    "period": "2026-11",
+    "value": 0.5,
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966110.html"
    },
    "ip": {
     "period": "2026-10",
@@ -152,14 +151,14 @@
     "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965883.html"
    },
    "fai": {
-    "period": "2026-10",
-    "value": -8.1,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965880.html"
+    "period": "2026-11",
+    "value": -8.9,
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966112.html"
    },
    "property": {
-    "period": "2026-10",
-    "value": -21.6,
-    "link": "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965879.html"
+    "period": "2026-11",
+    "value": -22.1,
+    "link": "https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966111.html"
    }
   },
   "history": [
@@ -167,10 +166,10 @@
     "period": "2026-11",
     "pmi_mfg": 49.4,
     "pmi_nonmfg": 49.7,
-    "cpi_yoy": null,
-    "core_yoy": null,
-    "ppi_yoy": null,
-    "retail_yoy": null,
+    "cpi_yoy": 0.6,
+    "core_yoy": 0.8,
+    "ppi_yoy": 5.3,
+    "retail_yoy": 0.5,
     "ip_yoy": null
    },
    {
@@ -255,18 +254,18 @@
    }
   ],
   "yuan": {
-   "last": 6.6776,
-   "chg20": 0.11,
-   "date": "2026-12-10"
+   "last": 6.6951,
+   "chg20": 0.43,
+   "date": "2026-12-18"
   },
   "stocks": {
-   "shanghai": -1.24,
-   "hangseng": -7.7
+   "shanghai": 1.07,
+   "hangseng": -4.24
   },
   "ust": {
-   "month": "2026-09-01",
-   "bn": 563.9,
-   "chg12": -135.3
+   "month": "2026-10-01",
+   "bn": 558.7,
+   "chg12": -129.0
   },
   "reserves": {
    "month": "2026-06-01",
@@ -329,19 +328,19 @@
     "label": "Japan 10-year yield",
     "cells": [
      {
-      "corr": 0.37,
+      "corr": 0.39,
       "strength": "medium"
      },
      {
-      "corr": 0.11,
+      "corr": 0.09,
       "strength": "no link"
      },
      {
-      "corr": 0.05,
+      "corr": 0.06,
       "strength": "no link"
      },
      {
-      "corr": 0.37,
+      "corr": 0.38,
       "strength": "medium"
      },
      {
@@ -355,7 +354,7 @@
     "label": "USD/JPY",
     "cells": [
      {
-      "corr": 0.64,
+      "corr": 0.63,
       "strength": "strong"
      },
      {
@@ -363,15 +362,15 @@
       "strength": "strong"
      },
      {
-      "corr": -0.32,
+      "corr": -0.31,
       "strength": "medium"
      },
      {
-      "corr": -0.09,
+      "corr": -0.08,
       "strength": "no link"
      },
      {
-      "corr": -0.14,
+      "corr": -0.13,
       "strength": "no link"
      }
     ]
@@ -381,23 +380,23 @@
     "label": "USD/CNY",
     "cells": [
      {
-      "corr": 0.54,
+      "corr": 0.51,
       "strength": "strong"
      },
      {
-      "corr": 0.53,
+      "corr": 0.51,
       "strength": "strong"
      },
      {
-      "corr": -0.3,
-      "strength": "medium"
-     },
-     {
-      "corr": -0.28,
+      "corr": -0.29,
       "strength": "weak"
      },
      {
-      "corr": -0.02,
+      "corr": -0.27,
+      "strength": "weak"
+     },
+     {
+      "corr": 0.01,
       "strength": "no link"
      }
     ]
@@ -407,15 +406,15 @@
     "label": "Nikkei 225",
     "cells": [
      {
-      "corr": -0.01,
+      "corr": 0.02,
       "strength": "no link"
      },
      {
-      "corr": 0.04,
+      "corr": 0.06,
       "strength": "no link"
      },
      {
-      "corr": 0.1,
+      "corr": 0.09,
       "strength": "no link"
      },
      {
@@ -423,7 +422,7 @@
       "strength": "weak"
      },
      {
-      "corr": 0.16,
+      "corr": 0.15,
       "strength": "weak"
      }
     ]
@@ -433,30 +432,30 @@
     "label": "Shanghai Composite",
     "cells": [
      {
-      "corr": -0.03,
+      "corr": 0.01,
       "strength": "no link"
      },
      {
-      "corr": -0.1,
+      "corr": -0.09,
       "strength": "no link"
      },
      {
-      "corr": 0.39,
+      "corr": 0.38,
       "strength": "medium"
      },
      {
-      "corr": 0.31,
-      "strength": "medium"
+      "corr": 0.3,
+      "strength": "weak"
      },
      {
-      "corr": -0.1,
+      "corr": -0.11,
       "strength": "no link"
      }
     ]
    }
   ],
   "n": 756,
-  "since": "2022-09-29"
+  "since": "2022-10-19"
  },
  "notes": {
   "sources": "China: National Bureau of Statistics releases (PMI, CPI, PPI, retail sales, industrial output, investment, property). Japan: Ministry of Finance JGB yield curve, METI industrial production; Bank of Japan call rate, reserves and US Treasury holdings via FRED. Japan CPI and PMI come from headlines. Prices from Yahoo daily closes.",
