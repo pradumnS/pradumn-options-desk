@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-18T16:36:21+00:00",
+ "builtAt": "2026-12-18T17:11:11+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
@@ -34,8 +34,8 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.68,
-   "chg20": 1.24,
+   "last": 161.67,
+   "chg20": 1.23,
    "high1y": 163.86,
    "date": "2026-12-18"
   },
@@ -64,6 +64,13 @@
   },
   "heads": [
    {
+    "title": "Bank of Japan Governor Ueda's comments at news conference",
+    "link": "https://www.msn.com/en-us/news/other/bank-of-japan-governor-uedas-comments-at-news-conference/ar-AA2jPMyP",
+    "publisher": "Reuters on MSN",
+    "date": "2026-12-17",
+    "tier": 1
+   },
+   {
     "title": "Japan's Nikkei extends gains, yen remains firm after BOJ rate hike",
     "link": "https://www.msn.com/en-us/money/economy/japan-s-nikkei-extends-gains-yen-remains-firm-after-boj-rate-hike/ar-AA2jPQIk",
     "publisher": "Reuters on MSN",
@@ -88,13 +95,6 @@
     "title": "investingLive European news wrap: BoJ Ueda disappoints hawks, ECB policymakers keep 2027 hike on the table",
     "link": "https://investinglive.com/news/investinglive-european-news-wrap-boj-ueda-disappoints-hawks-ecb-policymakers-keep-2027-hike-on-the-table/",
     "publisher": "ForexLive",
-    "date": "2026-12-18",
-    "tier": 2
-   },
-   {
-    "title": "Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank",
-    "link": "https://www.fxstreet.com/news/japanese-yen-further-boj-rate-hike-expected-in-march-deutsche-bank-202612181201",
-    "publisher": "FXStreet",
     "date": "2026-12-18",
     "tier": 2
    }
@@ -254,8 +254,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6951,
-   "chg20": 0.43,
+   "last": 6.694,
+   "chg20": 0.41,
    "date": "2026-12-18"
   },
   "stocks": {
