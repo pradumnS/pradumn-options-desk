@@ -1,11 +1,11 @@
 {
  "ready": true,
- "builtAt": "2026-12-18T18:11:10+00:00",
+ "builtAt": "2026-12-20T09:05:37+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
   "flags": [
-   "the yen is weak at 161.6 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.5 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-17",
@@ -23,10 +23,10 @@
    }
   },
   "gap": {
-   "us10": 4.99,
-   "usDate": "2026-12-17",
+   "us10": 4.98,
+   "usDate": "2026-12-18",
    "jgb10": 2.701,
-   "bp": 229,
+   "bp": 228,
    "chg20": 11
   },
   "boj": {
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.59,
-   "chg20": 1.18,
+   "last": 161.5,
+   "chg20": 1.12,
    "high1y": 163.86,
    "date": "2026-12-18"
   },
   "nikkei": {
-   "chg20": 1.26
+   "chg20": 1.75
   },
   "ust": {
    "month": "2026-10-01",
@@ -78,6 +78,13 @@
     "tier": 1
    },
    {
+    "title": "Analysis-Foreigners are bringing Japan's bonds in from the cold",
+    "link": "https://www.msn.com/en-us/news/other/analysis-foreigners-are-bringing-japans-bonds-in-from-the-cold/ar-AA2jzhZA",
+    "publisher": "Reuters on MSN",
+    "date": "2026-12-14",
+    "tier": 1
+   },
+   {
     "title": "Pictet Wealth Bullish on Japan Bonds for First Time in a Decade",
     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDZuYTFqWWZBMTNURXBXMmJDWTZDNGxKYVZoRHdQcTFIWExQNHoyQ09BVExyREFxZHFFX3FYUC1IdEFfYUdzU0k3SkxFSUxfWkQza2VKbDd3b3RUTUk4ZmZwbEpWd3VfcnNBSVd1RURWZlFUbHUyNFpCandNNjgyQjJDbEFpTUFHZFVET0NUYm5vck9LVkkwS2pGVHhqUm1vQUt1U3R1R0d6Wk1yY1R6VFV1a1Y?oc=5",
     "publisher": "Bloomberg.com",
@@ -85,15 +92,8 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen heads for fourth weekly loss despite BoJ rate hike",
-    "link": "https://www.fxstreet.com/news/japanese-yen-heads-for-fourth-weekly-loss-despite-boj-rate-hike-202612181732",
-    "publisher": "FXStreet",
-    "date": "2026-12-18",
-    "tier": 2
-   },
-   {
-    "title": "Japanese Yen: Limited upside against US Dollar despite BoJ hike - ING",
-    "link": "https://www.fxstreet.com/news/japanese-yen-limited-upside-against-us-dollar-despite-boj-hike-ing-202612181331",
+    "title": "BoJ takes rates to a 31-year high, and the Yen falls",
+    "link": "https://www.fxstreet.com/news/boj-takes-rates-to-a-31-year-high-and-the-yen-falls-202612182245",
     "publisher": "FXStreet",
     "date": "2026-12-18",
     "tier": 2
@@ -254,13 +254,13 @@
    }
   ],
   "yuan": {
-   "last": 6.694,
-   "chg20": 0.41,
+   "last": 6.7052,
+   "chg20": 0.58,
    "date": "2026-12-18"
   },
   "stocks": {
-   "shanghai": 1.07,
-   "hangseng": -4.24
+   "shanghai": 2.43,
+   "hangseng": -1.8
   },
   "ust": {
    "month": "2026-10-01",
@@ -272,6 +272,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Chinese Yuan: Measured gains against US Dollar expected in 2027 - OCBC",
+    "link": "https://www.fxstreet.com/news/chinese-yuan-measured-gains-against-us-dollar-expected-in-2027-ocbc-202612182223",
+    "publisher": "FXStreet",
+    "date": "2026-12-18",
+    "tier": 2
+   },
    {
     "title": "Chinese Yuan: Cooling inflation leaves room for PBoC easing - Commerzbank",
     "link": "https://www.fxstreet.com/news/chinese-yuan-cooling-inflation-leaves-room-for-pboc-easing-commerzbank-202612101756",
@@ -298,13 +305,6 @@
     "link": "https://investinglive.com/news/china-november-cpi-0-6-y-y-expected-0-6-prior-0-7/",
     "publisher": "ForexLive",
     "date": "2026-12-09",
-    "tier": 2
-   },
-   {
-    "title": "China inflation preview: CPI seen slipping toward 0.5% as oil keeps factory prices hot",
-    "link": "https://investinglive.com/news/china-inflation-preview-cpi-seen-slipping-toward-0-5-as-oil-keeps-factory-prices-hot/",
-    "publisher": "ForexLive",
-    "date": "2026-12-08",
     "tier": 2
    }
   ],

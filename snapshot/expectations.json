@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-18T18:11:15+00:00",
+ "builtAt": "2026-12-20T09:05:52+00:00",
  "updated": "2026-12-10",
- "researchAge": 8,
+ "researchAge": 10,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -12,1090 +12,6 @@
   "WD": "Oil, gold and grain bodies"
  },
  "events": [
-  {
-   "id": "in-rbi-2026-12",
-   "date": "2026-12-04",
-   "time": "10:00 am India",
-   "country": "IN",
-   "category": "Central bank",
-   "event": "RBI policy decision",
-   "metric": "Repo rate change",
-   "unit": "bp",
-   "previous": 25,
-   "previousNote": "Repo rate 5.50% after a 25 bp hike on 7 Oct 2026 (first since Feb 2023); stance 'calibrated tightening'.",
-   "why": "October inflation was 6.09%, above the RBI's 6% ceiling. A hike would support the rupee but weigh on NIFTY rate-sensitive stocks.",
-   "coverageNote": "No market-pricing (OIS) figure found; nothing from Nomura, Goldman or Morgan Stanley.",
-   "releaseAt": "2026-12-04T10:00:00+05:30",
-   "releaseIST": "Fri 04 Dec, 10:00 IST",
-   "importance": "high",
-   "released": true,
-   "surprise": {
-    "diff": 25.0,
-    "z": 2.12,
-    "size": "clear",
-    "dir": "above",
-    "outside": false,
-    "spread": 11.7851
-   },
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-03",
-      "d1": -7.0,
-      "d1Date": "2026-12-04",
-      "d5": -8.0,
-      "d5Date": "2026-12-10",
-      "x": 2.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-03",
-      "d1": -5.4,
-      "d1Date": "2026-12-04",
-      "d5": -14.7,
-      "d5Date": "2026-12-10",
-      "x": 1.9
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.13,
-      "d1Date": "2026-12-04",
-      "d5": -0.37,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.79,
-      "d1Date": "2026-12-04",
-      "d5": -0.28,
-      "d5Date": "2026-12-08",
-      "x": 3.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": 0.33,
-      "d1Date": "2026-12-04",
-      "d5": 0.82,
-      "d5Date": "2026-12-09",
-      "x": 0.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.41,
-      "d1Date": "2026-12-04",
-      "d5": -3.49,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.71,
-      "d1Date": "2026-12-04",
-      "d5": -0.7,
-      "d5Date": "2026-12-09",
-      "x": 0.6
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.47,
-      "d1Date": "2026-12-04",
-      "d5": -4.85,
-      "d5Date": "2026-12-10",
-      "x": 2.9
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -2.59,
-      "d1Date": "2026-12-04",
-      "d5": -5.91,
-      "d5Date": "2026-12-10",
-      "x": 3.1
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": 0.2,
-      "d1Date": "2026-12-04",
-      "d5": 0.28,
-      "d5Date": "2026-12-10",
-      "x": 0.4
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": 1.94,
-      "d1Date": "2026-12-04",
-      "d5": 6.81,
-      "d5Date": "2026-12-10",
-      "x": 2.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": 1.33,
-      "d1Date": "2026-12-04",
-      "d5": 0.94,
-      "d5Date": "2026-12-10",
-      "x": 2.3
-     },
-     {
-      "group": "Equities",
-      "label": "India VIX",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.63,
-      "d1Date": "2026-12-04",
-      "d5": -5.16,
-      "d5Date": "2026-12-10",
-      "x": 0.5
-     }
-    ],
-    "biggest": [
-     "USD/INR",
-     "Nasdaq 100",
-     "S&P 500"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": {
-    "written": "2026-12-04",
-    "summary": "RBI hiked 50 bp to 6.00% against a 25 bp consensus (31 of 40 in Bloomberg's survey), its first 50 bp move since 2022. Drivers: October CPI 6.09% above the band, inflation seen near 6% for three quarters, and Q2 GDP 7.9% giving room. Stance stays calibrated tightening: 'either a pause or a hike'.",
-    "impacts": [
-     {
-      "area": "Rates & dollar",
-      "dir": "up",
-      "text": "Repo 6.00%, bank rate 6.25%; short-end Indian yields reprice higher. Terminal views split: HSBC sees a long pause, SBI MF and Morgan Stanley 6.5%, CareEdge 6.25-6.50%."
-     },
-     {
-      "area": "India",
-      "dir": "mixed",
-      "text": "NIFTY dipped on the surprise then closed higher, banks leading as margins benefit; autos, durables, cement and realty sold. Rupee choppy near 92.85 per dollar despite a wider rate gap."
-     },
-     {
-      "area": "Growth",
-      "dir": "mixed",
-      "text": "RBI lifted FY27 growth to 7.5%, so it sees room to tighten; higher borrowing costs weigh on housing, MSME and floating-rate borrowers into 2027."
-     },
-     {
-      "area": "Consumption",
-      "dir": "down",
-      "text": "Home, auto and consumer-loan EMIs rise as banks pass on 50 bp; affordable housing and rate-sensitive durables most exposed."
-     },
-     {
-      "area": "Oil & energy",
-      "dir": "flat",
-      "text": "No effect on crude; the RBI names volatile oil as an upside inflation risk, so a crude spike would raise February hike odds and pressure OMCs and the rupee."
-     },
-     {
-      "area": "Story",
-      "dir": "up",
-      "text": "India moves from 'gradual 25 bp steps' to front-loaded tightening; the debate is now pause at 6% versus a final hike to 6.25-6.50% in February."
-     }
-    ],
-    "duration": {
-     "horizon": "weeks",
-     "text": "Sets India rates until the February MPC; November CPI on 14 Dec and crude decide whether February is a pause or another hike."
-    },
-    "next": [
-     "India CPI (14 Dec): a print back below 6% supports a February pause; above 6% revives a hike to 6.25-6.50%.",
-     "FOMC (9 Dec): with US payrolls at -6k, a Fed that signals a pause after December widens the India-US gap and helps the rupee."
-    ],
-    "links": [
-     {
-      "title": "RBI hikes repo rate by 50 bps to 6%; retains calibrated tightening stance",
-      "publisher": "Business Standard",
-      "published": "2026-12-04",
-      "link": "https://www.business-standard.com/amp/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html"
-     },
-     {
-      "title": "Borrowers beware: RBI just raised repo rate by 50 bps and there could be more coming",
-      "publisher": "Business Today",
-      "published": "2026-12-04",
-      "link": "https://www.businesstoday.in/latest/economy/story/borrowers-beware-rbi-just-raised-repo-rate-by-50-bps-and-there-could-be-more-coming-571369-2026-12-04"
-     },
-     {
-      "title": "RBI MPC LIVE: Governor Sanjay Malhotra to announce rate decision today",
-      "publisher": "Forbes India",
-      "published": "2026-12-04",
-      "link": "https://www.forbesindia.com/business/economy/rbi-mpc-live-repo-rate-inflation-gdp-december-2026-governor-sanjay-malhotra-rate-decision-liveblog/3001352"
-     },
-     {
-      "title": "Indian Rupee trades choppy even as RBI delivers outsize rate hike",
-      "publisher": "FXStreet",
-      "published": "2026-12-04",
-      "link": "https://www.fxstreet.com/news/usd-inr-edges-down-to-near-9285-as-rbi-unexpectedly-raise-repo-rate-by-50-bps-to-6-202612040444"
-     },
-     {
-      "title": "RBI's 50-bps rate hike reflects resolve to curb inflation, bond market measures to support credit growth: Experts",
-      "publisher": "The Hawk",
-      "published": "2026-12-04",
-      "link": "https://www.thehawk.in/news/economy-and-business/banking/rbis-50-bps-rate-hike-reflects-resolve-to-curb-inflation-bond-market-measures-to-support-credit-growth-experts"
-     }
-    ]
-   },
-   "outcomeStatus": "desk",
-   "scenarios": [
-    {
-     "if": "Hike of 50 bp to 6.00% (surprise)",
-     "then": "Short-term yields jump 15-20 bp, NIFTY and Bank Nifty fall, the rupee firms toward 92; read as one-and-done, so February hike bets fade."
-    },
-    {
-     "if": "Hike of 25 bp to 5.75% with firm guidance (consensus)",
-     "then": "Largely priced in: Bank Nifty steady to slightly weak, the 10-year yield edges up, the rupee supported; a February hike to 6% gets priced."
-    },
-    {
-     "if": "Hike of 25 bp with a pause signal",
-     "then": "Relief rally in NIFTY and rate-sensitive banks, autos and realty; bond yields fall; the rupee slightly weaker as the gap with a hiking Fed narrows."
-    },
-    {
-     "if": "Hold at 5.50% (3 of 61 economists)",
-     "then": "A brief bond and stock rally, but the rupee comes under pressure past 93 with inflation above 6% and the Fed hiking."
-    }
-   ],
-   "thin": false,
-   "countryName": "India",
-   "days": -14,
-   "views": [
-    {
-     "source": "Reuters poll (61 economists, Nov 13-20)",
-     "type": "Poll of economists",
-     "view": "56 of 61 see +25 bp to 5.75%; 3 see hold; 2 see +50 bp. 34 of 46 see a final hike to 6% in February",
-     "value": 25,
-     "published": "2026-11-20",
-     "link": "https://www.1049thewolf.com/2026/11/20/indias-rbi-expected-to-raise-rates-in-december-deliver-final-hike-in-february-reuters-poll/",
-     "old": true
-    },
-    {
-     "source": "SBI Research (Ecowrap)",
-     "type": "Bank",
-     "view": "+25 bp in December, revised down from +50 bp; terminal rate 5.75% or 6%",
-     "value": 25,
-     "published": "2026-11-12",
-     "link": "https://www.businesstoday.in/latest/economy/story/rbi-rate-hike-in-december-sbi-now-expects-just-25-bps-despite-inflation-crossing-6-567200-2026-11-12",
-     "stale": true,
-     "old": true
-    },
-    {
-     "source": "Union Bank of India",
-     "type": "Bank",
-     "view": "+25 bp to 5.75%; a one-and-done 50 bp hike not ruled out",
-     "value": 25,
-     "published": "2026-11-13",
-     "link": "https://newsable.asianetnews.com/business/rbi-may-hike-repo-rate-in-december-as-inflation-tracks-near-6-30-percent-articleshow-m1gk92x",
-     "old": true
-    },
-    {
-     "source": "Barclays",
-     "type": "Bank",
-     "view": "+25 bp in December, +25 bp in February 2027 to a 6% terminal rate",
-     "value": 25,
-     "published": "2026-11-13",
-     "link": "https://www.tradingview.com/news/moneycontrol:635d9f0a8094b:0-rising-rate-hike-bets-cloud-market-outlook-as-inflation-breaches-rbi-s-upper-band/",
-     "old": true
-    },
-    {
-     "source": "Emkay Global (Madhavi Arora)",
-     "type": "Research house",
-     "view": "+25 bp in December 2026 and in February 2027",
-     "value": 25,
-     "published": "2026-11-13",
-     "link": "https://www.5paisa.com/blog/october-inflation-6-09-percent-december-rate-hike-expectations",
-     "old": true
-    },
-    {
-     "source": "ICRA (Aditi Nayar)",
-     "type": "Rating agency",
-     "view": "A further 25 bp increase appears almost certain",
-     "value": 25,
-     "published": "2026-11-17",
-     "link": "https://www.tradingandinvestmentnews.co.uk/rbi-repo-rate-hike-december/",
-     "old": true
-    },
-    {
-     "source": "Choice Institutional Equities",
-     "type": "Research house",
-     "view": "+25 bp to 5.75% in December and +25 bp in February; terminal near 6.25%",
-     "value": 25,
-     "published": "2026-11-17",
-     "link": "https://www.socialnews.xyz/2026/11/17/rbi-may-hike-repo-rate-by-25-bps-each-during-next-2-mpc-reviews-as-inflation-rises-report/",
-     "old": true
-    },
-    {
-     "source": "CareEdge Ratings (Rajani Sinha)",
-     "type": "Rating agency",
-     "view": "+25 bp at each of the December and February meetings",
-     "value": 25,
-     "published": "2026-11",
-     "link": "https://www.tradingview.com/news/moneycontrol:635d9f0a8094b:0-rising-rate-hike-bets-cloud-market-outlook-as-inflation-breaches-rbi-s-upper-band/",
-     "old": true
-    },
-    {
-     "source": "Crisil (Dipti Deshpande)",
-     "type": "Rating agency",
-     "view": "Tightening bias continues; a further 25 bp hike possible in December",
-     "value": 25,
-     "published": "2026-11-13",
-     "link": "https://www.5paisa.com/blog/october-inflation-6-09-percent-december-rate-hike-expectations",
-     "old": true
-    },
-    {
-     "source": "Bank of Baroda (Madan Sabnavis)",
-     "type": "Bank",
-     "view": "RBI could consider a 25 to 50 bp hike",
-     "range": [
-      25,
-      50
-     ],
-     "published": "2026-11-12",
-     "link": "https://www.businesstoday.in/latest/economy/story/rbi-rate-hike-in-december-sbi-now-expects-just-25-bps-despite-inflation-crossing-6-567200-2026-11-12",
-     "old": true
-    },
-    {
-     "source": "Kotak Mahindra Bank (Upasna Bhardwaj)",
-     "type": "Bank",
-     "view": "Expects two more rate hikes (size not stated)",
-     "published": "2026-11-20",
-     "link": "https://www.1049thewolf.com/2026/11/20/indias-rbi-expected-to-raise-rates-in-december-deliver-final-hike-in-february-reuters-poll/",
-     "old": true
-    },
-    {
-     "source": "SBI Research (Ecowrap)",
-     "type": "Bank",
-     "view": "+50 bp to 6.00% in December (revised up from +25 bp); 6% seen as terminal, then an extended pause; 10-year yield 7.4-7.5% near term",
-     "value": 50,
-     "revisedFrom": 25,
-     "published": "2026-11-29",
-     "link": "https://particle.news/story/forecasters-raise-odds-of-a-50basispoint-rbi-repo-hike-before-december-mpc",
-     "old": false
-    },
-    {
-     "source": "Nomura",
-     "type": "Bank",
-     "view": "Has raised the odds of a 50 bp December hike to 6.00% (no probability or firm call given)",
-     "published": "2026-11-29",
-     "link": "https://particle.news/story/forecasters-raise-odds-of-a-50basispoint-rbi-repo-hike-before-december-mpc",
-     "old": false
-    },
-    {
-     "source": "PTI poll (17 market participants)",
-     "type": "Poll of economists",
-     "view": "Most expect at least +25 bp; a meaningful minority backs +50 bp (split not given)",
-     "published": "2026-11",
-     "link": "https://smefutures.com/rbi-mpc-december-2026-25-bps-repo-rate-hike/",
-     "old": true
-    },
-    {
-     "source": "BusinessLine poll (11 bank economists)",
-     "type": "Poll of economists",
-     "view": "9 of 11 expect +25 bp to 5.75%, 2 expect +50 bp; terminal repo seen at 6% in FY27; stance kept at calibrated tightening",
-     "value": 25,
-     "published": "2026-11-30",
-     "link": "https://www.tradingview.com/news/moodys:2c6ba042e0641:0-businessline-poll-rbi-seen-raising-repo-rate-by-25-bps-on-dec-4-as-inflation-breaches-comfort-zone/",
-     "old": false
-    },
-    {
-     "source": "Moneycontrol survey (14 economists, via NewsBytes)",
-     "type": "Poll of economists",
-     "view": "All 14 expect +25 bp, taking the repo rate from 5.50% to 5.75%",
-     "value": 25,
-     "published": "2026-11-23",
-     "link": "https://www.newsbytesapp.com/news/business/rbi-to-raise-repo-rate-by-25bps-in-december-survey/story",
-     "old": true
-    },
-    {
-     "source": "Bloomberg survey of economists (via SME Futures)",
-     "type": "Poll of economists",
-     "view": "31 of 40 economists expect +25 bp to 5.75%; the rest split between hold and larger moves (split not given)",
-     "value": 25,
-     "published": "2026-12",
-     "link": "https://smefutures.com/rbi-mpc-december-2026-25-bps-repo-rate-hike/",
-     "old": false
-    }
-   ],
-   "summary": {
-    "n": 3,
-    "low": 25,
-    "high": 50,
-    "median": 25
-   },
-   "actual": {
-    "value": 50,
-    "source": "RBI MPC, 4 Dec 2026: repo rate +50 bp to 6.00% (vote reported 5-1 by Forbes India, unanimous by Business Standard); stance kept at calibrated tightening; FY27 CPI forecast 5.3% from 5.2%, GDP 7.5% from 7.1%",
-    "link": "https://www.business-standard.com/amp/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html"
-   },
-   "verdict": "above expectations",
-   "printGuide": null,
-   "types": [
-    "Bank",
-    "Poll of economists",
-    "Rating agency",
-    "Research house"
-   ]
-  },
-  {
-   "id": "us-jobs-2026-11",
-   "date": "2026-12-04",
-   "time": "8:30 am New York",
-   "country": "US",
-   "category": "Jobs",
-   "event": "US jobs report, November",
-   "metric": "Non-farm payrolls",
-   "unit": "k",
-   "previous": 165,
-   "previousNote": "October +165k against about 60-65k expected; unemployment 4.1%; hourly pay +0.4% m/m; August and September revised up 84k in total (BLS, 6 Nov).",
-   "why": "Strong hiring plus hot inflation is the mix that makes the Fed keep raising rates.",
-   "coverageNote": "Re-searched 29 Nov: the consensus is about 90k with unemployment 4.1% (an LSEG poll is quoted at 90k and 4.1% in search snippets but the page was not opened). Kalshi's page returned an error on 29 Nov, so its 20 Nov ladder stands. One Seeking Alpha preview argues 4.2% is likelier than 4.0% but was not opened. 30 Nov: Bloomberg's survey confirms about 90k and 4.1% (headline and snippet; article paywalled). Moomoo's 76k and 4.2% is attributed only to market reports.",
-   "releaseAt": "2026-12-04T08:30:00-05:00",
-   "releaseIST": "Fri 04 Dec, 19:00 IST",
-   "importance": "high",
-   "released": true,
-   "surprise": {
-    "diff": -96.0,
-    "z": -16.63,
-    "size": "big",
-    "dir": "below",
-    "outside": true,
-    "spread": 5.7735
-   },
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-03",
-      "d1": -7.0,
-      "d1Date": "2026-12-04",
-      "d5": -8.0,
-      "d5Date": "2026-12-10",
-      "x": 2.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-03",
-      "d1": -5.4,
-      "d1Date": "2026-12-04",
-      "d5": -14.7,
-      "d5Date": "2026-12-10",
-      "x": 1.9
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.13,
-      "d1Date": "2026-12-04",
-      "d5": -0.37,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.79,
-      "d1Date": "2026-12-04",
-      "d5": -0.28,
-      "d5Date": "2026-12-08",
-      "x": 3.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": 0.33,
-      "d1Date": "2026-12-04",
-      "d5": 0.82,
-      "d5Date": "2026-12-09",
-      "x": 0.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.41,
-      "d1Date": "2026-12-04",
-      "d5": -3.49,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.71,
-      "d1Date": "2026-12-04",
-      "d5": -0.7,
-      "d5Date": "2026-12-09",
-      "x": 0.6
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.47,
-      "d1Date": "2026-12-04",
-      "d5": -4.85,
-      "d5Date": "2026-12-10",
-      "x": 2.9
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -2.59,
-      "d1Date": "2026-12-04",
-      "d5": -5.91,
-      "d5Date": "2026-12-10",
-      "x": 3.1
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 0.87,
-      "d1Date": "2026-12-07",
-      "d5": 0.87,
-      "d5Date": "2026-12-11",
-      "x": 1.6
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 4.62,
-      "d1Date": "2026-12-07",
-      "d5": 3.85,
-      "d5Date": "2026-12-11",
-      "x": 5.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 0.23,
-      "d1Date": "2026-12-07",
-      "d5": 0.68,
-      "d5Date": "2026-12-11",
-      "x": 0.4
-     }
-    ],
-    "biggest": [
-     "NIFTY IT",
-     "USD/INR",
-     "Nasdaq 100"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": {
-    "written": "2026-12-04",
-    "summary": "Payrolls fell 6k against about 80-90k expected, with 78k of downward revisions (October to 144k). Unemployment still fell to 4.0% from 4.1% and pay rose only 0.2% m/m (3.0% y/y): a shrinking labour force from retirements and tighter immigration, not layoffs. Couriers (-22k), retail and finance shed jobs; health care and manufacturing added.",
-    "impacts": [
-     {
-      "area": "Rates & dollar",
-      "dir": "down",
-      "text": "A 25 bp hike on 9 Dec stays priced (Polymarket about 93%), but the miss and soft wages hit January hike odds; long Treasuries rallied, yields eased, dollar softer."
-     },
-     {
-      "area": "Growth",
-      "dir": "down",
-      "text": "Hiring has stalled - prior 12-month average 67k - but breakeven job growth is now only about 0-40k, so demand from consumers and AI investment still looks firm."
-     },
-     {
-      "area": "Consumption",
-      "dir": "mixed",
-      "text": "No payroll growth and 0.2% pay growth cap income gains, but the unemployment rate at 4.0% and fewer part-timers for economic reasons limit the damage to spending."
-     },
-     {
-      "area": "Metals",
-      "dir": "mixed",
-      "text": "Lower January hike odds help gold and silver at the margin, yet a December hike still locked in keeps real yields high; no clear one-way move."
-     },
-     {
-      "area": "Tech",
-      "dir": "mixed",
-      "text": "Lower yields help long-duration tech in principle, but the Nasdaq traded weaker on the day; AI is cited as one reason firms are slow to fill jobs."
-     },
-     {
-      "area": "India",
-      "dir": "up",
-      "text": "A softer dollar and fewer Fed hikes after December ease pressure on the rupee and FPI outflows; mild support for NIFTY, the same day as the RBI decision."
-     },
-     {
-      "area": "Story",
-      "dir": "mixed",
-      "text": "Shifts from 'tight labour market, Fed keeps hiking' toward 'low hire, low fire with a shrinking workforce': December hike seen as possibly the last of the cycle."
-     }
-    ],
-    "duration": {
-     "horizon": "days",
-     "text": "Lasts until CPI on 10 Dec and the 9 Dec FOMC statement; a hot CPI or hawkish dot plot would restore January hike pricing quickly."
-    },
-    "next": [
-     "FOMC (9 Dec): the 25 bp hike stays expected; watch whether the statement and dots soften guidance for January.",
-     "US CPI (10 Dec): with wages at 3.0% y/y, an in-line core print would cement a pause after December.",
-     "RBI and rupee: a softer dollar gives the RBI room after its 4 Dec decision."
-    ],
-    "links": [
-     {
-      "title": "The Employment Situation - November 2026",
-      "publisher": "US Bureau of Labor Statistics",
-      "published": "2026-12-04",
-      "link": "https://www.bls.gov/news.release/empsit.nr0.htm"
-     },
-     {
-      "title": "US economy unexpectedly shed jobs in November; unemployment rate falls to 4.0%",
-      "publisher": "Reuters via Yahoo Finance",
-      "published": "2026-12-04",
-      "link": "https://finance.yahoo.com/economy/articles/us-economy-unexpectedly-shed-jobs-134117983.html"
-     },
-     {
-      "title": "Employers lost 6,000 jobs in November, short of the 80,000 forecast",
-      "publisher": "Unusual Whales",
-      "published": "2026-12-04",
-      "link": "https://unusualwhales.com/news/november-jobs-report-payrolls-fall-below-forecast-2026-12-04"
-     },
-     {
-      "title": "November Jobs Report: Payrolls Decline 6,000, Unemployment Rate Holds at 4.0%",
-      "publisher": "IndexBox",
-      "published": "2026-12-04",
-      "link": "https://www.indexbox.io/blog/us-labor-market-holds-steady-in-november-payrolls-down-6000-unemployment-at-40/"
-     },
-     {
-      "title": "November US Jobs Report: 6,000 Fall in Payrolls, Sharply Below Forecasts",
-      "publisher": "Morningstar",
-      "published": "2026-12-04",
-      "link": "https://www.morningstar.com/economy/november-us-jobs-report-6000-fall-payrolls-sharply-below-forecasts"
-     }
-    ]
-   },
-   "outcomeStatus": "desk",
-   "scenarios": [
-    {
-     "if": "150k or more, unemployment 4.0-4.1%",
-     "then": "Meets Morgan Stanley's 50 bp test: 50 bp odds jump, 2-year and dollar up, gold, stocks and NIFTY softer, rupee weaker."
-    },
-    {
-     "if": "60k to 130k, unemployment 4.1-4.2%",
-     "then": "Keeps the 25 bp December hike locked in; modest moves."
-    },
-    {
-     "if": "Below 50k or unemployment 4.3% or higher",
-     "then": "January and March hike odds fall (December stays likely): 2-year and dollar ease, gold rebounds, rupee firmer, NIFTY supported."
-    },
-    {
-     "if": "Hourly pay +0.4% m/m or more",
-     "then": "Wage-inflation worry adds hawkishness even with modest hiring: yields and dollar up, gold and growth stocks pressured."
-    }
-   ],
-   "thin": false,
-   "countryName": "United States",
-   "days": -14,
-   "views": [
-    {
-     "source": "Continuum Economics",
-     "type": "Research house",
-     "view": "+95k (private 95k); unemployment 4.1% (risk 4.2%); hourly pay +0.2% m/m",
-     "value": 95,
-     "published": "2026-11-20",
-     "link": "https://continuumeconomics.com/a/13d43c4f/preview-due-december-4-us-november-employment-non-farm-payrolls-slower-but-far-from-weak",
-     "old": true
-    },
-    {
-     "source": "Forecasts.org model",
-     "type": "Model",
-     "view": "+62k (plus or minus 48k); page from early October",
-     "value": 62,
-     "published": "2026-10-07",
-     "link": "https://www.forecasts.org/jobs-growth-forecast.htm",
-     "stale": true,
-     "old": true
-    },
-    {
-     "source": "Morgan Stanley (via TheStreet Pro)",
-     "type": "Bank",
-     "view": "Not a forecast: says 150k or more would be needed to justify a 50 bp December hike",
-     "published": "2026-11-15",
-     "link": "https://pro.thestreet.com/market-commentary/the-week-ahead-have-we-seen-the-q4-bottom",
-     "old": true
-    },
-    {
-     "source": "JPMorgan (via TheStreet Pro)",
-     "type": "Bank",
-     "view": "Not November-specific: gains of 100k a month fit its hike forecast",
-     "published": "2026-11-15",
-     "link": "https://pro.thestreet.com/market-commentary/the-week-ahead-have-we-seen-the-q4-bottom",
-     "old": true
-    },
-    {
-     "source": "Kalshi payrolls market",
-     "type": "Prediction market",
-     "view": "Market median 90k to 100k; ladder centred near 90k with 41% probability of more than 100k; unemployment most likely 4.1% or 4.2% (median 4.1%)",
-     "value": 90,
-     "published": "2026-11-20",
-     "link": "https://kalshi.com/economics/jobs-report-predictions",
-     "old": true
-    },
-    {
-     "source": "Consensus (ForexFundamentals calendar)",
-     "type": "Media",
-     "view": "Payrolls +90k (previous 165k)",
-     "value": 90,
-     "published": "2026-11-29",
-     "link": "https://forexfundamentals.com/economic-calendar/nfp/2026-12-04",
-     "old": false
-    },
-    {
-     "source": "Median economist forecast (via Market Intel Labs week-ahead)",
-     "type": "Poll of economists",
-     "view": "Payrolls +90k after 165k; unemployment steady at 4.1%",
-     "value": 90,
-     "published": "2026-11-29",
-     "link": "https://marketintellabs.com/research/jobs-report-week-ahead-dec-4-2026",
-     "old": false
-    },
-    {
-     "source": "Yardeni Research (week ahead)",
-     "type": "Research house",
-     "view": "Consensus about 90k; Yardeni expects an upside surprise (no own number)",
-     "published": "2026-11-29",
-     "link": "https://www.yardeniquicktakes.com/economic-week-ahead-november-30-december-4/",
-     "old": false
-    },
-    {
-     "source": "Bloomberg survey of economists",
-     "type": "Poll of economists",
-     "view": "Payrolls about +90k; unemployment to hold at 4.1%",
-     "value": 90,
-     "published": "2026-11-28",
-     "link": "https://bloomberg.com/news/articles/2026-11-28/steady-us-job-growth-set-to-keep-the-fed-s-focus-on-inflation",
-     "old": false
-    },
-    {
-     "source": "Moomoo week-ahead (citing unnamed market reports)",
-     "type": "Media",
-     "view": "Payrolls about +76k; unemployment up to 4.2% from 4.1%",
-     "value": 76,
-     "published": "2026-11-29",
-     "link": "https://www.moomoo.com/community/feed/what-to-expect-in-the-week-ahead-november-jobs-report-117698344910854",
-     "old": false
-    },
-    {
-     "source": "Reuters/LSEG survey of economists (via Staffing Industry Analysts)",
-     "type": "Poll of economists",
-     "view": "Payrolls +90,000 in November after +165,000; unemployment rate 4.1%",
-     "value": 90,
-     "published": "2026-12",
-     "link": "https://www.staffingindustry.com/news/global-daily-news/us-job-market-likely-extended-a-stretch-of-solid-hiring",
-     "old": false
-    },
-    {
-     "source": "Economists' consensus (via Axios preview)",
-     "type": "Poll of economists",
-     "view": "About +80k payrolls, matching the 2026 monthly average; unemployment to hold at 4.1%",
-     "value": 80,
-     "published": "2026-11-30",
-     "link": "https://www.axios.com/2026/11/30/november-jobs-economic-data-preview",
-     "old": false
-    }
-   ],
-   "summary": {
-    "n": 6,
-    "low": 76,
-    "high": 90,
-    "median": 90.0
-   },
-   "actual": {
-    "value": -6,
-    "source": "BLS Employment Situation, November 2026 (4 Dec): payrolls -6k; unemployment 4.0%; hourly earnings +0.2% m/m, +3.0% y/y; September and October revised down 78k combined (October to 144k)",
-    "link": "https://www.bls.gov/news.release/empsit.nr0.htm"
-   },
-   "verdict": "below expectations",
-   "printGuide": null,
-   "types": [
-    "Bank",
-    "Media",
-    "Model",
-    "Poll of economists",
-    "Prediction market",
-    "Research house"
-   ]
-  },
-  {
-   "id": "mcx-gold-silver-expiry-2026-12",
-   "date": "2026-12-04",
-   "time": "MCX, 11:30 pm India close",
-   "country": "WD",
-   "category": "Expiry",
-   "event": "MCX gold and silver December futures expiry",
-   "metric": "Gold December futures settlement",
-   "unit": " Rs/10g",
-   "previous": null,
-   "previousNote": "MCX gold (1 kg), gold mini and silver (30 kg) December contracts expire on 4 Dec 2026, because the contractual 5th falls on a Saturday; gold options on the December future expired 27 Nov. Silver mini's next expiry is 30 Nov and then 26 Feb 2027. Crude oil options expire 16 Dec and the future 18 Dec; natural gas options 23 Dec and the future 28 Dec.",
-   "why": "Delivery-month pressure and rollover into February gold and March silver; the tender period runs 2-4 Dec. The same day carries the RBI decision and US payrolls, so rupee-driven swings land on a thin expiring contract.",
-   "coverageNote": "Added 29 Nov from AlgoTest's MCX expiry table. An expiry has no forecasts; the row exists so the Plans window shows the date. 6 Dec: no official MCX settlement (Due Date Rate) found on open pages, so no actual and no outcome. Expiry-day coverage: MCX gold fell about 2.5% to near Rs 1.26 lakh/10g intraday (low Rs 1,26,050 from Rs 1,29,813) and silver about 5% after the RBI's 50 bp hike (Upstox, Goodreturns, 4 Dec).",
-   "releaseAt": "2026-12-04T23:30:00+05:30",
-   "releaseIST": "Fri 04 Dec, 23:30 IST",
-   "importance": "medium",
-   "released": true,
-   "surprise": null,
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-03",
-      "d1": -7.0,
-      "d1Date": "2026-12-04",
-      "d5": -8.0,
-      "d5Date": "2026-12-10",
-      "x": 2.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-03",
-      "d1": -5.4,
-      "d1Date": "2026-12-04",
-      "d5": -14.7,
-      "d5Date": "2026-12-10",
-      "x": 1.9
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.13,
-      "d1Date": "2026-12-04",
-      "d5": -0.37,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.79,
-      "d1Date": "2026-12-04",
-      "d5": -0.28,
-      "d5Date": "2026-12-08",
-      "x": 3.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": 0.33,
-      "d1Date": "2026-12-04",
-      "d5": 0.82,
-      "d5Date": "2026-12-09",
-      "x": 0.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.41,
-      "d1Date": "2026-12-04",
-      "d5": -3.49,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.71,
-      "d1Date": "2026-12-04",
-      "d5": -0.7,
-      "d5Date": "2026-12-09",
-      "x": 0.6
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.47,
-      "d1Date": "2026-12-04",
-      "d5": -4.85,
-      "d5Date": "2026-12-10",
-      "x": 2.9
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -2.59,
-      "d1Date": "2026-12-04",
-      "d5": -5.91,
-      "d5Date": "2026-12-10",
-      "x": 3.1
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 0.87,
-      "d1Date": "2026-12-07",
-      "d5": 0.87,
-      "d5Date": "2026-12-11",
-      "x": 1.6
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 4.62,
-      "d1Date": "2026-12-07",
-      "d5": 3.85,
-      "d5Date": "2026-12-11",
-      "x": 5.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 0.23,
-      "d1Date": "2026-12-07",
-      "d5": 0.68,
-      "d5Date": "2026-12-11",
-      "x": 0.4
-     },
-     {
-      "group": "Commodities",
-      "label": "WTI crude",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -1.43,
-      "d1Date": "2026-12-04",
-      "d5": -2.79,
-      "d5Date": "2026-12-09",
-      "x": 0.7
-     },
-     {
-      "group": "Commodities",
-      "label": "Natural gas (US)",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -2.05,
-      "d1Date": "2026-12-04",
-      "d5": -0.3,
-      "d5Date": "2026-12-09",
-      "x": 0.9
-     },
-     {
-      "group": "Commodities",
-      "label": "Silver",
-      "unit": "%",
-      "base": "2026-12-03",
-      "d1": -0.53,
-      "d1Date": "2026-12-04",
-      "d5": -1.0,
-      "d5Date": "2026-12-09",
-      "x": 0.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Energy",
-      "unit": "%",
-      "base": "2026-12-04",
-      "d1": 0.27,
-      "d1Date": "2026-12-07",
-      "d5": -0.88,
-      "d5Date": "2026-12-11",
-      "x": 0.5
-     }
-    ],
-    "biggest": [
-     "NIFTY IT",
-     "USD/INR",
-     "Nasdaq 100"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": null,
-   "outcomeStatus": "pending",
-   "scenarios": [
-    {
-     "if": "US payrolls or the RBI move the rupee by 0.5% or more on expiry day",
-     "then": "MCX gold and silver gap against COMEX; the expiring contract's basis to February widens, rollover costs jump."
-    },
-    {
-     "if": "Quiet day, rupee steady",
-     "then": "Orderly roll; the February gold and March silver contracts take open interest with little premium change."
-    },
-    {
-     "if": "Large deliveries tendered on the December gold contract",
-     "then": "Spot-futures spread tightens; physical premiums in India ease; no effect on COMEX gold or the dollar."
-    }
-   ],
-   "thin": true,
-   "countryName": "Oil, gold and grain bodies",
-   "days": -14,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "printGuide": null,
-   "types": []
-  },
   {
    "id": "cn-trade-2026-11",
    "date": "2026-12-08",
@@ -1394,7 +310,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": -10,
+   "days": -12,
    "views": [
     {
      "source": "Orient Golden Credit Rating International (Feng, via China Daily HK)",
@@ -1725,7 +641,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -10,
+   "days": -12,
    "views": [
     {
      "source": "Dai-ichi Life Research Institute",
@@ -2050,7 +966,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -10,
+   "days": -12,
    "views": [
     {
      "source": "EIA Short-Term Energy Outlook, November (the number to be revised)",
@@ -2386,7 +1302,7 @@
    ],
    "thin": false,
    "countryName": "China",
-   "days": -9,
+   "days": -11,
    "views": [
     {
      "source": "China PPI forecast monitor (independent nowcast, emmanuelludo.github.io)",
@@ -2719,7 +1635,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -9,
+   "days": -11,
    "views": [
     {
      "source": "CME FedWatch (via Fox Business, after the October PCE release)",
@@ -3327,7 +2243,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -9,
+   "days": -11,
    "views": [
     {
      "source": "Reuters poll of analysts (via EnergyNow)",
@@ -3615,7 +2531,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -8,
+   "days": -10,
    "views": [
     {
      "source": "Continuum Economics",
@@ -4202,7 +3118,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -8,
+   "days": -10,
    "views": [],
    "summary": null,
    "actual": {
@@ -4436,7 +3352,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -8,
+   "days": -10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4471,8 +3387,8 @@
       "base": "2026-12-10",
       "d1": -4.0,
       "d1Date": "2026-12-11",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.0,
+      "d5Date": "2026-12-17",
       "x": 1.3
      },
      {
@@ -4666,7 +3582,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -7,
+   "days": -9,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -4742,8 +3658,8 @@
       "base": "2026-12-11",
       "d1": -2.4,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 9.6,
+      "d5Date": "2026-12-18",
       "x": 0.8
      },
      {
@@ -4753,8 +3669,8 @@
       "base": "2026-12-11",
       "d1": 0.39,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.74,
+      "d5Date": "2026-12-18",
       "x": 1.9
      },
      {
@@ -4764,8 +3680,8 @@
       "base": "2026-12-11",
       "d1": -0.39,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.49,
+      "d5Date": "2026-12-18",
       "x": 1.6
      },
      {
@@ -4775,8 +3691,8 @@
       "base": "2026-12-11",
       "d1": -1.45,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -1.76,
+      "d5Date": "2026-12-18",
       "x": 1.4
      },
      {
@@ -4786,8 +3702,8 @@
       "base": "2026-12-11",
       "d1": 0.01,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.57,
+      "d5Date": "2026-12-18",
       "x": 0.0
      },
      {
@@ -4797,8 +3713,8 @@
       "base": "2026-12-11",
       "d1": -2.86,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 1.13,
+      "d5Date": "2026-12-18",
       "x": 2.6
      },
      {
@@ -4808,8 +3724,8 @@
       "base": "2026-12-11",
       "d1": -1.15,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.33,
+      "d5Date": "2026-12-18",
       "x": 2.3
      },
      {
@@ -4819,8 +3735,8 @@
       "base": "2026-12-11",
       "d1": -1.37,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 5.75,
+      "d5Date": "2026-12-18",
       "x": 1.6
      },
      {
@@ -4897,7 +3813,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": -4,
+   "days": -6,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -5050,8 +3966,8 @@
       "base": "2026-12-11",
       "d1": -2.4,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 9.6,
+      "d5Date": "2026-12-18",
       "x": 0.8
      },
      {
@@ -5061,8 +3977,8 @@
       "base": "2026-12-11",
       "d1": 0.39,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.74,
+      "d5Date": "2026-12-18",
       "x": 1.9
      },
      {
@@ -5072,8 +3988,8 @@
       "base": "2026-12-11",
       "d1": -0.39,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.49,
+      "d5Date": "2026-12-18",
       "x": 1.6
      },
      {
@@ -5083,8 +3999,8 @@
       "base": "2026-12-11",
       "d1": -1.45,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -1.76,
+      "d5Date": "2026-12-18",
       "x": 1.4
      },
      {
@@ -5094,8 +4010,8 @@
       "base": "2026-12-11",
       "d1": 0.01,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.57,
+      "d5Date": "2026-12-18",
       "x": 0.0
      },
      {
@@ -5105,8 +4021,8 @@
       "base": "2026-12-11",
       "d1": -2.86,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 1.13,
+      "d5Date": "2026-12-18",
       "x": 2.6
      },
      {
@@ -5116,8 +4032,8 @@
       "base": "2026-12-11",
       "d1": -1.15,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.33,
+      "d5Date": "2026-12-18",
       "x": 2.3
      },
      {
@@ -5127,8 +4043,8 @@
       "base": "2026-12-11",
       "d1": -1.37,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 5.75,
+      "d5Date": "2026-12-18",
       "x": 1.6
      },
      {
@@ -5171,8 +4087,8 @@
       "base": "2026-12-11",
       "d1": 1.94,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 5.07,
+      "d5Date": "2026-12-18",
       "x": 1.8
      },
      {
@@ -5182,8 +4098,8 @@
       "base": "2026-12-11",
       "d1": -0.09,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.04,
+      "d5Date": "2026-12-18",
       "x": 0.4
      }
     ],
@@ -5212,7 +4128,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -4,
+   "days": -6,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -5294,8 +4210,8 @@
       "base": "2026-12-11",
       "d1": -2.4,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 9.6,
+      "d5Date": "2026-12-18",
       "x": 0.8
      },
      {
@@ -5305,8 +4221,8 @@
       "base": "2026-12-11",
       "d1": 0.39,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.74,
+      "d5Date": "2026-12-18",
       "x": 1.9
      },
      {
@@ -5316,8 +4232,8 @@
       "base": "2026-12-11",
       "d1": -0.39,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.49,
+      "d5Date": "2026-12-18",
       "x": 1.6
      },
      {
@@ -5327,8 +4243,8 @@
       "base": "2026-12-11",
       "d1": -1.45,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -1.76,
+      "d5Date": "2026-12-18",
       "x": 1.4
      },
      {
@@ -5338,8 +4254,8 @@
       "base": "2026-12-11",
       "d1": 0.01,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.57,
+      "d5Date": "2026-12-18",
       "x": 0.0
      },
      {
@@ -5349,8 +4265,8 @@
       "base": "2026-12-11",
       "d1": -2.86,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 1.13,
+      "d5Date": "2026-12-18",
       "x": 2.6
      },
      {
@@ -5360,8 +4276,8 @@
       "base": "2026-12-11",
       "d1": -1.15,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 3.33,
+      "d5Date": "2026-12-18",
       "x": 2.3
      },
      {
@@ -5371,8 +4287,8 @@
       "base": "2026-12-11",
       "d1": -1.37,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 5.75,
+      "d5Date": "2026-12-18",
       "x": 1.6
      },
      {
@@ -5415,8 +4331,8 @@
       "base": "2026-12-11",
       "d1": 0.41,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": 4.52,
+      "d5Date": "2026-12-18",
       "x": 0.2
      },
      {
@@ -5426,8 +4342,8 @@
       "base": "2026-12-11",
       "d1": -0.81,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -10.07,
+      "d5Date": "2026-12-18",
       "x": 0.4
      },
      {
@@ -5437,8 +4353,8 @@
       "base": "2026-12-11",
       "d1": -3.61,
       "d1Date": "2026-12-14",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.35,
+      "d5Date": "2026-12-18",
       "x": 1.7
      },
      {
@@ -5478,7 +4394,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -4,
+   "days": -6,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -5576,8 +4492,8 @@
       "base": "2026-12-14",
       "d1": -0.21,
       "d1Date": "2026-12-15",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.08,
+      "d5Date": "2026-12-19",
       "x": 0.9
      },
      {
@@ -5697,8 +4613,8 @@
       "base": "2026-12-14",
       "d1": 0.0,
       "d1Date": "2026-12-15",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.38,
+      "d5Date": "2026-12-19",
       "x": 0.0
      },
      {
@@ -5737,7 +4653,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": -3,
+   "days": -5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -5805,8 +4721,8 @@
       "base": "2026-12-14",
       "d1": -0.21,
       "d1Date": "2026-12-15",
-      "d5": null,
-      "d5Date": null,
+      "d5": -0.08,
+      "d5Date": "2026-12-19",
       "x": 0.9
      },
      {
@@ -5923,7 +4839,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -3,
+   "days": -5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6109,7 +5025,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -2,
+   "days": -4,
    "views": [
     {
      "source": "National Retail Federation (holiday forecast)",
@@ -6174,6 +5090,94 @@
    "reaction": {
     "rows": [
      {
+      "group": "Rates & dollar",
+      "label": "US 10-year yield",
+      "unit": "bp",
+      "base": "2026-12-17",
+      "d1": 0.8,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "Dollar index",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 0.23,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.1
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "USD/INR",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 0.22,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.9
+     },
+     {
+      "group": "Commodities",
+      "label": "Gold",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": -1.52,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.5
+     },
+     {
+      "group": "Commodities",
+      "label": "Brent crude",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": -2.07,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.0
+     },
+     {
+      "group": "Commodities",
+      "label": "Copper",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 0.71,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.6
+     },
+     {
+      "group": "Equities",
+      "label": "S&P 500",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 1.46,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 2.8
+     },
+     {
+      "group": "Equities",
+      "label": "Nasdaq 100",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 1.53,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.8
+     },
+     {
       "group": "Equities",
       "label": "NIFTY 50",
       "unit": "%",
@@ -6205,9 +5209,35 @@
       "d5": null,
       "d5Date": null,
       "x": 0.9
+     },
+     {
+      "group": "Equities",
+      "label": "Nikkei 225",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 1.2,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.1
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "USD/JPY",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": -0.4,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 2.0
      }
     ],
-    "biggest": [],
+    "biggest": [
+     "S&P 500",
+     "USD/JPY",
+     "Nasdaq 100"
+    ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
    "outcome": null,
@@ -6232,7 +5262,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 0,
+   "days": -2,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -6409,12 +5439,7 @@
     "Media",
     "Poll of economists",
     "Research house"
-   ],
-   "dateSources": [
-    "Bank of Japan",
-    "ForexFactory"
-   ],
-   "dateConfirmed": true
+   ]
   },
   {
    "id": "jp-cpi-2026-11",
@@ -6436,6 +5461,94 @@
    "surprise": null,
    "reaction": {
     "rows": [
+     {
+      "group": "Rates & dollar",
+      "label": "US 10-year yield",
+      "unit": "bp",
+      "base": "2026-12-17",
+      "d1": 0.8,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "Dollar index",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 0.23,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.1
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "USD/INR",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 0.22,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.9
+     },
+     {
+      "group": "Commodities",
+      "label": "Gold",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": -1.52,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.5
+     },
+     {
+      "group": "Commodities",
+      "label": "Brent crude",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": -2.07,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.0
+     },
+     {
+      "group": "Commodities",
+      "label": "Copper",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 0.71,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.6
+     },
+     {
+      "group": "Equities",
+      "label": "S&P 500",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 1.46,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 2.8
+     },
+     {
+      "group": "Equities",
+      "label": "Nasdaq 100",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 1.53,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.8
+     },
      {
       "group": "Equities",
       "label": "NIFTY 50",
@@ -6468,9 +5581,35 @@
       "d5": null,
       "d5Date": null,
       "x": 0.9
+     },
+     {
+      "group": "Equities",
+      "label": "Nikkei 225",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": 1.2,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.1
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "USD/JPY",
+      "unit": "%",
+      "base": "2026-12-17",
+      "d1": -0.4,
+      "d1Date": "2026-12-18",
+      "d5": null,
+      "d5Date": null,
+      "x": 2.0
      }
     ],
-    "biggest": [],
+    "biggest": [
+     "S&P 500",
+     "USD/JPY",
+     "Nasdaq 100"
+    ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
    "outcome": null,
@@ -6491,7 +5630,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 0,
+   "days": -2,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6500,19 +5639,19 @@
    "types": []
   },
   {
-   "id": "cal-2026-12-18-US-US Revised UoM Consumer Sentiment",
-   "date": "2026-12-18",
+   "id": "cal-2026-12-22-US-US CB Consumer Confidence",
+   "date": "2026-12-22",
    "time": null,
    "country": "US",
    "countryName": "United States",
    "category": "Calendar",
-   "event": "US Revised UoM Consumer Sentiment",
+   "event": "US CB Consumer Confidence",
    "metric": null,
    "unit": null,
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 0,
+   "days": 2,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6527,29 +5666,29 @@
     "ForexFactory"
    ],
    "dateConfirmed": false,
-   "detail": "10:00 ET, forecast 55.8, previous 55.7"
+   "detail": "10:00 ET, forecast 101.6, previous 103.3"
   },
   {
-   "id": "cal-2026-12-18-US-US Revised UoM Inflation Expectations",
-   "date": "2026-12-18",
+   "id": "cal-2026-12-23-JP-BoJ policy decision",
+   "date": "2026-12-23",
    "time": null,
-   "country": "US",
-   "countryName": "United States",
+   "country": "JP",
+   "countryName": "Japan",
    "category": "Calendar",
-   "event": "US Revised UoM Inflation Expectations",
+   "event": "BoJ policy decision",
    "metric": null,
    "unit": null,
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 0,
+   "days": 3,
    "views": [],
    "summary": null,
    "actual": null,
    "verdict": null,
    "types": [],
    "calendarOnly": true,
-   "importance": "low",
+   "importance": "medium",
    "released": false,
    "releaseAt": null,
    "releaseIST": null,
@@ -6557,37 +5696,7 @@
     "ForexFactory"
    ],
    "dateConfirmed": false,
-   "detail": "10:00 ET, previous 3.5%"
-  },
-  {
-   "id": "cal-2026-12-18-WD-Baker Hughes rig count",
-   "date": "2026-12-18",
-   "time": null,
-   "country": "WD",
-   "countryName": "Oil, gold and grain bodies",
-   "category": "Calendar",
-   "event": "Baker Hughes rig count",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 0,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "importance": "low",
-   "released": false,
-   "releaseAt": null,
-   "releaseIST": null,
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false,
-   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+   "detail": "20:05 ET"
   },
   {
    "id": "us-gdp-2026q3-3",
@@ -6626,13 +5735,17 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 5,
+   "days": 3,
    "views": [],
    "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [],
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false
   },
   {
    "id": "us-pce-2026-11",
@@ -6675,7 +5788,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 5,
+   "days": 3,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -6869,7 +5982,11 @@
    },
    "types": [
     "Central bank"
-   ]
+   ],
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false
   },
   {
    "id": "cal-2026-12-23-WD-EIA weekly petroleum stocks",
@@ -6884,7 +6001,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 5,
+   "days": 3,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6902,6 +6019,36 @@
    "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
   },
   {
+   "id": "cal-2026-12-24-JP-JP CPI inflation",
+   "date": "2026-12-24",
+   "time": null,
+   "country": "JP",
+   "countryName": "Japan",
+   "category": "Calendar",
+   "event": "JP CPI inflation",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 4,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "importance": "low",
+   "released": false,
+   "releaseAt": null,
+   "releaseIST": null,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "18:30 ET, forecast 3.2%, previous 2.9%"
+  },
+  {
    "id": "cal-2026-12-24-WD-EIA natural gas storage",
    "date": "2026-12-24",
    "time": null,
@@ -6914,7 +6061,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 6,
+   "days": 4,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6968,7 +6115,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 7,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -6989,7 +6136,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7043,7 +6190,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 10,
+   "days": 8,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7064,7 +6211,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 12,
+   "days": 10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7118,7 +6265,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 13,
+   "days": 11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7139,7 +6286,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7169,7 +6316,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7223,7 +6370,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 17,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7244,7 +6391,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 19,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7274,7 +6421,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 19,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7304,7 +6451,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 20,
+   "days": 18,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7358,7 +6505,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 21,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7379,7 +6526,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7409,7 +6556,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 24,
+   "days": 22,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7439,7 +6586,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 25,
+   "days": 23,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7469,7 +6616,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 26,
+   "days": 24,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7499,7 +6646,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 25,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7529,7 +6676,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 25,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7559,7 +6706,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 26,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7589,7 +6736,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 33,
+   "days": 31,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7619,7 +6766,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 32,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7649,7 +6796,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7679,7 +6826,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -7733,7 +6880,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 41,
+   "days": 39,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -7805,7 +6952,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 170,
+   "days": 168,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
@@ -7835,7 +6982,7 @@
    "value": 5200,
    "published": "2026-10-20",
    "link": "https://www.kitco.com/news/article/2026-10-20/cibc-slashes-gold-price-forecasts-sees-recovery-5200-2027-central-bank",
-   "old": false
+   "old": true
   },
   {
    "asset": "Gold",
@@ -8234,7 +7381,7 @@
    "value": 85,
    "published": "2026-10-19",
    "link": "https://www.kitco.com/news/article/2026-10-20/cibc-slashes-gold-price-forecasts-sees-recovery-5200-2027-central-bank",
-   "old": false
+   "old": true
   },
   {
    "asset": "Silver",
@@ -8523,34 +7670,30 @@
   }
  ],
  "byType": {
-  "Bank": 84,
-  "Poll of economists": 25,
+  "Bank": 75,
   "Central bank": 22,
-  "Research house": 21,
+  "Research house": 17,
+  "Poll of economists": 16,
   "Government": 13,
   "Market pricing": 12,
-  "Model": 8,
-  "Prediction market": 6,
+  "Model": 7,
   "Independent analyst": 6,
-  "Rating agency": 5,
-  "Media": 5,
+  "Prediction market": 5,
+  "Media": 3,
+  "Rating agency": 2,
   "University": 1
  },
  "surpriseIndex": {
   "US": {
-   "score": -1.0,
-   "n": 3
-  },
-  "IN": {
-   "score": 2.12,
-   "n": 1
+   "score": 0.0,
+   "n": 2
   }
  },
  "counts": {
-  "events": 53,
-  "withViews": 18,
-  "thin": 25,
-  "views": 145,
+  "events": 50,
+  "withViews": 16,
+  "thin": 24,
+  "views": 116,
   "outlooks": 63
  }
 }
