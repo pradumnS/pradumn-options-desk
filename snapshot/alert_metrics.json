@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T00:42:18+05:30",
+ "generatedAt": "2026-12-25T01:55:11+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -316,9 +316,9 @@
    "label": "Silver implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 44.87,
+   "value": 41.5,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   },
   {
@@ -346,9 +346,9 @@
    "label": "Copper implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 29.47,
+   "value": 27.77,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   },
   {
@@ -406,8 +406,8 @@
    "label": "Natural gas (MCX, Rs/mmBtu)",
    "group": "commodity",
    "unit": "inr",
-   "value": 319.8,
-   "chgPct": -2.2018,
+   "value": 292.0,
+   "chgPct": -1.2513,
    "asOf": "2026-12-24",
    "term": "Commodity MCX price"
   },
@@ -416,9 +416,9 @@
    "label": "Natural gas implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 80.44,
+   "value": 79.58,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   },
   {
@@ -436,9 +436,9 @@
    "label": "Platinum implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 37.24,
+   "value": 39.26,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   },
   {
@@ -456,9 +456,9 @@
    "label": "Palladium implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 40.37,
+   "value": 43.61,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   },
   {
@@ -566,9 +566,9 @@
    "label": "Brent implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 30.63,
+   "value": 30.98,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   },
   {
@@ -596,9 +596,9 @@
    "label": "Gasoline (RBOB) implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 29.06,
+   "value": 82.74,
    "chgPct": null,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "term": "Commodity implied vol"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-24T19:10:57+00:00",
+ "builtAt": "2026-12-24T20:20:42+00:00",
  "updated": "2026-12-10",
- "researchAge": 14,
+ "researchAge": 15,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -12,1094 +12,6 @@
   "WD": "Oil, gold and grain bodies"
  },
  "events": [
-  {
-   "id": "us-cpi-2026-11",
-   "date": "2026-12-10",
-   "time": "8:30 am New York",
-   "country": "US",
-   "category": "Inflation",
-   "event": "US consumer prices, November",
-   "metric": "Core CPI, month on month",
-   "unit": "%",
-   "previous": 0.3,
-   "previousNote": "Core 0.3% in August, September and October. Out the day after the 9 Dec Fed decision.",
-   "why": "A fourth 0.3 supports the dollar's path to 105; a 0.2 or lower is the likeliest trigger for a turn.",
-   "coverageNote": "6 Dec: Bloomberg median (core 0.2, headline -0.1) read via Marc to Market; Wells Fargo and RBC week-ahead notes read. Cleveland Fed nowcast updated 4 Dec unchanged (core 0.21% m/m). BLS has said some October 12-month changes will be missing, so the November annual rate may be incomplete. Kalshi's November core ladder could not be read (429). 7 Dec: Cleveland Fed 4 Dec update entered with y/y figures (3.73% headline, 2.87% core); Trading Economics and CMC Markets week-ahead consensus (core 0.2%, headline flat) added. 10 Dec: released; core 0.2% m/m, headline -0.1%, from the BLS release.",
-   "releaseAt": "2026-12-10T08:30:00-05:00",
-   "releaseIST": "Thu 10 Dec, 19:00 IST",
-   "importance": "high",
-   "released": true,
-   "surprise": {
-    "diff": 0.0,
-    "z": 0.0,
-    "size": "in line",
-    "dir": "on",
-    "outside": false,
-    "spread": 0.1
-   },
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-09",
-      "d1": 0.0,
-      "d1Date": "2026-12-10",
-      "d5": -7.0,
-      "d5Date": "2026-12-16",
-      "x": 0.0
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-09",
-      "d1": -0.8,
-      "d1Date": "2026-12-10",
-      "d5": -4.2,
-      "d5Date": "2026-12-16",
-      "x": 0.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 0.97,
-      "d1Date": "2026-12-10",
-      "d5": 1.88,
-      "d5Date": "2026-12-16",
-      "x": 4.8
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -0.05,
-      "d1Date": "2026-12-10",
-      "d5": -0.58,
-      "d5Date": "2026-12-16",
-      "x": 0.2
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -1.47,
-      "d1Date": "2026-12-10",
-      "d5": -4.29,
-      "d5Date": "2026-12-16",
-      "x": 1.5
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 0.54,
-      "d1Date": "2026-12-10",
-      "d5": -3.92,
-      "d5Date": "2026-12-16",
-      "x": 0.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -1.86,
-      "d1Date": "2026-12-10",
-      "d5": -6.38,
-      "d5Date": "2026-12-16",
-      "x": 1.7
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -2.91,
-      "d1Date": "2026-12-10",
-      "d5": -3.91,
-      "d5Date": "2026-12-16",
-      "x": 5.7
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -3.25,
-      "d1Date": "2026-12-10",
-      "d5": -2.23,
-      "d5Date": "2026-12-16",
-      "x": 3.8
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 0.79,
-      "d1Date": "2026-12-11",
-      "d5": -0.23,
-      "d5Date": "2026-12-17",
-      "x": 1.5
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.88,
-      "d1Date": "2026-12-11",
-      "d5": -6.48,
-      "d5Date": "2026-12-17",
-      "x": 0.9
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 1.07,
-      "d1Date": "2026-12-11",
-      "d5": -0.45,
-      "d5Date": "2026-12-17",
-      "x": 1.8
-     }
-    ],
-    "biggest": [
-     "S&P 500",
-     "Dollar index",
-     "Nasdaq 100"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": {
-    "written": "2026-12-10",
-    "summary": "Headline CPI fell 0.1% m/m on an 8.6% drop in gasoline and held 3.7% y/y; core rose 0.2% (2.9% y/y), matching the Bloomberg median and ending three straight 0.3s. Shelter re-accelerated to 0.4%, food rose 0.5%, used cars fell 1.6%. Released a day after the Fed's hike to 4.00-4.25%.",
-    "impacts": [
-     {
-      "area": "Rates & dollar",
-      "dir": "flat",
-      "text": "In line: January hike odds stay near 80%, yields and the dollar little changed. Core 2.9% y/y and shelter 0.4% keep the 2027 dots intact."
-     },
-     {
-      "area": "Oil & energy",
-      "dir": "down",
-      "text": "Gasoline -8.6% m/m is November's $28 Brent fall passing through; energy still +13.9% y/y, so December's rebound will show up again."
-     },
-     {
-      "area": "Metals",
-      "dir": "up",
-      "text": "The first sub-0.3 core since July gives gold a breather from the dot plot; a run of 0.2s is what gold needs to shake the Fed."
-     },
-     {
-      "area": "Consumption",
-      "dir": "mixed",
-      "text": "Cheaper fuel lifts real incomes, but food +0.5% m/m, shelter +0.4% and airfares +29.7% y/y eat into it."
-     },
-     {
-      "area": "India",
-      "dir": "up",
-      "text": "Softer US headline and oil help the rupee and the oil marketing companies; FPI flows wait for the January Fed."
-     },
-     {
-      "area": "Story",
-      "dir": "mixed",
-      "text": "Neither the deteriorating print the hawks feared nor a turn: higher for longer holds, but the 50 bp talk fades further."
-     }
-    ],
-    "duration": {
-     "horizon": "days",
-     "text": "Fades into core PCE on 23 Dec; a shelter re-acceleration or December's gasoline rebound would override."
-    },
-    "next": [
-     "US PPI, November (15 Dec): portfolio-management and airfare inputs decide whether core PCE lands near 0.2% or 0.3%.",
-     "US core PCE, November (23 Dec): CPI components point to a core PCE near 0.2-0.25%; a 0.3% would reopen the 50 bp debate.",
-     "US retail sales, November (16 Dec): the first read on whether cheaper fuel went into spending."
-    ],
-    "links": [
-     {
-      "title": "Consumer Price Index - November 2026",
-      "publisher": "Bureau of Labor Statistics",
-      "published": "2026-12-10",
-      "link": "https://www.bls.gov/news.release/cpi.nr0.htm"
-     },
-     {
-      "title": "CPI fell 0.1% in November as gasoline prices declined",
-      "publisher": "HousingWire",
-      "published": "2026-12-10",
-      "link": "https://www.housingwire.com/articles/november-cpi-gasoline-shelter/"
-     },
-     {
-      "title": "US inflation holds at 3.7% in November as gasoline prices fall",
-      "publisher": "Stock Analysis",
-      "published": "2026-12-10",
-      "link": "https://stockanalysis.com/news/cpi-inflation-november-2026/"
-     },
-     {
-      "title": "CPI Report Shows Monthly Core Inflation Slowing as the Yearly Rate Rises to 2.9%",
-      "publisher": "StockTitan",
-      "published": "2026-12-10",
-      "link": "https://www.stocktitan.net/articles/november-2026-cpi-inflation-report"
-     }
-    ]
-   },
-   "outcomeStatus": "desk",
-   "scenarios": [
-    {
-     "if": "Core 0.4% or more (above forecasts)",
-     "then": "Locks a January hike and revives 50 bp talk: 2-year and dollar up, gold, stocks and NIFTY down, rupee weaker."
-    },
-    {
-     "if": "Core 0.3% (in line, fourth in a row)",
-     "then": "Confirms sticky inflation: January hike odds firm; dollar and yields steady to higher; past 0.3 prints saw gold slip 0.27% on average."
-    },
-    {
-     "if": "Core 0.2% (the Cleveland Fed nowcast)",
-     "then": "January hike odds fall and yields ease, but in past 0.2 prints gold still fell 1.0% on average: relief for metals is not assured."
-    },
-    {
-     "if": "Core 0.1% or lower",
-     "then": "First real relief: past cool prints saw gold up 2.76% on average and the dollar down; stocks, NIFTY and the rupee gain."
-    }
-   ],
-   "thin": false,
-   "countryName": "United States",
-   "days": -14,
-   "views": [
-    {
-     "source": "Continuum Economics",
-     "type": "Research house",
-     "view": "Core +0.3% m/m (0.28 unrounded), a fourth straight 0.3; headline 0.0%",
-     "value": 0.3,
-     "published": "2026-11-20",
-     "link": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
-     "old": true
-    },
-    {
-     "source": "Cleveland Fed inflation nowcast",
-     "type": "Central bank",
-     "view": "Core 0.21% m/m, headline 0.07% m/m (updated 20 Nov)",
-     "value": 0.21,
-     "published": "2026-11-20",
-     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "stale": true,
-     "old": true
-    },
-    {
-     "source": "Nowflation model",
-     "type": "Model",
-     "view": "Core 0.29% m/m, headline 0.03% m/m (provisional)",
-     "value": 0.29,
-     "published": "2026-11-11",
-     "link": "https://nowflation.com/live",
-     "old": true
-    },
-    {
-     "source": "Kalshi (via Nowflation)",
-     "type": "Prediction market",
-     "view": "Implied core 2.90% y/y and headline 3.71% y/y; no monthly core figure",
-     "published": "2026-11-11",
-     "link": "https://nowflation.com/live",
-     "old": true
-    },
-    {
-     "source": "Cleveland Fed inflation nowcast",
-     "type": "Central bank",
-     "view": "Core 0.21% m/m, headline -0.00% m/m (updated 27 Nov)",
-     "value": 0.21,
-     "published": "2026-11-27",
-     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "stale": true,
-     "old": true
-    },
-    {
-     "source": "Cleveland Fed inflation nowcast",
-     "type": "Central bank",
-     "view": "Core 0.21% m/m, headline 0.00% m/m; core 2.87% y/y, headline 3.79% y/y (updated 1 Dec)",
-     "value": 0.21,
-     "published": "2026-12-01",
-     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "stale": true,
-     "old": true
-    },
-    {
-     "source": "Cleveland Fed inflation nowcast",
-     "type": "Central bank",
-     "view": "Core 0.21% m/m, headline -0.06% m/m; core 2.87% y/y, headline 3.73% y/y (updated 2 Dec)",
-     "value": 0.21,
-     "published": "2026-12-02",
-     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "stale": true,
-     "old": true
-    },
-    {
-     "source": "Bloomberg survey of economists (via Marc to Market)",
-     "type": "Poll of economists",
-     "view": "Median core +0.2% m/m, headline -0.1% m/m",
-     "value": 0.2,
-     "published": "2026-12-05",
-     "link": "https://www.marctomarket.com/2026/12/week-ahead-fed-to-hike-after-economy.html",
-     "old": false
-    },
-    {
-     "source": "Wells Fargo Economics",
-     "type": "Bank",
-     "view": "Core +0.17% m/m, headline -0.2% m/m",
-     "value": 0.17,
-     "published": "2026-12-04",
-     "link": "https://www.fxstreet.com/analysis/economics-week-ahead-202612041927",
-     "old": false
-    },
-    {
-     "source": "RBC Economics",
-     "type": "Bank",
-     "view": "Core +0.3% m/m, headline -0.1% m/m; headline about 3.7% y/y",
-     "value": 0.3,
-     "published": "2026-12-04",
-     "link": "https://www.rbc.com/en/economics/us-week-ahead/us-week-ahead-fed-hike-wont-solve-the-inflation-problem/",
-     "old": false
-    },
-    {
-     "source": "CMC Markets",
-     "type": "Media",
-     "view": "Core +0.2% m/m expected",
-     "value": 0.2,
-     "published": "2026-12-04",
-     "link": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings",
-     "old": false
-    },
-    {
-     "source": "Cleveland Fed inflation nowcast",
-     "type": "Central bank",
-     "view": "Core 0.21% m/m, headline -0.06% m/m; core 2.87% y/y, headline 3.73% y/y (updated 4 Dec)",
-     "value": 0.21,
-     "published": "2026-12-04",
-     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "old": false
-    },
-    {
-     "source": "etnet consensus (via Longbridge weekly strategy)",
-     "type": "Poll of economists",
-     "view": "Core +0.2% m/m (previous +0.3%), headline 0.0% m/m (previous +0.4%); headline 3.8% y/y, core 2.9% y/y",
-     "value": 0.2,
-     "published": "2026-12-07",
-     "link": "https://longbridge.com/en/news/307874169",
-     "old": false
-    },
-    {
-     "source": "XM (Raffi Boyadjian), via FXStreet",
-     "type": "Independent analyst",
-     "view": "Headline to hold at 3.7% y/y; core y/y to rise from 2.6% to 2.9% per the Cleveland Fed nowcast; no monthly core figure; CPI the week's biggest market risk",
-     "published": "2026-12-04",
-     "link": "https://www.fxstreet.com/analysis/week-ahead-five-central-banks-decide-but-us-cpi-might-steal-the-show-202612041203",
-     "old": false
-    },
-    {
-     "source": "Cleveland Fed inflation nowcast",
-     "type": "Central bank",
-     "view": "Core CPI 0.21% m/m, headline -0.06% m/m; headline 3.73% y/y, core 2.87% y/y (updated 4 Dec); December core 0.24%",
-     "value": 0.21,
-     "published": "2026-12-04",
-     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "old": false
-    },
-    {
-     "source": "Trading Economics (week-ahead forecast)",
-     "type": "Model",
-     "view": "Core CPI 0.2% m/m (October 0.3%), 2.9% y/y; headline unchanged m/m, 3.7% y/y",
-     "value": 0.2,
-     "published": "2026-12-04",
-     "link": "https://tradingeconomics.com/articles/12042026175734.htm",
-     "old": false
-    },
-    {
-     "source": "CMC Markets (Michael Kramer week-ahead)",
-     "type": "Independent analyst",
-     "view": "Core 0.2% m/m, 2.9% y/y; headline 0.0% m/m, 3.7% y/y; a hot print could push EUR/USD toward 1.04",
-     "value": 0.2,
-     "published": "2026-12-04",
-     "link": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings",
-     "old": false
-    }
-   ],
-   "summary": {
-    "n": 9,
-    "low": 0.17,
-    "high": 0.3,
-    "median": 0.2
-   },
-   "actual": {
-    "value": 0.2,
-    "source": "US Bureau of Labor Statistics",
-    "link": "https://www.bls.gov/cpi/"
-   },
-   "verdict": "in line",
-   "printGuide": {
-    "rows": [
-     {
-      "prints": "0.4 or more",
-      "needs": "0.35 or more",
-      "vs": "hotter than forecasts",
-      "group": "Core 0.3 or more",
-      "n": 9,
-      "assets": [
-       {
-        "label": "Gold",
-        "n": 9,
-        "avg": -0.27,
-        "up": 44
-       },
-       {
-        "label": "Silver",
-        "n": 9,
-        "avg": 0.55,
-        "up": 56
-       },
-       {
-        "label": "Bitcoin",
-        "n": 9,
-        "avg": 0.3,
-        "up": 56
-       },
-       {
-        "label": "Dollar index",
-        "n": 9,
-        "avg": 0.12,
-        "up": 56
-       }
-      ]
-     },
-     {
-      "prints": "0.3",
-      "needs": "0.25 to 0.34",
-      "vs": "hotter than forecasts",
-      "group": "Core 0.3 or more",
-      "n": 9,
-      "assets": [
-       {
-        "label": "Gold",
-        "n": 9,
-        "avg": -0.27,
-        "up": 44
-       },
-       {
-        "label": "Silver",
-        "n": 9,
-        "avg": 0.55,
-        "up": 56
-       },
-       {
-        "label": "Bitcoin",
-        "n": 9,
-        "avg": 0.3,
-        "up": 56
-       },
-       {
-        "label": "Dollar index",
-        "n": 9,
-        "avg": 0.12,
-        "up": 56
-       }
-      ]
-     },
-     {
-      "prints": "0.2",
-      "needs": "0.15 to 0.24",
-      "vs": "in line with forecasts",
-      "group": "Core 0.2",
-      "n": 10,
-      "assets": [
-       {
-        "label": "Gold",
-        "n": 10,
-        "avg": -1.05,
-        "up": 20
-       },
-       {
-        "label": "Silver",
-        "n": 10,
-        "avg": -0.65,
-        "up": 30
-       },
-       {
-        "label": "Bitcoin",
-        "n": 10,
-        "avg": 1.36,
-        "up": 70
-       },
-       {
-        "label": "Dollar index",
-        "n": 10,
-        "avg": 0.08,
-        "up": 50
-       }
-      ]
-     },
-     {
-      "prints": "0.1 or less",
-      "needs": "below 0.15",
-      "vs": "cooler than forecasts",
-      "group": "Core 0.1 or less",
-      "n": 3,
-      "assets": [
-       {
-        "label": "Gold",
-        "n": 3,
-        "avg": 2.76,
-        "up": 100
-       },
-       {
-        "label": "Silver",
-        "n": 3,
-        "avg": 1.05,
-        "up": 33
-       },
-       {
-        "label": "Bitcoin",
-        "n": 3,
-        "avg": 0.35,
-        "up": 67
-       },
-       {
-        "label": "Dollar index",
-        "n": 3,
-        "avg": -1.65,
-        "up": 0
-       }
-      ]
-     }
-    ],
-    "assets": [
-     "Gold",
-     "Silver",
-     "Bitcoin",
-     "Dollar index"
-    ],
-    "note": "History: every US core CPI report since January 2025, average move from the day before to the day after, and how often it rose. 0.3 and 0.4 share the hot group. Core PCE comes after CPI, so much of it is already known and its moves are usually smaller; markets react to the surprise against forecasts, not the level."
-   },
-   "types": [
-    "Bank",
-    "Central bank",
-    "Independent analyst",
-    "Media",
-    "Model",
-    "Poll of economists",
-    "Prediction market",
-    "Research house"
-   ]
-  },
-  {
-   "id": "eia-gas-storage-2026-12-10",
-   "date": "2026-12-10",
-   "time": "10:30 am New York",
-   "country": "WD",
-   "category": "Natural gas",
-   "event": "EIA natural gas storage (week ended 4 Dec)",
-   "metric": "Working gas change",
-   "unit": " bcf",
-   "previous": -24,
-   "previousNote": "Week ended 27 Nov (EIA, 3 Dec): -24 Bcf to 3,834 Bcf, against about -20 to -23 Bcf expected and a 40 Bcf five-year average draw; 96 Bcf above the five-year average, 91 Bcf below a year ago.",
-   "why": "Mild weather has kept draws at half the seasonal norm. The five-year average withdrawal rises sharply in early December, so another light draw widens the surplus and caps Henry Hub and MCX natural gas.",
-   "coverageNote": "Added 4 Dec. NGI, Reuters and Platts storage estimates publish on 8-10 Dec, after this run; no forecast exists yet. The desk reads the actual from the EIA Weekly Natural Gas Storage Report (ir.eia.gov/ngs/ngs.html). 7 Dec: re-searched, no new forecast found. 10 Dec: released (-23 Bcf) and read from the EIA page; no survey or wire review for this week found on open pages, so the outcome carries one link and no surprise judgement.",
-   "releaseAt": "2026-12-10T10:30:00-05:00",
-   "releaseIST": "Thu 10 Dec, 21:00 IST",
-   "importance": "medium",
-   "released": true,
-   "surprise": null,
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-09",
-      "d1": 0.0,
-      "d1Date": "2026-12-10",
-      "d5": -7.0,
-      "d5Date": "2026-12-16",
-      "x": 0.0
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-09",
-      "d1": -0.8,
-      "d1Date": "2026-12-10",
-      "d5": -4.2,
-      "d5Date": "2026-12-16",
-      "x": 0.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 0.97,
-      "d1Date": "2026-12-10",
-      "d5": 1.88,
-      "d5Date": "2026-12-16",
-      "x": 4.8
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -0.05,
-      "d1Date": "2026-12-10",
-      "d5": -0.58,
-      "d5Date": "2026-12-16",
-      "x": 0.2
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -1.47,
-      "d1Date": "2026-12-10",
-      "d5": -4.29,
-      "d5Date": "2026-12-16",
-      "x": 1.5
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 0.54,
-      "d1Date": "2026-12-10",
-      "d5": -3.92,
-      "d5Date": "2026-12-16",
-      "x": 0.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -1.86,
-      "d1Date": "2026-12-10",
-      "d5": -6.38,
-      "d5Date": "2026-12-16",
-      "x": 1.7
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -2.91,
-      "d1Date": "2026-12-10",
-      "d5": -3.91,
-      "d5Date": "2026-12-16",
-      "x": 5.7
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -3.25,
-      "d1Date": "2026-12-10",
-      "d5": -2.23,
-      "d5Date": "2026-12-16",
-      "x": 3.8
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 0.79,
-      "d1Date": "2026-12-11",
-      "d5": -0.23,
-      "d5Date": "2026-12-17",
-      "x": 1.5
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.88,
-      "d1Date": "2026-12-11",
-      "d5": -6.48,
-      "d5Date": "2026-12-17",
-      "x": 0.9
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 1.07,
-      "d1Date": "2026-12-11",
-      "d5": -0.45,
-      "d5Date": "2026-12-17",
-      "x": 1.8
-     },
-     {
-      "group": "Commodities",
-      "label": "WTI crude",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -0.12,
-      "d1Date": "2026-12-10",
-      "d5": -4.48,
-      "d5Date": "2026-12-16",
-      "x": 0.1
-     },
-     {
-      "group": "Commodities",
-      "label": "Natural gas (US)",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 8.94,
-      "d1Date": "2026-12-10",
-      "d5": 6.83,
-      "d5Date": "2026-12-16",
-      "x": 4.0
-     },
-     {
-      "group": "Commodities",
-      "label": "Silver",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -3.44,
-      "d1Date": "2026-12-10",
-      "d5": -8.99,
-      "d5Date": "2026-12-16",
-      "x": 1.6
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Energy",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.09,
-      "d1Date": "2026-12-11",
-      "d5": -0.77,
-      "d5Date": "2026-12-17",
-      "x": 0.2
-     }
-    ],
-    "biggest": [
-     "S&P 500",
-     "Dollar index",
-     "Natural gas (US)"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": {
-    "written": "2026-12-10",
-    "summary": "Working gas fell 23 Bcf to 3,811 Bcf in the week ended 4 Dec, a small early-December draw that leaves stocks 169 Bcf (4.6%) above the five-year average and 40 Bcf above last year. No analyst survey for the week was found on open pages, so the surprise cannot be judged.",
-    "impacts": [
-     {
-      "area": "Oil & energy",
-      "dir": "down",
-      "text": "A 4.6% surplus to the five-year average with mild weather keeps Henry Hub capped; the EIA's December STEO has $2.91 for 2027."
-     },
-     {
-      "area": "Consumption",
-      "dir": "flat",
-      "text": "Heating demand still light in early December; the storage cushion limits winter price risk for households."
-     },
-     {
-      "area": "India",
-      "dir": "up",
-      "text": "Soft US gas and LNG prices help India's LNG importers and city-gas distributors; no effect on NIFTY otherwise."
-     },
-     {
-      "area": "Story",
-      "dir": "mixed",
-      "text": "Gas joins oil in the oversupply story going into 2027; a cold snap is the only near-term override."
-     }
-    ],
-    "duration": {
-     "horizon": "days",
-     "text": "Until the 17 Dec report; a cold-weather forecast shift would override."
-    },
-    "next": [
-     "EIA weekly petroleum stocks (16 Dec): the oil side of the same surplus question.",
-     "EIA natural gas storage (17 Dec): the first large draw of the season would narrow the surplus."
-    ],
-    "links": [
-     {
-      "title": "Weekly Natural Gas Storage Report, week ending December 4, 2026",
-      "publisher": "EIA",
-      "published": "2026-12-10",
-      "link": "https://ir.eia.gov/ngs/ngs.html"
-     }
-    ]
-   },
-   "outcomeStatus": "desk",
-   "scenarios": [
-    {
-     "if": "Withdrawal of 80 bcf or more (cold-driven)",
-     "then": "Henry Hub up 3-5%, MCX natural gas up; little effect on the dollar, gold, NIFTY or the rupee."
-    },
-    {
-     "if": "Withdrawal of 30 to 80 bcf",
-     "then": "Muted; gas trades on the two-week weather forecast."
-    },
-    {
-     "if": "Withdrawal under 30 bcf",
-     "then": "Surplus to the five-year average widens: Henry Hub down 3-5%, MCX natural gas down."
-    }
-   ],
-   "thin": true,
-   "countryName": "Oil, gold and grain bodies",
-   "days": -14,
-   "views": [],
-   "summary": null,
-   "actual": {
-    "value": -23,
-    "source": "EIA Weekly Natural Gas Storage Report, 10 Dec 2026: -23 Bcf to 3,811 Bcf, 40 Bcf above a year ago and 169 Bcf (4.6%) above the five-year average",
-    "link": "https://ir.eia.gov/ngs/ngs.html"
-   },
-   "verdict": null,
-   "printGuide": null,
-   "types": []
-  },
-  {
-   "id": "usda-wasde-2026-12",
-   "date": "2026-12-10",
-   "time": "12:00 pm New York",
-   "country": "WD",
-   "category": "Grain",
-   "event": "USDA WASDE, December",
-   "metric": "US corn ending stocks 2026-27",
-   "unit": " million bu",
-   "previous": 1758,
-   "previousNote": "November (10 Nov): corn 1,758 million bu (October 1,849; trade 1,826) on a yield cut to 179.6 bu/acre (181.2; trade 180.5); soybeans 300 million (315; trade 336) on exports +25 million; wheat 743 million (740; trade 747), still 19% below a year earlier. Corn futures rallied on the surprise.",
-   "why": "The grain report of the month. December updates demand, not yield, so moves are usually smaller; tighter corn and soybean stocks feed into Indian edible-oil and feed costs and the food part of CPI.",
-   "coverageNote": "Added 29 Nov. The Reuters and Bloomberg trade-estimate surveys for the December report publish about 7-8 Dec, after this run, so no estimate exists yet. The USDA page confirms 10 Dec at 12:00 pm ET (usda.gov/wasde). The actual comes from the WASDE text (esmis.nal.usda.gov). 5 Dec: searched for Reuters or Bloomberg trade estimates for December ending stocks; none published yet. 7 Dec: still no Reuters or Bloomberg survey on open pages; Agsist's 'what the trade expects' table restates USDA's November numbers, so it was not entered. 7 Dec: re-searched, no new forecast found.",
-   "releaseAt": "2026-12-10T12:00:00-05:00",
-   "releaseIST": "Thu 10 Dec, 22:30 IST",
-   "importance": "medium",
-   "released": true,
-   "surprise": null,
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-09",
-      "d1": 0.0,
-      "d1Date": "2026-12-10",
-      "d5": -7.0,
-      "d5Date": "2026-12-16",
-      "x": 0.0
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-09",
-      "d1": -0.8,
-      "d1Date": "2026-12-10",
-      "d5": -4.2,
-      "d5Date": "2026-12-16",
-      "x": 0.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 0.97,
-      "d1Date": "2026-12-10",
-      "d5": 1.88,
-      "d5Date": "2026-12-16",
-      "x": 4.8
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -0.05,
-      "d1Date": "2026-12-10",
-      "d5": -0.58,
-      "d5Date": "2026-12-16",
-      "x": 0.2
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -1.47,
-      "d1Date": "2026-12-10",
-      "d5": -4.29,
-      "d5Date": "2026-12-16",
-      "x": 1.5
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 0.54,
-      "d1Date": "2026-12-10",
-      "d5": -3.92,
-      "d5Date": "2026-12-16",
-      "x": 0.3
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -1.86,
-      "d1Date": "2026-12-10",
-      "d5": -6.38,
-      "d5Date": "2026-12-16",
-      "x": 1.7
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -2.91,
-      "d1Date": "2026-12-10",
-      "d5": -3.91,
-      "d5Date": "2026-12-16",
-      "x": 5.7
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -3.25,
-      "d1Date": "2026-12-10",
-      "d5": -2.23,
-      "d5Date": "2026-12-16",
-      "x": 3.8
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 0.79,
-      "d1Date": "2026-12-11",
-      "d5": -0.23,
-      "d5Date": "2026-12-17",
-      "x": 1.5
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.88,
-      "d1Date": "2026-12-11",
-      "d5": -6.48,
-      "d5Date": "2026-12-17",
-      "x": 0.9
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 1.07,
-      "d1Date": "2026-12-11",
-      "d5": -0.45,
-      "d5Date": "2026-12-17",
-      "x": 1.8
-     },
-     {
-      "group": "Commodities",
-      "label": "WTI crude",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -0.12,
-      "d1Date": "2026-12-10",
-      "d5": -4.48,
-      "d5Date": "2026-12-16",
-      "x": 0.1
-     },
-     {
-      "group": "Commodities",
-      "label": "Natural gas (US)",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": 8.94,
-      "d1Date": "2026-12-10",
-      "d5": 6.83,
-      "d5Date": "2026-12-16",
-      "x": 4.0
-     },
-     {
-      "group": "Commodities",
-      "label": "Silver",
-      "unit": "%",
-      "base": "2026-12-09",
-      "d1": -3.44,
-      "d1Date": "2026-12-10",
-      "d5": -8.99,
-      "d5Date": "2026-12-16",
-      "x": 1.6
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Energy",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.09,
-      "d1Date": "2026-12-11",
-      "d5": -0.77,
-      "d5Date": "2026-12-17",
-      "x": 0.2
-     }
-    ],
-    "biggest": [
-     "S&P 500",
-     "Dollar index",
-     "Natural gas (US)"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": null,
-   "outcomeStatus": "pending",
-   "scenarios": [
-    {
-     "if": "Corn stocks cut below 1,700 million bu or soybeans below 280 million",
-     "then": "CBOT corn and soybeans up 2-3%, wheat follows; Indian edible oil and poultry costs rise; small negative for India CPI; no effect on the dollar or gold."
-    },
-    {
-     "if": "Stocks within 50 million bu of November for corn and 15 million for soybeans",
-     "then": "Non-event; grains trade on South American weather and export sales."
-    },
-    {
-     "if": "Corn stocks raised above 1,850 million bu or soybeans above 330 million",
-     "then": "Corn and soybeans down 2-3%; cheaper feed and edible oils help India's food inflation; wheat dips with the complex."
-    }
-   ],
-   "thin": true,
-   "countryName": "Oil, gold and grain bodies",
-   "days": -14,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "printGuide": null,
-   "types": []
-  },
   {
    "id": "iea-omr-2026-12",
    "date": "2026-12-11",
@@ -1322,7 +234,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -13,
+   "days": -14,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -1553,7 +465,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": -10,
+   "days": -11,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -1868,7 +780,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -10,
+   "days": -11,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -2129,7 +1041,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -10,
+   "days": -11,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -2388,7 +1300,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": -9,
+   "days": -10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2574,7 +1486,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -9,
+   "days": -10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2760,7 +1672,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -8,
+   "days": -9,
    "views": [
     {
      "source": "National Retail Federation (holiday forecast)",
@@ -3008,7 +1920,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -6,
+   "days": -7,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -3387,7 +2299,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -6,
+   "days": -7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3562,7 +2474,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -1,
+   "days": -2,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3741,7 +2653,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -1,
+   "days": -2,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -3938,66 +2850,6 @@
    ]
   },
   {
-   "id": "cal-2026-12-24-JP-JP CPI inflation",
-   "date": "2026-12-24",
-   "time": null,
-   "country": "JP",
-   "countryName": "Japan",
-   "category": "Calendar",
-   "event": "JP CPI inflation",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 0,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "importance": "low",
-   "released": false,
-   "releaseAt": null,
-   "releaseIST": null,
-   "dateSources": [
-    "ForexFactory"
-   ],
-   "dateConfirmed": false,
-   "detail": "18:30 ET, forecast 3.2%, previous 2.9%"
-  },
-  {
-   "id": "cal-2026-12-24-WD-EIA natural gas storage",
-   "date": "2026-12-24",
-   "time": null,
-   "country": "WD",
-   "countryName": "Oil, gold and grain bodies",
-   "category": "Calendar",
-   "event": "EIA natural gas storage",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 0,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "importance": "low",
-   "released": false,
-   "releaseAt": null,
-   "releaseIST": null,
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false,
-   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
-  },
-  {
    "id": "jp-tokyo-cpi-2026-12",
    "date": "2026-12-25",
    "time": "8:30 am Tokyo (23:30 GMT on 24 Dec)",
@@ -4034,7 +2886,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4055,7 +2907,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4109,7 +2961,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 4,
+   "days": 3,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4130,7 +2982,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 6,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4184,7 +3036,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4205,7 +3057,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4235,7 +3087,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4289,7 +3141,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 11,
+   "days": 10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4310,7 +3162,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4340,7 +3192,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4370,7 +3222,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4424,7 +3276,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4445,7 +3297,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4475,7 +3327,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 18,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4505,7 +3357,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 19,
+   "days": 18,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4535,7 +3387,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4565,7 +3417,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4595,7 +3447,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4625,7 +3477,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 22,
+   "days": 21,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4655,7 +3507,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 26,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4685,7 +3537,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4715,7 +3567,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4745,7 +3597,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4775,7 +3627,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4805,7 +3657,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4835,7 +3687,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4889,7 +3741,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 35,
+   "days": 34,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -4913,7 +3765,7 @@
      "view": "Net 40 t bought in October, the seventh straight month of net buying: China +26 t, Poland +17 t (140 t year to date), Uzbekistan +7 t; Russia -9 t, Kazakhstan -6 t, Turkey -2 t. First month of the Q4 figure; no Q4 total yet",
      "published": "2026-12-03",
      "link": "https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october",
-     "old": false
+     "old": true
     }
    ],
    "summary": null,
@@ -4923,6 +3775,36 @@
    "types": [
     "Research house"
    ]
+  },
+  {
+   "id": "cal-2027-01-29-WD-Baker Hughes rig count",
+   "date": "2027-01-29",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "Baker Hughes rig count",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 35,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "importance": "low",
+   "released": false,
+   "releaseAt": null,
+   "releaseIST": null,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
   },
   {
    "id": "opec-2027-06-06",
@@ -4961,7 +3843,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 164,
+   "days": 163,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
@@ -5679,29 +4561,23 @@
   }
  ],
  "byType": {
-  "Bank": 63,
-  "Central bank": 18,
-  "Research house": 13,
+  "Bank": 61,
+  "Central bank": 12,
+  "Research house": 12,
   "Government": 10,
-  "Poll of economists": 8,
+  "Poll of economists": 6,
   "Market pricing": 6,
-  "Model": 4,
-  "Independent analyst": 4,
-  "Media": 2,
-  "Prediction market": 1,
+  "Model": 2,
+  "Independent analyst": 2,
+  "Media": 1,
   "Rating agency": 1
  },
- "surpriseIndex": {
-  "US": {
-   "score": 0.0,
-   "n": 1
-  }
- },
+ "surpriseIndex": {},
  "counts": {
-  "events": 44,
-  "withViews": 10,
-  "thin": 20,
-  "views": 67,
+  "events": 40,
+  "withViews": 9,
+  "thin": 18,
+  "views": 50,
   "outlooks": 63
  }
 }
