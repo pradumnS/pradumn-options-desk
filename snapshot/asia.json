@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-25T08:10:21+00:00",
+ "builtAt": "2026-12-25T09:10:26+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
@@ -34,8 +34,8 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.75,
-   "chg20": 1.55,
+   "last": 161.8,
+   "chg20": 1.58,
    "high1y": 163.86,
    "date": "2026-12-25"
   },
@@ -254,8 +254,8 @@
    }
   ],
   "yuan": {
-   "last": 6.6823,
-   "chg20": 0.27,
+   "last": 6.6808,
+   "chg20": 0.25,
    "date": "2026-12-25"
   },
   "stocks": {
@@ -272,6 +272,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+    "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+    "publisher": "Investing.com",
+    "date": "2026-12-25",
+    "tier": 2
+   },
    {
     "title": "Asian currencies mixed as yuan, ringgit gain; dollar holds near 21-month high",
     "link": "https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658",
@@ -298,13 +305,6 @@
     "link": "https://www.fxstreet.com/news/chinese-yuan-gains-on-us-china-trade-truce-rollover-202612240451",
     "publisher": "FXStreet",
     "date": "2026-12-24",
-    "tier": 2
-   },
-   {
-    "title": "US-China trade truce extended to July 10, but a January 1 chip deadline is the first test",
-    "link": "https://investinglive.com/news/us-china-trade-truce-extended-to-july-10-but-a-january-1-chip-deadline-is-the-first-test/",
-    "publisher": "ForexLive",
-    "date": "2026-12-23",
     "tier": 2
    }
   ],

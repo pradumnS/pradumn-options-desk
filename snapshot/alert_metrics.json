@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T14:02:35+05:30",
+ "generatedAt": "2026-12-25T14:41:48+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -176,9 +176,9 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 10.105,
+   "value": 9.15,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "Implied volatility (IV)"
   },
   {
@@ -186,9 +186,9 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 41.3,
+   "value": 19.2,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "IV percentile"
   },
   {
@@ -196,9 +196,9 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 28.5,
+   "value": 28.6,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "IV percentile"
   },
   {
@@ -208,7 +208,7 @@
    "unit": "x",
    "value": 0.7397061622443641,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "Put-call OI ratio"
   },
   {
@@ -218,7 +218,7 @@
    "unit": "pts",
    "value": 25000.0,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "Put wall"
   },
   {
@@ -228,7 +228,7 @@
    "unit": "pts",
    "value": 26000.0,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "Call wall"
   },
   {
@@ -238,7 +238,7 @@
    "unit": "pts",
    "value": 25400.0,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "Max pain"
   },
   {
@@ -246,9 +246,9 @@
    "label": "NIFTY gamma flip level",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25918.0,
+   "value": 25963.0,
    "chgPct": null,
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-24",
    "term": "Gamma flip"
   },
   {
