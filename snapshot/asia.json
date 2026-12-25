@@ -1,11 +1,11 @@
 {
  "ready": true,
- "builtAt": "2026-12-25T06:10:51+00:00",
+ "builtAt": "2026-12-25T07:10:34+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
   "flags": [
-   "the yen is weak at 162.0 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 161.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-24",
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.96,
-   "chg20": 1.68,
+   "last": 161.8,
+   "chg20": 1.58,
    "high1y": 163.86,
    "date": "2026-12-25"
   },
   "nikkei": {
-   "chg20": 2.6
+   "chg20": 2.61
   },
   "ust": {
    "month": "2026-10-01",
@@ -254,12 +254,12 @@
    }
   ],
   "yuan": {
-   "last": 6.6744,
-   "chg20": 0.16,
+   "last": 6.6831,
+   "chg20": 0.29,
    "date": "2026-12-25"
   },
   "stocks": {
-   "shanghai": -1.34,
+   "shanghai": -1.18,
    "hangseng": 2.12
   },
   "ust": {
