@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-25T05:10:26+00:00",
+ "builtAt": "2026-12-25T06:10:52+00:00",
  "updated": "2026-12-10",
  "researchAge": 15,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -2867,7 +2867,23 @@
    "importance": "medium",
    "released": true,
    "surprise": null,
-   "reaction": null,
+   "reaction": {
+    "rows": [
+     {
+      "group": "Equities",
+      "label": "Nikkei 225",
+      "unit": "%",
+      "base": "2026-12-24",
+      "d1": -0.62,
+      "d1Date": "2026-12-25",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.6
+     }
+    ],
+    "biggest": [],
+    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
+   },
    "outcome": null,
    "outcomeStatus": "pending",
    "scenarios": [
