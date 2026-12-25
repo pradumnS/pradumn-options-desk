@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-24T23:10:34+00:00",
+ "builtAt": "2026-12-25T00:10:58+00:00",
  "updated": "2026-12-10",
  "researchAge": 15,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -1886,7 +1886,7 @@
       "base": "2026-12-17",
       "d1": -0.4,
       "d1Date": "2026-12-18",
-      "d5": -0.14,
+      "d5": -0.21,
       "d5Date": "2026-12-24",
       "x": 2.0
      }
@@ -2269,7 +2269,7 @@
       "base": "2026-12-17",
       "d1": -0.4,
       "d1Date": "2026-12-18",
-      "d5": -0.14,
+      "d5": -0.21,
       "d5Date": "2026-12-24",
       "x": 2.0
      }
@@ -2865,11 +2865,11 @@
    "releaseAt": "2026-12-25T08:30:00+09:00",
    "releaseIST": "Fri 25 Dec, 05:00 IST",
    "importance": "medium",
-   "released": false,
+   "released": true,
    "surprise": null,
    "reaction": null,
    "outcome": null,
-   "outcomeStatus": null,
+   "outcomeStatus": "pending",
    "scenarios": [
     {
      "if": "Tokyo core 3.0% or higher",
