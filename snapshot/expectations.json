@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-25T19:10:25+00:00",
+ "builtAt": "2026-12-25T20:14:44+00:00",
  "updated": "2026-12-10",
- "researchAge": 15,
+ "researchAge": 16,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -12,266 +12,6 @@
   "WD": "Oil, gold and grain bodies"
  },
  "events": [
-  {
-   "id": "iea-omr-2026-12",
-   "date": "2026-12-11",
-   "time": "10:00 am Paris",
-   "country": "WD",
-   "category": "Oil outlook",
-   "event": "IEA oil market report, December",
-   "metric": "2027 world oil demand growth",
-   "unit": " mb/d",
-   "previous": 2.0,
-   "previousNote": "November OMR (13 Nov): 2026 demand -2.7 mb/d to 102.3 mb/d, 2027 +2.0 mb/d with growth resuming around March 2027; October supply 105.4 mb/d, up 2.3 mb/d m/m and 5.3 mb/d since August as Gulf exports recover; 2027 supply +6.6 mb/d to 108.1 mb/d; the market back in surplus from Q4 2026 with a larger surplus in 2027; China 2027 demand 16.96 mb/d.",
-   "why": "The consuming countries' view and the counter to OPEC's. The IEA's 2027 surplus is why BMI and the World Bank see Brent in the $60s-70s by late 2027; a smaller surplus would support crude and hurt the rupee.",
-   "coverageNote": "Added 29 Nov. Date from the IEA's OMR schedule (11 Dec 2026, 10:00 Paris); the desk calendar's 14 Dec is the mid-month convention. The three numbers are the November figures of the IEA, OPEC and EIA, which is what the December report will be measured against; nobody forecasts the IEA's revision.",
-   "releaseAt": "2026-12-11T10:00:00+01:00",
-   "releaseIST": "Fri 11 Dec, 14:30 IST",
-   "importance": "medium",
-   "released": true,
-   "surprise": null,
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-10",
-      "d1": -4.0,
-      "d1Date": "2026-12-11",
-      "d5": 3.0,
-      "d5Date": "2026-12-17",
-      "x": 1.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-10",
-      "d1": -4.6,
-      "d1Date": "2026-12-11",
-      "d5": 4.2,
-      "d5Date": "2026-12-17",
-      "x": 1.6
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.15,
-      "d1Date": "2026-12-11",
-      "d5": 0.36,
-      "d5Date": "2026-12-17",
-      "x": 0.7
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 0.27,
-      "d1Date": "2026-12-11",
-      "d5": -0.44,
-      "d5Date": "2026-12-17",
-      "x": 1.1
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.06,
-      "d1Date": "2026-12-11",
-      "d5": -0.3,
-      "d5Date": "2026-12-17",
-      "x": 0.1
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -6.0,
-      "d1Date": "2026-12-11",
-      "d5": -0.58,
-      "d5Date": "2026-12-17",
-      "x": 3.0
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -1.57,
-      "d1Date": "2026-12-11",
-      "d5": -1.16,
-      "d5Date": "2026-12-17",
-      "x": 1.4
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 0.28,
-      "d1Date": "2026-12-11",
-      "d5": 2.13,
-      "d5Date": "2026-12-17",
-      "x": 0.5
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 1.28,
-      "d1Date": "2026-12-11",
-      "d5": 5.49,
-      "d5Date": "2026-12-17",
-      "x": 1.5
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 0.79,
-      "d1Date": "2026-12-11",
-      "d5": -0.23,
-      "d5Date": "2026-12-17",
-      "x": 1.5
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.88,
-      "d1Date": "2026-12-11",
-      "d5": -6.48,
-      "d5Date": "2026-12-17",
-      "x": 0.9
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": 1.07,
-      "d1Date": "2026-12-11",
-      "d5": -0.45,
-      "d5Date": "2026-12-17",
-      "x": 1.8
-     },
-     {
-      "group": "Commodities",
-      "label": "WTI crude",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -5.75,
-      "d1Date": "2026-12-11",
-      "d5": -0.49,
-      "d5Date": "2026-12-17",
-      "x": 2.8
-     },
-     {
-      "group": "Commodities",
-      "label": "Natural gas (US)",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.08,
-      "d1Date": "2026-12-11",
-      "d5": -9.24,
-      "d5Date": "2026-12-17",
-      "x": 0.0
-     },
-     {
-      "group": "Commodities",
-      "label": "Silver",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -1.39,
-      "d1Date": "2026-12-11",
-      "d5": -1.32,
-      "d5Date": "2026-12-17",
-      "x": 0.7
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Energy",
-      "unit": "%",
-      "base": "2026-12-10",
-      "d1": -0.09,
-      "d1Date": "2026-12-11",
-      "d5": -0.77,
-      "d5Date": "2026-12-17",
-      "x": 0.2
-     }
-    ],
-    "biggest": [
-     "Brent crude",
-     "WTI crude",
-     "NIFTY Bank"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": null,
-   "outcomeStatus": "pending",
-   "scenarios": [
-    {
-     "if": "2027 demand growth cut below 1.5 mb/d or the surplus widened",
-     "then": "Brent and WTI down 1-2%, MCX crude down, the rupee and Indian oil marketing stocks helped; US breakevens ease, mildly positive for gold."
-    },
-    {
-     "if": "2027 growth held near 2.0 mb/d",
-     "then": "Little reaction; crude trades on OPEC+ and Hormuz shipping."
-    },
-    {
-     "if": "2027 growth raised toward 2.5 mb/d or supply cut on Gulf outages",
-     "then": "Brent up 1-2%, MCX crude up, the rupee softer; a nudge up in US yields."
-    }
-   ],
-   "thin": true,
-   "countryName": "Oil, gold and grain bodies",
-   "days": -14,
-   "views": [
-    {
-     "source": "OPEC monthly oil market report, November",
-     "type": "Government",
-     "view": "2027 world demand growth about 2.6 mb/d to about 108.3 mb/d; 2026 growth 0.2 mb/d to 105.7 mb/d, unchanged after six straight cuts (1.4 mb/d before the US-Iran war)",
-     "value": 2.6,
-     "published": "2026-11-12",
-     "link": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2902942-opec-keeps-oil-demand-outlook-unchanged",
-     "old": true
-    },
-    {
-     "source": "IEA oil market report, November",
-     "type": "Government",
-     "view": "2027 demand +2.0 mb/d after -2.7 mb/d in 2026 (to 102.3 mb/d); growth resumes around March 2027, led by LPG, ethane and naphtha; 2027 supply +6.6 mb/d to 108.1 mb/d",
-     "value": 2.0,
-     "published": "2026-11-13",
-     "link": "https://www.iea.org/reports/oil-market-report-november-2026",
-     "old": true
-    },
-    {
-     "source": "EIA Short-Term Energy Outlook, November",
-     "type": "Government",
-     "view": "World demand 102.4 mb/d in 2026 and 104.4 mb/d in 2027 (2027 cut from 104.6), implying growth of about 2.0 mb/d",
-     "value": 2.0,
-     "published": "2026-11-10",
-     "link": "https://www.newsquawk.com/headlines/eia-steo-november-2026-2026-world-oil-demand-1024mln-bpd-prev-1024mln-bpd--2027-1044mln-bpd-prev-1046mln-bpd",
-     "old": true
-    }
-   ],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "printGuide": null,
-   "types": [
-    "Government"
-   ]
-  },
   {
    "id": "in-cpi-2026-11",
    "date": "2026-12-14",
@@ -465,7 +205,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": -11,
+   "days": -12,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -527,7 +267,7 @@
      "view": "6.3% average for October-December, raised from 6.0%; Q4 6.1%; above or close to 6% for three quarters (quarterly, not November alone)",
      "published": "2026-12-04",
      "link": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
-     "old": false
+     "old": true
     },
     {
      "source": "Nomura (Sonal Varma)",
@@ -535,7 +275,7 @@
      "view": "October-December inflation now tracking 6.3% (expected about 6%); above 6% for three straight quarters",
      "published": "2026-12-04",
      "link": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
-     "old": false
+     "old": true
     },
     {
      "source": "Elara Securities (Garima Kapoor)",
@@ -780,7 +520,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -11,
+   "days": -12,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -1041,7 +781,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -11,
+   "days": -12,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -1300,7 +1040,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": -10,
+   "days": -11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1486,7 +1226,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -10,
+   "days": -11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -1672,7 +1412,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -9,
+   "days": -10,
    "views": [
     {
      "source": "National Retail Federation (holiday forecast)",
@@ -1920,7 +1660,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -2077,15 +1817,10 @@
      "value": 25,
      "published": "2026-12-04",
      "link": "https://www.thestandard.com.hk/finance/article/350463/BOJ-sees-rising-inflation-risks-but-no-wage-price-spiral-sources-say",
-     "old": false
+     "old": true
     }
    ],
-   "summary": {
-    "n": 1,
-    "low": 25,
-    "high": 25,
-    "median": 25
-   },
+   "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": null,
@@ -2299,7 +2034,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -7,
+   "days": -8,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2474,7 +2209,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -2,
+   "days": -3,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2653,7 +2388,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -2682,7 +2417,7 @@
      "value": 0.27,
      "published": "2026-12-04",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "old": false
+     "old": true
     },
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -2691,15 +2426,10 @@
      "value": 0.27,
      "published": "2026-12-04",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "old": false
+     "old": true
     }
    ],
-   "summary": {
-    "n": 2,
-    "low": 0.27,
-    "high": 0.27,
-    "median": 0.27
-   },
+   "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": {
@@ -2707,7 +2437,7 @@
      {
       "prints": "0.4 or more",
       "needs": "0.35 or more",
-      "vs": "hotter than forecasts",
+      "vs": null,
       "group": "Core 0.3 or more",
       "n": 9,
       "assets": [
@@ -2740,7 +2470,7 @@
      {
       "prints": "0.3",
       "needs": "0.25 to 0.34",
-      "vs": "in line with forecasts",
+      "vs": null,
       "group": "Core 0.3 or more",
       "n": 9,
       "assets": [
@@ -2773,7 +2503,7 @@
      {
       "prints": "0.2",
       "needs": "0.15 to 0.24",
-      "vs": "cooler than forecasts",
+      "vs": null,
       "group": "Core 0.2",
       "n": 10,
       "assets": [
@@ -2806,7 +2536,7 @@
      {
       "prints": "0.1 or less",
       "needs": "below 0.15",
-      "vs": "cooler than forecasts",
+      "vs": null,
       "group": "Core 0.1 or less",
       "n": 3,
       "assets": [
@@ -2902,43 +2632,13 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 0,
+   "days": -1,
    "views": [],
    "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": []
-  },
-  {
-   "id": "cal-2026-12-25-WD-Baker Hughes rig count",
-   "date": "2026-12-25",
-   "time": null,
-   "country": "WD",
-   "countryName": "Oil, gold and grain bodies",
-   "category": "Calendar",
-   "event": "Baker Hughes rig count",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 0,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "importance": "low",
-   "released": false,
-   "releaseAt": null,
-   "releaseIST": null,
-   "dateSources": [
-    "desk calendar"
-   ],
-   "dateConfirmed": false,
-   "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
   },
   {
    "id": "comex-gold-options-2027-01",
@@ -2977,7 +2677,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 3,
+   "days": 2,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2998,7 +2698,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 5,
+   "days": 4,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3052,7 +2752,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 6,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3073,7 +2773,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 6,
+   "days": 5,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3103,7 +2803,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3157,7 +2857,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 10,
+   "days": 9,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3178,7 +2878,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 12,
+   "days": 11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3208,7 +2908,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 12,
+   "days": 11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3238,7 +2938,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3292,7 +2992,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3313,7 +3013,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3343,7 +3043,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 17,
+   "days": 16,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3373,7 +3073,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 18,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3403,7 +3103,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 19,
+   "days": 18,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3433,7 +3133,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3463,7 +3163,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 20,
+   "days": 19,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3493,7 +3193,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3523,7 +3223,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 26,
+   "days": 25,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3553,7 +3253,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 27,
+   "days": 26,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3583,7 +3283,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3613,7 +3313,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3643,7 +3343,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 33,
+   "days": 32,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3673,7 +3373,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 33,
+   "days": 32,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3703,7 +3403,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 34,
+   "days": 33,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3757,7 +3457,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 34,
+   "days": 33,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -3805,7 +3505,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3859,7 +3559,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 163,
+   "days": 162,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
@@ -4580,7 +4280,7 @@
   "Bank": 61,
   "Central bank": 12,
   "Research house": 12,
-  "Government": 10,
+  "Government": 7,
   "Poll of economists": 6,
   "Market pricing": 6,
   "Model": 2,
@@ -4590,10 +4290,10 @@
  },
  "surpriseIndex": {},
  "counts": {
-  "events": 40,
-  "withViews": 9,
-  "thin": 18,
-  "views": 50,
+  "events": 38,
+  "withViews": 8,
+  "thin": 17,
+  "views": 47,
   "outlooks": 63
  }
 }
