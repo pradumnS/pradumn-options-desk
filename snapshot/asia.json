@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-25T00:10:56+00:00",
+ "builtAt": "2026-12-25T01:11:11+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
@@ -8,13 +8,13 @@
    "the yen is weak at 161.9 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
-   "date": "2026-12-23",
-   "y1": 1.764,
-   "y2": 1.883,
+   "date": "2026-12-24",
+   "y1": 1.774,
+   "y2": 1.892,
    "y10": 2.774,
-   "y30": 4.014,
-   "chg20": 6,
-   "chg250": 84,
+   "y30": 4.023,
+   "chg20": 7,
+   "chg250": 82,
    "high60": {
     "level": 3.11,
     "since": "1996-08-27",
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.93,
-   "chg20": 1.66,
+   "last": 161.9,
+   "chg20": 1.64,
    "high1y": 163.86,
    "date": "2026-12-25"
   },
   "nikkei": {
-   "chg20": 5.42
+   "chg20": 3.09
   },
   "ust": {
    "month": "2026-10-01",
@@ -254,9 +254,9 @@
    }
   ],
   "yuan": {
-   "last": 6.7052,
-   "chg20": 0.62,
-   "date": "2026-12-24"
+   "last": 6.6693,
+   "chg20": 0.08,
+   "date": "2026-12-25"
   },
   "stocks": {
    "shanghai": 3.07,
@@ -332,7 +332,7 @@
       "strength": "medium"
      },
      {
-      "corr": 0.08,
+      "corr": 0.09,
       "strength": "no link"
      },
      {
@@ -384,7 +384,7 @@
       "strength": "strong"
      },
      {
-      "corr": 0.5,
+      "corr": 0.51,
       "strength": "strong"
      },
      {
@@ -414,7 +414,7 @@
       "strength": "no link"
      },
      {
-      "corr": 0.09,
+      "corr": 0.08,
       "strength": "no link"
      },
      {
@@ -432,7 +432,7 @@
     "label": "Shanghai Composite",
     "cells": [
      {
-      "corr": 0.03,
+      "corr": 0.04,
       "strength": "no link"
      },
      {
@@ -448,14 +448,14 @@
       "strength": "weak"
      },
      {
-      "corr": -0.11,
+      "corr": -0.12,
       "strength": "no link"
      }
     ]
    }
   ],
   "n": 756,
-  "since": "2022-10-27"
+  "since": "2022-10-31"
  },
  "notes": {
   "sources": "China: National Bureau of Statistics releases (PMI, CPI, PPI, retail sales, industrial output, investment, property). Japan: Ministry of Finance JGB yield curve, METI industrial production; Bank of Japan call rate, reserves and US Treasury holdings via FRED. Japan CPI and PMI come from headlines. Prices from Yahoo daily closes.",
