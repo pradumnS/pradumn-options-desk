@@ -2490,6 +2490,10 @@ body { letter-spacing: -.003em; }
 /* Overview group: its pages sit indented under it in the rail, and as a tab row on top of the page. */
 .rail-sub { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--line); }
 .rail-sub .rail-item { font-size: .95em; }
+.rail-sub[hidden] { display: none; }
+.rail-car { display: inline-block; margin-left: 8px; font-size: .75em; color: var(--ink-3); transition: transform .15s; }
+.rail-parent[aria-expanded="false"] .rail-car { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .rail-car { transition: none; } }
 .shell[data-rail="closed"] .rail-sub { margin-left: 0; padding-left: 0; border-left: 0; }
 .ov-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px 0; }
 .ov-tab { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
@@ -2711,6 +2715,22 @@ body { letter-spacing: -.003em; }
   ];
   var OV_GROUP = ["market-overview", "india-index", "metal-index", "energy-index", "international", "plans"];
   function inOvGroup(k) { return OV_GROUP.indexOf(k) >= 0; }
+  /* Overview's pages fold away in the rail: clicking Overview while on one of
+     its pages folds or opens the list; from another page it opens Summary and
+     unfolds. Remembered per browser. */
+  var OV_OPEN = true;
+  try { OV_OPEN = localStorage.getItem("desk-ov-open") !== "0"; } catch (e) { /* private window */ }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".rail-parent") : null;
+    if (!b) return;
+    if (inOvGroup(state.page) && !(state.page === "india-index" && state.view === "learning")) {
+      e.preventDefault(); e.stopPropagation();
+      OV_OPEN = !OV_OPEN;
+    } else OV_OPEN = true;
+    try { localStorage.setItem("desk-ov-open", OV_OPEN ? "1" : "0"); } catch (err) { /* private window */ }
+    if (inOvGroup(state.page) && !e.defaultPrevented) return;
+    if (typeof renderChrome === "function") renderChrome();
+  }, true);
 
   var VIEWS = [
     { key:"today",    label:"Today" },
@@ -3194,7 +3214,9 @@ body { letter-spacing: -.003em; }
     var ovOn = inOvGroup(state.page) && !inLearn;
     document.getElementById("railAnalysis").innerHTML = PAGES.map(function (p) {
       if (p.key === "market-overview") {
-        return railBtn(p, ovOn, "Overview", " rail-parent") + '<div class="rail-sub">' +
+        return railBtn(p, ovOn, "Overview", " rail-parent").replace('<button ', '<button aria-expanded="' + OV_OPEN + '" ')
+            .replace('</span><span class="rail-mono">', '<span class="rail-car" aria-hidden="true">&#9662;</span></span><span class="rail-mono">') +
+          '<div class="rail-sub"' + (OV_OPEN ? "" : " hidden") + ">" +
           PAGES.filter(function (q) { return inOvGroup(q.key); }).map(function (q) {
             return railBtn(q, q.key === state.page && !inLearn, q.key === "market-overview" ? "Summary" : q.label);
           }).join("") + "</div>";
