@@ -15159,11 +15159,17 @@ body { letter-spacing: -.003em; }
       ".mi-top{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0 2px}" +
       ".mi-eyebrow{font-size:12px;color:var(--ink-3)}" +
       /* the search row: Commodity | State | District | Date | Search */
-      ".mi-row{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr) auto;gap:12px;align-items:start;margin:0}" +
+      ".mi-row{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto;gap:12px;align-items:start;margin:0}" +
       ".mi-go button{font:inherit;font-size:15px;font-weight:700;background:var(--ink);color:var(--surface);border:0;border-radius:10px;padding:0 22px;cursor:pointer;min-height:44px;width:100%}" +
       ".mi-seg{display:inline-flex;border:1px solid var(--line,#d0d5dd);border-radius:8px;overflow:hidden}" +
       ".mi-seg button{font:inherit;font-size:12px;font-weight:700;background:transparent;color:var(--ink-3);border:0;padding:3px 10px;cursor:pointer;min-height:26px}" +
       ".mi-seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}" +
+      ".mi-catsel{position:relative;display:inline-flex;min-width:0;flex:0 1 auto}" +
+      ".mi-catsel select{appearance:none;-webkit-appearance:none;font:inherit;font-size:12px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line,#d0d5dd);border-radius:8px;padding:3px 24px 3px 10px;min-height:26px;max-width:100%;width:100%;overflow:hidden;white-space:nowrap;cursor:pointer;text-overflow:ellipsis;color-scheme:light dark}" +
+      ".mi-catsel.on select{background:var(--ink);color:var(--surface);border-color:var(--ink)}" +
+      ".mi-catsel::after{content:'\\25BE';position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;pointer-events:none;color:var(--ink-3)}" +
+      ".mi-catsel.on::after{color:var(--surface)}" +
+      ".mi-catsel select option{color:var(--ink);background:var(--surface)}" +
       ".mi-dates{display:flex;align-items:center;gap:6px;padding:0 8px}.mi-dates span{font-size:12px;color:var(--ink-3)}" +
       ".mi-dates input{padding:9px 4px !important;font-size:14px !important;color-scheme:light dark}" +
       "@media (max-width:980px){.mi-row{grid-template-columns:1fr 1fr}.mi-row .mi-dt,.mi-row .mi-go{grid-column:1 / -1}.mi-go label{display:none}}" +
@@ -15228,6 +15234,8 @@ body { letter-spacing: -.003em; }
     getJson("mandidb/index.json").then(function (d) {
       MI.idx = d && typeof d === "object" ? d : { days: [] };
       MI.loading.idx = false;
+      /* a saved category that doesn't hold the saved crop (Mustard + Pulses) */
+      if (MI_STATE.cat && MI_STATE.q && !miCatMatch(MI_STATE.q, MI_STATE.cat)) MI_STATE.cat = "";
       miRefresh(true);
     }).catch(function (e) {
       MI.loading.idx = false;
@@ -15397,15 +15405,27 @@ body { letter-spacing: -.003em; }
     if (id === "st") return S.near ? "Near Jhansi (200 km)" : S.state;
     return S.market ? S.market + " (" + S.district + ")" : S.district;
   }
-  function miCbItems(id) {
+  /* Commodity names by category, once per index. */
+  function miCatOf(name) {
+    var c = agA(agO(MI.idx).commodities).filter(function (x) { return Array.isArray(x) && x[0] === name; })[0];
+    return c ? c[1] : "";
+  }
+  /* Does the crop text match any crop of this category? */
+  function miCatMatch(q, cat) {
+    var rx = miRx(q);
+    return !rx || agA(agO(MI.idx).commodities).some(function (c) { return Array.isArray(c) && c[1] === cat && rx.test(c[0]); });
+  }
+  /* typed: the Commodity box has text in it, so search every category */
+  function miCbItems(id, typed) {
     var S = MI_STATE, az = function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; };
     if (id === "co") {
-      var C = miCoCounts(), seen = {}, cos = [];
+      var C = miCoCounts(), seen = {}, cos = [], cat = typed ? "" : S.cat;
       agA(agO(MI.idx).commodities).forEach(function (c) {
-        if (Array.isArray(c) && c[0] && !seen[c[0]] && (!S.cat || c[1] === S.cat)) { seen[c[0]] = 1; cos.push(c); }
+        if (Array.isArray(c) && c[0] && !seen[c[0]] && (!cat || c[1] === cat)) { seen[c[0]] = 1; cos.push(c); }
       });
       cos.sort(function (a, b) { return az(a[0], b[0]); });
-      return [{ t: "All commodities", pick: "all", note: "" }].concat(cos.map(function (c) {
+      var all = cat ? { t: "All " + cat.toLowerCase(), pick: "all", note: cos.length + (cos.length === 1 ? " crop" : " crops") } : { t: "All commodities", pick: "all", note: "" };
+      return [all].concat(cos.map(function (c) {
         var k = C[c[0]] || 0;
         return { t: c[0], pick: "co", c: c[1], note: k ? miPr(k) : c[1], on: k > 0 };
       }));
@@ -15450,8 +15470,9 @@ body { letter-spacing: -.003em; }
     if (S.state && G[S.state]) return Object.keys(G[S.state]).length + " districts in " + S.state;
     return "Pick a state to list its districts";
   }
-  function miCbHtml(id, label, ph) {
-    return '<div class="mi-cb" data-mi-cbw="' + id + '"><label for="mi-cb-' + id + '">' + label + "</label>" +
+  function miCbHtml(id, label, ph, extra) {
+    var lab = '<label for="mi-cb-' + id + '"' + (extra ? ' style="margin:0;min-height:0"' : "") + ">" + label + "</label>";
+    return '<div class="mi-cb" data-mi-cbw="' + id + '">' + (extra ? '<div class="mi-lab">' + lab + extra + "</div>" : lab) +
       '<div class="mi-cbbox"><input id="mi-cb-' + id + '" data-mi-cb="' + id + '" role="combobox" aria-expanded="false" aria-controls="mi-cb-' + id + '-l" aria-autocomplete="list" autocomplete="off" placeholder="' + ph + '" value="' + esc(miCbText(id)) + '">' +
       '<button type="button" data-mi-cbt="' + id + '" aria-label="Show the whole list">&#9662;</button></div>' +
       '<ul class="mi-cbl" id="mi-cb-' + id + '-l" role="listbox" hidden></ul>' +
@@ -15470,7 +15491,7 @@ body { letter-spacing: -.003em; }
     var h = '<div class="mi-top">' +
       '<span class="mi-eyebrow">Mandi prices &middot; every mandi in India &middot; &#8377; per quintal (100 kg)</span>' +
       '<form class="mi-row" data-mi-form="1" role="search">' +
-        miCbHtml("co", "Commodity", "Select commodity") +
+        miCbHtml("co", "Commodity", S.cat ? "Select " + S.cat.toLowerCase() : "Select commodity", miCatHtml()) +
         miCbHtml("st", "State", "Select state") +
         miCbHtml("dm", "District", S.state || S.near ? "Select district" : "Pick a state first") +
         '<div class="mi-cb mi-dt"><div class="mi-lab"><label for="mi-d1" style="margin:0;min-height:0">Date</label><span class="mi-seg">' + seg("day", "One day") + seg("range", "Range") + "</span></div>" +
@@ -15485,21 +15506,30 @@ body { letter-spacing: -.003em; }
         '<span class="mi-sep"></span>' +
         chip('data-mi-toggle="more"', S.more ? "Fewer filters" : "More filters", S.more) +
       "</div>";
-    var act = [];  /* commodity, place and dates show in their own boxes */
-    if (S.cat) act.push(esc(S.cat));
+    var act = [];  /* category, commodity, place and dates show in their own boxes */
     if (S.variety) act.push("variety " + esc(S.variety));
     if (act.length) h += '<div class="mi-active">Also filtered: ' + act.join(" &middot; ") + ' &middot; <a href="#" data-mi-reset="1">clear all</a></div>';
     h += "</div>";
     if (S.more) h += miMore();
     return h;
   }
+  /* The Category menu in the Commodity heading (like One day | Range in
+     the Date heading): the categories that have crops, with their count. */
+  function miCatHtml() {
+    var S = MI_STATE, I = agO(MI.idx), n = {};
+    agA(I.commodities).forEach(function (c) { if (Array.isArray(c) && c[0]) n[c[1]] = (n[c[1]] || 0) + 1; });
+    var cats = agA(I.categories).filter(function (c) { return n[c]; });
+    return '<span class="mi-catsel' + (S.cat ? " on" : "") + '"><select data-mi="cat" aria-label="Category">' +
+      '<option value="">All categories</option>' + cats.map(function (c) {
+        return '<option value="' + esc(c) + '"' + (c === S.cat ? " selected" : "") + ">" + esc(c) + " (" + n[c] + ")</option>";
+      }).join("") + "</select></span>";
+  }
   function miMore() {
-    var S = MI_STATE, I = agO(MI.idx);
+    var S = MI_STATE;
     /* Varieties on the chosen days for the chosen crop and place. */
     var vs = {};
     miRows(miRange(), true).forEach(function (x) { var v = miVa(x.r[2]); if (v && v !== "-") vs[v] = 1; });
     return '<div class="mi-more">' +
-      '<label>Category<select data-mi="cat">' + miOpts(agA(I.categories), S.cat, "All categories") + "</select></label>" +
       '<label>Variety (seed)<select data-mi="variety">' + miOpts(Object.keys(vs).sort(), S.variety, "All varieties") + "</select></label>" +
       "</div>";
   }
@@ -15742,10 +15772,16 @@ body { letter-spacing: -.003em; }
       S[k] = v;
       if (k === "state") { S.near = false; S.district = ""; S.market = ""; }
       if (k === "district") S.market = "";
-      if (k === "cat") S.variety = "";
+      if (k === "cat") {
+        /* a crop from another category goes; the crop list then shows the new group */
+        S.variety = "";
+        if (S.cat && S.q && !miCatMatch(S.q, S.cat)) { S.q = ""; S.pick = ""; }
+      }
       S.show = 100;
       miSave();
       miRefresh(true);
+      /* a category picked: open its crop list straight away */
+      if (k === "cat" && S.cat && !S.q) setTimeout(function () { var i = document.getElementById("mi-cb-co"); if (i) i.focus(); }, 0);
     });
     /* A crop typed in the Commodity box counts even if nothing was picked
        from its list: "chana" matches every gram crop. */
@@ -15753,6 +15789,11 @@ body { letter-spacing: -.003em; }
       v = String(v || "").trim();
       if (v === MI_STATE.q) return false;
       MI_STATE.q = v; MI_STATE.pick = ""; MI_STATE.variety = ""; MI_STATE.show = 100;
+      /* the category follows the crop: a picked crop sets its own, typed
+         text outside the chosen category clears it (never Mustard + Pulses) */
+      var own = miCatOf(v);
+      if (own) MI_STATE.cat = own;
+      else if (v && MI_STATE.cat && !miCatMatch(v, MI_STATE.cat)) MI_STATE.cat = "";
       return true;
     };
     document.addEventListener("submit", function (e) {
@@ -15831,7 +15872,7 @@ body { letter-spacing: -.003em; }
       if (!E.inp || !E.list || !MI.idx) return;
       if (MI_CB.id && MI_CB.id !== id) miCbClose();
       var q = all ? "" : E.inp.value.trim().toLowerCase(), rx = id === "co" && q ? miRx(q) : null;
-      var items = miCbItems(id).filter(function (x) {
+      var items = miCbItems(id, !!q).filter(function (x) {
         if (x.grp) return !q;
         if (id === "co") return !q || x.pick === "all" || (rx ? rx.test(x.t) : x.t.toLowerCase().indexOf(q) >= 0) || agS(x.c).toLowerCase().indexOf(q) >= 0;
         return !q || x.none || x.t.toLowerCase().indexOf(q) >= 0 || (x.m && agS(x.d).toLowerCase().indexOf(q) >= 0);
