@@ -1133,7 +1133,7 @@
 "z now": "Reading CFTC positioning"
 },
 "count": 933,
-"generatedAt": "2026-12-27T10:01:11Z",
+"generatedAt": "2026-12-27T20:30:20Z",
 "terms": {
 "&ge; 85 (crowded long)": {
 "example": "Like a cinema hall that is already 85% full, so few new people are left to come in. If the funds' net ranged from 50,000 to 250,000 contracts and now sits at 230,000, the COT index is 90.",
@@ -1843,7 +1843,7 @@
 "forYou": "Food prices feed India's inflation, which feeds RBI decisions, which move NIFTY. Treat a big jump here as a background risk.",
 "goodBad": "Neither; rising farm prices are good for growers and bad for buyers.",
 "impact": "If these prices go up: food inflation pressure rises, which can make the RBI more careful about cutting rates. If they go down: food costs ease.",
-"readIt": "When you see this group, look at the day's change and compare it with the Agri Index page for the Indian side.",
+"readIt": "When you see this group, look at the day's change and compare it with the Trading data page for the Indian side.",
 "simple": "A group of world farm prices: sugar, wheat, corn, soybean, soybean oil, cotton, coffee and rough rice. These are US futures prices. They show where world food and crop prices are heading."
 },
 "Agri COT crowding": {
@@ -1956,13 +1956,6 @@
 "range": "Lowest possible is 0%; no top. A yearly percent. Compare it with this market's vol cone to see if it is high or low for this crop."
 },
 "simple": "The desk's forecast of how much price will really move. It mixes daily, weekly and monthly moves. It sets the range when no real implied vol exists."
-},
-"Agri Index": {
-"example": "Think of a big mandi with three counters: one with options, one with futures, and one just showing the day's price board.",
-"forYou": "Focus trade planning on tier 1 items with Indian options.",
-"impact": "If an item moves up a tier: more tools and plans appear. If it is tier 3: you only read prices.",
-"readIt": "When you see this page, check the tier of each item first. Only tier 1 can have a trade plan.",
-"simple": "The farm page: grains, oilseeds, sugar and coffee, livestock and Indian farm contracts. Tier 1 has traded options. Tier 2 has futures only, and tier 3 has only spot or mandi prices."
 },
 "Agri Indian contract": {
 "example": "SEBI has paused trading in chana, mustard, soybean, wheat, paddy, palm oil and moong since 2021, now until 31 March 2027.",
@@ -13870,6 +13863,13 @@
 "range": "From 0 up. The desk's backtest holds one weekly trade at a time, so about 1 a week is its top pace. No fixed good number: it depends on how often the filter passes."
 },
 "simple": "This shows how often you open a trade. Beside it is how often the desk's filter saw an edge. More trades than edge days means trading on no-edge days."
+},
+"Trading data": {
+"example": "Think of a big mandi with three counters: one with options, one with futures, and one just showing the day's price board.",
+"forYou": "Focus trade planning on tier 1 items with Indian options.",
+"impact": "If an item moves up a tier: more tools and plans appear. If it is tier 3: you only read prices.",
+"readIt": "When you see this page, check the tier of each item first. Only tier 1 can have a trade plan.",
+"simple": "The trading data page (it used to be called Agri Index): grains, oilseeds, sugar and coffee, livestock and Indian farm contracts. Tier 1 has traded options. Tier 2 has futures only, and tier 3 has only spot or mandi prices."
 },
 "Trading-day basis": {
 "example": "A shop open 5 days a week sells mangoes on 5 days, not 7. If NIFTY expiry is 4 trading days away but 6 calendar days, the trading-day band is about 18% narrower.",

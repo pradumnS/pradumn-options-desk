@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T00:50:33+05:30",
+ "generatedAt": "2026-12-28T02:00:20+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -326,7 +326,7 @@
    "label": "Silver implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 41.5,
+   "value": 41.13,
    "chgPct": null,
    "asOf": "2026-12-24",
    "term": "Commodity implied vol"
@@ -346,8 +346,8 @@
    "label": "Copper (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1152.75,
-   "chgPct": 0.1433,
+   "value": 1155.6,
+   "chgPct": 0.2342,
    "asOf": "2026-12-24",
    "term": "Commodity MCX price"
   },
@@ -426,7 +426,7 @@
    "label": "Natural gas implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 79.58,
+   "value": 79.76,
    "chgPct": null,
    "asOf": "2026-12-24",
    "term": "Commodity implied vol"
@@ -466,7 +466,7 @@
    "label": "Palladium implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 43.61,
+   "value": 38.31,
    "chgPct": null,
    "asOf": "2026-12-24",
    "term": "Commodity implied vol"
@@ -486,8 +486,8 @@
    "label": "Aluminium (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 280.45,
-   "chgPct": 0.0535,
+   "value": 279.0,
+   "chgPct": -0.0895,
    "asOf": "2026-12-24",
    "term": "Commodity MCX price"
   },
@@ -506,8 +506,8 @@
    "label": "Zinc (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 362.3,
-   "chgPct": -0.1241,
+   "value": 364.65,
+   "chgPct": -0.0822,
    "asOf": "2026-12-24",
    "term": "Commodity MCX price"
   },
@@ -526,8 +526,8 @@
    "label": "Lead (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 191.75,
-   "chgPct": -0.0521,
+   "value": 193.1,
+   "chgPct": 0.0,
    "asOf": "2026-12-24",
    "term": "Commodity MCX price"
   },
@@ -576,7 +576,7 @@
    "label": "Brent implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 30.98,
+   "value": 31.4,
    "chgPct": null,
    "asOf": "2026-12-24",
    "term": "Commodity implied vol"
@@ -606,7 +606,7 @@
    "label": "Gasoline (RBOB) implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 82.74,
+   "value": 83.71,
    "chgPct": null,
    "asOf": "2026-12-24",
    "term": "Commodity implied vol"

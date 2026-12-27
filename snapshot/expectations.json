@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-27T19:13:36+00:00",
+ "builtAt": "2026-12-27T20:20:20+00:00",
  "updated": "2026-12-27",
- "researchAge": 0,
+ "researchAge": 1,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -277,7 +277,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": -13,
+   "days": -14,
    "views": [
     {
      "source": "SBI Research (Ecowrap)",
@@ -667,7 +667,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -13,
+   "days": -14,
    "views": [
     {
      "source": "BoJ Tankan September survey (firms' own forecast)",
@@ -1005,7 +1005,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -13,
+   "days": -14,
    "views": [
     {
      "source": "OPEC monthly oil market report, November",
@@ -1338,7 +1338,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": -12,
+   "days": -13,
    "views": [
     {
      "source": "Consensus (via Continuum Economics)",
@@ -1603,7 +1603,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -12,
+   "days": -13,
    "views": [],
    "summary": null,
    "actual": {
@@ -1870,7 +1870,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -11,
+   "days": -12,
    "views": [
     {
      "source": "National Retail Federation (holiday forecast)",
@@ -2217,7 +2217,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -9,
+   "days": -10,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -2661,7 +2661,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -9,
+   "days": -10,
    "views": [
     {
      "source": "Consensus (via edgeX news)",
@@ -2932,7 +2932,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -4,
+   "days": -5,
    "views": [
     {
      "source": "Wall Street Journal survey of 19 economists (via StockTitan)",
@@ -3209,7 +3209,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -4,
+   "days": -5,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -3577,7 +3577,7 @@
    ],
    "thin": false,
    "countryName": "Japan",
-   "days": -2,
+   "days": -3,
    "views": [
     {
      "source": "Consensus (via Newsquawk)",
@@ -3662,7 +3662,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3683,7 +3683,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 3,
+   "days": 2,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3737,7 +3737,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 3,
+   "days": 2,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3786,7 +3786,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 4,
+   "days": 3,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3807,7 +3807,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 4,
+   "days": 3,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3837,7 +3837,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 5,
+   "days": 4,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3891,7 +3891,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3912,7 +3912,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 10,
+   "days": 9,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3942,7 +3942,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 10,
+   "days": 9,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3972,7 +3972,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 11,
+   "days": 10,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4026,7 +4026,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 12,
+   "days": 11,
    "views": [
     {
      "source": "Continuum Economics",
@@ -4064,7 +4064,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 12,
+   "days": 11,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4118,7 +4118,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4139,7 +4139,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4193,7 +4193,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4242,7 +4242,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 17,
+   "days": 16,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -4422,7 +4422,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 17,
+   "days": 16,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4452,7 +4452,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 18,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4482,7 +4482,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 18,
+   "days": 17,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4512,7 +4512,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 19,
+   "days": 18,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4566,7 +4566,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 23,
+   "days": 22,
    "views": [
     {
      "source": "Reuters poll of economists (October)",
@@ -4599,7 +4599,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 24,
+   "days": 23,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4629,7 +4629,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 25,
+   "days": 24,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4683,7 +4683,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 26,
+   "days": 25,
    "views": [
     {
      "source": "Analysts (via InvestingLive)",
@@ -4744,7 +4744,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 26,
+   "days": 25,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4802,7 +4802,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 31,
+   "days": 30,
    "views": [
     {
      "source": "CME FedWatch (via Kalkine)",
@@ -4900,7 +4900,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 31,
+   "days": 30,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4954,7 +4954,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 32,
+   "days": 31,
    "views": [],
    "summary": null,
    "actual": null,
@@ -5003,7 +5003,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 32,
+   "days": 31,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -5183,7 +5183,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 32,
+   "days": 31,
    "views": [],
    "summary": null,
    "actual": null,
@@ -5237,7 +5237,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 32,
+   "days": 31,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -5285,7 +5285,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 33,
+   "days": 32,
    "views": [],
    "summary": null,
    "actual": null,
@@ -5339,7 +5339,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 161,
+   "days": 160,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
