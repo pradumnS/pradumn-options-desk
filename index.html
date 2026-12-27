@@ -2701,7 +2701,7 @@ body { letter-spacing: -.003em; }
   }
 
   var PAGES = [
-    /* Menu: Overview holds every index page (OV_GROUP); then Trading desk
+    /* Menu: Overview holds every index page (OV_GROUP); then Trading data
        (the agri page, key kept as "agri-index" so old links still open),
        Events, and Learning under Reference. */
     { key:"market-overview", label:"Overview", mark:"OV" },
@@ -2710,7 +2710,7 @@ body { letter-spacing: -.003em; }
     { key:"energy-index", label:"Energy Index", mark:"EN" },
     { key:"international", label:"International", mark:"GL" },
     { key:"plans", label:"Plans", mark:"PL" },
-    { key:"agri-index", label:"Trading desk", mark:"TD" },
+    { key:"agri-index", label:"Trading data", mark:"TD" },
     { key:"events", label:"Events", mark:"EV" }
   ];
   var OV_GROUP = ["market-overview", "india-index", "metal-index", "energy-index", "international", "plans"];
@@ -14442,7 +14442,7 @@ body { letter-spacing: -.003em; }
     var known = all.some(function (e) { return e.key === AG_STATE.inst; });
     if (!known && all.length) AG_STATE.inst = all[0].key;
     var E = agEntry(AG_STATE.inst), I = agInst(AG_STATE.inst);
-    var intro = pageIntro("Trading desk",
+    var intro = pageIntro("Trading data",
       "Grains, oilseeds, softs, livestock and Indian agri contracts: which side of the option market to be on where options trade, how far each can move by the next expiry, " +
       "the if-then plan where an Indian option exists, and price, volatility, momentum and seasonality reads for every other series.",
       "Desk build " + esc(agS(agO(AG).asOf) || "&mdash;"));
@@ -14981,7 +14981,7 @@ body { letter-spacing: -.003em; }
     return marketAsset(esc(label), agFx(P.last), '<span class="' + cls(agN(P.chgPct)) + '">' + agSg(P.chgPct, 2) + "%</span> &middot; " + esc(agS(I.unit)) + " &middot; " + agD(P.asOf), false);
   }
   function agOverviewGroup() {
-    return marketGroup("Trading desk", "CORN &middot; SOYBEANS &middot; SUGAR &middot; JEERA", "agri-index",
+    return marketGroup("Trading data", "CORN &middot; SOYBEANS &middot; SUGAR &middot; JEERA", "agri-index",
       [agAsset("CORN", "Corn"), agAsset("SOYBEANS", "Soybeans"), agAsset("SUGAR", "Sugar No. 11"), agAsset("JEERA", "Jeera (NCDEX)")],
       "Grains, oilseeds, softs, livestock and Indian agri");
   }
@@ -14996,7 +14996,7 @@ body { letter-spacing: -.003em; }
     };
   }
   var AG_TERMS = {
-    "Trading desk": { plain: ["The trading desk (once the Agri Index): grains, oilseeds, softs, livestock and Indian agri contracts, with the commodity desk's tabs.", "Tier 1 has traded options, tier 2 futures only, tier 3 spot or mandi prices."],
+    "Trading data": { plain: ["The trading data page (once the Agri Index): grains, oilseeds, softs, livestock and Indian agri contracts, with the commodity desk's tabs.", "Tier 1 has traded options, tier 2 futures only, tier 3 spot or mandi prices."],
       deep: ["The desk's registry (agridesk.json) plus the agri-universe registry (agri_universe.json)."],
       how: function () { var a = agEntries(), t1 = a.filter(function (e) { return e.tier === 1; }).length; return a.length + " agri instruments are listed, " + t1 + " of them with traded options (tier 1); desk build " + esc(agS(agO(AG).asOf) || "not loaded") + "."; } },
     "Agri price": { plain: ["The contract's last settlement or close, in the exchange's own unit.", "US contracts are quoted in cents or dollars; NCDEX and MCX in rupees."],
@@ -15094,7 +15094,7 @@ body { letter-spacing: -.003em; }
   };
   function agRegisterTerms() {
     var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
-    if (typeof TERM_ALIAS !== "undefined" && !has(TERM_ALIAS, "Agri Index")) TERM_ALIAS["Agri Index"] = "Trading desk";
+    if (typeof TERM_ALIAS !== "undefined") ["Agri Index", "Trading desk"].forEach(function (k) { if (!has(TERM_ALIAS, k)) TERM_ALIAS[k] = "Trading data"; });
     Object.keys(AG_TERMS).forEach(function (k) {
       var t = AG_TERMS[k];
       if (!has(DEEP, k)) DEEP[k] = t.deep || t.plain;
