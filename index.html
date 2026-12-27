@@ -15108,13 +15108,17 @@ body { letter-spacing: -.003em; }
   /* ================= INDIA MANDIS (mi*, mandi_india.py -> snapshot/mandidb/) =================
      Every mandi in India, every day: data.gov.in (Agmarknet) prices in
      rupees per quintal. The first tab of the Trading data page
-     (#agri-index/prices). index.json carries the lookups (markets,
-     commodities, varieties, grades) and the list of published days; one
-     file per day holds that day's rows as [market, commodity, variety,
-     grade, min, max, modal] ids and prices. Only the days the filter asks
-     for are loaded. Filters are kept per browser. */
+     (#agri-index/prices), laid out search-first: type a crop, pick the area
+     and the days, and the page answers with the typical, cheapest and
+     dearest price, Jhansi against the cheapest, every mandi cheapest first,
+     the median by state and the price over time. State, district, mandi,
+     category, variety and a custom date range sit under "More filters".
+     index.json carries the lookups (markets, commodities, varieties,
+     grades) and the published days; one file per day holds that day's rows
+     as [market, commodity, variety, grade, min, max, modal]. Only the days
+     the filter asks for are loaded. Filters are kept per browser. */
   var MI = { idx: null, err: "", days: {}, loading: {} };
-  var MI_DEF = { from: "", to: "", state: "", district: "", market: "", cat: "", q: "", sort: "modal", dir: 1, show: 100 };
+  var MI_DEF = { from: "", to: "", state: "", district: "", market: "", cat: "", variety: "", q: "", pick: "", near: false, more: false, sort: "modal", dir: 1, show: 100 };
   var MI_STATE = (function () {
     var s = {};
     try { s = JSON.parse(localStorage.getItem("desk-mi") || "{}") || {}; } catch (e) { s = {}; }
@@ -15124,51 +15128,71 @@ body { letter-spacing: -.003em; }
     return o;
   })();
   var MI_MAX_DAYS = 31;
-  /* Hindi and common names -> words in Agmarknet's commodity names. */
+  /* "Near Jhansi": districts within about 200 km by road (Bundelkhand and
+     the MP districts that trade with it). Matched on the start of the name,
+     since Agmarknet writes some as "Jalaun (Orai)". */
+  var MI_NEAR = ["Jhansi", "Lalitpur", "Jalaun", "Hamirpur", "Mahoba", "Banda", "Datia", "Gwalior", "Shivpuri", "Tikamgarh", "Niwari",
+    "Chhatarpur", "Sagar", "Bhind", "Ashoknagar", "Guna", "Morena"];
+  function miIsNear(d) { d = String(d || "").toLowerCase(); return MI_NEAR.some(function (n) { return d.indexOf(n.toLowerCase()) === 0; }); }
+  function miIsJhansi(m) { return /^jhansi/i.test(m[1] || ""); }
+  /* Hindi and common names -> a pattern over Agmarknet's commodity names. */
   var MI_ALIAS = {
-    chana: "gram", channa: "gram", "kabuli": "kabuli", matar: "peas", mattar: "peas", masoor: "masur", masur: "masur", arhar: "arhar", tur: "arhar", toor: "arhar",
-    urad: "urd", udad: "urd", moong: "moong", mung: "moong", rajma: "rajma", lobia: "cowpea", kulthi: "kulthi", sarson: "mustard", rai: "mustard", til: "sesamum",
-    moongphali: "groundnut", mungfali: "groundnut", "peanut": "groundnut", soya: "soya", alsi: "linseed", gehu: "wheat", gehun: "wheat", dhan: "paddy", chawal: "rice",
-    makka: "maize", makki: "maize", jau: "barley", bajra: "bajra", jowar: "jowar", ragi: "ragi", pyaz: "onion", pyaaz: "onion", kanda: "onion", aloo: "potato", alu: "potato",
-    tamatar: "tomato", lahsun: "garlic", lehsun: "garlic", adrak: "ginger", "hari mirch": "green chilli", mirch: "chil", jeera: "cumin", haldi: "turmeric", dhaniya: "coriander",
-    methi: "methi", saunf: "fennel", ajwain: "ajwan", gud: "gur", gur: "gur", cheeni: "sugar", shakkar: "sugar", kapas: "cotton", nimbu: "lemon", kela: "banana", aam: "mango",
-    seb: "apple", santra: "orange", angoor: "grape", amrood: "guava", papita: "papaya", tarbooz: "water melon", kharbooja: "melon", gobhi: "cauliflower", "patta gobhi": "cabbage",
-    baingan: "brinjal", bhindi: "bhindi", lauki: "bottle gourd", karela: "bitter gourd", kaddu: "pumpkin", gajar: "carrot", mooli: "raddish", palak: "spinach", "shimla mirch": "capsicum",
-    "sarson tel": "mustard oil", "mustard oil": "mustard oil", tel: "oil", "dal": "dal", besan: "besan", mungfali: "groundnut", makhana: "makhana", supari: "arecanut"
+    chana: "bengal gram|chana|chholia", channa: "bengal gram|chana|chholia", kabuli: "kabuli", matar: "peas", mattar: "peas", masoor: "masur|lentil", masur: "masur|lentil",
+    arhar: "arhar|tur\\b|red gram", tur: "arhar|tur\\b|red gram", toor: "arhar|tur\\b|red gram", urad: "urd|black gram", udad: "urd|black gram",
+    moong: "moong|green gram", mung: "moong|green gram", rajma: "rajma|kidney", lobia: "cowpea|lobia", kulthi: "kulthi|horse gram",
+    sarson: "mustard|rape", rai: "mustard|rape", til: "sesam", moongphali: "groundnut", mungfali: "groundnut", peanut: "groundnut", soya: "soya", alsi: "linseed",
+    gehu: "wheat", gehun: "wheat", dhan: "paddy", chawal: "rice", makka: "maize", makki: "maize", jau: "barley", ragi: "ragi",
+    pyaz: "onion", pyaaz: "onion", kanda: "onion", aloo: "potato", alu: "potato", tamatar: "tomato", lahsun: "garlic", lehsun: "garlic", adrak: "ginger",
+    "hari mirch": "green chil", mirch: "chil", jeera: "cumin", haldi: "turmeric", dhaniya: "coriander", saunf: "fennel", ajwain: "ajwan",
+    gud: "gur|jaggery", cheeni: "sugar", shakkar: "sugar", kapas: "cotton|kapas", nimbu: "lemon|lime", kela: "banana", aam: "mango",
+    seb: "apple", santra: "orange", angoor: "grape", amrood: "guava", papita: "papaya", tarbooz: "water ?melon", kharbooja: "musk ?melon", gobhi: "cauliflower",
+    "patta gobhi": "cabbage", baingan: "brinjal", lauki: "bottle gourd", karela: "bitter gourd", kaddu: "pumpkin", gajar: "carrot", mooli: "radd?ish",
+    palak: "spinach", "shimla mirch": "capsicum", "sarson tel": "mustard oil", tel: "\\boil\\b", besan: "besan", makhana: "makhana|fox nut", supari: "arecanut|betelnut"
   };
 
   (function miStyles() {
     if (typeof document === "undefined" || !document.head || document.getElementById("mi-css")) return;
     var css =
-      ".mi-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:4px}" +
-      ".mi-head h2{margin:0;font-size:18px}.mi-sub{color:var(--ink-3);font-size:12.5px}" +
-      ".mi-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 12px;margin:12px 0 8px}" +
-      ".mi-f label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}" +
-      ".mi-f select,.mi-f input{font:inherit;font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);background:var(--surface);" +
-        "border:1px solid var(--line,#d0d5dd);border-radius:8px;padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}" +
-      ".mi-f select:focus,.mi-f input:focus{outline:2px solid var(--accent,#3b82f6);outline-offset:0}" +
-      ".mi-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}" +
-      ".mi-chip{font:inherit;font-size:12.5px;border:1px solid var(--line,#d0d5dd);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 12px;cursor:pointer}" +
+      "#mi-root{display:flex;flex-direction:column;gap:16px}" +
+      ".mi-top{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0 2px}" +
+      ".mi-eyebrow{font-size:12px;color:var(--ink-3)}" +
+      ".mi-search{width:100%;max-width:720px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:6px 6px 6px 16px;box-sizing:border-box}" +
+      ".mi-search input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:600;border:0;outline:0;background:transparent;color:var(--ink);padding:6px 0}" +
+      ".mi-search button{font:inherit;font-size:14px;font-weight:700;background:var(--ink);color:var(--surface);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;min-height:40px}" +
+      ".mi-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}" +
+      ".mi-chip{font:inherit;font-size:13px;border:1px solid var(--line,#d0d5dd);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:34px}" +
       ".mi-chip:hover{border-color:var(--ink-3)}.mi-chip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}" +
-      ".mi-sep{width:1px;height:18px;background:var(--line,#d0d5dd);margin:0 4px}" +
-      ".mi-sum{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2);margin:12px 0 8px}.mi-sum b{color:var(--ink)}" +
-      ".mi-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 0 12px}" +
-      ".mi-tile{border:1px solid var(--line,#e4e7ec);border-radius:10px;padding:10px 12px;background:var(--surface-2)}" +
-      ".mi-tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:650}" +
-      ".mi-tile .v{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin:2px 0}.mi-tile .s{font-size:12px;color:var(--ink-3)}" +
-      ".mi-wrap{overflow-x:auto;border:1px solid var(--line,#e4e7ec);border-radius:10px}" +
-      "table.mi-t{width:100%;border-collapse:collapse;font-size:13px}" +
-      "table.mi-t th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);" +
-        "padding:8px 10px;white-space:nowrap;border-bottom:1px solid var(--line,#e4e7ec);cursor:pointer;user-select:none}" +
+      ".mi-chip .mi-sub{color:inherit;opacity:.7}" +
+      ".mi-sep{width:1px;height:20px;background:var(--line,#d0d5dd);margin:0 4px}" +
+      ".mi-active{font-size:12.5px;color:var(--ink-3);text-align:center}" +
+      ".mi-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 12px;background:var(--surface-2);border-radius:12px;padding:14px}" +
+      ".mi-more label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--ink-3)}" +
+      ".mi-more select{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line,#d0d5dd);border-radius:8px;padding:8px 10px;min-width:0;width:100%}" +
+      ".mi-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}" +
+      ".mi-tile{background:var(--surface);border:1px solid var(--line,#e4e7ec);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}" +
+      ".mi-tile .k{font-size:12px;color:var(--ink-3);font-weight:600}.mi-tile .v{font-size:26px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.mi-tile .s{font-size:12.5px;color:var(--ink-3)}" +
+      ".mi-tile.dark{background:var(--ink);border-color:var(--ink)}.mi-tile.dark .k,.mi-tile.dark .s{color:var(--surface-2);opacity:.8}.mi-tile.dark .v{color:var(--surface)}" +
+      ".mi-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}" +
+      ".mi-card{background:var(--surface);border:1px solid var(--line,#e4e7ec);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}" +
+      ".mi-card h3{margin:0;font-size:15.5px;font-weight:800}.mi-ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}" +
+      ".mi-sub{color:var(--ink-3);font-size:12.5px}" +
+      ".mi-wrap{overflow-x:auto}" +
+      "table.mi-t{width:100%;border-collapse:collapse;font-size:13.5px}" +
+      "table.mi-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);padding:8px 10px;white-space:nowrap;border-bottom:1px solid var(--line,#e4e7ec);cursor:pointer;user-select:none;background:var(--surface-2)}" +
       "table.mi-t th.n,table.mi-t td.n{text-align:right;font-variant-numeric:tabular-nums}" +
-      "table.mi-t td{padding:7px 10px;border-bottom:1px solid var(--line,#eef0f3);vertical-align:top}" +
-      "table.mi-t tr:hover td{background:var(--surface-2)}table.mi-t td small{display:block;color:var(--ink-3);font-size:11.5px}" +
-      "table.mi-t td.m{font-weight:650;color:var(--ink)}" +
-      ".mi-more{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}" +
-      ".mi-cat{display:inline-block;font-size:10.5px;border-radius:4px;padding:1px 6px;background:var(--surface-2);color:var(--ink-3);margin-top:2px}" +
-      ".mi-warn{border-left:3px solid var(--maxpain,#d97706);background:var(--surface-2);padding:10px 12px;border-radius:6px;font-size:13px;color:var(--ink-2);margin:10px 0}" +
-      ".mi-warn code{font-size:12px}.mi-states td{padding:5px 10px}" +
-      "@media (max-width:640px){.mi-f{grid-template-columns:1fr 1fr}.mi-hide-s{display:none}}";
+      "table.mi-t td{padding:9px 10px;border-bottom:1px solid var(--line,#eef0f3);vertical-align:top}" +
+      "table.mi-t tr:last-child td{border-bottom:0}table.mi-t td small{display:block;color:var(--ink-3);font-size:11.5px}" +
+      "table.mi-t td.m{font-weight:800;color:var(--ink)}.mi-tag{display:inline-block;font-size:10.5px;background:var(--ink);color:var(--surface);border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px}" +
+      ".mi-lo{color:#1d5fa8}.mi-hi{color:#b4530a}" +
+      ".mi-bar{display:flex;flex-direction:column;gap:4px;font-size:13.5px}.mi-bar .r{display:flex;justify-content:space-between;gap:8px}" +
+      ".mi-bar .tr{height:8px;border-radius:4px;background:var(--surface-2)}.mi-bar .fl{height:8px;border-radius:4px;background:#1d5fa8}" +
+      ".mi-empty{border:1px dashed var(--line,#d0d5dd);border-radius:10px;padding:18px;text-align:center;font-size:13px;color:var(--ink-3)}" +
+      ".mi-pager{display:flex;gap:8px;justify-content:center;margin-top:4px}" +
+      ".mi-warn{background:var(--surface-2);padding:10px 12px;border-radius:8px;font-size:13px;color:var(--ink-2)}" +
+      ".mi-warn code{font-size:12px}.mi-cat{font-size:11px;color:var(--ink-3)}" +
+      ".mi-line text{font-size:11px;fill:var(--ink-3)}" +
+      "@media (max-width:900px){.mi-grid{grid-template-columns:1fr}.mi-tiles{grid-template-columns:1fr 1fr}}" +
+      "@media (max-width:560px){.mi-hide-s{display:none}.mi-tile .v{font-size:21px}}";
     var el = document.createElement("style");
     el.id = "mi-css";
     el.textContent = css;
@@ -15201,8 +15225,9 @@ body { letter-spacing: -.003em; }
   function miNeed(days) {
     var pending = false;
     days.forEach(function (d) {
-      if (MI.days[d] || MI.loading[d]) { if (MI.loading[d]) pending = true; return; }
+      if (MI.days[d]) return;
       pending = true;
+      if (MI.loading[d]) return;
       MI.loading[d] = true;
       getJson("mandidb/" + d + ".json").then(function (x) {
         MI.days[d] = agA(agO(x).rows);
@@ -15223,89 +15248,115 @@ body { letter-spacing: -.003em; }
   function miRx(q) {
     q = String(q || "").trim().toLowerCase();
     if (!q) return null;
-    var w = MI_ALIAS[q] || q;
-    Object.keys(MI_ALIAS).forEach(function (k) { if (q === k) w = MI_ALIAS[k]; });
-    try { return new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); } catch (e) { return null; }
+    var esc1 = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var pat = Object.prototype.hasOwnProperty.call(MI_ALIAS, q) ? MI_ALIAS[q] + "|" + esc1 : esc1;
+    try { return new RegExp(pat, "i"); } catch (e) { return null; }
   }
-  /* Every row of the chosen days that passes every filter. */
-  function miRows(days) {
-    var S = MI_STATE, rx = miRx(S.q), out = [];
-    var mkOk = {}, coOk = {};
+  /* Markets and commodities that pass the place and crop filters (by id). */
+  function miPass() {
+    var S = MI_STATE, rx = miRx(S.q), mk = {}, co = {};
     agA(agO(MI.idx).markets).forEach(function (m, i) {
       if (!Array.isArray(m)) return;
-      mkOk[i] = (!S.state || m[0] === S.state) && (!S.district || m[1] === S.district) && (!S.market || m[2] === S.market);
+      mk[i] = (S.near ? miIsNear(m[1]) : (!S.state || m[0] === S.state)) &&
+        (!S.district || m[1] === S.district) && (!S.market || m[2] === S.market);
     });
     agA(agO(MI.idx).commodities).forEach(function (c, i) {
       if (!Array.isArray(c)) return;
-      coOk[i] = (!S.cat || c[1] === S.cat) && (!rx || rx.test(c[0]));
+      co[i] = (!S.cat || c[1] === S.cat) && (!rx || rx.test(c[0]));
     });
+    return { mk: mk, co: co };
+  }
+  function miRows(days, noVariety) {
+    var P = miPass(), S = MI_STATE, out = [];
     days.forEach(function (d) {
       agA(MI.days[d]).forEach(function (r) {
-        if (mkOk[r[0]] && coOk[r[1]]) out.push({ d: d, r: r });
+        if (P.mk[r[0]] && P.co[r[1]] && (noVariety || !S.variety || miVa(r[2]) === S.variety)) out.push({ d: d, r: r });
       });
     });
     return out;
   }
   function miOpts(list, cur, all) {
-    return '<option value="">' + all + "</option>" + list.map(function (x) {
-      var v = Array.isArray(x) ? x[0] : x, lab = Array.isArray(x) ? x[1] : x;
-      return '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(lab) + "</option>";
+    return '<option value="">' + all + "</option>" + list.map(function (v) {
+      return '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(v) + "</option>";
     }).join("");
   }
   function miQtl(v) { return v == null ? "&mdash;" : "&#8377;" + Math.round(v).toLocaleString("en-IN"); }
   function miKg(v) { return v == null ? "&mdash;" : "&#8377;" + (v / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function miSigned(v) { return v == null ? "&mdash;" : v === 0 ? "0" : (v > 0 ? "+" : "&minus;") + "&#8377;" + Math.abs(Math.round(v)).toLocaleString("en-IN"); }
   function miMedian(a) {
     if (!a.length) return null;
     var s = a.slice().sort(function (x, y) { return x - y; }), h = s.length >> 1;
     return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
   }
+  var MI_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function miDayLabel(d) { return agD(d) + " (" + MI_WD[new Date(d + "T00:00:00").getDay()] + ")"; }
 
-  function miFilters() {
+  /* ---- the search head: crop box, area and date chips, More filters ---- */
+  function miHead() {
+    var S = MI_STATE, I = agO(MI.idx), D = miDays(), R = miRange();
+    var from = R.length ? R[R.length - 1] : "", to = R.length ? R[0] : "";
+    var coms = agA(I.commodities).filter(function (c) { return Array.isArray(c) && (!S.cat || c[1] === S.cat); }).map(function (c) { return c[0]; }).sort();
+    var chip = function (attr, lab, on) { return '<button type="button" class="mi-chip" ' + attr + ' aria-pressed="' + (on ? "true" : "false") + '">' + lab + "</button>"; };
+    var preset = function (n) { return D.length && to === D[0] && from === D[Math.min(n, D.length) - 1]; };
+    var place = S.near ? "near" : S.state === "Uttar Pradesh" && !S.district && !S.market ? "up" : !S.state && !S.district && !S.market ? "india" : "";
+    var h = '<div class="mi-top">' +
+      '<span class="mi-eyebrow">Mandi prices &middot; every mandi in India &middot; &#8377; per quintal (100 kg)</span>' +
+      '<form class="mi-search" data-mi-form="1" role="search">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>' +
+        '<input data-mi="q" list="mi-coms" aria-label="Crop" placeholder="Type a crop: chana, gehu, sarson, pyaz&hellip;" value="' + esc(S.q) + '" autocomplete="off">' +
+        '<button type="submit">Show prices</button></form>' +
+      '<datalist id="mi-coms">' + coms.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>" +
+      '<div class="mi-chips">' +
+        chip('data-mi-place="india"', "All India", place === "india") +
+        chip('data-mi-place="up"', "Uttar Pradesh", place === "up") +
+        chip('data-mi-place="near"', "Near Jhansi (200 km)", place === "near") +
+        '<span class="mi-sep"></span>' +
+        chip('data-mi-days="1"', D.length ? agD(D[0], false) : "Latest day", preset(1)) +
+        chip('data-mi-days="7"', "Last 7 days", preset(7) && D.length > 1) +
+        chip('data-mi-days="30"', "Last 30 days", preset(30) && D.length > 7) +
+        chip('data-mi-toggle="more"', S.more ? "Fewer filters" : "More filters", S.more) +
+      "</div>";
+    var act = [];
+    if (S.district) act.push(esc(S.district));
+    if (S.market) act.push(esc(S.market));
+    if (S.state && place === "") act.push(esc(S.state));
+    if (S.cat) act.push(esc(S.cat));
+    if (S.variety) act.push("variety " + esc(S.variety));
+    if (R.length > 1 && !preset(7) && !preset(30)) act.push(agD(from, false) + " &ndash; " + agD(to, false));
+    if (act.length) h += '<div class="mi-active">Also filtered: ' + act.join(" &middot; ") + ' &middot; <a href="#" data-mi-reset="1">clear all</a></div>';
+    h += "</div>";
+    if (S.more) h += miMore(from, to);
+    return h;
+  }
+  function miMore(from, to) {
     var S = MI_STATE, I = agO(MI.idx), D = miDays();
-    var M = agA(I.markets).filter(Array.isArray);
-    var states = {}, dists = {}, mkts = {};
+    var M = agA(I.markets).filter(Array.isArray), states = {}, dists = {}, mkts = {};
     M.forEach(function (m) {
       states[m[0]] = 1;
-      if (!S.state || m[0] === S.state) dists[m[1]] = 1;
-      if ((!S.state || m[0] === S.state) && (!S.district || m[1] === S.district)) mkts[m[2]] = 1;
+      var inS = S.near ? miIsNear(m[1]) : (!S.state || m[0] === S.state);
+      if (inS) dists[m[1]] = 1;
+      if (inS && (!S.district || m[1] === S.district)) mkts[m[2]] = 1;
     });
-    var cats = agA(I.categories).length ? agA(I.categories) : [];
-    var coms = agA(I.commodities).filter(function (c) { return Array.isArray(c) && (!S.cat || c[1] === S.cat); }).map(function (c) { return c[0]; }).sort();
-    var R = miRange(), from = R.length ? R[R.length - 1] : "", to = R.length ? R[0] : "";
-    var dayOpts = function (cur) {
-      return D.map(function (d) { return '<option value="' + d + '"' + (d === cur ? " selected" : "") + ">" + agD(d) + " (" + ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(d + "T00:00:00").getDay()] + ")</option>"; }).join("");
-    };
-    var preset = function (n) { return D.length && to === D[0] && R.length === Math.min(n, D.length) && from === D[Math.min(n, D.length) - 1]; };
-    var chip = function (attr, lab, on) { return '<button type="button" class="mi-chip" ' + attr + ' aria-pressed="' + (on ? "true" : "false") + '">' + lab + "</button>"; };
-    return '<div class="mi-quick">' +
-        chip('data-mi-days="1"', "Latest day", preset(1)) + chip('data-mi-days="7"', "Last 7 days", preset(7)) + chip('data-mi-days="30"', "Last 30 days", preset(30)) +
-        '<span class="mi-sep"></span>' +
-        chip('data-mi-place="jhansi"', "Jhansi", S.state === "Uttar Pradesh" && S.district === "Jhansi") +
-        chip('data-mi-place="up"', "Uttar Pradesh", S.state === "Uttar Pradesh" && !S.district) +
-        chip('data-mi-place="india"', "All India", !S.state) +
-        '<span class="mi-sep"></span>' +
-        ["Pulses", "Dal (processed)", "Oilseeds", "Edible oils", "Vegetables", "Cereals & millets"].map(function (c) {
-          return chip('data-mi-cat="' + esc(c) + '"', esc(c), S.cat === c);
-        }).join("") +
-        chip('data-mi-reset="1"', "Clear filters", false) +
-      "</div>" +
-      '<div class="mi-f">' +
-        '<label>From<select data-mi="from">' + dayOpts(from) + "</select></label>" +
-        '<label>To<select data-mi="to">' + dayOpts(to) + "</select></label>" +
-        '<label>State<select data-mi="state">' + miOpts(Object.keys(states).sort(), S.state, "All states") + "</select></label>" +
-        '<label>District<select data-mi="district">' + miOpts(Object.keys(dists).sort(), S.district, S.state ? "All districts" : "All districts (pick a state)") + "</select></label>" +
-        '<label>Mandi<select data-mi="market">' + miOpts(Object.keys(mkts).sort(), S.market, "All mandis") + "</select></label>" +
-        '<label>Category<select data-mi="cat">' + miOpts(cats, S.cat, "All categories") + "</select></label>" +
-        '<label>Commodity<input data-mi="q" list="mi-coms" placeholder="e.g. chana, wheat, mustard oil" value="' + esc(S.q) + '" autocomplete="off"></label>' +
-        '<datalist id="mi-coms">' + coms.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>" +
+    /* Varieties on the chosen days for the chosen crop and place. */
+    var vs = {};
+    miRows(miRange(), true).forEach(function (x) { var v = miVa(x.r[2]); if (v && v !== "-") vs[v] = 1; });
+    var dayOpts = function (cur) { return D.map(function (d) { return '<option value="' + d + '"' + (d === cur ? " selected" : "") + ">" + miDayLabel(d) + "</option>"; }).join(""); };
+    return '<div class="mi-more">' +
+      '<label>From<select data-mi="from">' + dayOpts(from) + "</select></label>" +
+      '<label>To<select data-mi="to">' + dayOpts(to) + "</select></label>" +
+      '<label>State<select data-mi="state">' + miOpts(Object.keys(states).sort(), S.near ? "" : S.state, S.near ? "Near Jhansi" : "All states") + "</select></label>" +
+      '<label>District<select data-mi="district">' + miOpts(Object.keys(dists).sort(), S.district, "All districts") + "</select></label>" +
+      '<label>Mandi<select data-mi="market">' + miOpts(Object.keys(mkts).sort(), S.market, "All mandis") + "</select></label>" +
+      '<label>Category<select data-mi="cat">' + miOpts(agA(I.categories), S.cat, "All categories") + "</select></label>" +
+      '<label>Variety (seed)<select data-mi="variety">' + miOpts(Object.keys(vs).sort(), S.variety, "All varieties") + "</select></label>" +
       "</div>";
   }
 
+  /* ---- results ---- */
   function miResults() {
-    var I = agO(MI.idx), S = MI_STATE;
+    var S = MI_STATE;
     if (!MI.idx) return '<p class="mi-sub">Loading the mandi list&hellip;</p>';
-    var D = miDays();
-    if (!D.length) {
+    if (!miDays().length) {
       return '<div class="mi-warn"><b>No mandi prices are stored yet.</b> ' +
         (MI.err ? "The file could not be read (" + esc(MI.err) + "). " : "") +
         "The database fills once a free data.gov.in API key is added on the desk machine: put it in <code>data/keys.json</code> as " +
@@ -15314,62 +15365,144 @@ body { letter-spacing: -.003em; }
     var days = miRange();
     if (miNeed(days)) return '<p class="mi-sub">Loading ' + days.length + (days.length === 1 ? " day" : " days") + " of prices&hellip;</p>";
     var rows = miRows(days);
-    var mk = {}, co = {}, modals = [];
-    rows.forEach(function (x) { mk[x.r[0]] = 1; co[x.r[1]] = 1; if (x.r[6] != null) modals.push(x.r[6]); });
-    var nCo = Object.keys(co).length;
-    var sum = '<div class="mi-sum"><span><b>' + rows.length.toLocaleString("en-IN") + "</b> prices</span><span><b>" + Object.keys(mk).length.toLocaleString("en-IN") +
-      "</b> mandis</span><span><b>" + nCo + "</b> commodities</span><span>" + (days.length > 1 ? agD(days[days.length - 1]) + " &ndash; " + agD(days[0]) : agD(days[0])) +
-      "</span><span>&#8377; per quintal (100 kg); &#8377;/kg = &divide; 100</span></div>";
-    if (!rows.length) return sum + '<div class="mi-warn">No mandi reported a price for this filter on these days. Widen the dates, or clear a filter.</div>';
-    /* One commodity: where it is cheapest and dearest. Mixed commodities have no common price, so no tiles. */
-    var tiles = "";
-    if (nCo === 1) {
-      var lo = null, hi = null;
-      rows.forEach(function (x) { if (x.r[6] == null) return; if (!lo || x.r[6] < lo.r[6]) lo = x; if (!hi || x.r[6] > hi.r[6]) hi = x; });
-      var where = function (x) { var m = miMk(x.r[0]); return esc(m[2]) + ", " + esc(m[1]) + " &middot; " + agD(x.d, false); };
-      var byState = {};
-      rows.forEach(function (x) { if (x.r[6] == null) return; var s = miMk(x.r[0])[0]; (byState[s] = byState[s] || []).push(x.r[6]); });
-      var st = Object.keys(byState).map(function (s) { return [s, miMedian(byState[s]), byState[s].length]; }).sort(function (a, b) { return a[1] - b[1]; });
-      tiles = '<div class="mi-tiles">' +
-        '<div class="mi-tile"><div class="k">Typical (median) price</div><div class="v">' + miQtl(miMedian(modals)) + '</div><div class="s">' + miKg(miMedian(modals)) + " per kg &middot; " + esc(miCo(+Object.keys(co)[0])[0]) + "</div></div>" +
-        (lo ? '<div class="mi-tile"><div class="k">Cheapest mandi</div><div class="v" style="color:var(--up)">' + miQtl(lo.r[6]) + '</div><div class="s">' + where(lo) + "</div></div>" : "") +
-        (hi ? '<div class="mi-tile"><div class="k">Dearest mandi</div><div class="v" style="color:var(--down)">' + miQtl(hi.r[6]) + '</div><div class="s">' + where(hi) + "</div></div>" : "") +
-        (lo && hi ? '<div class="mi-tile"><div class="k">Gap, dearest &minus; cheapest</div><div class="v">' + miQtl(hi.r[6] - lo.r[6]) + '</div><div class="s">before transport, mandi fee, commission and losses</div></div>' : "") +
-        "</div>" +
-        (st.length > 1 ? '<div class="mi-wrap" style="margin-bottom:12px"><table class="mi-t mi-states"><thead><tr><th>State, cheapest first</th><th class="n">Median price</th><th class="n">Per kg</th><th class="n">Prices</th></tr></thead><tbody>' +
-          st.slice(0, 12).map(function (s) { return "<tr><td>" + esc(s[0]) + '</td><td class="n m">' + miQtl(s[1]) + '</td><td class="n">' + miKg(s[1]) + '</td><td class="n">' + s[2] + "</td></tr>"; }).join("") +
-          "</tbody></table></div>" : "");
-    }
-    var key = {
-      date: function (x) { return x.d; }, commodity: function (x) { return miCo(x.r[1])[0]; }, mandi: function (x) { var m = miMk(x.r[0]); return m[0] + m[1] + m[2]; },
-      min: function (x) { return x.r[4]; }, max: function (x) { return x.r[5]; }, modal: function (x) { return x.r[6]; }
-    }[S.sort] || function (x) { return x.r[6]; };
-    rows.sort(function (a, b) {
+    var co = {}, mk = {};
+    rows.forEach(function (x) { co[x.r[1]] = 1; mk[x.r[0]] = 1; });
+    var nCo = Object.keys(co).length, nMk = Object.keys(mk).length;
+    var when = days.length > 1 ? agD(days[days.length - 1], false) + " &ndash; " + agD(days[0]) : agD(days[0]);
+    if (!rows.length) return '<div class="mi-warn">No mandi reported a price for this filter on these days (' + when + "). Try All India, more days, or another spelling.</div>";
+    if (nCo === 1) return miOne(rows, days, when, nMk);
+    if (!String(S.q || "").trim()) return miMany(rows, when, nCo, nMk);
+    /* The crop box matched several Agmarknet crops (chana: whole, chholia,
+       kabuli, dal): answer for one, the picked or the most reported, and
+       offer the others as buttons. */
+    var cnt = {};
+    rows.forEach(function (x) { var n = miCo(x.r[1])[0]; cnt[n] = (cnt[n] || 0) + 1; });
+    var names = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); });
+    var pick = names.indexOf(S.pick) >= 0 ? S.pick : names[0];
+    var one = rows.filter(function (x) { return miCo(x.r[1])[0] === pick; }), m1 = {};
+    one.forEach(function (x) { m1[x.r[0]] = 1; });
+    var chips = '<div class="mi-chips"><span class="mi-sub">Which one?</span>' + names.map(function (n) {
+      return '<button type="button" class="mi-chip" data-mi-pick="' + esc(n) + '" aria-pressed="' + (n === pick) + '">' + esc(n) + ' <span class="mi-sub">' + cnt[n] + "</span></button>";
+    }).join("") + "</div>";
+    return chips + miOne(one, days, when, Object.keys(m1).length);
+  }
+  /* One crop: the answer tiles, cheapest first, by state, over time. */
+  function miOne(rows, days, when, nMk) {
+    var S = MI_STATE, name = miCo(rows[0].r[1])[0], cat = miCo(rows[0].r[1])[1];
+    var priced = rows.filter(function (x) { return x.r[6] != null; });
+    var typ = miMedian(priced.map(function (x) { return x.r[6]; }));
+    var lo = null, hi = null, jh = null;
+    priced.forEach(function (x) {
+      if (!lo || x.r[6] < lo.r[6]) lo = x;
+      if (!hi || x.r[6] > hi.r[6]) hi = x;
+    });
+    var jRows = priced.filter(function (x) { return miIsJhansi(miMk(x.r[0])); });
+    if (jRows.length) jh = miMedian(jRows.map(function (x) { return x.r[6]; }));
+    var where = function (x) { var m = miMk(x.r[0]); return esc(m[2].replace(/ APMC$/i, "")) + ", " + esc(m[1]) + (days.length > 1 ? " &middot; " + agD(x.d, false) : ""); };
+    var tile = function (k, v, s, cls, dark) { return '<div class="mi-tile' + (dark ? " dark" : "") + '"><span class="k">' + k + '</span><span class="v' + (cls ? " " + cls : "") + '">' + v + '</span><span class="s">' + s + "</span></div>"; };
+    var tiles = '<div class="mi-tiles">' +
+      tile("Typical price", miQtl(typ), miKg(typ) + " a kg &middot; " + priced.length + " prices, " + nMk + " mandis") +
+      tile("Cheapest", miQtl(lo && lo.r[6]), lo ? where(lo) : "", "mi-lo") +
+      tile("Dearest", miQtl(hi && hi.r[6]), hi ? where(hi) : "", "mi-hi") +
+      (jh != null && lo ? tile("Jhansi vs cheapest", miSigned(jh - lo.r[6]), "Jhansi " + miQtl(jh) + ", before freight", "", true)
+        : tile("Jhansi vs cheapest", "&mdash;", "no Jhansi mandi reported " + esc(name) + " on these days", "", true)) +
+      "</div>";
+    /* Every mandi, cheapest first (or as sorted). */
+    var key = { mandi: function (x) { var m = miMk(x.r[0]); return m[2]; }, date: function (x) { return x.d; }, modal: function (x) { return x.r[6]; } }[S.sort] || function (x) { return x.r[6]; };
+    var list = rows.slice().sort(function (a, b) {
       var p = key(a), q = key(b);
       if (p == null && q == null) return 0;
       if (p == null) return 1;
       if (q == null) return -1;
-      return (p < q ? -1 : p > q ? 1 : 0) * S.dir;
+      return (p < q ? -1 : p > q ? 1 : 0) * S.dir || (a.r[6] || 0) - (b.r[6] || 0);
     });
     var th = function (k, lab, n, hide) {
-      var on = S.sort === k;
-      return '<th data-mi-sort="' + k + '" class="' + (n ? "n " : "") + (hide ? "mi-hide-s" : "") + '" aria-sort="' + (on ? (S.dir > 0 ? "ascending" : "descending") : "none") + '">' + lab + (on ? (S.dir > 0 ? " &#9650;" : " &#9660;") : "") + "</th>";
+      var on = S.sort === k, attr = k ? ' data-mi-sort="' + k + '"' : "";
+      return "<th" + attr + ' class="' + (n ? "n " : "") + (hide ? "mi-hide-s" : "") + '">' + lab + (on ? (S.dir > 0 ? " &#9650;" : " &#9660;") : "") + "</th>";
     };
-    var shown = rows.slice(0, S.show);
+    var shown = list.slice(0, S.show);
+    var multi = days.length > 1;
     var body = shown.map(function (x) {
-      var m = miMk(x.r[0]), c = miCo(x.r[1]), v = miVa(x.r[2]), g = miGr(x.r[3]);
-      var vg = [v, g].filter(function (s) { return s && s !== "-" && s !== "Other" && s !== "FAQ"; }).map(esc).join(" &middot; ");
-      return "<tr><td>" + agD(x.d, false) + "</td><td><b>" + esc(c[0]) + "</b>" + (vg ? "<small>" + vg + "</small>" : "") + '<span class="mi-cat">' + esc(c[1]) + "</span></td>" +
-        "<td>" + esc(m[2]) + "<small>" + esc(m[1]) + ", " + esc(m[0]) + "</small></td>" +
-        '<td class="n mi-hide-s">' + miQtl(x.r[4]) + '</td><td class="n mi-hide-s">' + miQtl(x.r[5]) + '</td><td class="n m">' + miQtl(x.r[6]) + '</td><td class="n">' + miKg(x.r[6]) + "</td></tr>";
+      var m = miMk(x.r[0]), v = miVa(x.r[2]), d = typ != null && x.r[6] != null ? x.r[6] - typ : null;
+      return "<tr>" + (multi ? "<td>" + agD(x.d, false) + "</td>" : "") +
+        "<td><b>" + esc(m[2].replace(/ APMC$/i, "")) + "</b>" + (miIsJhansi(m) ? '<span class="mi-tag">Jhansi</span>' : "") + "<small>" + esc(m[1]) + ", " + esc(m[0]) + "</small></td>" +
+        '<td class="mi-hide-s">' + esc(v && v !== "-" ? v : "&mdash;").replace("&amp;mdash;", "&mdash;") + "</td>" +
+        '<td class="n m">' + miQtl(x.r[6]) + "<small>" + miKg(x.r[6]) + " a kg</small></td>" +
+        '<td class="n ' + (d == null || Math.abs(d) < 0.5 ? "" : d < 0 ? "mi-lo" : "mi-hi") + '">' + miSigned(d == null ? null : Math.round(d)) + "</td></tr>";
     }).join("");
-    var more = rows.length > shown.length
-      ? '<div class="mi-more"><button type="button" class="mi-chip" data-mi-more="1">Show 100 more (' + (rows.length - shown.length).toLocaleString("en-IN") + " left)</button>" +
+    var pager = list.length > shown.length
+      ? '<div class="mi-pager"><button type="button" class="mi-chip" data-mi-more="1">Show 100 more (' + (list.length - shown.length).toLocaleString("en-IN") + " left)</button>" +
         '<button type="button" class="mi-chip" data-mi-more="all">Show all</button></div>' : "";
-    return sum + tiles +
-      '<div class="mi-quick" style="justify-content:flex-end"><button type="button" class="mi-chip" data-mi-csv="1">Download these ' + rows.length.toLocaleString("en-IN") + " rows (CSV)</button></div>" +
-      '<div class="mi-wrap"><table class="mi-t"><thead><tr>' + th("date", "Date") + th("commodity", "Commodity") + th("mandi", "Mandi") +
-      th("min", "Min", true, true) + th("max", "Max", true, true) + th("modal", "Modal price", true) + "<th class=\"n\">Per kg</th></tr></thead><tbody>" + body + "</tbody></table></div>" + more;
+    var table = '<div class="mi-card"><div class="mi-ch"><h3>Every mandi, cheapest first</h3><span class="mi-sub">' + esc(name) + " &middot; " + when +
+      ' &middot; <a href="#" data-mi-csv="1">Download CSV</a></span></div>' +
+      '<div class="mi-wrap"><table class="mi-t"><thead><tr>' + (multi ? th("date", "Date") : "") + th("mandi", "Mandi") + th("", "Variety", false, true) +
+      th("modal", "Modal price", true) + th("", "vs typical", true) + "</tr></thead><tbody>" + body + "</tbody></table></div>" + pager + "</div>";
+    /* By state: median modal, cheapest first; bars from a common floor. */
+    var bySt = {};
+    priced.forEach(function (x) { var s = miMk(x.r[0])[0]; (bySt[s] = bySt[s] || []).push(x.r[6]); });
+    var st = Object.keys(bySt).map(function (s) { return [s, miMedian(bySt[s]), bySt[s].length]; }).sort(function (a, b) { return a[1] - b[1]; });
+    var mx = st.length ? st[st.length - 1][1] : 0, mn = st.length ? st[0][1] : 0, floor = Math.max(0, mn - (mx - mn || mn * 0.1));
+    var states = '<div class="mi-card"><h3>By state</h3>' + (st.length > 1 ? st.slice(0, 10).map(function (s) {
+      var w = mx > floor ? Math.max(4, (s[1] - floor) / (mx - floor) * 100) : 100;
+      return '<div class="mi-bar"><div class="r"><span>' + esc(s[0]) + ' <span class="mi-sub">' + s[2] + '</span></span><b>' + miQtl(s[1]) + '</b></div><div class="tr"><div class="fl" style="width:' + w.toFixed(0) + '%"></div></div></div>';
+    }).join("") : '<div class="mi-empty">Only ' + (st.length ? esc(st[0][0]) : "one state") + " reported " + esc(name) + ". Pick All India to compare states.</div>") + "</div>";
+    var trend = '<div class="mi-card"><h3>Price over time</h3>' + miLine(rows, days, name) + "</div>";
+    return '<div class="mi-sub" style="text-align:center">' + esc(name) + ' <span class="mi-cat">&middot; ' + esc(cat) + "</span></div>" + tiles +
+      '<div class="mi-grid">' + table + '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + states + trend + "</div></div>";
+  }
+  /* Daily typical (median) price and Jhansi's, as two lines. */
+  function miLine(rows, days, name) {
+    if (days.length < 2) return '<div class="mi-empty">Pick <b>Last 7 days</b> or <b>Last 30 days</b> to see how the price moved.</div>';
+    var asc = days.slice().reverse(), all = {}, jh = {};
+    rows.forEach(function (x) {
+      if (x.r[6] == null) return;
+      (all[x.d] = all[x.d] || []).push(x.r[6]);
+      if (miIsJhansi(miMk(x.r[0]))) (jh[x.d] = jh[x.d] || []).push(x.r[6]);
+    });
+    var A = asc.map(function (d) { return all[d] ? miMedian(all[d]) : null; }), J = asc.map(function (d) { return jh[d] ? miMedian(jh[d]) : null; });
+    var vals = A.concat(J).filter(function (v) { return v != null; });
+    if (vals.length < 2) return '<div class="mi-empty">Not enough days with a price for ' + esc(name) + " yet.</div>";
+    var W = 520, H = 190, L = 54, Rr = 10, T = 12, B = 26, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (hi === lo) { hi += 50; lo -= 50; }
+    var x = function (i) { return L + (asc.length === 1 ? 0 : i / (asc.length - 1) * (W - L - Rr)); };
+    var y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var path = function (arr) {
+      var d = "", pen = false;
+      arr.forEach(function (v, i) { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " "; pen = true; });
+      return d;
+    };
+    var dots = function (arr, col) { return arr.map(function (v, i) { return v == null ? "" : '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="2.6" fill="' + col + '"></circle>'; }).join(""); };
+    var hasJ = J.some(function (v) { return v != null; });
+    var g = [lo, (lo + hi) / 2, hi].map(function (v) { return '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="currentColor" stroke-opacity=".12"></line><text x="' + (L - 6) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(v).toLocaleString("en-IN") + "</text>"; }).join("");
+    var xl = '<text x="' + L + '" y="' + (H - 6) + '">' + agD(asc[0], false) + '</text><text x="' + (W - Rr) + '" y="' + (H - 6) + '" text-anchor="end">' + agD(asc[asc.length - 1], false) + "</text>";
+    return '<svg class="mi-line" viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Typical price' + (hasJ ? " and Jhansi price" : "") + ' by day">' + g + xl +
+      '<path d="' + path(A) + '" fill="none" stroke="#1d5fa8" stroke-width="2.2"></path>' + dots(A, "#1d5fa8") +
+      (hasJ ? '<path d="' + path(J) + '" fill="none" stroke="#b4530a" stroke-width="2.2"></path>' + dots(J, "#b4530a") : "") + "</svg>" +
+      '<div class="mi-sub"><span style="color:#1d5fa8;font-weight:700">&#9644; Typical price</span>' + (hasJ ? ' &nbsp; <span style="color:#b4530a;font-weight:700">&#9644; Jhansi</span>' : " &middot; no Jhansi price on these days") + " &middot; &#8377; per quintal</div>";
+  }
+  /* Several crops: one plain list, grouped by crop. */
+  function miMany(rows, when, nCo, nMk) {
+    var S = MI_STATE;
+    var list = rows.slice().sort(function (a, b) {
+      var p = miCo(a.r[1])[0], q = miCo(b.r[1])[0];
+      return (p < q ? -1 : p > q ? 1 : 0) || (a.r[6] || 0) - (b.r[6] || 0);
+    });
+    var shown = list.slice(0, S.show), multi = when.indexOf("&ndash;") >= 0;
+    var body = shown.map(function (x) {
+      var m = miMk(x.r[0]), c = miCo(x.r[1]), v = miVa(x.r[2]);
+      return "<tr>" + (multi ? "<td>" + agD(x.d, false) + "</td>" : "") +
+        "<td><b>" + esc(c[0]) + '</b><small>' + esc(c[1]) + (v && v !== "-" && v !== "Other" ? " &middot; " + esc(v) : "") + "</small></td>" +
+        "<td>" + esc(m[2].replace(/ APMC$/i, "")) + (miIsJhansi(m) ? '<span class="mi-tag">Jhansi</span>' : "") + "<small>" + esc(m[1]) + ", " + esc(m[0]) + "</small></td>" +
+        '<td class="n m">' + miQtl(x.r[6]) + '</td><td class="n mi-hide-s">' + miKg(x.r[6]) + "</td></tr>";
+    }).join("");
+    var pager = list.length > shown.length
+      ? '<div class="mi-pager"><button type="button" class="mi-chip" data-mi-more="1">Show 100 more (' + (list.length - shown.length).toLocaleString("en-IN") + " left)</button>" +
+        '<button type="button" class="mi-chip" data-mi-more="all">Show all</button></div>' : "";
+    return '<div class="mi-card"><div class="mi-ch"><h3>' + rows.length.toLocaleString("en-IN") + " prices, " + nCo + " crops, " + nMk + " mandis</h3>" +
+      '<span class="mi-sub">' + when + ' &middot; <a href="#" data-mi-csv="1">Download CSV</a></span></div>' +
+      '<p class="mi-sub" style="margin:0">Type one crop in the box above to see the cheapest and dearest mandi, Jhansi against the cheapest, and the price over time.</p>' +
+      '<div class="mi-wrap"><table class="mi-t"><thead><tr>' + (multi ? "<th>Date</th>" : "") + '<th>Crop</th><th>Mandi</th><th class="n">Modal price</th><th class="n mi-hide-s">Per kg</th></tr></thead><tbody>' +
+      body + "</tbody></table></div>" + pager + "</div>";
   }
 
   function miStatusLine() {
@@ -15377,44 +15510,43 @@ body { letter-spacing: -.003em; }
     if (!MI.idx) return "";
     var bits = [];
     if (agN(ST.rows)) bits.push(agN(ST.rows).toLocaleString("en-IN") + " prices stored, " + agD(ST.from) + " to " + agD(ST.to));
-    if (agN(I.publishDays)) bits.push("last " + I.publishDays + " days on this page");
     if (agS(S.lastOk)) bits.push("updated " + agS(S.lastOk).slice(0, 16).replace("T", " ") + " UTC");
+    bits.push("source: data.gov.in (Agmarknet)");
     var warn = "";
     if (agS(S.status) === "needs key" || /^sample/.test(agS(S.status))) {
-      warn = '<div class="mi-warn"><b>Only a test sample is loaded so far' + (agS(S.status) ? " (" + esc(agS(S.status)) + ")" : "") + ".</b> " +
-        "All-India daily data starts once the free data.gov.in API key is added to the desk machine. Until then this page shows a few districts only.</div>";
+      warn = '<div class="mi-warn"><b>Only a test sample is loaded so far.</b> All-India daily data starts once the free data.gov.in API key is added to the desk machine.</div>';
     }
-    return '<div class="mi-sub">' + bits.join(" &middot; ") + "</div>" + warn;
+    return warn + '<div class="mi-sub" style="text-align:center">' + bits.join(" &middot; ") + "</div>";
   }
 
   function miView() {
     miLoadIndex();
     return '<section class="card" id="mi-root">' +
-      '<div class="mi-head"><h2>India mandi prices</h2><span class="mi-sub">Every mandi in India, every day &middot; source: data.gov.in (Agmarknet), Ministry of Agriculture</span></div>' +
+      '<div id="mi-head">' + (MI.idx ? miHead() : "") + "</div>" +
+      '<div id="mi-out" style="display:flex;flex-direction:column;gap:16px">' + miResults() + "</div>" +
       '<div id="mi-status">' + miStatusLine() + "</div>" +
-      '<div id="mi-filters">' + (MI.idx ? miFilters() : "") + "</div>" +
-      '<div id="mi-out">' + miResults() + "</div>" +
-      '<p class="mi-sub" style="margin-top:10px"><b>How to read it.</b> <b>Modal price</b> is the price most lots sold at that day: use it, not min or max. ' +
-      "Prices are for the grade and variety shown, at the mandi gate, before the mandi fee (in UP about 2%), commission (1&ndash;2%), loading and transport. " +
-      "A mandi that is missing on a day did not report: that is not a zero price.</p>" +
+      '<p class="mi-sub" style="margin:0"><b>How to read it.</b> <b>Modal price</b> is the price most lots sold at that day. ' +
+      "Prices are at the mandi gate, before the mandi fee (UP about 2%), commission (1&ndash;2%), loading and transport. " +
+      "A mandi missing on a day did not report: that is not a zero price.</p>" +
       "</section>";
   }
   /* Redraw in place, without the whole page: keeps the scroll position and
-     the commodity box's focus while typing. */
+     the crop box's focus while typing. */
   function miRefresh(all) {
     if (typeof document === "undefined") return;
-    var root = document.getElementById("mi-root");
-    if (!root) return;
+    if (!document.getElementById("mi-root")) return;
     if (all) {
-      var st = document.getElementById("mi-status"), f = document.getElementById("mi-filters");
+      var h = document.getElementById("mi-head"), st = document.getElementById("mi-status");
+      if (h && MI.idx) h.innerHTML = miHead();
       if (st) st.innerHTML = miStatusLine();
-      if (f && MI.idx) f.innerHTML = miFilters();
     }
     var o = document.getElementById("mi-out");
     if (o) o.innerHTML = miResults();
   }
   function miCsv() {
-    var rows = miRows(miRange());
+    var rows = miRows(miRange()), names = {};
+    rows.forEach(function (x) { names[miCo(x.r[1])[0]] = 1; });
+    if (MI_STATE.pick && names[MI_STATE.pick] && String(MI_STATE.q || "").trim()) rows = rows.filter(function (x) { return miCo(x.r[1])[0] === MI_STATE.pick; });
     var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var lines = ["date,state,district,mandi,commodity,category,variety,grade,min_rs_qtl,max_rs_qtl,modal_rs_qtl"];
     rows.forEach(function (x) {
@@ -15433,43 +15565,57 @@ body { letter-spacing: -.003em; }
     document.addEventListener("change", function (e) {
       var t = e.target;
       if (!t || !t.closest || !t.closest("#mi-root") || !t.hasAttribute("data-mi")) return;
-      var k = t.getAttribute("data-mi"), v = t.value;
+      var k = t.getAttribute("data-mi"), v = t.value, S = MI_STATE;
       if (k === "from" || k === "to") {
         var R = miRange(), cur = { from: R[R.length - 1] || v, to: R[0] || v };
         cur[k] = v;
-        MI_STATE.from = cur.from; MI_STATE.to = cur.to;
-      } else MI_STATE[k] = v;
-      if (k === "state") { MI_STATE.district = ""; MI_STATE.market = ""; }
-      if (k === "district") MI_STATE.market = "";
-      MI_STATE.show = 100;
+        S.from = cur.from; S.to = cur.to;
+      } else if (k === "q") {
+        S.q = v; S.variety = "";
+      } else S[k] = v;
+      if (k === "state") { S.near = false; S.district = ""; S.market = ""; }
+      if (k === "district") S.market = "";
+      if (k === "cat") S.variety = "";
+      S.show = 100;
       miSave();
-      miRefresh(k !== "q");
+      miRefresh(true);
     });
     var miTimer = null;
     document.addEventListener("input", function (e) {
       var t = e.target;
       if (!t || !t.closest || !t.closest("#mi-root") || t.getAttribute("data-mi") !== "q") return;
       clearTimeout(miTimer);
-      miTimer = setTimeout(function () { MI_STATE.q = t.value; MI_STATE.show = 100; miSave(); miRefresh(false); }, 300);
+      miTimer = setTimeout(function () { MI_STATE.q = t.value; MI_STATE.variety = ""; MI_STATE.show = 100; miSave(); miRefresh(false); }, 300);
+    });
+    document.addEventListener("submit", function (e) {
+      var f = e.target;
+      if (!f || !f.hasAttribute || !f.hasAttribute("data-mi-form")) return;
+      e.preventDefault();
+      var i = f.querySelector('[data-mi="q"]');
+      MI_STATE.q = i ? i.value : MI_STATE.q; MI_STATE.variety = ""; MI_STATE.show = 100;
+      miSave();
+      miRefresh(true);
     });
     document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("#mi-root [data-mi-days], #mi-root [data-mi-place], #mi-root [data-mi-cat], #mi-root [data-mi-reset], #mi-root [data-mi-sort], #mi-root [data-mi-more], #mi-root [data-mi-csv]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("#mi-root [data-mi-days], #mi-root [data-mi-place], #mi-root [data-mi-toggle], #mi-root [data-mi-reset], #mi-root [data-mi-sort], #mi-root [data-mi-more], #mi-root [data-mi-csv], #mi-root [data-mi-pick]") : null;
       if (!t) return;
       var S = MI_STATE, D = miDays();
+      if (t.tagName === "A") e.preventDefault();
       if (t.hasAttribute("data-mi-days")) {
         var n = Math.min(+t.getAttribute("data-mi-days"), D.length);
         S.to = D[0] || ""; S.from = D[n - 1] || S.to;
       } else if (t.hasAttribute("data-mi-place")) {
         var p = t.getAttribute("data-mi-place");
-        S.market = "";
-        if (p === "jhansi") { S.state = "Uttar Pradesh"; S.district = "Jhansi"; }
-        else if (p === "up") { S.state = "Uttar Pradesh"; S.district = ""; }
-        else { S.state = ""; S.district = ""; }
-      } else if (t.hasAttribute("data-mi-cat")) {
-        var c = t.getAttribute("data-mi-cat");
-        S.cat = S.cat === c ? "" : c;
+        S.district = ""; S.market = ""; S.near = p === "near";
+        S.state = p === "up" ? "Uttar Pradesh" : "";
+      } else if (t.hasAttribute("data-mi-pick")) {
+        S.pick = t.getAttribute("data-mi-pick");
+      } else if (t.hasAttribute("data-mi-toggle")) {
+        S.more = !S.more;
       } else if (t.hasAttribute("data-mi-reset")) {
+        var keep = S.more;
         Object.keys(MI_DEF).forEach(function (k) { S[k] = MI_DEF[k]; });
+        S.more = keep;
       } else if (t.hasAttribute("data-mi-sort")) {
         var k = t.getAttribute("data-mi-sort");
         if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === "date" ? -1 : 1; }
@@ -33741,7 +33887,11 @@ body { letter-spacing: -.003em; }
   /* Paper mode (desk-learn-practice) keeps its legs under their own key,
      deskLearn.paper.v1, so paper never mixes with real positions. Alerts,
      the alert bar and notifications always read the real key. */
-  function psKey(forceReal) { return (!forceReal && LP_PAPER) ? LP_K.paper : PS_KEY; }
+  /* One store per index: a NIFTY condor must not be priced off the
+     BANKNIFTY chain when that tab is open. NIFTY keeps the original key, so
+     positions entered before 27 Dec 2026 stay where they were. */
+  function psIdxKey(base) { return (!state.idx || state.idx === "NIFTY") ? base : base + "." + state.idx; }
+  function psKey(forceReal) { return psIdxKey((!forceReal && LP_PAPER) ? LP_K.paper : PS_KEY); }
   function psSaveLegs(legs) {
     var k = psKey(), d = psJson(k, null);
     if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
