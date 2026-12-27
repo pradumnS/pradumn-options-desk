@@ -15112,7 +15112,8 @@ body { letter-spacing: -.003em; }
      State, District and Date (one day or a range) boxes and Search, and the
      page answers with the typical, cheapest and dearest price, Jhansi
      against the cheapest, every mandi cheapest first, the median by state
-     and the price over time. Category and variety sit under "More filters".
+     and the price over time. The Category menu sits in the Commodity
+     heading; each row's variety shows in the table.
      index.json carries the lookups (markets, commodities, varieties,
      grades) and the published days; one file per day holds that day's rows
      as [market, commodity, variety, grade, min, max, modal]. Only the days
@@ -15314,7 +15315,7 @@ body { letter-spacing: -.003em; }
     var P = miPass(), S = MI_STATE, out = [];
     days.forEach(function (d) {
       agA(MI.days[d]).forEach(function (r) {
-        if (P.mk[r[0]] && P.co[r[1]] && (noVariety || !S.variety || miVa(r[2]) === S.variety)) out.push({ d: d, r: r });
+        if (P.mk[r[0]] && P.co[r[1]]) out.push({ d: d, r: r });  /* variety shows in the table, not as a filter */
       });
     });
     return out;
@@ -15503,14 +15504,7 @@ body { letter-spacing: -.003em; }
         chip('data-mi-days="1"', "Latest day", S.dpre === "1") +
         chip('data-mi-days="7"', "Last 7 days", S.dpre === "7") +
         chip('data-mi-days="30"', "Last 30 days", S.dpre === "30") +
-        '<span class="mi-sep"></span>' +
-        chip('data-mi-toggle="more"', S.more ? "Fewer filters" : "More filters", S.more) +
-      "</div>";
-    var act = [];  /* category, commodity, place and dates show in their own boxes */
-    if (S.variety) act.push("variety " + esc(S.variety));
-    if (act.length) h += '<div class="mi-active">Also filtered: ' + act.join(" &middot; ") + ' &middot; <a href="#" data-mi-reset="1">clear all</a></div>';
-    h += "</div>";
-    if (S.more) h += miMore();
+      "</div></div>";
     return h;
   }
   /* The Category menu in the Commodity heading (like One day | Range in
@@ -15523,15 +15517,6 @@ body { letter-spacing: -.003em; }
       '<option value="">All categories</option>' + cats.map(function (c) {
         return '<option value="' + esc(c) + '"' + (c === S.cat ? " selected" : "") + ">" + esc(c) + " (" + n[c] + ")</option>";
       }).join("") + "</select></span>";
-  }
-  function miMore() {
-    var S = MI_STATE;
-    /* Varieties on the chosen days for the chosen crop and place. */
-    var vs = {};
-    miRows(miRange(), true).forEach(function (x) { var v = miVa(x.r[2]); if (v && v !== "-") vs[v] = 1; });
-    return '<div class="mi-more">' +
-      '<label>Variety (seed)<select data-mi="variety">' + miOpts(Object.keys(vs).sort(), S.variety, "All varieties") + "</select></label>" +
-      "</div>";
   }
 
   /* ---- results ---- */
