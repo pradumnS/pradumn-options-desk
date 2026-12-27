@@ -11039,8 +11039,17 @@ body { letter-spacing: -.003em; }
     },
     "Upcoming rule changes": {
       plain: ["Rules and rates already announced with a future effective date.",
-        "The desk switches to each on its date without a code change, because every rule and rate is looked up by date. The big one now is VWAP settlement of expiring contracts from 7-Dec-2026."],
-      how: irHow(function (I) { return "Announced as of " + irD(I.asOf) + ": " + ((I.upcoming || []).map(function (u) { return esc(u.what) + " from " + irD(u.from); }).join("; ") || "none") + "."; })
+        "The desk switches to each on its date without a code change, because every rule and rate is looked up by date. When nothing is announced, the card names the most recent rule that took effect instead."],
+      how: irHow(function (I) {
+        var up = (I.upcoming || []).map(function (u) { return esc(u.what) + " from " + irD(u.from); });
+        if (up.length) return "Announced as of " + irD(I.asOf) + ": " + up.join("; ") + ".";
+        /* Nothing pending: name the latest change already in force, so the card still says what changed and when. */
+        var asOf = String(I.asOf || ""), last = null;
+        (I.rules || []).concat(I.settlement && I.settlement.from ? [{ label: /vwap/i.test(String(I.settlement.method || "")) ? "VWAP settlement of expiring index contracts" : "the current settlement rule for expiring index contracts", from: I.settlement.from }] : [])
+          .forEach(function (r) { if (r && r.from && r.from <= asOf && (!last || r.from > last.from)) last = r; });
+        return "No new rule or rate change is announced as of " + irD(I.asOf) + "." +
+          (last ? " The latest change already in force is " + esc(last.label || "") + ", since " + irD(last.from) + "." : "");
+      })
     },
     "Worked cost example": {
       plain: ["What one lot of today's playbook condor costs to trade: entered and closed early at the profit-take, against held to expiry with every leg worthless.",
@@ -17908,7 +17917,19 @@ body { letter-spacing: -.003em; }
         "Every OTM strike is either illiquid, too close to spot, or paying less than 0.80% return on margin. " +
         "For a seller that is a valid answer &mdash; <b>sit out this cycle</b>. Forcing a trade when premium " +
         "does not compensate for gap risk is how sellers give back months of gains.</p></div></section>";
-      exitCard = ""; gapCard = "";
+      exitCard = "";
+      /* No position, so no P&L to show; the card still stands (lesson L3.6 links to it)
+         and gives the levels an overnight gap would reach from today's spot. */
+      gapCard = '<section class="card"><div class="card-hd"><h2>Gap scenarios</h2>' +
+        '<span class="sub">no position today, so no profit or loss to show</span></div>' +
+        '<div class="caution"><p>The desk is sitting out this cycle, so a gap costs nothing today. ' +
+        "These are the NIFTY levels an overnight gap would reach from " + n0(c.spot) +
+        ". A seller holding short options through such a gap is filled at the open, past any stop.</p></div>" +
+        '<div class="tablewrap"><table class="dt gap"><thead><tr><th class="lft">Gap</th><th>NIFTY opens at</th><th>Points</th></tr></thead><tbody>' +
+        [-3, -2, -1, -0.5, 0.5, 1, 2, 3].map(function (g) {
+          return '<tr><td class="lft">' + (g > 0 ? "+" : "") + n1(g) + "%</td><td>" + n0(c.spot * (1 + g / 100)) + "</td>" +
+            '<td class="' + cls(g) + '">' + (g > 0 ? "+" : "&minus;") + n0(Math.abs(c.spot * g / 100)) + "</td></tr>";
+        }).join("") + "</tbody></table></div></section>";
     } else {
       var legs = [
         { side: "CE", strike: bestCE.strike, credit: bestCE.credit, qty: -1 },
@@ -30529,6 +30550,7 @@ body { letter-spacing: -.003em; }
     "Coal API2": "Macro driver",
     "Open interest by strike": "Open interest (OI)",
     "Gap": "Gap scenarios",
+    "NIFTY opens at": "Gap scenarios", "Points": "Gap scenarios",
     "P&amp;L": "P&L",
     "History depth": "History depth",
     "Option chain": "Option chain fetch",
