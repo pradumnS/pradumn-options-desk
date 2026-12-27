@@ -2292,6 +2292,7 @@ table.dt tbody tr:last-child > td { border-bottom: 0; }
   .sheet-btn[aria-pressed="true"] { border-color: var(--calls); color: var(--ink); }
   /* The old top-right toggles live in the sheet now. */
   .topbar-right .tgl { display: none; }
+  .ov-tabs { display: none !important; }
   .topbar:has(.idx-tabs[style*="none"]) { display: none; }
   .content { padding-bottom: 24px; }
   /* Bigger touch targets for the controls used most. */
@@ -2486,6 +2487,16 @@ body { letter-spacing: -.003em; }
 
 /* Look picker: five roasts (day) and six night looks. */
 .look-sep { flex-basis: 100%; height: 0; }
+/* Overview group: its pages sit indented under it in the rail, and as a tab row on top of the page. */
+.rail-sub { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--line); }
+.rail-sub .rail-item { font-size: .95em; }
+.shell[data-rail="closed"] .rail-sub { margin-left: 0; padding-left: 0; border-left: 0; }
+.ov-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px 0; }
+.ov-tab { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ov-tab:hover { color: var(--ink); border-color: var(--ink-3); }
+.ov-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ov-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .look-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .look { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 7px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -2562,6 +2573,7 @@ body { letter-spacing: -.003em; }
   </nav>
 
   <div class="main">
+    <div class="ov-tabs" id="ovTabs" role="tablist" aria-label="Pages inside Overview"></div>
     <div class="topbar">
       <div class="idx-tabs" id="idxTabs" role="tablist" aria-label="Index"></div>
       <div class="topbar-right">
@@ -2685,15 +2697,20 @@ body { letter-spacing: -.003em; }
   }
 
   var PAGES = [
+    /* Menu: Overview holds every index page (OV_GROUP); then Trading desk
+       (the agri page, key kept as "agri-index" so old links still open),
+       Events, and Learning under Reference. */
     { key:"market-overview", label:"Overview", mark:"OV" },
     { key:"india-index", label:"Nifty Index", mark:"NF" },
     { key:"metal-index", label:"Metal Index", mark:"MT" },
     { key:"energy-index", label:"Energy Index", mark:"EN" },
-    { key:"agri-index", label:"Agri Index", mark:"AG" },
     { key:"international", label:"International", mark:"GL" },
-    { key:"events", label:"Events", mark:"EV" },
-    { key:"plans", label:"Plans", mark:"PL" }     /* last: after every index page, just above Learning */
+    { key:"plans", label:"Plans", mark:"PL" },
+    { key:"agri-index", label:"Trading desk", mark:"TD" },
+    { key:"events", label:"Events", mark:"EV" }
   ];
+  var OV_GROUP = ["market-overview", "india-index", "metal-index", "energy-index", "international", "plans"];
+  function inOvGroup(k) { return OV_GROUP.indexOf(k) >= 0; }
 
   var VIEWS = [
     { key:"today",    label:"Today" },
@@ -3067,10 +3084,13 @@ body { letter-spacing: -.003em; }
     international: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     learning: '<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/>'
   };
-  var APP_TABS = [["market-overview", "Home"], ["plans", "Plans"], ["india-index", "Nifty"], ["events", "Events"]];
-  var APP_MORE = [["metal-index", "Metals"], ["energy-index", "Energy"], ["agri-index", "Agri"], ["international", "Global"], ["learning", "Learning"]];
-  var APP_STRIP = [["market-overview", "Market overview"], ["plans", "Plans"], ["india-index", "Nifty"], ["metal-index", "Metals"],
-    ["energy-index", "Energy"], ["agri-index", "Agri"], ["international", "Global"], ["events", "Events"], ["learning", "Learning"]];
+  /* Phone: four sections in the bottom bar (Overview lights up on any of its
+     index pages); the strip under the app bar lists the pages inside
+     Overview; "More" keeps only the look and settings. */
+  var APP_TABS = [["market-overview", "Overview"], ["agri-index", "Trading"], ["events", "Events"], ["learning", "Learning"]];
+  var APP_MORE = [];
+  var APP_STRIP = [["market-overview", "Summary"], ["india-index", "Nifty"], ["metal-index", "Metals"],
+    ["energy-index", "Energy"], ["international", "Global"], ["plans", "Plans"]];
   function appSvg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (APP_ICON[k] || "") + "</svg>"; }
   function appActive(k) {
     if (k === "learning") return state.page === "india-index" && state.view === "learning";
@@ -3082,8 +3102,11 @@ body { letter-spacing: -.003em; }
     if (!bar) return;
     var moreOn = APP_MORE.some(function (m) { return appActive(m[0]); });
     bar.innerHTML = APP_TABS.map(function (t) {
-      return '<button type="button" class="tab" data-page="' + t[0] + '" aria-current="' + appActive(t[0]) + '">' + appSvg(t[0]) + "<span>" + t[1] + "</span></button>";
+      var on = t[0] === "market-overview" ? inOvGroup(state.page) && !appActive("learning") : appActive(t[0]);
+      var attr = t[0] === "learning" ? 'data-view="learning"' : 'data-page="' + t[0] + '"';
+      return '<button type="button" class="tab" ' + attr + ' aria-current="' + on + '">' + appSvg(t[0]) + "<span>" + t[1] + "</span></button>";
     }).join("") + '<button type="button" class="tab" id="tabMore" aria-current="' + moreOn + '" aria-haspopup="dialog">' + appSvg("more") + "<span>More</span></button>";
+    document.getElementById("sheetGrid").style.display = APP_MORE.length ? "" : "none";
     document.getElementById("sheetGrid").innerHTML = APP_MORE.map(function (m) {
       var attr = m[0] === "learning" ? 'data-view="learning"' : 'data-page="' + m[0] + '"';
       return '<button type="button" class="sheet-item" ' + attr + ' aria-current="' + appActive(m[0]) + '">' + appSvg(m[0]) + "<span>" + m[1] + "</span></button>";
@@ -3099,7 +3122,7 @@ body { letter-spacing: -.003em; }
     }
     var page = PAGES.filter(function (x) { return x.key === state.page; })[0];
     var title = state.page === "india-index" && state.view === "learning" ? "Learning" :
-      state.page === "market-overview" ? "Market overview" : page ? page.label : "";
+      state.page === "market-overview" ? "Overview" : page ? (inOvGroup(state.page) ? "Overview / " + page.label : page.label) : "";
     document.getElementById("appTitle").textContent = title;
     var lt = document.getElementById("sheetLearn");
     if (lt) lt.setAttribute("aria-pressed", String(!!LEARN_MODE));
@@ -3162,12 +3185,31 @@ body { letter-spacing: -.003em; }
         (v.key === state.view) + '">' + v.label + "</button>";
     }).join("");
 
-    document.getElementById("railAnalysis").innerHTML = PAGES.map(function (p) {
-      return '<button class="rail-item" data-page="' + p.key + '" aria-current="' +
-        (p.key === state.page && !inLearn) + '" title="' + esc(p.label) +
-        '"><span class="rail-txt">' + esc(p.label) + "</span>" +
+    var railBtn = function (p, cur, label, extra) {
+      return '<button class="rail-item' + (extra || "") + '" data-page="' + p.key + '" aria-current="' +
+        cur + '" title="' + esc(label) +
+        '"><span class="rail-txt">' + esc(label) + "</span>" +
         '<span class="rail-mono">' + p.mark + "</span></button>";
+    };
+    var ovOn = inOvGroup(state.page) && !inLearn;
+    document.getElementById("railAnalysis").innerHTML = PAGES.map(function (p) {
+      if (p.key === "market-overview") {
+        return railBtn(p, ovOn, "Overview", " rail-parent") + '<div class="rail-sub">' +
+          PAGES.filter(function (q) { return inOvGroup(q.key); }).map(function (q) {
+            return railBtn(q, q.key === state.page && !inLearn, q.key === "market-overview" ? "Summary" : q.label);
+          }).join("") + "</div>";
+      }
+      if (inOvGroup(p.key)) return "";
+      return railBtn(p, p.key === state.page && !inLearn, p.label);
     }).join("");
+    var ovTabs = document.getElementById("ovTabs");
+    if (ovTabs) {
+      ovTabs.style.display = ovOn ? "" : "none";
+      ovTabs.innerHTML = ovOn ? PAGES.filter(function (q) { return inOvGroup(q.key); }).map(function (q) {
+        return '<button class="ov-tab" role="tab" data-page="' + q.key + '" aria-selected="' + (q.key === state.page) + '">' +
+          esc(q.key === "market-overview" ? "Summary" : q.label) + "</button>";
+      }).join("") : "";
+    }
 
     var rl = document.getElementById("railLearn");
     if (rl) rl.setAttribute("aria-current", state.view === "learning");
@@ -14369,7 +14411,7 @@ body { letter-spacing: -.003em; }
     var known = all.some(function (e) { return e.key === AG_STATE.inst; });
     if (!known && all.length) AG_STATE.inst = all[0].key;
     var E = agEntry(AG_STATE.inst), I = agInst(AG_STATE.inst);
-    var intro = pageIntro("Agri Index",
+    var intro = pageIntro("Trading desk",
       "Grains, oilseeds, softs, livestock and Indian agri contracts: which side of the option market to be on where options trade, how far each can move by the next expiry, " +
       "the if-then plan where an Indian option exists, and price, volatility, momentum and seasonality reads for every other series.",
       "Desk build " + esc(agS(agO(AG).asOf) || "&mdash;"));
@@ -14908,7 +14950,7 @@ body { letter-spacing: -.003em; }
     return marketAsset(esc(label), agFx(P.last), '<span class="' + cls(agN(P.chgPct)) + '">' + agSg(P.chgPct, 2) + "%</span> &middot; " + esc(agS(I.unit)) + " &middot; " + agD(P.asOf), false);
   }
   function agOverviewGroup() {
-    return marketGroup("Agri Index", "CORN &middot; SOYBEANS &middot; SUGAR &middot; JEERA", "agri-index",
+    return marketGroup("Trading desk", "CORN &middot; SOYBEANS &middot; SUGAR &middot; JEERA", "agri-index",
       [agAsset("CORN", "Corn"), agAsset("SOYBEANS", "Soybeans"), agAsset("SUGAR", "Sugar No. 11"), agAsset("JEERA", "Jeera (NCDEX)")],
       "Grains, oilseeds, softs, livestock and Indian agri");
   }
@@ -14923,7 +14965,7 @@ body { letter-spacing: -.003em; }
     };
   }
   var AG_TERMS = {
-    "Agri Index": { plain: ["The agri page: grains, oilseeds, softs, livestock and Indian agri contracts, with the commodity desk's tabs.", "Tier 1 has traded options, tier 2 futures only, tier 3 spot or mandi prices."],
+    "Trading desk": { plain: ["The trading desk (once the Agri Index): grains, oilseeds, softs, livestock and Indian agri contracts, with the commodity desk's tabs.", "Tier 1 has traded options, tier 2 futures only, tier 3 spot or mandi prices."],
       deep: ["The desk's registry (agridesk.json) plus the agri-universe registry (agri_universe.json)."],
       how: function () { var a = agEntries(), t1 = a.filter(function (e) { return e.tier === 1; }).length; return a.length + " agri instruments are listed, " + t1 + " of them with traded options (tier 1); desk build " + esc(agS(agO(AG).asOf) || "not loaded") + "."; } },
     "Agri price": { plain: ["The contract's last settlement or close, in the exchange's own unit.", "US contracts are quoted in cents or dollars; NCDEX and MCX in rupees."],
@@ -15021,6 +15063,7 @@ body { letter-spacing: -.003em; }
   };
   function agRegisterTerms() {
     var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    if (typeof TERM_ALIAS !== "undefined" && !has(TERM_ALIAS, "Agri Index")) TERM_ALIAS["Agri Index"] = "Trading desk";
     Object.keys(AG_TERMS).forEach(function (k) {
       var t = AG_TERMS[k];
       if (!has(DEEP, k)) DEEP[k] = t.deep || t.plain;
