@@ -15302,6 +15302,11 @@ body { letter-spacing: -.003em; }
   /* Markets and commodities that pass the place and crop filters (by id). */
   function miPass() {
     var S = MI_STATE, rx = miRx(S.q), mk = {}, co = {};
+    /* a crop picked from the list matches only itself (Wheat, not Wheat Atta) */
+    var ql = String(S.q || "").trim().toLowerCase();
+    if (ql && agA(agO(MI.idx).commodities).some(function (c) { return Array.isArray(c) && String(c[0]).toLowerCase() === ql; })) {
+      rx = { test: function (n) { return String(n).toLowerCase() === ql; } };
+    }
     agA(agO(MI.idx).markets).forEach(function (m, i) {
       if (!Array.isArray(m)) return;
       mk[i] = (S.near ? miIsNear(m[1]) : (!S.state || miStKey(m[0]) === miStKey(S.state))) &&
@@ -15970,7 +15975,8 @@ body { letter-spacing: -.003em; }
     return o;
   })();
   var MH_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var MH_QUICK = ["Wheat", "Bengal Gram(Gram)(Whole)", "Mustard", "Soyabean", "Lentil (Masur)(Whole)", "Sesamum(Sesame,Gingelly,Til)", "Onion", "Potato", "Paddy(Dhan)(Common)", "Maize"];
+  var MH_QUICK = ["Wheat", "Bengal Gram (Gram)(Whole)", "Lentil (Masur)(Whole)", "Arhar (Tur/Red Gram)(Whole)", "Mustard", "Soyabean",
+    "Sesamum (Sesame, Gingelly, Til)", "Onion", "Potato", "Paddy(Dhan)(Common)", "Maize"];
   (function mhStyles() {
     if (typeof document === "undefined" || !document.head || document.getElementById("mh-css")) return;
     var css =
