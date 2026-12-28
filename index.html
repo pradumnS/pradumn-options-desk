@@ -15441,7 +15441,7 @@ body { letter-spacing: -.003em; }
       var chartC = tdCard("Markets reporting each month", "Agri universe series", "the last five years",
         tdLine([{ pts: mk.slice(-60).filter(function (r) { return agN(r[1]) != null; }).map(function (r) { return [agS(r[0]).length === 7 ? r[0] + "-15" : r[0], r[1]]; }), color: "var(--calls)", name: "markets reporting" }],
           { f: "m", floor0: true, fmt: function (v) { return Math.round(v).toString(); }, label: E.name + " markets reporting" }));
-      return tdWrap([heroC, '<div class="td-2">' + chartC + mc + "</div>", more]);
+      return tdWrap([heroC, mc, chartC, more]);
     }
     if (S.kind === "volume") {
       var vs = agA(S.series);
@@ -15656,7 +15656,7 @@ body { letter-spacing: -.003em; }
     var hero = tdHero(tone, "Is " + esc(agS(prod.label)) + " cheaper in India or abroad?", word + (diff != null && Math.abs(diff) >= 10 ? ' <span style="font-size:17px">by ' + agPc(Math.abs(diff), 0) + "</span>" : ""),
       (inr != null ? "India&rsquo;s price: <b>" + mdRs(inr) + " a kg</b> (" + esc(mdKind(I)) + ", " + agD(I.date) + "). " : "No Indian wholesale price is on file for this product yet. ") +
       (wmed ? "The middle of " + fresh.length + " foreign market" + (fresh.length === 1 ? "" : "s") + " that can be fairly compared: <b>" + mdRs(wmed) + " a kg</b>. " : "No foreign price from the same days is on file. ") +
-      "A gap is a question, not a profit: freight, duty, grade and export rules sit in between." + (I && I.kind === "private" ? " India&rsquo;s price here is from a private site whose prices look closer to retail." : ""),
+      "<b>A price gap is not a profit</b>: freight, duty, grade and export rules sit in between." + (I && I.kind === "private" ? " India&rsquo;s price here is from a private site whose prices look closer to retail." : ""),
       '<div class="td-pick"><select data-mdpick="1" aria-label="Pick a product">' + opts + "</select></div>");
     var mx = 0;
     prices.forEach(function (x) { mx = Math.max(mx, x.inrKg); });
@@ -15678,14 +15678,15 @@ body { letter-spacing: -.003em; }
       var ab = agA(p.prices).map(agO).filter(function (x) { return !mdIsIndia(x.market) && agN(x.inrKg) != null && (iv != null ? agN(x.gap) != null : !x.lagged); });
       ab.sort(function (a, b) { return a.inrKg - b.inrKg; });
       var lo = ab[0], hi = ab[ab.length - 1], md = ab.length ? tdMed(ab.map(function (x) { return x.inrKg; })) : null, g = iv != null && md ? (iv / md - 1) * 100 : null;
-      return '<tr data-tdmd="' + esc(p.key) + '"' + (p.key === key ? ' class="on"' : "") + "><td>" + esc(agS(p.label)) + '</td><td class="n">' + (iv != null ? mdRs(iv) : "&mdash;") + "</td>" +
+      return '<tr data-tdmd="' + esc(p.key) + '"' + (p.key === key ? ' class="on"' : "") + ">" + agL("td", esc(agS(p.label)), "Mandi product") + '<td class="n">' + (iv != null ? mdRs(iv) : "&mdash;") + "</td>" +
         '<td class="n">' + (lo ? mdRs(lo.inrKg) + "<small>" + esc(agS(mdMarket(lo.market).short)) + "</small>" : "&mdash;") + "</td>" +
         '<td class="n">' + (hi && hi !== lo ? mdRs(hi.inrKg) + "<small>" + esc(agS(mdMarket(hi.market).short)) + "</small>" : "&mdash;") + "</td>" +
         '<td class="n">' + (g == null ? "&mdash;" : '<b style="color:' + (Math.abs(g) < 10 ? "var(--ink-3)" : g > 0 ? "var(--maxpain)" : "var(--up)") + '">' + (Math.abs(g) < 10 ? "about the same" : (g > 0 ? "dearer " : "cheaper ") + agPc(Math.abs(g), 0)) + "</b>") + "</td></tr>";
     }).join("");
     var table = tdCard("Every product at a glance", "Mandi price comparison", "click a row to compare it above",
       '<div class="ag-gchips">' + chip("all", "All") + cats.map(function (c) { return P.some(function (p) { return p.category === c.key; }) ? chip(c.key, esc(agS(c.label))) : ""; }).join("") + "</div>" +
-      '<div class="tablewrap tall"><table class="td-tbl"><thead><tr><th>Product</th><th class="n">India</th><th class="n">Cheapest abroad</th><th class="n">Dearest abroad</th><th class="n">India vs abroad</th></tr></thead><tbody>' + list + "</tbody></table></div>");
+      '<div class="tablewrap tall"><table class="td-tbl"><thead><tr>' + agL("th", "Product", "Mandi product") + agL("th", "India", "Mandi India price", "n") + agL("th", "Cheapest abroad", "Mandi market column", "n") +
+      agL("th", "Dearest abroad", "Mandi market column", "n") + agL("th", "India vs abroad", "Price gap vs India %", "n") + '</tr></thead><tbody>' + list + "</tbody></table></div>");
     var more = tdMore("sources, full table, daily history, China index, CSV", agSafe(mdSources, D) + agSafe(mdCompare, D, P) + agSafe(mdHistory, D, P) + agSafe(mdChina, D));
     return tdWrap([hero, bars, table, more]);
   }
