@@ -3,7 +3,7 @@
    kept, and only when the network fails (a train, a lift, a bad signal) is
    the kept copy served, so the app opens with the last data instead of an
    error. Nothing is served stale while the network works. */
-var CACHE = "swingdesk-v1";
+var CACHE = "swingdesk-v2";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
@@ -18,7 +18,10 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;           /* fonts, GitHub API: browser default */
   if (url.pathname.indexOf("/cdn-cgi/") === 0) return;        /* Cloudflare Access login flow */
-  e.respondWith(fetch(req).then(function (res) {
+  /* "no-cache" asks the server whether the page changed instead of taking the
+     browser's own copy (GitHub Pages lets it keep one for 10 minutes), so a
+     new version shows on the first reload. */
+  e.respondWith(fetch(req, { cache: "no-cache" }).then(function (res) {
     if (res && res.ok && res.type === "basic") {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
