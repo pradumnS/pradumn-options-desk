@@ -14442,12 +14442,18 @@ body { letter-spacing: -.003em; }
     if (!AG_TABS.some(function (t) { return t.key === AG_STATE.tab; })) AG_STATE.tab = "prices";
     var all = agEntries();
     var known = all.some(function (e) { return e.key === AG_STATE.inst; });
-    if (!known && all.length) AG_STATE.inst = all[0].key;
+    /* a shared link names the key in any case (#agri-index/vol/wfp-onions-retail);
+       wait for the universe registry before giving up on it */
+    if (!known) {
+      var want = agS(AG_STATE.inst).toUpperCase(), ci = all.filter(function (e) { return e.key.toUpperCase() === want; })[0];
+      if (ci) AG_STATE.inst = ci.key;
+      else if (all.length && (agUniverse().length || (typeof AU_ERR !== "undefined" && AU_ERR))) AG_STATE.inst = all[0].key;
+    }
     var E = agEntry(AG_STATE.inst), I = agInst(AG_STATE.inst);
     var intro = pageIntro("Trading data",
       "Grains, oilseeds, softs, livestock and Indian agri contracts: which side of the option market to be on where options trade, how far each can move by the next expiry, " +
       "the if-then plan where an Indian option exists, and price, volatility, momentum and seasonality reads for every other series.",
-      "Desk build " + esc(agS(agO(AG).asOf) || "&mdash;"));
+      "Desk build " + (esc(agS(agO(AG).asOf)) || "&mdash;"));
     var tabs = '<div class="ag-tabs" role="tablist" aria-label="Agri desk view">' + AG_TABS.map(function (t) {
       return '<button class="ag-tab" role="tab" data-agtab="' + t.key + '" aria-selected="' + (t.key === AG_STATE.tab) + '">' + t.label + "</button>";
     }).join("") + "</div>";
@@ -14463,7 +14469,8 @@ body { letter-spacing: -.003em; }
         (E.chg != null ? '<span class="' + cls(E.chg) + '">' + agSg(E.chg, 2) + "%</span>" : "") + (E.asOf ? "<span>" + agD(E.asOf) + "</span>" : "") + "</div>";
     }
     var body;
-    if (!E) body = '<section class="card"><div class="caution"><p><b>No agri data is loaded.</b> snapshot/agridesk.json is written by agridesk.py during the export; agri_universe.json by the universe builder.</p></div></section>';
+    if (!E && all.length) body = '<section class="card"><div class="coverage-note">Loading ' + esc(AG_STATE.inst) + "&hellip;</div></section>";
+    else if (!E) body = '<section class="card"><div class="caution"><p><b>No agri data is loaded.</b> snapshot/agridesk.json is written by agridesk.py during the export; agri_universe.json by the universe builder.</p></div></section>';
     else if (E.from === "universe") body = AG_STATE.tab === "today" ? agUniverseView(E, AG_STATE.tab) : agSafe(tdUniverse, E, AG_STATE.tab);
     else if (!I) body = '<section class="card"><div class="caution"><p>No desk entry for ' + esc(E.key) + ".</p></div></section>";
     else if (agS(I.error)) body = agErrorView(I, AG_STATE.tab);
@@ -15143,7 +15150,8 @@ body { letter-spacing: -.003em; }
       ".td-z{height:100%;opacity:.28}.td-z:first-child{border-radius:99px 0 0 99px}.td-z:last-of-type{border-radius:0 99px 99px 0}.td-z.on{opacity:.95}" +
       ".td-z.good{background:var(--up)}.td-z.bad{background:var(--down)}.td-z.warn{background:var(--maxpain)}.td-z.calm{background:var(--calls)}.td-z.mid{background:var(--ink-3)}" +
       ".td-bar i{position:absolute;top:-5px;width:4px;height:18px;border-radius:3px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px var(--surface)}" +
-      ".td-bl{display:flex;gap:2px;font-size:10.5px;line-height:1.3;color:var(--ink-3)}.td-bl span{text-align:center;min-width:0;overflow-wrap:anywhere}.td-bl span.on{color:var(--ink);font-weight:750}" +
+      ".td-bl{display:flex;gap:2px;font-size:10.5px;line-height:1.3;color:var(--ink-3)}.td-bl span{text-align:center;min-width:0;white-space:nowrap;overflow:visible;direction:ltr}" +
+      ".td-bl span:first-child{text-align:left}.td-bl span:last-child{text-align:right;direction:rtl}.td-bl span.on{color:var(--ink);font-weight:750}" +
       ".td-mn{font-size:12.5px;line-height:1.55;color:var(--ink-2);margin-top:8px}" +
       ".td-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}" +
       ".td-ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.td-ch h3{margin:0;font-size:15.5px;font-weight:800;cursor:pointer}" +
@@ -15198,7 +15206,7 @@ body { letter-spacing: -.003em; }
     zs.forEach(function (z, i) {
       var w = Math.max(0, (Math.min(z[0], hi) - prev) / span * 100);
       bar += '<span class="td-z ' + z[2] + (i === on ? " on" : "") + '" style="width:' + w.toFixed(2) + '%"></span>';
-      lab += '<span style="width:' + w.toFixed(2) + '%"' + (i === on ? ' class="on"' : "") + ">" + z[1] + "</span>";
+      lab += '<span style="width:' + w.toFixed(2) + '%"' + (i === on ? ' class="on"' : "") + ">" + (w >= 13 || i === on ? z[1] : "") + "</span>";
       prev = Math.min(z[0], hi);
     });
     var mark = pos != null ? '<i style="left:' + ((pos - lo) / span * 100).toFixed(2) + '%"></i>' : "";
@@ -15339,7 +15347,8 @@ body { letter-spacing: -.003em; }
     var hero = tdHero(tone === "good" ? "good" : tone, "How much does " + nm + " swing?", word,
       nm + " has been moving about <b>" + agPc(F.now, 0) + " a year</b>, which is about <b>&plusmn;" + agPc(F.month, 0) + " in a typical month</b>. " +
       "That is more than " + agPc(F.pct, 0).replace("%", "") + " of every 100 past " + T.W + "-" + T.unit + " stretches since " + F.series[0][0].slice(0, 4) + ": " +
-      (F.pct >= 75 ? "big moves are more likely than usual, so ranges need more room." : F.pct <= 25 ? "quiet by its own standards; quiet spells end, often with a jump." : "an ordinary amount of movement for " + nm + "."),
+      (F.pct >= 75 ? "big moves are more likely than usual, so ranges need more room." : F.pct <= 25 ? "quiet by its own standards; quiet spells end, often with a jump." : "an ordinary amount of movement for " + nm + ".") +
+      (F.big && F.big.z >= 2 && F.pct < 75 ? " The past year still had one big jump: <b>" + tdSg(F.big.pct, 0) + "</b> " + (F.big.k > 1 ? "from " + tdWhen(F.big.from, T.f) + " to " : "in ") + tdWhen(F.big.d, T.f) + "." : ""),
       tdSrc(E, T) + " &middot; no option trades on it, so this is the swing the price itself delivered");
     var m1 = tdMeter({ k: "Swing size now", term: "Agri vol cone", v: agPc(F.now, 0), sub: "a year, from the last " + T.W + " " + T.unit + "s", pos: F.pct, zones: TD_VZONES,
       note: "Compared with all of " + nm + "&rsquo;s history: normal is " + agPc(F.p25, 0) + " to " + agPc(F.p75, 0) + ", calmest " + agPc(F.min, 0) + ", wildest " + agPc(F.max, 0) + "." });
@@ -15473,11 +15482,15 @@ body { letter-spacing: -.003em; }
     rows.forEach(function (r) { if (!best || Math.abs(r.h - 21) < Math.abs(best.h - 21)) best = r; });
     return best;
   }
-  function tdRoll(ch, w) {
-    var out = [];
+  /* Rolling vol on the year of real front-month closes, skipping the days the
+     contract rolled (agridesk.py chartRolls): that return is the gap between
+     two contracts, not a move, and the desk's own figures exclude it too. */
+  function tdRoll(ch, w, rolls) {
+    var out = [], skip = {};
+    agA(rolls).forEach(function (d) { skip[agS(d)] = 1; });
     for (var i = w; i < ch.length; i++) {
       var r = [];
-      for (var j = i - w + 1; j <= i; j++) r.push(Math.log(ch[j][1] / ch[j - 1][1]));
+      for (var j = i - w + 1; j <= i; j++) if (!skip[ch[j][0]]) r.push(Math.log(ch[j][1] / ch[j - 1][1]));
       var sd = tdSd(r);
       if (sd != null) out.push([ch[i][0], sd * Math.sqrt(252) * 100]);
     }
@@ -15507,7 +15520,8 @@ body { letter-spacing: -.003em; }
       note: (ratio >= 1.1 ? "Sellers are being paid more than the swing the desk expects." : ratio <= 0.9 ? "Options cost less than the swing the desk expects: buying is cheap." : "Neither side has an edge on price alone.") +
         (V.proxy ? " A proxy price: never a reason to sell on its own." : "") }) :
       tdMeter({ k: "Option price vs expected swing", term: "Agri VRP", v: "none", sub: "no option price for " + nm, note: "Without a real option price there is nothing to compare, and the desk does not sell premium here." });
-    var rv = tdRoll(ch, Math.min(21, Math.max(5, ch.length - 2)));
+    var rolls = agA(I.chartRolls).length ? I.chartRolls : agS(agO(I.source).lastRoll) ? [agO(I.source).lastRoll] : [];
+    var rv = tdRoll(ch, Math.min(21, Math.max(5, ch.length - 2)), rolls);
     var chart = tdCard("Swing size over the past year", "Agri vol cone", "21-session swing, a year; the shaded band is " + nm + "&rsquo;s normal since " + esc(agS(agO(I.cone).from).slice(0, 4)),
       tdLine([{ pts: rv, color: "var(--calls)", name: "swing size, a year" }].concat(hasIv && agA(V.series).length ? [{ pts: agA(V.series).filter(function (r) { return Array.isArray(r) && agN(r[1]) != null && r[0] >= (rv[0] || [""])[0]; }), color: "var(--maxpain)", name: "option implied", width: 1.6 }] : []),
         { band: [C.p25, C.p75, "normal", "normal zone"], floor0: true, fmt: function (v) { return v.toFixed(0) + "%"; }, label: agS(I.label) + " volatility" }));
@@ -15591,14 +15605,20 @@ body { letter-spacing: -.003em; }
   function tdDeskRec(I) {
     var nm = esc(agS(I.label)), LG = agO(I.ledger), types = agA(LG.types).map(agO).filter(function (t) { return agN(t.graded); }), X = agO(agO(I.ivr).all);
     var old = agRecord(I);
-    var hits = 0, gr = 0, prom = 0;
-    types.forEach(function (t) { hits += agN(t.hits) || 0; gr += agN(t.graded) || 0; prom += (agN(t.promised) || 0) * (agN(t.graded) || 0); });
-    var rate = gr ? hits / gr * 100 : null, promised = gr ? prom / gr * 100 : null, gap = rate != null && promised != null ? rate - promised : null;
-    var tone = gr < 20 ? "mid" : Math.abs(gap) <= 8 ? "good" : gap < -8 ? "bad" : "calm";
-    var word = !gr ? "Nothing graded yet" : gr < 20 ? "Too early to tell" : Math.abs(gap) <= 8 ? "Doing what it promised" : gap < -8 ? "Missing more than promised" : "Better than promised";
+    /* promised against delivered only where a statement carries a promised hit rate */
+    var hits = 0, gr = 0, prom = 0, all = 0;
+    types.forEach(function (t) {
+      all += agN(t.graded) || 0;
+      if (agN(t.promised) == null) return;
+      hits += agN(t.hits) || 0; gr += agN(t.graded) || 0; prom += t.promised * (agN(t.graded) || 0);
+    });
+    var rate = gr ? hits / gr * 100 : null, promised = gr ? prom / gr * 100 : null, gap = rate != null && promised != null ? rate - promised : 0;
+    var tone = gr < 30 ? "mid" : Math.abs(gap) <= 8 ? "good" : gap < -8 ? "bad" : "calm";
+    var word = !all ? "Nothing graded yet" : gr < 30 ? "Too early to tell" : Math.abs(gap) <= 8 ? "Doing what it promised" : gap < -8 ? "Missing more than promised" : "Better than promised";
     var hero = tdHero(tone, "Can you trust the desk on " + nm + "?", word,
-      gr ? "Since " + agD(LG.since) + " the desk wrote down <b>" + (agN(LG.n) || 0) + "</b> checkable statements on " + nm + "; <b>" + gr + "</b> can be checked already. They came true <b>" + agPc(rate, 0) +
-        "</b> of the time, against the " + agPc(promised, 0) + " they promised." + (gr < 20 ? " Fewer than 20 checks: one bad week moves this a lot." : "") :
+      all ? "Since " + agD(LG.since) + " the desk wrote down <b>" + (agN(LG.n) || 0) + "</b> checkable statements on " + nm + "; <b>" + all + "</b> can be checked already." +
+        (gr ? " The ones that promise a hit rate came true <b>" + agPc(rate, 0) + "</b> of the time, against the " + agPc(promised, 0) + " they promised." : "") +
+        (gr < 30 ? " Fewer than 30 checks: one bad week moves this a lot." : "") :
         "The desk has made no checkable statements on " + nm + " that have come due yet.", "graded only after the fact &middot; " + (agN(LG.pending) || 0) + " still waiting for their date");
     var rows = types.map(function (t) {
       var r = agN(t.rate) != null ? t.rate * 100 : null, p = agN(t.promised) != null ? t.promised * 100 : null;
@@ -15616,6 +15636,7 @@ body { letter-spacing: -.003em; }
   function tdWorld() {
     if (typeof mdProducts !== "function") return agSafe(mdView);
     var D = agO(MD), P = mdProducts();
+    if (!P.length && !Object.keys(D).length) return tdWrap([tdHero("calm", "Is it cheaper in India or abroad?", "Loading&hellip;", "Reading the latest wholesale prices.", "")]);
     if (!P.length) return agSafe(mdView);
     var key = MD_STATE.product;
     if (!P.some(function (p) { return p.key === key; })) { key = (P.filter(function (p) { return p.india; })[0] || P[0]).key; MD_STATE.product = key; }
@@ -15634,7 +15655,7 @@ body { letter-spacing: -.003em; }
     var tone = diff == null ? "mid" : Math.abs(diff) < 10 ? "mid" : diff > 0 ? "warn" : "good";
     var hero = tdHero(tone, "Is " + esc(agS(prod.label)) + " cheaper in India or abroad?", word + (diff != null && Math.abs(diff) >= 10 ? ' <span style="font-size:17px">by ' + agPc(Math.abs(diff), 0) + "</span>" : ""),
       (inr != null ? "India&rsquo;s price: <b>" + mdRs(inr) + " a kg</b> (" + esc(mdKind(I)) + ", " + agD(I.date) + "). " : "No Indian wholesale price is on file for this product yet. ") +
-      (wmed ? "The middle of " + fresh.length + " foreign market" + (fresh.length === 1 ? "" : "s") + " with a price from the same days: <b>" + mdRs(wmed) + " a kg</b>. " : "No foreign price from the same days is on file. ") +
+      (wmed ? "The middle of " + fresh.length + " foreign market" + (fresh.length === 1 ? "" : "s") + " that can be fairly compared: <b>" + mdRs(wmed) + " a kg</b>. " : "No foreign price from the same days is on file. ") +
       "A gap is a question, not a profit: freight, duty, grade and export rules sit in between." + (I && I.kind === "private" ? " India&rsquo;s price here is from a private site whose prices look closer to retail." : ""),
       '<div class="td-pick"><select data-mdpick="1" aria-label="Pick a product">' + opts + "</select></div>");
     var mx = 0;
@@ -16296,7 +16317,7 @@ body { letter-spacing: -.003em; }
     if (!days.length) {
       var W = miDates(), D = miDays();
       return '<div class="mi-warn">No prices are stored for ' + (W.mode === "range" ? agD(W.from, false) + " &ndash; " + agD(W.to) : agD(W.to)) +
-        ". " + esc(miCbHint("dt")) + '. <a href="#" data-mi-days="1">Show the latest day (' + agD(D[0], false) + ")</a></div>";
+        ". " + esc(miCbHint("dt")) + ". " + (agO(MI.idx).trimmed ? "This copy keeps the newest days only; every day since 2021 is on the logged-in site (swingboard.pages.dev), and a range longer than 31 days works here too. " : "") + '<a href="#" data-mi-days="1">Show the latest day (' + agD(D[0], false) + ")</a></div>";
     }
     if (miNeed(days)) return '<p class="mi-sub">Loading ' + days.length + (days.length === 1 ? " day" : " days") + " of prices&hellip;</p>";
     var rows = miRows(days);
