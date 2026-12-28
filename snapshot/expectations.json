@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-28T13:16:33+00:00",
+ "builtAt": "2026-12-28T14:14:50+00:00",
  "updated": "2026-12-28",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -3659,6 +3659,36 @@
    ]
   },
   {
+   "id": "cal-2026-12-28-US-US President Trump Speaks",
+   "date": "2026-12-28",
+   "time": null,
+   "country": "US",
+   "countryName": "United States",
+   "category": "Calendar",
+   "event": "US President Trump Speaks",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 0,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "importance": "low",
+   "released": false,
+   "releaseAt": null,
+   "releaseIST": null,
+   "dateSources": [
+    "ForexFactory"
+   ],
+   "dateConfirmed": false,
+   "detail": "09:30 ET"
+  },
+  {
    "id": "comex-gold-options-2027-01",
    "date": "2026-12-28",
    "time": "1:30 pm New York",
@@ -6512,7 +6542,7 @@
   }
  },
  "counts": {
-  "events": 48,
+  "events": 49,
   "withViews": 20,
   "thin": 27,
   "views": 79,
