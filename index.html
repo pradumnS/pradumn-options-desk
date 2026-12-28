@@ -15880,13 +15880,7 @@ body { letter-spacing: -.003em; }
       '<div class="mi-sub"><span style="color:#1d5fa8;font-weight:700">&#9644; ' + (daily ? "Daily close" : "Monthly average") + "</span> &middot; " + u + " &middot; hover for the value</div></div>";
     var seaCard = "";
     if (sea && sea.years >= 2) {
-      var big = Math.max.apply(null, sea.pct.map(function (p) { return Math.abs(p || 0); })) || 1;
-      seaCard = '<div class="mi-card"><div class="mi-ch"><h3>Cheap and dear months</h3><span class="mi-sub">average of ' + sea.years + " full years</span></div>" +
-        '<div class="mh-sea">' + sea.pct.map(function (p, m) {
-          var hgt = p == null ? 0 : 8 + Math.abs(p) / big * 80;
-          return "<div><b>" + (p == null ? "" : (p > 0 ? "+" : "&minus;") + Math.abs(p).toFixed(1) + "%") + '</b><i style="height:' + hgt.toFixed(0) + "%;background:" + (p != null && p < 0 ? "#1d5fa8" : "#b4530a") + '"></i>' + MH_MON[m] + "</div>";
-        }).join("") + "</div>" +
-        '<p class="mi-sub" style="margin:0">Blue months are cheaper than that year&rsquo;s average, orange dearer. A tendency, not a promise: weather, policy and stocks break it in some years.</p></div>';
+      seaCard = mhSeaCard(sea, agFx, "Blue months are cheaper than that year&rsquo;s average, orange dearer. A tendency, not a promise: weather, policy and stocks break it in some years.");
     }
     var deskCard = "";
     if (E.from === "desk" && D.I && !agS(D.I.error)) {
@@ -17153,7 +17147,17 @@ body { letter-spacing: -.003em; }
       ".mh-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;border-radius:6px;padding:4px 8px;white-space:nowrap;transform:translate(-50%,-110%)}" +
       ".mh-tip[hidden]{display:none}" +
       ".mh-sea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px;padding-top:8px}" +
-      ".mh-sea div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink-3);gap:3px}" +
+      ".mh-sea>div,.mh-sea>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink-3);gap:3px}" +
+      ".mh-sea>button{background:none;border:0;padding:0 0 2px;margin:0;font:inherit;font-size:11px;cursor:pointer;border-radius:5px}" +
+      ".mh-sea>button:hover i{opacity:.8}.mh-sea>button:hover{color:var(--ink)}.mh-sea>button:focus-visible{outline:2px solid #1d5fa8;outline-offset:2px}" +
+      ".mh-sea>button[aria-pressed=true]{color:var(--ink);font-weight:700;background:var(--bg-2,rgba(0,0,0,.05))}.mh-sea>button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--ink)}" +
+      ".mh-sea>button[disabled]{cursor:default}" +
+      ".mh-sead{border-top:1px solid var(--line,rgba(0,0,0,.1));padding-top:12px;display:flex;flex-direction:column;gap:12px}.mh-sead[hidden]{display:none}" +
+      ".mh-sead-h{font-size:15px;color:var(--ink)}.mh-sead-h .mi-lo{color:#1d5fa8;font-weight:700}.mh-sead-h .mi-hi{color:#b4530a;font-weight:700}" +
+      ".mh-sead-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mh-sead-g>div{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:10px;padding:10px 12px}" +
+      ".mh-sead-g .k{font-size:12px;color:var(--ink-3)}.mh-sead-g .v{font-size:19px;font-weight:700;color:var(--ink)}.mh-sead-g .s{font-size:12px;color:var(--ink-3)}" +
+      ".mh-yrs{display:flex;flex-wrap:wrap;gap:5px}.mh-yrs span{font-size:12px;padding:3px 8px;border-radius:999px}.mh-yrs .lo{background:rgba(29,95,168,.14);color:#174d88}.mh-yrs .hi{background:rgba(180,83,10,.14);color:#8f420a}" +
+      "@media (max-width:760px){.mh-sead-g{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
       ".mh-sea i{display:block;width:100%;border-radius:4px 4px 0 0;min-height:2px}" +
       ".mh-sea b{font-size:11px;color:var(--ink);font-weight:700}" +
       "table.mh-grid{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}" +
@@ -17334,16 +17338,60 @@ body { letter-spacing: -.003em; }
   function mhSeason(T, V) {
     var yr = {};
     T.forEach(function (t, i) { if (V[i] != null) (yr[t.slice(0, 4)] = yr[t.slice(0, 4)] || []).push([+t.slice(5, 7) - 1, V[i]]); });
-    var sum = [], cnt = [];
-    for (var m = 0; m < 12; m++) { sum[m] = 0; cnt[m] = 0; }
+    var sum = [], cnt = [], by = [];
+    for (var m = 0; m < 12; m++) { sum[m] = 0; cnt[m] = 0; by[m] = []; }
     Object.keys(yr).forEach(function (y) {
       var a = yr[y];
       if (a.length < 9) return;  /* a year needs most of its months */
       var mean = a.reduce(function (s, x) { return s + x[1]; }, 0) / a.length;
-      a.forEach(function (x) { sum[x[0]] += (x[1] / mean - 1) * 100; cnt[x[0]]++; });
+      a.forEach(function (x) { var d = (x[1] / mean - 1) * 100; sum[x[0]] += d; cnt[x[0]]++; by[x[0]].push([y, d, x[1]]); });
     });
     var pct = sum.map(function (s, m) { return cnt[m] ? s / cnt[m] : null; });
-    return { pct: pct, years: Object.keys(yr).filter(function (y) { return yr[y].length >= 9; }).length };
+    return { pct: pct, by: by, years: Object.keys(yr).filter(function (y) { return yr[y].length >= 9; }).length };
+  }
+  /* Cheap and dear months, shared by Mandi history and International prices.
+     Each bar is a button: a click opens that month's own record below the
+     bars (how many years it went the usual way, every year's figure, recent
+     prices) without redrawing the page. */
+  function mhSeaDetail(sea, m, fmt) {
+    var rows = (sea.by && sea.by[m] || []).slice().sort(function (a, b) { return a[0] < b[0] ? 1 : -1; }), p = sea.pct[m], n = rows.length;
+    if (!n || p == null) return '<p class="mi-sub" style="margin:0">No full years of prices for ' + MH_MON[m] + ".</p>";
+    var cheap = p < 0, word = cheap ? "cheaper" : "dearer";
+    var same = rows.filter(function (r) { return cheap ? r[1] < 0 : r[1] > 0; }), share = same.length / n;
+    var habit = share >= 0.75 ? ["a strong habit", "mi-lo"] : share >= 0.6 ? ["a usual habit", ""] : ["weak, close to a coin toss", "mi-hi"];
+    var pc = function (d) { return (d > 0 ? "+" : "&minus;") + Math.abs(d).toFixed(1) + "%"; };
+    var most = rows.reduce(function (b, r) { return cheap ? (r[1] < b[1] ? r : b) : (r[1] > b[1] ? r : b); }, rows[0]);
+    var odd = rows.filter(function (r) { return cheap ? r[1] > 0 : r[1] < 0; }).sort(function (a, b) { return Math.abs(b[1]) - Math.abs(a[1]); })[0];
+    var rec = rows.slice(0, 5), rv = rec.map(function (r) { return r[2]; });
+    return '<div class="mh-sead-h"><b>' + MH_MON[m] + "</b> was " + word + " than its year&rsquo;s average in <b>" + same.length + " of " + n + "</b> years (" + Math.round(share * 100) + '%): <span class="' + habit[1] + '">' + habit[0] + "</span>.</div>" +
+      '<div class="mh-sead-g">' +
+      '<div><span class="k">On average</span><span class="v">' + pc(p) + '</span><span class="s">against the year&rsquo;s average price</span></div>' +
+      '<div><span class="k">Most ' + word + "</span><span class=\"v\">" + pc(most[1]) + '</span><span class="s">in ' + most[0] + " (" + fmt(most[2]) + ")</span></div>" +
+      '<div><span class="k">Went the other way</span><span class="v">' + (odd ? pc(odd[1]) : "never") + '</span><span class="s">' + (odd ? "worst in " + odd[0] + " (" + fmt(odd[2]) + ")" : "in these years") + "</span></div>" +
+      '<div><span class="k">' + MH_MON[m] + " price, last " + rec.length + " years</span><span class=\"v\">" + fmt(Math.min.apply(null, rv)) + " &ndash; " + fmt(Math.max.apply(null, rv)) + '</span><span class="s">' + rec[rec.length - 1][0] + "&ndash;" + rec[0][0] + "</span></div></div>" +
+      '<div class="mh-yrs">' + rows.map(function (r) { return '<span class="' + (r[1] < 0 ? "lo" : "hi") + '">' + r[0] + " <b>" + pc(r[1]) + "</b></span>"; }).join("") + "</div>" +
+      '<p class="mi-sub" style="margin:0"><b>How to read it.</b> Each chip is one year: blue, ' + MH_MON[m] + " was below that year&rsquo;s average; orange, above. 75% of years or more going the same way is a habit you can plan a purchase or sale around; 60&ndash;75% is usual but not safe; under 60% is close to a coin toss.</p>";
+  }
+  function mhSeaCard(sea, fmt, foot) {
+    var big = Math.max.apply(null, sea.pct.map(function (p) { return Math.abs(p || 0); })) || 1;
+    return '<div class="mi-card mh-seacard"><div class="mi-ch"><h3>Cheap and dear months</h3><span class="mi-sub">average of ' + sea.years + " full years &middot; click a month</span></div>" +
+      '<div class="mh-sea">' + sea.pct.map(function (p, m) {
+        var hgt = p == null ? 0 : 8 + Math.abs(p) / big * 80;
+        return '<button type="button" data-sea-m="' + m + '" aria-pressed="false"' + (p == null ? " disabled" : "") + ' aria-label="' + MH_MON[m] + ': details"><b>' + (p == null ? "" : (p > 0 ? "+" : "&minus;") + Math.abs(p).toFixed(1) + "%") + '</b><i style="height:' + hgt.toFixed(0) + "%;background:" + (p != null && p < 0 ? "#1d5fa8" : "#b4530a") + '"></i>' + MH_MON[m] + "</button>";
+      }).join("") + "</div>" +
+      '<p class="mi-sub mh-seahint" style="margin:0">' + foot + " Click a month bar to see every year for that month.</p>" +
+      sea.pct.map(function (p, m) { return p == null ? "" : '<div class="mh-sead" data-sea-d="' + m + '" hidden>' + mhSeaDetail(sea, m, fmt) + "</div>"; }).join("") + "</div>";
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-sea-m]") : null;
+      if (!b) return;
+      var card = b.closest(".mh-seacard"), m = b.getAttribute("data-sea-m"), open = b.getAttribute("aria-pressed") !== "true";
+      if (!card) return;
+      Array.prototype.forEach.call(card.querySelectorAll("[data-sea-m]"), function (x) { x.setAttribute("aria-pressed", String(open && x === b)); });
+      Array.prototype.forEach.call(card.querySelectorAll("[data-sea-d]"), function (d) { d.hidden = !(open && d.getAttribute("data-sea-d") === m); });
+      var h = card.querySelector(".mh-seahint"); if (h) h.hidden = open;
+    });
   }
   function mhResults() {
     var S = MH_STATE;
@@ -17395,13 +17443,7 @@ body { letter-spacing: -.003em; }
       '<div class="mi-sub"><span style="color:#1d5fa8;font-weight:700">&#9644; Modal price</span>' + (X.lo ? ' &nbsp; <span style="color:#1d5fa8;opacity:.5;font-weight:700">&#9632; min&ndash;max of the month</span>' : "") + " &middot; &#8377; per quintal &middot; hover for the value</div></div>";
     var seaCard = "";
     if (sea && sea.years >= 2) {
-      var big = Math.max.apply(null, sea.pct.map(function (p) { return Math.abs(p || 0); })) || 1;
-      seaCard = '<div class="mi-card"><div class="mi-ch"><h3>Cheap and dear months</h3><span class="mi-sub">average of ' + sea.years + " full years</span></div>" +
-        '<div class="mh-sea">' + sea.pct.map(function (p, m) {
-          var hgt = p == null ? 0 : 8 + Math.abs(p) / big * 80;
-          return "<div><b>" + (p == null ? "" : (p > 0 ? "+" : "&minus;") + Math.abs(p).toFixed(1) + "%") + '</b><i style="height:' + hgt.toFixed(0) + "%;background:" + (p != null && p < 0 ? "#1d5fa8" : "#b4530a") + '"></i>' + MH_MON[m] + "</div>";
-        }).join("") + "</div>" +
-        '<p class="mi-sub" style="margin:0">Blue months are cheaper than that year&rsquo;s average, orange dearer. Buying in the blue months and selling in the orange ones is the seasonal trade; it fails in years of a crop failure or a government move (MSP, stock limits, export rules).</p></div>';
+      seaCard = mhSeaCard(sea, miQtl, "Blue months are cheaper than that year&rsquo;s average, orange dearer. Buying in the blue months and selling in the orange ones is the seasonal trade; it fails in years of a crop failure or a government move (MSP, stock limits, export rules).");
     }
     /* Arrivals, all India: how much reached the mandis each month. */
     var qCard = "";
