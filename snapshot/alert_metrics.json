@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T14:37:49+05:30",
+ "generatedAt": "2026-12-28T14:42:38+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -186,9 +186,9 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 9.15,
+   "value": 14.02,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "Implied volatility (IV)"
   },
   {
@@ -196,9 +196,9 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 19.2,
+   "value": 58.4,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "IV percentile"
   },
   {
@@ -206,9 +206,9 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 28.6,
+   "value": 32.7,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "IV percentile"
   },
   {
@@ -216,9 +216,9 @@
    "label": "NIFTY put-call OI ratio",
    "group": "nifty options",
    "unit": "x",
-   "value": 0.6285229366883845,
+   "value": 0.9373673769019779,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "Put-call OI ratio"
   },
   {
@@ -226,9 +226,9 @@
    "label": "NIFTY put wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25000.0,
+   "value": 25300.0,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "Put wall"
   },
   {
@@ -236,9 +236,9 @@
    "label": "NIFTY call wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 26000.0,
+   "value": 25400.0,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "Call wall"
   },
   {
@@ -246,9 +246,9 @@
    "label": "NIFTY max pain (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25400.0,
+   "value": 25350.0,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "Max pain"
   },
   {
@@ -256,9 +256,9 @@
    "label": "NIFTY gamma flip level",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25799.0,
+   "value": 25757.0,
    "chgPct": null,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "term": "Gamma flip"
   },
   {
