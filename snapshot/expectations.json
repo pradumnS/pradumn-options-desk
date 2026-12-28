@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-28T09:11:41+00:00",
+ "builtAt": "2026-12-28T10:59:00+00:00",
  "updated": "2026-12-28",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -3474,6 +3474,39 @@
       "d5": null,
       "d5Date": null,
       "x": 0.4
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY 50",
+      "unit": "%",
+      "base": "2026-12-24",
+      "d1": 0.28,
+      "d1Date": "2026-12-28",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.5
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY IT",
+      "unit": "%",
+      "base": "2026-12-24",
+      "d1": 0.57,
+      "d1Date": "2026-12-28",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.6
+     },
+     {
+      "group": "Equities",
+      "label": "NIFTY Bank",
+      "unit": "%",
+      "base": "2026-12-24",
+      "d1": 0.58,
+      "d1Date": "2026-12-28",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.0
      },
      {
       "group": "Equities",
