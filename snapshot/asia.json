@@ -1,20 +1,20 @@
 {
  "ready": true,
- "builtAt": "2026-12-27T20:20:10+00:00",
+ "builtAt": "2026-12-28T09:11:35+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
   "flags": [
-   "the yen is weak at 161.8 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 162.8 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
-   "date": "2026-12-24",
-   "y1": 1.774,
+   "date": "2026-12-25",
+   "y1": 1.779,
    "y2": 1.892,
-   "y10": 2.774,
-   "y30": 4.023,
-   "chg20": 7,
-   "chg250": 82,
+   "y10": 2.765,
+   "y30": 4.032,
+   "chg20": 6,
+   "chg250": 80,
    "high60": {
     "level": 3.11,
     "since": "1996-08-27",
@@ -25,8 +25,8 @@
   "gap": {
    "us10": 5.04,
    "usDate": "2026-12-24",
-   "jgb10": 2.774,
-   "bp": 227,
+   "jgb10": 2.765,
+   "bp": 228,
    "chg20": 13
   },
   "boj": {
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 161.8,
-   "chg20": 1.58,
+   "last": 162.82,
+   "chg20": 2.04,
    "high1y": 163.86,
-   "date": "2026-12-25"
+   "date": "2026-12-28"
   },
   "nikkei": {
-   "chg20": 2.61
+   "chg20": -0.21
   },
   "ust": {
    "month": "2026-10-01",
@@ -57,9 +57,9 @@
    "chg1": -2.8
   },
   "ip": {
-   "month": "2026-10",
-   "mom": -1.4,
-   "yoy": -0.9,
+   "month": "2026-11",
+   "mom": 0.2,
+   "yoy": 4.8,
    "link": "https://www.meti.go.jp/english/statistics/tyo/iip/index.html"
   },
   "heads": [
@@ -92,10 +92,10 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen underperforms amid wide interest rate differentials",
-    "link": "https://www.fxstreet.com/news/japanese-yen-underperforms-amid-wide-interest-rate-differentials-202612241607",
+    "title": "Euro jumps as Japanese Yen underperforms after BoJ minutes release",
+    "link": "https://www.fxstreet.com/news/euro-jumps-as-japanese-yen-underperforms-after-boj-minutes-release-202612280755",
     "publisher": "FXStreet",
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "tier": 2
    }
   ],
@@ -254,13 +254,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6713,
+   "last": 6.6711,
    "chg20": 0.11,
-   "date": "2026-12-25"
+   "date": "2026-12-28"
   },
   "stocks": {
-   "shanghai": -1.35,
-   "hangseng": 2.12
+   "shanghai": -3.29,
+   "hangseng": -1.37
   },
   "ust": {
    "month": "2026-10-01",
@@ -273,38 +273,38 @@
   },
   "heads": [
    {
-    "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
-    "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
-    "publisher": "Investing.com",
-    "date": "2026-12-25",
-    "tier": 2
-   },
-   {
-    "title": "Asian currencies mixed as yuan, ringgit gain; dollar holds near 21-month high",
-    "link": "https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658",
-    "publisher": "Investing.com",
-    "date": "2026-12-24",
-    "tier": 2
-   },
-   {
-    "title": "Australian Dollar picks up above 0.6500 as US-China trade truce lifts mood",
-    "link": "https://www.fxstreet.com/news/australian-dollar-picks-up-above-06500-as-us-china-trade-truce-lifts-mood-202612240714",
+    "title": "China\u2019s Foreign Ministry on US export control bill: We are determined to safeguard our legitimate right",
+    "link": "https://www.fxstreet.com/news/chinas-foreign-ministry-on-us-export-control-bill-we-are-determined-to-safeguard-our-legitimate-right-202612280753",
     "publisher": "FXStreet",
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "tier": 2
    },
    {
-    "title": "New Zealand Dollar edges higher to near 0.5400 on US\u2011China trade truce extension",
-    "link": "https://www.fxstreet.com/news/new-zealand-dollar-edges-higher-to-near-05400-on-us-china-trade-truce-extension-202612240600",
+    "title": "AUD/USD Price Forecast: Remains depressed below 0.6500 amid US-China trade concerns",
+    "link": "https://www.fxstreet.com/news/aud-usd-price-forecast-remains-depressed-below-06500-amid-us-china-trade-concerns-202612280638",
     "publisher": "FXStreet",
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "tier": 2
    },
    {
-    "title": "Chinese Yuan gains on US-China trade truce rollover",
-    "link": "https://www.fxstreet.com/news/chinese-yuan-gains-on-us-china-trade-truce-rollover-202612240451",
+    "title": "United States Dollar Index rises on FOMC caution, US-China chip tensions",
+    "link": "https://www.fxstreet.com/news/united-states-dollar-index-rises-on-fomc-caution-us-china-chip-tensions-202612280534",
     "publisher": "FXStreet",
-    "date": "2026-12-24",
+    "date": "2026-12-28",
+    "tier": 2
+   },
+   {
+    "title": "China's draft \u200cAI \u200claw submitted \u200bto country's top legislature \u200cfor a \u2060first review \u2013 Xinhua",
+    "link": "https://www.fxstreet.com/news/chinas-draft-ai-law-submitted-to-countrys-top-legislature-for-a-first-review-xinhua-202612280528",
+    "publisher": "FXStreet",
+    "date": "2026-12-28",
+    "tier": 2
+   },
+   {
+    "title": "New Zealand Dollar declines on US-China tensions, economic outlook concerns",
+    "link": "https://www.fxstreet.com/news/new-zealand-dollar-declines-on-us-china-tensions-economic-outlook-concerns-202612280435",
+    "publisher": "FXStreet",
+    "date": "2026-12-28",
     "tier": 2
    }
   ],
