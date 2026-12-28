@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-27T20:20:20+00:00",
- "updated": "2026-12-27",
- "researchAge": 1,
+ "builtAt": "2026-12-28T09:07:51+00:00",
+ "updated": "2026-12-28",
+ "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -2014,7 +2014,7 @@
       "base": "2026-12-17",
       "d1": -1.52,
       "d1Date": "2026-12-18",
-      "d5": -2.23,
+      "d5": -2.35,
       "d5Date": "2026-12-24",
       "x": 1.5
      },
@@ -2025,7 +2025,7 @@
       "base": "2026-12-17",
       "d1": 0.4,
       "d1Date": "2026-12-18",
-      "d5": -1.92,
+      "d5": 1.27,
       "d5Date": "2026-12-24",
       "x": 0.2
      },
@@ -2036,7 +2036,7 @@
       "base": "2026-12-17",
       "d1": -0.53,
       "d1Date": "2026-12-18",
-      "d5": 1.87,
+      "d5": 0.8,
       "d5Date": "2026-12-24",
       "x": 0.5
      },
@@ -2474,7 +2474,7 @@
       "base": "2026-12-17",
       "d1": -1.52,
       "d1Date": "2026-12-18",
-      "d5": -2.23,
+      "d5": -2.35,
       "d5Date": "2026-12-24",
       "x": 1.5
      },
@@ -2485,7 +2485,7 @@
       "base": "2026-12-17",
       "d1": 0.4,
       "d1Date": "2026-12-18",
-      "d5": -1.92,
+      "d5": 1.27,
       "d5Date": "2026-12-24",
       "x": 0.2
      },
@@ -2496,7 +2496,7 @@
       "base": "2026-12-17",
       "d1": -0.53,
       "d1Date": "2026-12-18",
-      "d5": 1.87,
+      "d5": 0.8,
       "d5Date": "2026-12-24",
       "x": 0.5
      },
@@ -2756,8 +2756,8 @@
       "base": "2026-12-22",
       "d1": 0.4,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.6,
+      "d5Date": "2026-12-27",
       "x": 1.7
      },
      {
@@ -3017,8 +3017,8 @@
       "base": "2026-12-22",
       "d1": 0.4,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.6,
+      "d5Date": "2026-12-27",
       "x": 1.7
      },
      {
@@ -3671,34 +3671,64 @@
    "types": []
   },
   {
-   "id": "cal-2026-12-30-US-FOMC rate decision",
+   "id": "us-fomc-minutes-2026-12",
    "date": "2026-12-30",
-   "time": null,
+   "time": "2:00 pm New York",
    "country": "US",
-   "countryName": "United States",
-   "category": "Calendar",
-   "event": "FOMC rate decision",
-   "metric": null,
-   "unit": null,
+   "category": "Central bank",
+   "event": "FOMC minutes of the 8-9 December meeting",
+   "metric": "Minutes (no number)",
+   "unit": "",
    "previous": null,
-   "previousNote": null,
-   "why": null,
+   "previousNote": "On 9 Dec the Fed raised rates 25 bp to 4.00-4.25%, unanimously (12-0), and signalled two more moves in 2027. Futures price about 85% odds of another 25 bp hike on 27 Jan and about 61% for March (CME FedWatch, 24 Dec, via Kalkine).",
+   "why": "The last Fed communication before the 8 Jan payrolls and the 27 Jan meeting: how many officials favoured an early follow-up hike sets January pricing in thin year-end trade.",
+   "coverageNote": "Added 28 Dec. Minutes publish three weeks after the meeting; the 30 Dec date is from Kalkine's preview (page blocked; read from the search result). Minutes carry no consensus number, so there are no numeric views.",
+   "releaseAt": "2026-12-30T14:00:00-05:00",
+   "releaseIST": "Thu 31 Dec, 00:30 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "Many officials back a January follow-up hike",
+     "then": "January odds above 90%: 2-year yields and the dollar up, gold and silver lower, the rupee weaker, NIFTY softer."
+    },
+    {
+     "if": "Minutes match the statement: data-dependent, two 2027 moves",
+     "then": "Little change to 85% January pricing; yields, gold and the rupee trade on year-end flows."
+    },
+    {
+     "if": "Several officials flag slowing growth (payrolls -6k, GDPNow 0.8%) and want a pause",
+     "then": "January odds fall: yields and the dollar ease, gold up, the rupee firmer, FPI flows into NIFTY."
+    }
+   ],
+   "thin": true,
+   "countryName": "United States",
    "days": 2,
-   "views": [],
+   "views": [
+    {
+     "source": "Kalkine (CME FedWatch)",
+     "type": "Media",
+     "view": "Markets read the 30 Dec minutes with January hike odds near 85%; no forecast of the minutes' tone",
+     "published": "2026-12-24",
+     "link": "https://kalkine.com/news/general-news/how-will-markets-read-the-fed-minutes-on-december-30-with-january-hike-odds-near-85",
+     "old": false
+    }
+   ],
    "summary": null,
    "actual": null,
    "verdict": null,
-   "types": [],
-   "calendarOnly": true,
-   "importance": "medium",
-   "released": false,
-   "releaseAt": null,
-   "releaseIST": null,
+   "printGuide": null,
+   "types": [
+    "Media"
+   ],
    "dateSources": [
     "ForexFactory"
    ],
-   "dateConfirmed": false,
-   "detail": "14:00 ET"
+   "dateConfirmed": false
   },
   {
    "id": "eia-petroleum-2026-12-30",
@@ -3709,10 +3739,10 @@
    "event": "EIA weekly petroleum stocks (week ended 25 Dec)",
    "metric": "Commercial crude stock change",
    "unit": " mb",
-   "previous": null,
-   "previousNote": "The run of builds through early December (four straight to 4 Dec, +2.4 mb in the 9 Dec report) backed the 2027 surplus story; year-end tax-driven draws are usual in late December.",
+   "previous": 0.8,
+   "previousNote": "Week to 18 Dec: +0.8 mb (828k) to 423.3 mb against a 0.76 mb draw in the Reuters poll; API had +2.5 mb; refinery runs 98.2%. The week before: -2.1 mb (EIA, 23 Dec).",
    "why": "Last inventory read of the year: a big draw would support Brent's Middle East premium into January, a build would add to the surplus story.",
-   "coverageNote": "Added 27 Dec. The API estimate and the Reuters poll publish on 29-30 Dec; no forecast exists yet. The desk reads the actual from the EIA Weekly Petroleum Status Report.",
+   "coverageNote": "Added 27 Dec. 28 Dec: Christmas fell on a Friday, so by EIA's rule (delays only for Monday-Wednesday holidays) the report should stay on Wednesday 30 Dec. The API estimate and the Reuters poll publish 29-30 Dec; no forecast exists yet. Previous from the 23 Dec report (Oil & Gas 360, RTT News). The desk reads the actual from the EIA Weekly Petroleum Status Report.",
    "releaseAt": "2026-12-30T10:30:00-05:00",
    "releaseIST": "Wed 30 Dec, 21:00 IST",
    "importance": "medium",
@@ -3761,7 +3791,7 @@
    "previous": 49.4,
    "previousNote": "November 49.4 (October 49.3, September 50.1), a second month below 50 (NBS, 1 Dec). The NBS publishes on the last day of the month.",
    "why": "Year-end read on China's factories: below 50 again would weigh on copper, oil and NIFTY Metal into the new year.",
-   "coverageNote": "Added 26 Nov; the date follows the NBS pattern of releasing on the last day of the month and is not yet confirmed on its calendar. No forecast exists yet; polls publish about 28-30 Dec. 27 Dec: still no poll; November actual (49.4) filled in as the previous. Reuters and Bloomberg polls usually appear 29-30 Dec.",
+   "coverageNote": "Added 26 Nov; the date follows the NBS pattern of releasing on the last day of the month and is not yet confirmed on its calendar. No forecast exists yet; polls publish about 28-30 Dec. 27 Dec: still no poll; November actual (49.4) filled in as the previous. Reuters and Bloomberg polls usually appear 29-30 Dec. 28 Dec: no poll yet.",
    "releaseAt": "2026-12-31T09:30:00+08:00",
    "releaseIST": "Thu 31 Dec, 07:00 IST",
    "importance": "high",
@@ -3866,7 +3896,7 @@
    "previous": 55.4,
    "previousNote": "November: 55.4 (October 55.5; consensus 55.0), an 11th month of expansion; new orders 56.9, production 54.8, employment 54.2, prices paid 70.2 from 75.2 (ISM, 1 Dec).",
    "why": "The first hard read on December activity, four days before the December payrolls and three weeks before the 27 Jan FOMC. Prices paid near 70 keeps a January or March hike priced; a fall in new orders would be the first sign the 2026 hikes are biting.",
-   "coverageNote": "Added 7 Dec. No consensus exists yet; the Bloomberg and Reuters medians appear the week before release. The S&P Global flash PMI (mid-December) is the first steer. 27 Dec: no consensus published yet (FinanceCalendar notes none as of late December); ISM says manufacturing expanded for an 11th month in November.",
+   "coverageNote": "Added 7 Dec. No consensus exists yet; the Bloomberg and Reuters medians appear the week before release. The S&P Global flash PMI (mid-December) is the first steer. 27 Dec: no consensus published yet (FinanceCalendar notes none as of late December); ISM says manufacturing expanded for an 11th month in November. 28 Dec: still no ISM consensus. The S&P Global flash manufacturing PMI (16 Dec) fell to 52.2 from 53.8 against 54.0 expected, with output at 49.2, the first contraction since May 2025 (S&P Global commentary, 17 Dec); the final S&P PMI also comes on 4 Jan.",
    "releaseAt": "2027-01-04T10:00:00-05:00",
    "releaseIST": "Mon 04 Jan, 20:30 IST",
    "importance": "high",
@@ -4001,7 +4031,7 @@
    "previous": -6,
    "previousNote": "November -6k against about 90k expected; unemployment 4.0% (from 4.1%); hourly pay +0.2% m/m, 3.0% y/y; 78k of downward revisions (BLS, 4 Dec).",
    "why": "After November's surprise drop, December payrolls decide whether the Fed's January meeting brings another hike or a pause.",
-   "coverageNote": "Added 5 Dec; date assumed from the BLS pattern (first Friday after the week containing the 12th, shifted by the New Year holiday) and not yet confirmed on its schedule. No forecasts exist yet. 27 Dec: BLS confirms 8 Jan. Continuum's +125k is the only forecast found; the Bloomberg and Reuters consensus publish in the first week of January.",
+   "coverageNote": "Added 5 Dec; date assumed from the BLS pattern (first Friday after the week containing the 12th, shifted by the New Year holiday) and not yet confirmed on its schedule. No forecasts exist yet. 27 Dec: BLS confirms 8 Jan. Continuum's +125k is the only forecast found; the Bloomberg and Reuters consensus publish in the first week of January. 28 Dec: searched again; no new forecast published over the holiday.",
    "releaseAt": "2027-01-08T08:30:00-05:00",
    "releaseIST": "Fri 08 Jan, 19:00 IST",
    "importance": "high",
@@ -4080,6 +4110,51 @@
    ],
    "dateConfirmed": false,
    "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+  },
+  {
+   "id": "cn-cpi-2026-12",
+   "date": "2027-01-09",
+   "time": "9:30 am Beijing (provisional; NBS 2027 calendar not yet confirmed)",
+   "country": "CN",
+   "category": "Inflation",
+   "event": "China consumer and producer prices, December",
+   "metric": "CPI, year on year",
+   "unit": "%",
+   "previous": 0.6,
+   "previousNote": "November CPI 0.6% y/y (-0.2% m/m), below the 0.8% Yicai survey; core 0.8%; PPI 5.3% y/y from 5.7%, also below the 5.4% expected (NBS, 9 Dec).",
+   "why": "PPI above 5% on oil and metals is China exporting inflation; a softer December would ease the commodity story behind copper and MCX metals.",
+   "coverageNote": "Added 28 Dec. Date from FinanceCalendar (Saturday 9 Jan, provisional until the NBS publishes its 2027 calendar). No forecast exists yet; Reuters and Yicai polls appear a few days before release. The desk reads CPI from the NBS release; PPI is noted in the outcome.",
+   "releaseAt": "2027-01-09T09:30:00+08:00",
+   "releaseIST": "Sat 09 Jan, 07:00 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "CPI 0.8% or higher, PPI above 5.5%",
+     "then": "Yuan firm, copper and oil supported, less room for PBoC easing; NIFTY Metal gains, a mild weight on the rupee via commodities."
+    },
+    {
+     "if": "CPI 0.4% to 0.7%, PPI 4.5% to 5.5%",
+     "then": "Little reaction; copper trades on the 31 Dec PMI and US data; no change for gold, the dollar or NIFTY."
+    },
+    {
+     "if": "CPI 0.3% or lower, PPI below 4.5%",
+     "then": "Demand worries: copper and oil down 1-2%, yuan softer, easing bets rise; cheaper commodities help the rupee and Indian OMCs."
+    }
+   ],
+   "thin": true,
+   "countryName": "China",
+   "days": 12,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "in-cpi-2026-12",
@@ -4213,7 +4288,7 @@
    "previous": 0.2,
    "previousNote": "November: core +0.2% m/m (2.9% y/y), the first sub-0.3 since July; headline -0.1% m/m, 3.7% y/y on an 8.6% gasoline drop (BLS, 10 Dec).",
    "why": "The last inflation print before the 27 Jan FOMC, which markets price at about 85% for a hike; a second 0.2 core would feed the 'peak' debate, a 0.3 would seal the hike.",
-   "coverageNote": "Added 27 Dec from the BLS schedule (13 Jan 2027, 8:30 am). The Cleveland Fed nowcast is the only number so far; the Bloomberg consensus appears about 8-11 Jan.",
+   "coverageNote": "Added 27 Dec from the BLS schedule (13 Jan 2027, 8:30 am). The Cleveland Fed nowcast is the only number so far; the Bloomberg consensus appears about 8-11 Jan. 28 Dec: Continuum's preview (22 Dec) added; Bloomberg and Reuters consensus appear the week before release.",
    "releaseAt": "2027-01-13T08:30:00-05:00",
    "releaseIST": "Wed 13 Jan, 19:00 IST",
    "importance": "high",
@@ -4252,13 +4327,22 @@
      "published": "2026-12-24",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
+    },
+    {
+     "source": "Continuum Economics",
+     "type": "Research house",
+     "view": "Core CPI +0.2% m/m (0.17% unrounded), 2.9% y/y unchanged; headline -0.1% m/m, 3.3% y/y from 3.7%",
+     "value": 0.2,
+     "published": "2026-12-22",
+     "link": "https://continuumeconomics.com/a/3143e5a4/preview-due-january-13-us-december-cpi-core-rate-may-provide-some-relief",
+     "old": false
     }
    ],
    "summary": {
-    "n": 1,
-    "low": 0.24,
+    "n": 2,
+    "low": 0.2,
     "high": 0.24,
-    "median": 0.24
+    "median": 0.22
    },
    "actual": null,
    "verdict": null,
@@ -4406,7 +4490,8 @@
     "note": "History: every US core CPI report since January 2025, average move from the day before to the day after, and how often it rose. 0.3 and 0.4 share the hot group. Core PCE comes after CPI, so much of it is already known and its moves are usually smaller; markets react to the surprise against forecasts, not the level."
    },
    "types": [
-    "Central bank"
+    "Central bank",
+    "Research house"
    ]
   },
   {
@@ -4498,6 +4583,51 @@
    ],
    "dateConfirmed": false,
    "detail": "The consuming countries' view of the oil balance, mid-month; often the counter to OPEC's."
+  },
+  {
+   "id": "us-retail-2026-12",
+   "date": "2027-01-15",
+   "time": "8:30 am New York",
+   "country": "US",
+   "category": "Activity",
+   "event": "US retail sales, December",
+   "metric": "Retail sales, month on month",
+   "unit": "%",
+   "previous": 0.0,
+   "previousNote": "November virtually unchanged at $748.7bn; October revised to +0.3%; ex gasoline +0.5%; control group +0.7% (Census, 16 Dec).",
+   "why": "The holiday-season close, two days after CPI and twelve days before the 27 Jan FOMC that markets price for a hike.",
+   "coverageNote": "Added 28 Dec. The 15 Jan date is from the Census November release (as reproduced by FedPrimeRate) and ForexFundamentals. No consensus exists yet; polls appear the week before.",
+   "releaseAt": "2027-01-15T08:30:00-05:00",
+   "releaseIST": "Fri 15 Jan, 19:00 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "0.6% or more, control group strong",
+     "then": "January hike locks in: 2-year yields and the dollar up, gold softer, the rupee weaker, NIFTY under FPI selling."
+    },
+    {
+     "if": "0.0% to 0.5%",
+     "then": "No change to the Fed path; modest moves in yields, gold and the rupee."
+    },
+    {
+     "if": "Negative, with the control group down",
+     "then": "Pause bets grow: yields and the dollar fall, gold and silver up, the rupee firmer, NIFTY supported."
+    }
+   ],
+   "thin": true,
+   "countryName": "United States",
+   "days": 18,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "cal-2027-01-15-WD-Baker Hughes rig count",
@@ -4681,7 +4811,7 @@
      "then": "Yen up 2%, JGB yields jump, carry unwind hits US tech and NIFTY; gold mixed as the dollar falls."
     }
    ],
-   "thin": true,
+   "thin": false,
    "countryName": "Japan",
    "days": 25,
    "views": [
@@ -4710,10 +4840,28 @@
      "published": "2026-11-29",
      "link": "https://whbl.com/2026/11/29/boj-likely-to-raise-rates-in-december-may-reach-2-25-next-year-maeda-says/",
      "old": true
+    },
+    {
+     "source": "Daiwa (via InvestingLive)",
+     "type": "Bank",
+     "view": "Highly sceptical of a January move unless the yen falls sharply; 1.75% in March 2027, then 2%",
+     "value": 0,
+     "published": "2026-12-23",
+     "link": "https://investinglive.com/central-banks/boj-rate-hikes-won-t-stop-at-1-75-says-daiwa-march-next-then-2/",
+     "old": false
+    },
+    {
+     "source": "Kenanga Investment Bank (via Business Today Malaysia)",
+     "type": "Bank",
+     "view": "Two more 25 bp hikes in 2027, in June and December, taking the policy rate to 2%; no January move",
+     "value": 0,
+     "published": "2026-12-21",
+     "link": "https://www.businesstoday.com.my/2026/12/21/kenanga-sees-stronger-yen-in-2027-and-expects-boj-raise-interest-rate-to-2/",
+     "old": false
     }
    ],
    "summary": {
-    "n": 1,
+    "n": 3,
     "low": 0,
     "high": 0,
     "median": 0
@@ -4722,6 +4870,7 @@
    "verdict": null,
    "printGuide": null,
    "types": [
+    "Bank",
     "Independent analyst",
     "Media",
     "Poll of economists"
@@ -4730,6 +4879,51 @@
     "Bank of Japan"
    ],
    "dateConfirmed": false
+  },
+  {
+   "id": "jp-cpi-2026-12",
+   "date": "2027-01-22",
+   "time": "8:30 am Tokyo (23:30 GMT on 21 Jan); date from the Statistics Bureau pattern, not confirmed",
+   "country": "JP",
+   "category": "Inflation",
+   "event": "Japan national consumer prices, December",
+   "metric": "Core CPI (ex fresh food), year on year",
+   "unit": "%",
+   "previous": 2.6,
+   "previousNote": "November core 2.6% y/y (October 2.2%), in line with consensus; headline 2.5%; ex fresh food and energy 2.2% (Statistics Bureau, 18 Dec). Tokyo's December core rose to 3.1%.",
+   "why": "Lands the morning of the 22 Jan Bank of Japan decision; Tokyo's 3.1% points to a national pickup that could revive January hike talk.",
+   "coverageNote": "Added 28 Dec. No forecast exists yet; consensus appears about a week before release. The date follows the Statistics Bureau pattern (Friday around the 20th) and should be confirmed.",
+   "releaseAt": "2027-01-22T08:30:00+09:00",
+   "releaseIST": "Fri 22 Jan, 05:00 IST",
+   "importance": "medium",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "Core 3.0% or higher",
+     "then": "January BoJ hike odds rise; yen firms, Japan's 10-year higher; a softer dollar helps gold; little effect on NIFTY or the rupee."
+    },
+    {
+     "if": "Core 2.6% to 2.9%",
+     "then": "BoJ holds as expected with March in view; USD/JPY trades on US yields."
+    },
+    {
+     "if": "Core 2.5% or lower",
+     "then": "Doubts over a March hike; the yen weakens with intervention risk; JGB yields ease; neutral for gold and US yields."
+    }
+   ],
+   "thin": true,
+   "countryName": "Japan",
+   "days": 25,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "cal-2027-01-22-WD-Baker Hughes rig count",
@@ -4929,7 +5123,7 @@
    "previous": 4.3,
    "previousNote": "Q3 2026 4.3% annualised (third estimate, 23 Dec), the fastest since 2023, with consumer spending 3.9% and GDI 4.6%; AI investment the driver. November retail control group +0.7%.",
    "why": "First read on whether the economy slowed from the Q3 pace the day after the January FOMC; released together with December PCE.",
-   "coverageNote": "Added 27 Dec from the BEA schedule (28 Jan 2027, with the December Personal Income and Outlays). No forecast or nowcast read yet; the Atlanta Fed GDPNow for Q4 is the first place to look.",
+   "coverageNote": "Added 27 Dec from the BEA schedule (28 Jan 2027, with the December Personal Income and Outlays). No forecast or nowcast read yet; the Atlanta Fed GDPNow for Q4 is the first place to look. 28 Dec: GDPNow (0.8%, 23 Dec) added; next GDPNow update 4 Jan. No bank forecasts for the advance print found yet.",
    "releaseAt": "2027-01-28T08:30:00-05:00",
    "releaseIST": "Thu 28 Jan, 19:00 IST",
    "importance": "high",
@@ -4955,12 +5149,29 @@
    "thin": true,
    "countryName": "United States",
    "days": 31,
-   "views": [],
-   "summary": null,
+   "views": [
+    {
+     "source": "Atlanta Fed GDPNow",
+     "type": "Model",
+     "view": "Q4 real GDP 0.8% annualised (23 Dec), down from 1.5% on 17 Dec and 3.1% on 1 Dec; consumer spending 1.8%, housing and net exports drag",
+     "value": 0.8,
+     "published": "2026-12-23",
+     "link": "https://investinglive.com/central-banks/atlanta-fed-gdpnow-estimate-for-q4-growth-falls-sharply-to-0-8-from-1-5/",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 1,
+    "low": 0.8,
+    "high": 0.8,
+    "median": 0.8
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [
+    "Model"
+   ]
   },
   {
    "id": "us-pce-2026-12",
@@ -5271,6 +5482,51 @@
    "types": [
     "Research house"
    ]
+  },
+  {
+   "id": "jp-tokyo-cpi-2027-01",
+   "date": "2027-01-29",
+   "time": "8:30 am Tokyo (23:30 GMT on 28 Jan); date from the Statistics Bureau pattern, not confirmed",
+   "country": "JP",
+   "category": "Inflation",
+   "event": "Tokyo consumer prices, January",
+   "metric": "Tokyo core CPI, year on year",
+   "unit": "%",
+   "previous": 3.1,
+   "previousNote": "December 3.1% (November 2.9%), just under the 3.2% consensus; headline 3.1%, ex fresh food and energy 2.6% (Statistics Bureau, 25 Dec).",
+   "why": "First read after the 22 Jan BoJ meeting and two days after the FOMC; steers March hike pricing and the yen.",
+   "coverageNote": "Added 28 Dec. No forecast exists yet; calendar consensus appears about a week before release. The date follows the Statistics Bureau pattern (last Friday of the month) and should be confirmed.",
+   "releaseAt": "2027-01-29T08:30:00+09:00",
+   "releaseIST": "Fri 29 Jan, 05:00 IST",
+   "importance": "medium",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "Tokyo core 3.2% or higher",
+     "then": "March BoJ hike priced firmly; yen firms, Japan's 10-year higher; gold helped by a softer dollar."
+    },
+    {
+     "if": "2.8% to 3.1%",
+     "then": "No change to the BoJ path; USD/JPY drifts with US yields after the FOMC."
+    },
+    {
+     "if": "2.7% or lower",
+     "then": "Hike doubts; the yen softens with intervention risk; JGB yields ease; neutral for NIFTY and the rupee."
+    }
+   ],
+   "thin": true,
+   "countryName": "Japan",
+   "days": 32,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "cal-2027-01-29-WD-Baker Hughes rig count",
@@ -6164,18 +6420,51 @@
    "published": "2026-12-23",
    "link": "https://freepressjournal.in/business/nifty-likely-to-hit-29500-by-december-2027-with-15-upside-potential-driven-by-earnings-growth-says-emkay-global-report",
    "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "Barclays (via InvestingLive)",
+   "type": "Bank",
+   "horizon": "2027",
+   "view": "$88 a barrel for 2027, raised from $85 on 10 Dec; risks skewed higher on a smaller 0.9 mb/d surplus and reserve refilling",
+   "value": 88,
+   "published": "2026-12-21",
+   "link": "https://investinglive.com/commodities/barclays-doubts-the-2027-oil-glut-and-sees-upside-risk-to-its-88-brent-forecast/",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "OCBC (via Business Today Malaysia)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "End-2027 Brent cut to $75 from $85 as Middle East tensions ease; end-2026 kept at $100",
+   "value": 75,
+   "published": "2026-11-11",
+   "link": "https://www.businesstoday.com.my/2026/11/11/ocbc-revises-2027-crude-oil-outlook-amid-easing-geopolitical-tensions-in-middle-east/",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "Citi (via OilPrice)",
+   "type": "Bank",
+   "horizon": "2027 average",
+   "view": "2027 average $65; Q3 2026 raised to $80, Q4 2026 $70",
+   "value": 65,
+   "published": "2026-08-07",
+   "link": "https://oilprice.com/Latest-Energy-News/World-News/Citi-Lifts-Brent-Outlook-but-Still-Sees-Oil-Falling-in-2027.html",
+   "old": true
   }
  ],
  "byType": {
-  "Bank": 75,
+  "Bank": 80,
+  "Research house": 16,
   "Central bank": 15,
-  "Research house": 15,
   "Poll of economists": 11,
-  "Media": 10,
+  "Media": 11,
   "Government": 7,
   "Market pricing": 7,
+  "Model": 3,
   "Independent analyst": 3,
-  "Model": 2,
   "Prediction market": 1,
   "Rating agency": 1
  },
@@ -6190,10 +6479,10 @@
   }
  },
  "counts": {
-  "events": 44,
-  "withViews": 18,
-  "thin": 23,
-  "views": 74,
-  "outlooks": 73
+  "events": 48,
+  "withViews": 20,
+  "thin": 27,
+  "views": 79,
+  "outlooks": 76
  }
 }
