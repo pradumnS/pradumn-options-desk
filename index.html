@@ -15835,7 +15835,9 @@ body { letter-spacing: -.003em; }
   }
   function ipBody(E) {
     var D = ipData(E), nm = esc(E.label), t = Math.min(Math.max(E.tier, 1), 3);
-    if (D.loading) return D.err ? '<div class="mi-warn">The history of ' + nm + " could not be read (" + esc(D.err) + ").</div>" : '<p class="mi-sub">Loading ' + nm + "&hellip;</p>";
+    var note = t === 3 ? "a reference price: no exchange contract, so no trade plan" : E.from !== "desk" ? "exchange futures without a usable option on this desk: prices and seasons only" : "";
+    var noteP = note ? '<p class="mi-sub" style="text-align:center">T' + t + " &middot; " + note + "</p>" : "";
+    if (D.loading) return noteP + (D.err ? '<div class="mi-warn">The history of ' + nm + " could not be read (" + esc(D.err) + ").</div>" : '<p class="mi-sub">Loading ' + nm + "&hellip;</p>");
     var MT = D.months.t, MV = D.months.v, daily = IP_STATE.per === "d" && D.daily.length > 20;
     if (IP_STATE.per === "d" && !daily && D.daily.length <= 20) IP_STATE.per = "m";
     var T, V;
@@ -15846,7 +15848,7 @@ body { letter-spacing: -.003em; }
       T = keep.map(function (i) { return MT[i]; }); V = keep.map(function (i) { return MV[i]; });
     }
     var fv = MV.filter(function (v) { return v != null; });
-    if (!fv.length && !D.daily.length) return '<div class="mi-warn">No prices are stored for ' + nm + ".</div>";
+    if (!fv.length && !D.daily.length) return noteP + '<div class="mi-warn">No prices are stored for ' + nm + ".</div>";
     /* the latest price and the change in a year use the whole history */
     var lastP = agN(E.last) != null ? E.last : D.daily.length ? D.daily[D.daily.length - 1][1] : fv[fv.length - 1];
     var lastD = agS(E.asOf) || (D.daily.length ? D.daily[D.daily.length - 1][0] : MT[MT.length - 1]);
@@ -15873,7 +15875,7 @@ body { letter-spacing: -.003em; }
       (cheap != null ? tile("Cheapest month to buy", MH_MON[cheap], "on average " + Math.abs(sea.pct[cheap]).toFixed(1) + "% below the year; dearest " + MH_MON[dear] + " (+" + sea.pct[dear].toFixed(1) + "%)", "", true)
         : tile("Cheapest month to buy", "&mdash;", "needs two full years of prices", "", true)) + "</div>";
     var head = '<div class="mi-sub" style="text-align:center"><span class="ag-tier ag-t' + t + '">T' + t + "</span> " + nm + ' <span class="mi-cat">&middot; ' + esc(E.exchange || "series") + "</span> &middot; " + esc(D.src) +
-      (t === 3 ? '<br><span class="mi-cat">a reference price: no exchange contract, so no trade plan</span>' : t === 2 ? '<br><span class="mi-cat">exchange futures, no options here: prices and seasons only</span>' : "") + "</div>";
+      (note ? '<br><span class="mi-cat">' + note + "</span>" : "") + "</div>";
     var chart = '<div class="mi-card"><div class="mi-ch"><h3>Price over the ' + (daily ? "last year" : "years") + '</h3><span class="mi-sub">' + ipLabel(T[0]) + " &ndash; " + ipLabel(T[T.length - 1]) + "</span></div>" + ipChart(T, V) +
       '<div class="mi-sub"><span style="color:#1d5fa8;font-weight:700">&#9644; ' + (daily ? "Daily close" : "Monthly average") + "</span> &middot; " + u + " &middot; hover for the value</div></div>";
     var seaCard = "";
