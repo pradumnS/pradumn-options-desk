@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-28T23:18:16+00:00",
+ "builtAt": "2026-12-29T00:46:21+00:00",
  "updated": "2026-12-28",
  "researchAge": 1,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -2467,7 +2467,7 @@
       "label": "Dollar index",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": 0.35,
+      "d1": 0.34,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
@@ -2489,18 +2489,18 @@
       "label": "Gold",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -1.08,
+      "d1": -0.81,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 1.1
+      "x": 0.8
      },
      {
       "group": "Commodities",
       "label": "Brent crude",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -3.03,
+      "d1": -3.01,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
@@ -2511,11 +2511,11 @@
       "label": "Copper",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": 0.37,
+      "d1": 0.47,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 0.3
+      "x": 0.4
      },
      {
       "group": "Equities",
@@ -2761,7 +2761,7 @@
       "label": "Dollar index",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": 0.35,
+      "d1": 0.34,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
@@ -2772,29 +2772,29 @@
       "label": "USD/INR",
       "unit": "%",
       "base": "2026-12-27",
-      "d1": 0.59,
+      "d1": -0.1,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 2.6
+      "x": 0.4
      },
      {
       "group": "Commodities",
       "label": "Gold",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -1.08,
+      "d1": -0.81,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 1.1
+      "x": 0.8
      },
      {
       "group": "Commodities",
       "label": "Brent crude",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -3.03,
+      "d1": -3.01,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
@@ -2805,11 +2805,11 @@
       "label": "Copper",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": 0.37,
+      "d1": 0.47,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 0.3
+      "x": 0.4
      },
      {
       "group": "Equities",
@@ -2838,7 +2838,7 @@
       "label": "WTI crude",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -1.03,
+      "d1": -1.0,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
@@ -2849,28 +2849,28 @@
       "label": "Natural gas (US)",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -19.95,
+      "d1": -19.6,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 9.2
+      "x": 9.1
      },
      {
       "group": "Commodities",
       "label": "Silver",
       "unit": "%",
       "base": "2026-12-24",
-      "d1": -0.86,
+      "d1": -0.39,
       "d1Date": "2026-12-28",
       "d5": null,
       "d5Date": null,
-      "x": 0.4
+      "x": 0.2
      }
     ],
     "biggest": [
      "Natural gas (US)",
-     "USD/INR",
-     "Dollar index"
+     "Dollar index",
+     "Brent crude"
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
