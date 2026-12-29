@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhansi mandi bhav · family rates</title>
+<link rel="icon" href="app/icon.svg">
+<style>
+  :root { --ink: #16202c; --ink2: #55616f; --line: #dfe4ea; --bg: #f6f7f4; --card: #fff; --blue: #1d5fa8; --green: #1f7a4a; --red: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 14px 60px; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  .sub { color: var(--ink2); font-size: 14px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  label { display: block; font-weight: 650; margin: 14px 0 6px; }
+  label small { font-weight: 400; color: var(--ink2); }
+  input, select, textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid #c8cfd8; border-radius: 10px; background: #fff; color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(29,95,168,.25); border-color: var(--blue); }
+  .crops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .crops button { font: inherit; padding: 12px 4px; border: 1px solid #c8cfd8; border-radius: 10px; background: #fff; cursor: pointer; line-height: 1.2; }
+  .crops button small { display: block; font-size: 12px; color: var(--ink2); }
+  .crops button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .crops button[aria-pressed="true"] small { color: #dbe8f7; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .go { width: 100%; margin-top: 18px; padding: 15px; font: inherit; font-weight: 700; font-size: 18px; color: #fff; background: var(--green); border: 0; border-radius: 12px; cursor: pointer; }
+  .go:disabled { opacity: .6; }
+  .msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 15px; }
+  .msg.ok { background: #e6f4ec; color: #14532d; }
+  .msg.err { background: #fdecea; color: #7f1d1d; }
+  .list .e { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .list .e:first-child { border-top: 0; }
+  .list b { font-size: 18px; }
+  .list .m { color: var(--ink2); font-size: 13px; }
+  .del { font: inherit; font-size: 13px; color: var(--red); background: none; border: 0; cursor: pointer; padding: 0; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<main>
+  <h1>मंडी भाव · Mandi rate</h1>
+  <p class="sub">आज झाँसी मंडी में जो भाव सुना, यहाँ लिखें। Type the rate you heard in the mandi today. It shows on the desk next to the government prices.</p>
+
+  <form class="card" id="f" autocomplete="off">
+    <label>फसल · Crop</label>
+    <div class="crops" id="crops"></div>
+    <div id="otherBox" hidden><label>कौन सी फसल? · Which crop?</label><input id="cropName" maxlength="40"></div>
+
+    <label for="price">भाव ₹ प्रति क्विंटल · Price ₹ per quintal <small>(100 kg)</small></label>
+    <input id="price" type="number" inputmode="numeric" min="1" placeholder="जैसे 6200" required>
+
+    <div class="row">
+      <div><label for="lo">न्यूनतम <small>· low</small></label><input id="lo" type="number" inputmode="numeric" min="1" placeholder="optional"></div>
+      <div><label for="hi">अधिकतम <small>· high</small></label><input id="hi" type="number" inputmode="numeric" min="1" placeholder="optional"></div>
+    </div>
+
+    <div class="row">
+      <div><label for="d">तारीख · Date</label><input id="d" type="date" required></div>
+      <div><label for="mandi">मंडी · Mandi</label>
+        <select id="mandi">
+          <option>Jhansi</option><option>Chirgaon</option><option>Mauranipur</option><option>Moth</option>
+          <option>Gursarai</option><option>Baruasagar</option><option>Samthar</option><option>Garautha</option>
+          <option>Lalitpur</option><option>Orai</option><option>Konch</option><option>Datia</option><option>Other · दूसरी</option>
+        </select></div>
+    </div>
+
+    <label for="note">कुछ और? <small>· note: quality, moisture, arrivals, who quoted</small></label>
+    <textarea id="note" rows="2" maxlength="200" placeholder="जैसे: नमी 12%, आवक ज़्यादा"></textarea>
+
+    <button class="go" id="go" type="submit">भेजें · Save</button>
+    <div id="msg" class="msg" hidden></div>
+  </form>
+
+  <div class="card list">
+    <h2 style="font-size:18px;margin:0 0 6px">अभी तक के भाव · Rates so far</h2>
+    <div id="list" class="m">Loading…</div>
+  </div>
+  <p class="sub"><a href="./#agri-index/prices">Open the desk (India mandis)</a></p>
+</main>
+<script>
+(function () {
+  var CROPS = [["chana", "चना", "Chana"], ["masoor", "मसूर", "Masoor"], ["matar", "मटर", "Matar"], ["sarson", "सरसों", "Mustard"],
+    ["gehu", "गेहूँ", "Wheat"], ["urad", "उड़द", "Urad"], ["moong", "मूंग", "Moong"], ["til", "तिल", "Til"],
+    ["mungfali", "मूंगफली", "Groundnut"], ["jau", "जौ", "Barley"], ["arhar", "अरहर", "Arhar"], ["other", "दूसरी", "Other"]];
+  var crop = localStorage.getItem("bhav-crop") || "chana", me = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var name = function (k, e) { var c = CROPS.filter(function (x) { return x[0] === k; })[0]; return k === "other" && e && e.cropName ? e.cropName : c ? c[1] + " · " + c[2] : k; };
+  function today() { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }  /* India date */
+  $("d").value = today();
+  function drawCrops() {
+    $("crops").innerHTML = CROPS.map(function (c) { return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (c[0] === crop) + '">' + c[1] + "<small>" + c[2] + "</small></button>"; }).join("");
+    $("otherBox").hidden = crop !== "other";
+  }
+  drawCrops();
+  $("crops").addEventListener("click", function (e) { var b = e.target.closest("button[data-c]"); if (!b) return; crop = b.getAttribute("data-c"); localStorage.setItem("bhav-crop", crop); drawCrops(); });
+  function say(t, ok) { var m = $("msg"); m.hidden = false; m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
+  function load() {
+    fetch("api/bhav", { cache: "no-store", credentials: "same-origin" }).then(function (r) { return r.json().catch(function () { return { ok: false, error: "the rates service is not on this copy of the site" }; }); }).then(function (j) {
+      if (!j.ok) { $("list").textContent = j.setup ? "Saving is not switched on yet (storage not set up)." : j.error || "Could not load."; if (j.setup) { $("go").disabled = true; say("Saving is not switched on yet. पहले सेटअप पूरा करना है।", false); } return; }
+      me = j.me || "";
+      var rows = j.entries.slice(0, 60);
+      $("list").innerHTML = rows.length ? rows.map(function (e) {
+        return '<div class="e"><div><b>₹' + Number(e.price).toLocaleString("en-IN") + "</b> " + esc(name(e.crop, e)) +
+          '<div class="m">' + esc(e.mandi) + " · " + esc(e.d) + (e.lo || e.hi ? " · range ₹" + (e.lo || "?") + "–" + (e.hi || "?") : "") + (e.note ? " · " + esc(e.note) : "") + " · " + esc(String(e.by).split("@")[0]) + "</div></div>" +
+          (e.by === me ? '<button class="del" data-id="' + esc(e.id) + '">हटाएँ · delete</button>' : "") + "</div>";
+      }).join("") : "No rates yet. पहला भाव लिखें।";
+    }).catch(function () { $("list").textContent = "Could not reach the rates service. Open this page on swingboard.pages.dev (logged in)."; });
+  }
+  $("list").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-id]"); if (!b || !confirm("Delete this rate? यह भाव हटाएँ?")) return;
+    fetch("api/bhav?id=" + encodeURIComponent(b.getAttribute("data-id")), { method: "DELETE", credentials: "same-origin" }).then(function () { load(); });
+  });
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var body = { d: $("d").value, crop: crop, cropName: $("cropName").value, mandi: $("mandi").value.replace(/ ·.*$/, ""), price: $("price").value, lo: $("lo").value, hi: $("hi").value, note: $("note").value };
+    var p = +body.price, lo = +body.lo, hi = +body.hi;
+    if (!(p > 0)) return say("भाव लिखें · Enter the price per quintal.", false);
+    if (p < 300 || p > 50000) { if (!confirm("₹" + p + " per quintal? That is ₹" + (p / 100) + " a kg. Is that right? क्या यह सही है?")) return; }
+    if ((lo && lo > p) || (hi && hi < p)) return say("Lowest must be below the price and highest above it.", false);
+    $("go").disabled = true;
+    fetch("api/bhav", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        $("go").disabled = false;
+        if (!j.ok) return say(j.error || "Could not save.", false);
+        say("सेव हो गया · Saved: ₹" + p.toLocaleString("en-IN") + " " + name(crop, body) + ", " + body.mandi + ", " + body.d, true);
+        $("price").value = $("lo").value = $("hi").value = $("note").value = "";
+        load();
+      }).catch(function () { $("go").disabled = false; say("Could not save: no connection. Try again.", false); });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

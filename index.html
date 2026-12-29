@@ -16434,7 +16434,7 @@ body { letter-spacing: -.003em; }
   function miCbText(id) {
     var S = MI_STATE;
     if (id === "co") return S.q;
-    if (id === "st") return S.near ? "Near Jhansi (200 km)" : S.state;
+    if (id === "st") return S.near ? "Bundelkhand & near Jhansi (200 km)" : S.state;
     return S.market ? S.market + " (" + S.district + ")" : S.district;
   }
   /* Commodity names by category, once per index. */
@@ -16465,7 +16465,7 @@ body { letter-spacing: -.003em; }
     var G = miGeo(), N = miCounts();
     if (id === "st") {
       var out = [{ t: "All India", pick: "india", note: miPr(N.all), on: N.all > 0 },
-        { t: "Near Jhansi (200 km)", pick: "near", note: miPr(N.near), on: N.near > 0 },
+        { t: "Bundelkhand & near Jhansi (200 km)", pick: "near", note: miPr(N.near), on: N.near > 0 },
         { grp: "States and union territories" }];
       Object.keys(G).sort(az).forEach(function (s) {
         var c = N.st[s] || 0;
@@ -16582,7 +16582,7 @@ body { letter-spacing: -.003em; }
     rows.forEach(function (x) { co[x.r[1]] = 1; mk[x.r[0]] = 1; });
     var nCo = Object.keys(co).length, nMk = Object.keys(mk).length;
     var when = days.length > 1 ? agD(days[days.length - 1], false) + " &ndash; " + agD(days[0]) : agD(days[0]);
-    if (!rows.length) return '<div class="mi-warn">No mandi reported a price for this filter on these days (' + when + "). Try All India, more days, or another spelling.</div>";
+    if (!rows.length) return miEmpty("No mandi reported a price for this filter on these days (" + when + ").");
     if (nCo === 1) return miOne(rows, days, when, nMk);
     if (!String(S.q || "").trim()) return miMany(rows, when, nCo, nMk);
     /* The crop box matched several Agmarknet crops (chana: whole, chholia,
@@ -16601,6 +16601,122 @@ body { letter-spacing: -.003em; }
   }
   /* A range past 31 days: one crop, every mandi's average over the months
      asked for (each month weighted by the days it reported). */
+  /* An empty answer: when this crop was last reported in this place (from
+     its monthly file) and the crops with a similar name, to try instead
+     (Mustard Oil in Jhansi: none since 2021, but Mustard seed is there). */
+  /* Jhansi against the region (Bundelkhand and the mandis within 200 km):
+     the region's price on the days asked, Jhansi's usual gap to it from the
+     months both reported (monthly files), so an expected Jhansi price even
+     on days Jhansi sent none. "" until the monthly file is loaded. */
+  function miRegion(cid, days, W) {
+    var I = agO(MI.idx);
+    if (cid == null || !agO(I.monthly)[String(cid)]) return "";
+    var F = MI.mon[cid];
+    if (!F) {
+      if (!MI.loading["mon" + cid]) {
+        MI.loading["mon" + cid] = true;
+        getJson("mandidb/mon/c" + cid + ".json").then(function (d) { MI.mon[cid] = d && typeof d === "object" ? d : { rows: [] }; })
+          .catch(function () { MI.mon[cid] = { rows: [] }; }).then(function () { delete MI.loading["mon" + cid]; miRefresh(false); });
+      }
+      return "";
+    }
+    var mo = agA(F.months), jm = {}, rm = {};
+    agA(F.rows).forEach(function (r) {
+      var m = miMk(r[0]);
+      if (!m || !miIsNear(m[1])) return;
+      (rm[r[1]] = rm[r[1]] || []).push(r[2]);
+      if (miIsJhansi(m)) (jm[r[1]] = jm[r[1]] || []).push(r[2]);
+    });
+    var gaps = [];
+    Object.keys(jm).forEach(function (k) { if (rm[k] && rm[k].length >= 3) gaps.push({ m: mo[k], g: miMedian(jm[k]) - miMedian(rm[k]), p: miMedian(rm[k]) }); });
+    gaps.sort(function (a, b) { return a.m < b.m ? 1 : -1; });
+    gaps = gaps.slice(0, 36);
+    /* the region's price on the days asked */
+    var vals = [], nm = {}, jv = [];
+    if (days) days.forEach(function (d) { agA(MI.days[d]).forEach(function (r) { if (r[1] !== cid || r[6] == null) return; var m = miMk(r[0]); if (m && miIsNear(m[1])) { vals.push(r[6]); nm[r[0]] = 1; if (miIsJhansi(m)) jv.push(r[6]); } }); });
+    else if (W) { var f7 = W.from.slice(0, 7), t7 = W.to.slice(0, 7); agA(F.rows).forEach(function (r) { var m = miMk(r[0]), x = mo[r[1]]; if (m && miIsNear(m[1]) && x >= f7 && x <= t7) { vals.push(r[2]); nm[r[0]] = 1; if (miIsJhansi(m)) jv.push(r[2]); } }); }
+    if (!vals.length) return "";
+    var R = miMedian(vals), G = gaps.length >= 3 ? miMedian(gaps.map(function (x) { return x.g; })) : null, J = jv.length ? miMedian(jv) : null;
+    var pct = G == null ? null : miMedian(gaps.map(function (x) { return x.g / x.p * 100; }));
+    var tile = function (k, v, s2, cls, dark) { return '<div class="mi-tile' + (dark ? " dark" : "") + '"><span class="k">' + k + '</span><span class="v' + (cls ? " " + cls : "") + '">' + v + '</span><span class="s">' + s2 + "</span></div>"; };
+    return '<div class="mi-card"><div class="mi-ch"><h3>Jhansi vs Bundelkhand region</h3><span class="mi-sub">' + esc(miCo(cid)[0]) + " &middot; region = Bundelkhand &amp; mandis within 200 km of Jhansi</span></div>" +
+      '<div class="mi-tiles">' +
+      tile("Region price", miQtl(R), Object.keys(nm).length + " mandis &middot; " + vals.length + " prices on these days") +
+      tile("Jhansi&rsquo;s usual gap", G == null ? "&mdash;" : miSigned(Math.round(G)), G == null ? "too few months where both reported" : (pct >= 0 ? "+" : "&minus;") + Math.abs(pct).toFixed(1) + "% &middot; median of " + gaps.length + " months, " + mhLabel(gaps[gaps.length - 1].m) + " &ndash; " + mhLabel(gaps[0].m), G == null ? "" : G < 0 ? "mi-lo" : "mi-hi") +
+      tile("Expected Jhansi price", G == null ? "&mdash;" : miQtl(Math.round(R + G)), "region price + Jhansi&rsquo;s usual gap") +
+      tile("Jhansi actually reported", J == null ? "none" : miQtl(J), J == null ? "no Jhansi mandi on these days: use the expected price" : jv.length + " prices on these days", "", true) +
+      '</div><p class="mi-sub" style="margin:0">Use the expected price as the fair mandi rate on days Jhansi&rsquo;s own mandis are quiet. Your family&rsquo;s rates (below) beat both when they have one.</p></div>';
+  }
+  /* Family rates: the desk's own Jhansi prices, typed in on bhav.html and
+     kept by the /api/bhav function on the logged-in site. Here: the newest
+     ones for the crop on screen. Nothing on a copy without the function. */
+  var MI_FAM_CROP = { chana: ["bengalgramgramwhole"], masoor: ["lentilmasurwhole"], matar: ["peasdry", "fieldpea", "whitepeas"],
+    sarson: ["mustard"], gehu: ["wheat"], urad: ["blackgramurdbeanswhole"], moong: ["greengrammoongwhole"],
+    til: ["sesamumsesamegingellytil"], mungfali: ["groundnut"], jau: ["barleyjau"], arhar: ["redgramarharturwhole", "arharturredgramwhole"] };
+  var MI_FAM_NAME = { chana: "Chana", masoor: "Masoor", matar: "Matar", sarson: "Mustard", gehu: "Wheat", urad: "Urad", moong: "Moong", til: "Til", mungfali: "Groundnut", jau: "Barley", arhar: "Arhar" };
+  function miFamLoad() {
+    if (MI.fam || MI.loading.fam) return;
+    MI.loading.fam = true;
+    fetch("api/bhav", { cache: "no-store", credentials: "same-origin" })
+      .then(function (r) { return r.ok || r.status === 503 ? r.json() : { ok: false, absent: true }; })
+      .then(function (j) { MI.fam = j && typeof j === "object" ? j : { ok: false, absent: true }; })
+      .catch(function () { MI.fam = { ok: false, absent: true }; })
+      .then(function () { delete MI.loading.fam; if (MI.fam.ok && MI.fam.entries && MI.fam.entries.length) miRefresh(false); });
+  }
+  function miFam(cid) {
+    miFamLoad();
+    var F = MI.fam;
+    if (!F || F.absent || cid == null) return "";
+    var key = String(miCo(cid)[0]).toLowerCase().replace(/[^a-z]/g, ""), crop = null;
+    Object.keys(MI_FAM_CROP).forEach(function (k) { if (MI_FAM_CROP[k].indexOf(key) >= 0) crop = k; });
+    var add = ' &middot; <a href="bhav.html" target="_blank" rel="noopener">add a rate</a>';
+    if (!F.ok) return F.setup ? '<div class="mi-card"><div class="mi-ch"><h3>Family rates (Jhansi)</h3><span class="mi-sub">saving is not switched on yet' + add + "</span></div></div>" : "";
+    if (!crop) return "";
+    var rows = agA(F.entries).filter(function (e) { return e && e.crop === crop; }).slice(0, 12);
+    if (!rows.length) return '<div class="mi-card"><div class="mi-ch"><h3>Family rates (Jhansi)</h3><span class="mi-sub">none yet for ' + esc(MI_FAM_NAME[crop]) + add + "</span></div></div>";
+    var body = rows.map(function (e) {
+      return "<tr><td>" + agD(e.d) + "</td><td>" + esc(e.mandi) + '</td><td class="n m">' + miQtl(e.price) + "<small>" + miKg(e.price) + " a kg</small></td><td class=\"n\">" +
+        (e.lo || e.hi ? "&#8377;" + (e.lo || "?") + "&ndash;" + (e.hi || "?") : "") + "</td><td>" + esc(e.note || "") + "<small>" + esc(String(e.by || "").split("@")[0]) + "</small></td></tr>";
+    }).join("");
+    return '<div class="mi-card"><div class="mi-ch"><h3>Family rates (Jhansi)</h3><span class="mi-sub">' + esc(MI_FAM_NAME[crop]) + " &middot; newest " + rows.length + add + "</span></div>" +
+      '<div class="mi-wrap"><table class="mi-t"><thead><tr><th>Date</th><th>Mandi</th><th class="n">Price</th><th class="n">Range</th><th>Note</th></tr></thead><tbody>' + body + "</tbody></table></div></div>";
+  }
+  function miEmpty(lead) {
+    var S = MI_STATE, I = agO(MI.idx), P = miPass(), cids = [], last = "", sim = [];
+    agA(I.commodities).forEach(function (c, i) { if (Array.isArray(c) && P.co[i]) cids.push(i); });
+    if (cids.length && cids.length <= 3) {
+      var pend = false;
+      cids.forEach(function (i) {
+        if (MI.mon[i] || !agO(I.monthly)[String(i)]) return;
+        pend = true;
+        if (MI.loading["mon" + i]) return;
+        MI.loading["mon" + i] = true;
+        getJson("mandidb/mon/c" + i + ".json").then(function (d) { MI.mon[i] = d && typeof d === "object" ? d : { rows: [] }; })
+          .catch(function () { MI.mon[i] = { rows: [] }; }).then(function () { delete MI.loading["mon" + i]; miRefresh(false); });
+      });
+      if (!pend) cids.forEach(function (i) {
+        var F = MI.mon[i], mo = agA(F && F.months);
+        agA(F && F.rows).forEach(function (r) { if (P.mk[r[0]] && mo[r[1]] > last) last = mo[r[1]]; });
+      });
+      var words = {};
+      cids.forEach(function (i) { String(miCo(i)[0]).toLowerCase().split(/[^a-z]+/).forEach(function (w) { if (w.length > 3 && !/^(whole|dal|seed|raw|green|black|white|red|gram|beans)$/.test(w)) words[w] = 1; }); });
+      var own = {};
+      cids.forEach(function (i) { own[miCo(i)[0]] = 1; });
+      agA(I.commodities).forEach(function (c) {
+        if (!Array.isArray(c) || own[c[0]] || sim.length >= 5) return;
+        var n = String(c[0]).toLowerCase();
+        if (Object.keys(words).some(function (w) { return n.indexOf(w) >= 0; })) sim.push(c[0]);
+      });
+    }
+    var name = String(S.q || "").trim(), W1 = miDates(), reg = "";
+    if (cids.length && cids.length <= 3 && !S.near) {
+      var lng = W1.mode === "range" && miSpan(W1) > MI_MAX_DAYS;
+      for (var q = 0; q < cids.length && !reg; q++) reg = miRegion(cids[q], lng ? null : miRange(), lng ? W1 : null);
+    }
+    return '<div class="mi-warn">' + lead + (name && cids.length && cids.length <= 3 ? (last ? " " + esc(name) + " was last reported in this place in <b>" + mhLabel(last) + "</b>." : " No mandi in this place has reported " + esc(name) + " since " + agD(miDays()[miDays().length - 1]) + ".") : "") +
+      (sim.length ? '<div class="mi-chips" style="margin-top:8px"><span class="mi-sub">Similar crops to try:</span>' + sim.map(function (n) { return '<button type="button" class="mi-chip" data-mi-try="' + esc(n) + '">' + esc(n) + "</button>"; }).join("") + "</div>" : "") +
+      (reg ? '<div class="mi-chips" style="margin-top:8px"><button type="button" class="mi-chip" data-mi-place="near">See the Bundelkhand region&rsquo;s mandis</button></div>' : "") + "</div>" + reg + (cids.length && cids.length <= 3 ? miFam(cids[0]) : "");
+  }
   function miLong(W) {
     var S = MI_STATE, I = agO(MI.idx), P = miPass(), M = agO(I.monthly), cids = [];
     var when = agD(W.from, false) + " " + W.from.slice(0, 4) + " &ndash; " + agD(W.to);
@@ -16623,7 +16739,7 @@ body { letter-spacing: -.003em; }
       var F = MI.mon[cid], months = agA(F.months);
       agA(F.rows).forEach(function (r) { var mo = months[r[1]]; if (mo >= f7 && mo <= t7 && P.mk[r[0]]) rows.push({ c: cid, m: r[0], mo: mo, v: r[2], n: r[3] }); });
     });
-    if (!rows.length) return '<div class="mi-warn">No mandi reported a price for this filter in ' + when + ".</div>";
+    if (!rows.length) return miEmpty("No mandi reported a price for this filter in " + when + ".");
     var cnt = {};
     rows.forEach(function (x) { var n = miCo(x.c)[0]; cnt[n] = (cnt[n] || 0) + 1; });
     var names = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); });
@@ -16681,7 +16797,7 @@ body { letter-spacing: -.003em; }
     var trend = '<div class="mi-card"><h3>Price by month</h3>' + (mos.length > 1 ? mhChart(mos, trendV, null, null, 200).replace('data-mh-chart="1"', 'data-mh-chart="mi"') : '<div class="mi-empty">One month only.</div>') +
       '<div class="mi-sub">typical (median) price of the mandis each month &middot; &#8377; per quintal</div></div>';
     MI.curMo = { t: mos, v: trendV };
-    return chips + '<div class="mi-sub" style="text-align:center">' + esc(pick) + ' <span class="mi-cat">&middot; ' + esc(miCo(rows[0].c)[1]) + "</span> &middot; " + when + " &middot; monthly averages (a range over 31 days)</div>" + tiles +
+    return chips + '<div class="mi-sub" style="text-align:center">' + esc(pick) + ' <span class="mi-cat">&middot; ' + esc(miCo(rows[0].c)[1]) + "</span> &middot; " + when + " &middot; monthly averages (a range over 31 days)</div>" + tiles + miRegion(rows[0].c, null, W) + miFam(rows[0].c) +
       '<div class="mi-grid">' + table + '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + states + trend + "</div></div>";
   }
   /* Under the answer: the crop's long history (Mandi history data) for the
@@ -16779,7 +16895,7 @@ body { letter-spacing: -.003em; }
       return '<div class="mi-bar"><div class="r"><span>' + esc(s[0]) + ' <span class="mi-sub">' + s[2] + '</span></span><b>' + miQtl(s[1]) + '</b></div><div class="tr"><div class="fl" style="width:' + w.toFixed(0) + '%"></div></div></div>';
     }).join("") : '<div class="mi-empty">Only ' + (st.length ? esc(st[0][0]) : "one state") + " reported " + esc(name) + ". Pick All India to compare states.</div>") + "</div>";
     var trend = '<div class="mi-card"><h3>Price over time</h3>' + miLine(rows, days, name) + "</div>";
-    return '<div class="mi-sub" style="text-align:center">' + esc(name) + ' <span class="mi-cat">&middot; ' + esc(cat) + "</span></div>" + tiles +
+    return '<div class="mi-sub" style="text-align:center">' + esc(name) + ' <span class="mi-cat">&middot; ' + esc(cat) + "</span></div>" + tiles + miRegion(rows[0].r[1], days, null) + miFam(rows[0].r[1]) +
       '<div class="mi-grid">' + table + '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + states + trend + "</div></div>";
   }
   /* Daily typical (median) price and Jhansi's, as two lines. */
@@ -16958,7 +17074,7 @@ body { letter-spacing: -.003em; }
       miRefresh(true);
     });
     document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("#mi-root [data-mi-days], #mi-root [data-mi-dmode], #mi-root [data-mi-place], #mi-root [data-mi-toggle], #mi-root [data-mi-reset], #mi-root [data-mi-sort], #mi-root [data-mi-more], #mi-root [data-mi-csv], #mi-root [data-mi-pick]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("#mi-root [data-mi-days], #mi-root [data-mi-dmode], #mi-root [data-mi-place], #mi-root [data-mi-toggle], #mi-root [data-mi-reset], #mi-root [data-mi-sort], #mi-root [data-mi-more], #mi-root [data-mi-csv], #mi-root [data-mi-pick], #mi-root [data-mi-try]") : null;
       if (!t) return;
       var S = MI_STATE, D = miDays();
       if (t.tagName === "A") e.preventDefault();
@@ -16977,6 +17093,8 @@ body { letter-spacing: -.003em; }
         S.state = p === "up" ? "Uttar Pradesh" : "";
       } else if (t.hasAttribute("data-mi-pick")) {
         S.pick = t.getAttribute("data-mi-pick");
+      } else if (t.hasAttribute("data-mi-try")) {
+        miSetQ(t.getAttribute("data-mi-try"));
       } else if (t.hasAttribute("data-mi-toggle")) {
         S.more = !S.more;
       } else if (t.hasAttribute("data-mi-reset")) {
