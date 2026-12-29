@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-29T21:18:29+00:00",
+ "builtAt": "2026-12-29T22:18:51+00:00",
  "updated": "2026-12-29",
  "researchAge": 1,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -1885,6 +1885,17 @@
     "rows": [
      {
       "group": "Rates & dollar",
+      "label": "US 2-year yield",
+      "unit": "bp",
+      "base": "2026-12-24",
+      "d1": 0.0,
+      "d1Date": "2026-12-28",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.0
+     },
+     {
+      "group": "Rates & dollar",
       "label": "US 10-year yield",
       "unit": "bp",
       "base": "2026-12-24",
@@ -1912,8 +1923,8 @@
       "base": "2026-12-24",
       "d1": 0.09,
       "d1Date": "2026-12-25",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.77,
+      "d5Date": "2026-12-29",
       "x": 0.4
      },
      {
@@ -2176,6 +2187,17 @@
    "surprise": null,
    "reaction": {
     "rows": [
+     {
+      "group": "Rates & dollar",
+      "label": "US 2-year yield",
+      "unit": "bp",
+      "base": "2026-12-24",
+      "d1": 0.0,
+      "d1Date": "2026-12-28",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.0
+     },
      {
       "group": "Rates & dollar",
       "label": "US 10-year yield",
