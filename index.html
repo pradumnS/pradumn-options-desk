@@ -16147,7 +16147,7 @@ body { letter-spacing: -.003em; }
   var MI = { idx: null, err: "", days: {}, loading: {}, mon: {}, shown: null, longCsv: null };
   /* dpre: "1", "7" or "30" = the latest day(s), moving with the data; ""
      = the dates typed in (from, to; dmode "day" or "range"). */
-  var MI_DEF = { dpre: "1", dmode: "day", from: "", to: "", state: "", district: "", market: "", cat: "", variety: "", q: "", pick: "", near: false, more: false, sort: "modal", dir: 1, show: 100 };
+  var MI_DEF = { dpre: "1", dmode: "day", from: "", to: "", state: "", district: "", market: "", cat: "", variety: "", q: "", pick: "", near: false, more: false, sort: "modal", dir: 1, show: 100, gper: "d", gall: false };
   var MI_STATE = (function () {
     var s = {};
     try { s = JSON.parse(localStorage.getItem("desk-mi") || "{}") || {}; } catch (e) { s = {}; }
@@ -16247,6 +16247,27 @@ body { letter-spacing: -.003em; }
       ".mi-warn{background:var(--surface-2);padding:10px 12px;border-radius:8px;font-size:13px;color:var(--ink-2)}" +
       ".mi-warn code{font-size:12px}.mi-cat{font-size:11px;color:var(--ink-3)}" +
       ".mi-line text{font-size:11px;fill:var(--ink-3)}" +
+      /* Option B: main column + side column */
+      ".mi-dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:16px;align-items:start}" +
+      ".mi-dmain,.mi-dside{display:flex;flex-direction:column;gap:16px;min-width:0}" +
+      ".mi-dside .mi-card{padding:14px 16px}.mi-dside table.mi-t{font-size:12.5px}" +
+      ".mi-kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px}.mi-kv small{display:block;font-size:11.5px;color:var(--ink-3)}" +
+      ".mi-kv b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.mi-kv.st{border-top:1px solid var(--line,#e4e7ec);padding-top:8px}.mi-kv.st b{font-size:19px}" +
+      ".mi-links{display:flex;flex-direction:column;gap:8px;font-size:13.5px}" +
+      ".mi-gw{border:1px solid var(--line,#e4e7ec);border-radius:10px}" +
+      "table.mi-g{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;font-variant-numeric:tabular-nums}" +
+      "table.mi-g th{background:var(--surface-2);color:var(--ink-3);font-weight:600;font-size:11.5px;text-align:right;padding:7px 9px;white-space:nowrap;border-bottom:1px solid var(--line,#e4e7ec)}" +
+      "table.mi-g th small{display:block;font-weight:500;opacity:.8}" +
+      "table.mi-g td{text-align:right;padding:7px 9px;white-space:nowrap;border-bottom:1px solid var(--line,#eef0f3);color:var(--ink)}" +
+      "table.mi-g .nm{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;min-width:140px;max-width:190px;white-space:normal}" +
+      "table.mi-g th.nm{background:var(--surface-2);z-index:2}table.mi-g .nm small{display:block;font-size:11px;color:var(--ink-3)}" +
+      "table.mi-g .av{font-weight:800;border-right:1px solid var(--line,#e4e7ec)}table.mi-g tr.ty td{background:var(--surface-2);font-weight:700;border-bottom:0}" +
+      ".mi-dot{color:var(--ink-3);opacity:.6}" +
+      ".mi-leg{display:flex;flex-wrap:wrap;gap:6px 16px}.mi-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}" +
+      ".mi-sea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:110px}" +
+      ".mi-sea div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:11px;color:var(--ink-3)}" +
+      ".mi-sea i{width:100%;border-radius:3px 3px 0 0}.mi-sea b{font-size:9.5px;font-weight:600;color:var(--ink-2)}" +
+      "@media (max-width:1100px){.mi-dash{grid-template-columns:1fr}}" +
       "@media (max-width:900px){.mi-grid{grid-template-columns:1fr}.mi-tiles{grid-template-columns:1fr 1fr}}" +
       "@media (max-width:560px){.mi-hide-s{display:none}.mi-tile .v{font-size:21px}}";
     var el = document.createElement("style");
@@ -16608,7 +16629,7 @@ body { letter-spacing: -.003em; }
      the region's price on the days asked, Jhansi's usual gap to it from the
      months both reported (monthly files), so an expected Jhansi price even
      on days Jhansi sent none. "" until the monthly file is loaded. */
-  function miRegion(cid, days, W) {
+  function miRegion(cid, days, W, side) {
     var I = agO(MI.idx);
     if (cid == null || !agO(I.monthly)[String(cid)]) return "";
     var F = MI.mon[cid];
@@ -16639,6 +16660,15 @@ body { letter-spacing: -.003em; }
     var R = miMedian(vals), G = gaps.length >= 3 ? miMedian(gaps.map(function (x) { return x.g; })) : null, J = jv.length ? miMedian(jv) : null;
     var pct = G == null ? null : miMedian(gaps.map(function (x) { return x.g / x.p * 100; }));
     var tile = function (k, v, s2, cls, dark) { return '<div class="mi-tile' + (dark ? " dark" : "") + '"><span class="k">' + k + '</span><span class="v' + (cls ? " " + cls : "") + '">' + v + '</span><span class="s">' + s2 + "</span></div>"; };
+    if (side) {
+      var row = function (k, v, s2, cls, strong) { return '<div class="mi-kv' + (strong ? " st" : "") + '"><span>' + k + (s2 ? "<small>" + s2 + "</small>" : "") + '</span><b class="' + (cls || "") + '">' + v + "</b></div>"; };
+      return '<div class="mi-card"><div class="mi-ch"><h3>Jhansi vs Bundelkhand</h3><span class="mi-sub">mandis within 200 km</span></div>' +
+        row("Region price", miQtl(R), Object.keys(nm).length + " mandis, " + vals.length + " prices") +
+        row("Jhansi&rsquo;s usual gap", G == null ? "&mdash;" : miSigned(Math.round(G)), G == null ? "too few months where both reported" : (pct >= 0 ? "+" : "&minus;") + Math.abs(pct).toFixed(1) + "%, median of " + gaps.length + " months", G == null ? "" : G < 0 ? "mi-lo" : "mi-hi") +
+        row("Expected Jhansi price", G == null ? "&mdash;" : miQtl(Math.round(R + G)), "region + usual gap", "", true) +
+        row("Jhansi actually reported", J == null ? "none" : miQtl(J), J == null ? "use the expected price" : jv.length + " prices") +
+        '<p class="mi-sub" style="margin:0">The expected price is the fair rate on days Jhansi&rsquo;s own mandis are quiet. Your family&rsquo;s rates beat both.</p></div>';
+    }
     return '<div class="mi-card"><div class="mi-ch"><h3>Jhansi vs Bundelkhand region</h3><span class="mi-sub">' + esc(miCo(cid)[0]) + " &middot; region = Bundelkhand &amp; mandis within 200 km of Jhansi</span></div>" +
       '<div class="mi-tiles">' +
       tile("Region price", miQtl(R), Object.keys(nm).length + " mandis &middot; " + vals.length + " prices on these days") +
@@ -16715,7 +16745,7 @@ body { letter-spacing: -.003em; }
     }
     return '<div class="mi-warn">' + lead + (name && cids.length && cids.length <= 3 ? (last ? " " + esc(name) + " was last reported in this place in <b>" + mhLabel(last) + "</b>." : " No mandi in this place has reported " + esc(name) + " since " + agD(miDays()[miDays().length - 1]) + ".") : "") +
       (sim.length ? '<div class="mi-chips" style="margin-top:8px"><span class="mi-sub">Similar crops to try:</span>' + sim.map(function (n) { return '<button type="button" class="mi-chip" data-mi-try="' + esc(n) + '">' + esc(n) + "</button>"; }).join("") + "</div>" : "") +
-      (reg ? '<div class="mi-chips" style="margin-top:8px"><button type="button" class="mi-chip" data-mi-place="near">See the Bundelkhand region&rsquo;s mandis</button></div>' : "") + "</div>" + reg + (cids.length && cids.length <= 3 ? miFam(cids[0]) : "");
+      (reg ? '<div class="mi-chips" style="margin-top:8px"><button type="button" class="mi-chip" data-mi-place="near">See the Bundelkhand region&rsquo;s mandis</button></div>' : "") + "</div>" + reg + (cids.length === 1 ? miDistGrid(cids[0]) : "") + (cids.length && cids.length <= 3 ? miFam(cids[0]) : "");
   }
   function miLong(W) {
     var S = MI_STATE, I = agO(MI.idx), P = miPass(), M = agO(I.monthly), cids = [];
@@ -16797,8 +16827,171 @@ body { letter-spacing: -.003em; }
     var trend = '<div class="mi-card"><h3>Price by month</h3>' + (mos.length > 1 ? mhChart(mos, trendV, null, null, 200).replace('data-mh-chart="1"', 'data-mh-chart="mi"') : '<div class="mi-empty">One month only.</div>') +
       '<div class="mi-sub">typical (median) price of the mandis each month &middot; &#8377; per quintal</div></div>';
     MI.curMo = { t: mos, v: trendV };
-    return chips + '<div class="mi-sub" style="text-align:center">' + esc(pick) + ' <span class="mi-cat">&middot; ' + esc(miCo(rows[0].c)[1]) + "</span> &middot; " + when + " &middot; monthly averages (a range over 31 days)</div>" + tiles + miRegion(rows[0].c, null, W) + miFam(rows[0].c) +
-      '<div class="mi-grid">' + table + '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + states + trend + "</div></div>";
+    return miDash({ cid: rows[0].c, days: null, W: W, buy: miBuy(list, "average of " + when), states: states, trend: trend, table: table, tiles: tiles,
+      top: chips + '<div class="mi-sub" style="text-align:center">' + esc(pick) + ' <span class="mi-cat">&middot; ' + esc(miCo(rows[0].c)[1]) + "</span> &middot; " + when + " &middot; monthly averages (a range over 31 days)</div>" });
+  }
+  /* ---- Option B: one-screen dashboard (main column + side column) ---- */
+  /* a crop's monthly file (mon/c<id>.json) or its recent file (rec/), loaded once; null until there */
+  function miGetFile(dir, cid) {
+    var store = dir === "mon" ? MI.mon : (MI.rec = MI.rec || {}), key = dir + cid;
+    if (store[cid]) return store[cid];
+    if (dir === "mon" && !agO(agO(MI.idx).monthly)[String(cid)]) return { rows: [], months: [] };
+    if (dir === "rec" && agA(agO(MI.idx).recent).indexOf(cid) < 0) return { d: [], w: [], days: [], weeks: [] };
+    if (!MI.loading[key]) {
+      MI.loading[key] = true;
+      getJson("mandidb/" + dir + "/c" + cid + ".json").then(function (d) { store[cid] = d && typeof d === "object" ? d : { rows: [] }; })
+        .catch(function () { store[cid] = { rows: [], d: [], w: [] }; }).then(function () { delete MI.loading[key]; miRefresh(false); });
+    }
+    return null;
+  }
+  /* the place the grid lists: the district picked, the region, the state,
+     or (nothing picked) Jhansi district, the desk's home */
+  function miGridPlace() {
+    var S = MI_STATE, low = function (x) { return String(x || "").toLowerCase(); };
+    if (S.near) return { lab: "the Bundelkhand region", test: function (m) { return miIsNear(m[1]); } };
+    if (S.market) return { lab: esc(S.market.replace(/ APMC$/i, "")) + " mandi", test: function (m) { return low(m[2]) === low(S.market); } };
+    if (S.district) return { lab: esc(S.district) + " district", test: function (m) { return low(m[1]) === low(S.district) && (!S.state || miStKey(m[0]) === miStKey(S.state)); } };
+    if (S.state) return { lab: esc(miStKey(S.state)), test: function (m) { return miStKey(m[0]) === miStKey(S.state); } };
+    return { lab: "Jhansi district", home: true, test: function (m) { return miIsJhansi(m); } };
+  }
+  var MI_MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function miCellBg(v, t) {
+    if (v == null || !t) return "";
+    var f = (v - t) / t, a = Math.min(0.5, Math.abs(f) * 6).toFixed(2);
+    return Math.abs(f) < 0.004 ? "" : f < 0 ? "background:rgba(29,95,168," + a + ")" : "background:rgba(180,83,10," + a + ")";
+  }
+  /* Every mandi of the place, one row each, a column per day / week / month, newest on the left. */
+  function miDistGrid(cid) {
+    var S = MI_STATE, per = { d: 1, w: 1, m: 1 }[S.gper] ? S.gper : "d", P = miGridPlace(), name = miCo(cid)[0];
+    var seg = '<div class="mi-seg" role="group" aria-label="Grid columns">' + [["d", "Daily"], ["w", "Weekly"], ["m", "Monthly"]].map(function (x) {
+      return '<button type="button" data-mi-gper="' + x[0] + '" aria-pressed="' + (per === x[0]) + '">' + x[1] + "</button>";
+    }).join("") + "</div>";
+    var unit = { d: "days", w: "weeks", m: "months" }[per];
+    var head = '<div class="mi-ch"><h3>Mandis in ' + P.lab + ' <span class="mi-sub" style="font-weight:500">&middot; ' + esc(name) + " &middot; last 30 " + unit + "</span></h3>" + seg + "</div>";
+    var F = per === "m" ? miGetFile("mon", cid) : miGetFile("rec", cid);
+    if (!F) return '<div class="mi-card">' + head + '<p class="mi-sub">Loading the mandi grid&hellip;</p></div>';
+    var cols, lab, vals = {}, first = {}, nk = function (m) { return String(m[2]).replace(/ APMC$/i, "").toLowerCase().replace(/[^a-z]/g, "") + "|" + String(m[1]).toLowerCase(); };
+    var put = function (id, m, i, v) { var k = nk(m); if (first[k] == null) first[k] = id; var a = (vals[k] = vals[k] || [])[i] = (vals[k][i] || []); a.push(v); };
+    if (per === "m") {
+      var mo = agA(F.months), n0 = mo.length;
+      cols = mo.slice(Math.max(0, n0 - 30)).reverse();
+      var at = {};
+      cols.forEach(function (k, i) { at[k] = i; });
+      agA(F.rows).forEach(function (r) { var i = at[mo[r[1]]]; if (i == null) return; var m = miMk(r[0]); if (P.test(m)) put(r[0], m, i, r[2]); });
+      lab = function (k) { return MI_MON3[+k.slice(5, 7) - 1] + " " + k.slice(2, 4); };
+    } else {
+      cols = per === "d" ? agA(F.days) : agA(F.weeks);
+      agA(per === "d" ? F.d : F.w).forEach(function (r) { var m = miMk(r[0]); if (P.test(m)) put(r[0], m, r[1], r[2]); });
+      lab = per === "d" ? function (k) { return agD(k, false) + "<small>" + MI_WD[new Date(k + "T00:00:00").getDay()] + "</small>"; }
+        : function (k) { return agD(k, false) + "<small>week</small>"; };
+    }
+    var all = [];
+    var seen = {};
+    agA(agO(MI.idx).markets).forEach(function (m, id) { if (Array.isArray(m) && P.test(m) && !seen[nk(m)]) { seen[nk(m)] = 1; all.push(id); } });
+    var rows = Object.keys(vals).map(function (k) {
+      var vs = cols.map(function (c, i) { var a = vals[k][i]; return a ? a.reduce(function (p, q) { return p + q; }, 0) / a.length : null; }), got = vs.filter(function (v) { return v != null; });
+      return { m: miMk(first[k]), vs: vs, n: got.length, avg: got.length ? got.reduce(function (a, b) { return a + b; }, 0) / got.length : null };
+    }).sort(function (a, b) { return b.n - a.n || (a.m[2] < b.m[2] ? -1 : 1); });
+    var quiet = all.filter(function (id) { return !vals[nk(miMk(id))]; }).map(function (id) { return miMk(id)[2].replace(/ APMC$/i, ""); });
+    if (!rows.length) {
+      return '<div class="mi-card">' + head + '<div class="mi-empty">No mandi in ' + P.lab + " reported " + esc(name) + " in the last 30 " + unit + "." +
+        (per !== "m" ? ' Try <button type="button" class="mi-chip" data-mi-gper="m">Monthly</button>' : "") +
+        (P.home || !S.near ? ' or <button type="button" class="mi-chip" data-mi-place="near">the Bundelkhand region</button>' : "") + "</div></div>";
+    }
+    var cap = S.gall ? 1e9 : 25, shown = rows.slice(0, cap);
+    var typ = cols.map(function (k, i) { var a = rows.map(function (r) { return r.vs[i]; }).filter(function (v) { return v != null; }); return a.length ? miMedian(a) : null; });
+    var num = function (v) { return v == null ? '<span class="mi-dot">&middot;</span>' : Math.round(v).toLocaleString("en-IN"); };
+    var body = shown.map(function (r) {
+      return '<tr><td class="nm"><b>' + esc(r.m[2].replace(/ APMC$/i, "")) + "</b><small>" + (P.home || S.district ? "" : esc(r.m[1]) + " &middot; ") + r.n + "/" + cols.length + " " + unit + "</small></td>" +
+        '<td class="av">' + miQtl(r.avg) + "</td>" + r.vs.map(function (v, i) { return '<td style="' + miCellBg(v, typ[i]) + '">' + num(v) + "</td>"; }).join("") + "</tr>";
+    }).join("") + '<tr class="ty"><td class="nm"><b>Typical</b><small>median of the mandis</small></td><td class="av"></td>' + typ.map(function (v) { return "<td>" + num(v) + "</td>"; }).join("") + "</tr>";
+    var more = rows.length > shown.length ? '<div class="mi-pager"><button type="button" class="mi-chip" data-mi-gall="1">Show all ' + rows.length + " mandis</button></div>" : "";
+    return '<div class="mi-card">' + head +
+      '<div class="mi-wrap mi-gw"><table class="mi-g"><thead><tr><th class="nm">Mandi</th><th class="av">Average</th>' + cols.map(function (k) { return "<th>" + lab(k) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" + more +
+      '<div class="mi-sub mi-leg"><span><i style="background:rgba(29,95,168,.45)"></i>cheaper than that column&rsquo;s typical</span><span><i style="background:rgba(180,83,10,.45)"></i>dearer</span>' +
+      "<span>&middot; = no price sent &middot; newest on the left, scroll right for older" + (per === "w" ? " &middot; a week runs Monday to Sunday, the newest one may be part-way" : "") + " &middot; &#8377; per quintal</span></div>" +
+      (quiet.length ? '<div class="mi-sub">No ' + esc(name) + " price in these " + unit + " from: " + quiet.slice(0, 15).map(esc).join(", ") + (quiet.length > 15 ? " and " + (quiet.length - 15) + " more" : "") + ".</div>" : "") + "</div>";
+  }
+  /* Jhansi, the region and all India, monthly, the last 24 months */
+  function miTrend24(cid) {
+    var F = miGetFile("mon", cid), name = miCo(cid)[0];
+    var head = '<div class="mi-ch"><h3>Price trend &middot; 24 months</h3><span class="mi-sub">' + esc(name) + " &middot; monthly</span></div>";
+    if (!F) return '<div class="mi-card">' + head + '<p class="mi-sub">Loading&hellip;</p></div>';
+    var mo = agA(F.months), n0 = mo.length, from = Math.max(0, n0 - 24), T = mo.slice(from), J = {}, N = {}, A = {};
+    agA(F.rows).forEach(function (r) {
+      if (r[1] < from) return;
+      var m = miMk(r[0]), i = r[1] - from;
+      (A[i] = A[i] || []).push(r[2]);
+      if (miIsNear(m[1])) (N[i] = N[i] || []).push(r[2]);
+      if (miIsJhansi(m)) (J[i] = J[i] || []).push(r[2]);
+    });
+    var ser = function (o) { return T.map(function (k, i) { return o[i] && (o !== N || o[i].length >= 2) ? miMedian(o[i]) : null; }); };
+    var sJ = ser(J), sN = ser(N), sA = ser(A), vals = sJ.concat(sN, sA).filter(function (v) { return v != null; });
+    if (T.length < 2 || vals.length < 2) return '<div class="mi-card">' + head + '<div class="mi-empty">Not enough months yet.</div></div>';
+    var W = 760, H = 230, L = 56, R = 14, Tp = 12, B = 26, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || 50;
+    lo -= pad; hi += pad;
+    var x = function (i) { return L + i / (T.length - 1) * (W - L - R); }, y = function (v) { return Tp + (hi - v) / (hi - lo) * (H - Tp - B); };
+    var path = function (a) { var d = "", on = false; a.forEach(function (v, i) { if (v == null) { on = false; return; } d += (on ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " "; on = true; }); return d; };
+    var dots = function (a, c) { return a.map(function (v, i) { var lone = v != null && (i === 0 || a[i - 1] == null) && (i === a.length - 1 || a[i + 1] == null); return lone ? '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="' + c + '"></circle>' : ""; }).join(""); };
+    var g = "";
+    for (var k = 0; k < 4; k++) { var v = lo + (hi - lo) * (k + 0.5) / 4; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="currentColor" stroke-opacity=".12"></line><text x="' + (L - 7) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(v).toLocaleString("en-IN") + "</text>"; }
+    T.forEach(function (m, i) { if (i % 4 === 0 || i === T.length - 1) g += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === T.length - 1 ? "end" : i === 0 ? "start" : "middle") + '">' + MI_MON3[+m.slice(5, 7) - 1] + " " + m.slice(2, 4) + "</text>"; });
+    var hasJ = sJ.some(function (v) { return v != null; });
+    return '<div class="mi-card">' + head + '<svg class="mi-line" viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Monthly price of ' + esc(name) + ': Jhansi, the Bundelkhand region and all India, last 24 months">' + g +
+      '<path d="' + path(sA) + '" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 5"></path>' +
+      '<path d="' + path(sN) + '" fill="none" stroke="#1d5fa8" stroke-width="2.4"></path>' + dots(sN, "#1d5fa8") +
+      '<path d="' + path(sJ) + '" fill="none" stroke="#b4530a" stroke-width="3"></path>' + dots(sJ, "#b4530a") + "</svg>" +
+      '<div class="mi-sub"><span style="color:#b4530a;font-weight:700">&#9644; Jhansi</span> &nbsp; <span style="color:#1d5fa8;font-weight:700">&#9644; Bundelkhand region</span> &nbsp; <b>&#8943; All India</b> &middot; median of the mandis each month &middot; &#8377; per quintal' +
+      (hasJ ? " &middot; a gap = Jhansi sent no price that month" : " &middot; no Jhansi price in these months") + "</div></div>";
+  }
+  /* When it is usually cheap and dear: each month against its year's average, all India */
+  function miSeason(cid) {
+    var F = miGetFile("mon", cid);
+    if (!F) return "";
+    var mo = agA(F.months), by = {};
+    agA(F.rows).forEach(function (r) { (by[r[1]] = by[r[1]] || []).push(r[2]); });
+    var yr = {};
+    Object.keys(by).forEach(function (i) { if (by[i].length < 3) return; var k = mo[i]; (yr[k.slice(0, 4)] = yr[k.slice(0, 4)] || {})[+k.slice(5, 7) - 1] = miMedian(by[i]); });
+    var acc = [], yrs = [];
+    Object.keys(yr).forEach(function (y) {
+      var o = yr[y], ks = Object.keys(o);
+      if (ks.length < 10) return;
+      yrs.push(y);
+      var mean = ks.reduce(function (a, k) { return a + o[k]; }, 0) / ks.length;
+      ks.forEach(function (k) { (acc[k] = acc[k] || []).push((o[k] / mean - 1) * 100); });
+    });
+    if (yrs.length < 2) return "";
+    var pct = MI_MON3.map(function (x, i) { return acc[i] && acc[i].length ? acc[i].reduce(function (a, b) { return a + b; }, 0) / acc[i].length : null; });
+    var got = pct.filter(function (v) { return v != null; }), big = Math.max.apply(null, got.map(Math.abs)) || 1;
+    var cm = pct.indexOf(Math.min.apply(null, got)), dm = pct.indexOf(Math.max.apply(null, got));
+    return '<div class="mi-card"><h3>Seasons</h3><div class="mi-sea">' + pct.map(function (p, i) {
+      return '<div><b>' + (p == null ? "" : (p >= 0 ? "+" : "&minus;") + Math.abs(p).toFixed(1)) + '</b><i style="height:' + (4 + Math.abs(p || 0) / big * 70).toFixed(0) + "px;background:" + ((p || 0) < 0 ? "#1d5fa8" : "#b4530a") + '"></i>' + MI_MON3[i].slice(0, 1) + "</div>";
+    }).join("") + '</div><p class="mi-sub" style="margin:0">Cheapest month <b class="mi-lo">' + MI_MON3[cm] + "</b> (" + Math.abs(pct[cm]).toFixed(1) + "% below its year), dearest <b class=\"mi-hi\">" + MI_MON3[dm] + "</b> (+" + pct[dm].toFixed(1) + "%). % against the year&rsquo;s average, all India mandis, " + yrs[0] + "&ndash;" + yrs[yrs.length - 1] + " (" + yrs.length + " full years). The analysis below goes back further.</p></div>";
+  }
+  /* Where to buy: the cheapest mandis of this answer, one line each */
+  function miBuy(list, sub) {
+    if (!list.length) return "";
+    var once = {};
+    list = list.slice().sort(function (a, b) { return a.v - b.v; }).filter(function (x) { var m = miMk(x.m), k = String(m[2]).replace(/ APMC$/i, "").toLowerCase().replace(/[^a-z]/g, "") + "|" + m[1]; if (once[k]) return false; once[k] = 1; return true; });
+    var top = list.slice(0, 8), mx = top[top.length - 1].v, mn = top[0].v, fl = Math.max(0, mn - (mx - mn || mn * 0.05));
+    return '<div class="mi-card"><div class="mi-ch"><h3>Where to buy</h3><span class="mi-sub">' + sub + "</span></div>" + top.map(function (x, i) {
+      var m = miMk(x.m), w = Math.max(6, (x.v - fl) / ((mx - fl) || 1) * 100);
+      return '<div class="mi-bar"><div class="r"><span>' + esc(m[2].replace(/ APMC$/i, "")) + ' <span class="mi-sub">' + esc(m[1]) + (i === 0 ? ' &middot; <b class="mi-lo">cheapest</b>' : "") + "</span></span><b>" + miQtl(x.v) + '</b></div><div class="tr"><div class="fl" style="width:' + w.toFixed(0) + "%" + (i ? ";opacity:.45" : "") + '"></div></div></div>';
+    }).join("") + (list.length > 8 ? '<a href="#mi-all" class="mi-sub" data-mi-jump="mi-all">All ' + list.length + " mandis in the table &darr;</a>" : "") + "</div>";
+  }
+  function miMoreCard(cid) {
+    var hid = agO(agO(MI.idx).hist)[String(cid)];
+    return '<div class="mi-card"><h3>More</h3><div class="mi-links">' +
+      '<a href="#mi-all" data-mi-jump="mi-all">Every mandi, every price (table) &darr;</a>' +
+      '<a href="#" data-mi-csv="1">Download these prices (CSV)</a>' +
+      (hid ? '<a href="#mi-ana" data-mi-jump="mi-ana">Long history since 2001, year &times; month &darr;</a>' : "") + "</div></div>";
+  }
+  /* Lay out the answer: main column (tiles, mandi grid, 24-month trend,
+     the full table) and side column (where to buy, region, family rates,
+     by state, these days, seasons, links); stacks on a phone. */
+  function miDash(o) {
+    return o.top + '<div class="mi-dash"><div class="mi-dmain">' + o.tiles + miDistGrid(o.cid) + miTrend24(o.cid) + '<div id="mi-all" style="scroll-margin-top:70px">' + o.table + "</div></div>" +
+      '<div class="mi-dside">' + o.buy + miRegion(o.cid, o.days, o.W, true) + miFam(o.cid) + o.states + o.trend + miSeason(o.cid) + miMoreCard(o.cid) + "</div></div>";
   }
   /* Under the answer: the crop's long history (Mandi history data) for the
      same place, so the day's price sits in its seasons and years. */
@@ -16829,7 +17022,7 @@ body { letter-spacing: -.003em; }
       }
     } else if (S.near) note = "all India (the long history has no Near Jhansi group)";
     var place = di ? di + ", " + st : st || "All India";
-    return '<div class="mi-sec"><div class="mi-ch" style="border-top:1px solid var(--line,#e4e7ec);padding-top:14px"><h3 style="margin:0;font-size:17px">Analysis: ' + esc(P.name) + " since " + esc(String(P.start).slice(0, 4)) + "</h3>" +
+    return '<div class="mi-sec" id="mi-ana" style="scroll-margin-top:70px"><div class="mi-ch" style="border-top:1px solid var(--line,#e4e7ec);padding-top:14px"><h3 style="margin:0;font-size:17px">Analysis: ' + esc(P.name) + " since " + esc(String(P.start).slice(0, 4)) + "</h3>" +
       '<span class="mi-sub">' + esc(place) + " &middot; monthly" + (note ? " &middot; " + note : "") +  ' <button type="button" class="mi-chip" data-agtab="history" data-mi-hist="' + hid + '" data-st="' + esc(st) + '" data-di="' + esc(di) + '">Open in Mandi history &rarr;</button></span></div></div>' +
       mhBody(P, P.name, "", { st: st, di: di, per: "m", from: "", to: "" }, { noCsv: true });
   }
@@ -16895,8 +17088,11 @@ body { letter-spacing: -.003em; }
       return '<div class="mi-bar"><div class="r"><span>' + esc(s[0]) + ' <span class="mi-sub">' + s[2] + '</span></span><b>' + miQtl(s[1]) + '</b></div><div class="tr"><div class="fl" style="width:' + w.toFixed(0) + '%"></div></div></div>';
     }).join("") : '<div class="mi-empty">Only ' + (st.length ? esc(st[0][0]) : "one state") + " reported " + esc(name) + ". Pick All India to compare states.</div>") + "</div>";
     var trend = '<div class="mi-card"><h3>Price over time</h3>' + miLine(rows, days, name) + "</div>";
-    return '<div class="mi-sub" style="text-align:center">' + esc(name) + ' <span class="mi-cat">&middot; ' + esc(cat) + "</span></div>" + tiles + miRegion(rows[0].r[1], days, null) + miFam(rows[0].r[1]) +
-      '<div class="mi-grid">' + table + '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + states + trend + "</div></div>";
+    var pm = {};
+    priced.forEach(function (x) { (pm[x.r[0]] = pm[x.r[0]] || []).push(x.r[6]); });
+    var buy = miBuy(Object.keys(pm).map(function (m) { return { m: +m, v: miMedian(pm[m]) }; }), when);
+    return miDash({ cid: rows[0].r[1], days: days, W: null, buy: buy, states: states, trend: trend, table: table, tiles: tiles,
+      top: '<div class="mi-sub" style="text-align:center">' + esc(name) + ' <span class="mi-cat">&middot; ' + esc(cat) + "</span></div>" });
   }
   /* Daily typical (median) price and Jhansi's, as two lines. */
   function miLine(rows, days, name) {
@@ -17074,7 +17270,7 @@ body { letter-spacing: -.003em; }
       miRefresh(true);
     });
     document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("#mi-root [data-mi-days], #mi-root [data-mi-dmode], #mi-root [data-mi-place], #mi-root [data-mi-toggle], #mi-root [data-mi-reset], #mi-root [data-mi-sort], #mi-root [data-mi-more], #mi-root [data-mi-csv], #mi-root [data-mi-pick], #mi-root [data-mi-try]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("#mi-root [data-mi-days], #mi-root [data-mi-dmode], #mi-root [data-mi-place], #mi-root [data-mi-toggle], #mi-root [data-mi-reset], #mi-root [data-mi-sort], #mi-root [data-mi-more], #mi-root [data-mi-csv], #mi-root [data-mi-pick], #mi-root [data-mi-try], #mi-root [data-mi-gper], #mi-root [data-mi-gall], #mi-root [data-mi-jump]") : null;
       if (!t) return;
       var S = MI_STATE, D = miDays();
       if (t.tagName === "A") e.preventDefault();
@@ -17110,6 +17306,16 @@ body { letter-spacing: -.003em; }
         return;
       } else if (t.hasAttribute("data-mi-csv")) {
         miCsv();
+        return;
+      } else if (t.hasAttribute("data-mi-gper") || t.hasAttribute("data-mi-gall")) {
+        if (t.hasAttribute("data-mi-gper")) S.gper = t.getAttribute("data-mi-gper");
+        else S.gall = true;
+        miSave();
+        miRefresh(false);
+        return;
+      } else if (t.hasAttribute("data-mi-jump")) {
+        var to = document.getElementById(t.getAttribute("data-mi-jump"));
+        if (to) to.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       S.show = 100;

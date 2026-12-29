@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T11:03:43+05:30",
+ "generatedAt": "2026-12-29T11:00:59+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -176,9 +176,9 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 11.315000000000001,
+   "value": 13.295,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Implied volatility (IV)"
   },
   {
@@ -186,9 +186,9 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 53.3,
+   "value": 55.8,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "IV percentile"
   },
   {
@@ -196,9 +196,9 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 31.0,
+   "value": 31.8,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "IV percentile"
   },
   {
@@ -208,7 +208,7 @@
    "unit": "x",
    "value": 0.8528867162130829,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Put-call OI ratio"
   },
   {
@@ -216,9 +216,9 @@
    "label": "NIFTY put wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 24000.0,
+   "value": 25200.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Put wall"
   },
   {
@@ -226,9 +226,9 @@
    "label": "NIFTY call wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 27000.0,
+   "value": 25500.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Call wall"
   },
   {
@@ -236,9 +236,9 @@
    "label": "NIFTY max pain (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25400.0,
+   "value": 25350.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Max pain"
   },
   {
@@ -246,9 +246,9 @@
    "label": "NIFTY gamma flip level",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25514.0,
+   "value": 25733.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Gamma flip"
   },
   {
