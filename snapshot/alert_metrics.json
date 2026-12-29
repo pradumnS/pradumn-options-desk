@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T15:55:11+05:30",
+ "generatedAt": "2026-12-29T16:48:36+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -256,7 +256,7 @@
    "label": "NIFTY gamma flip level",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25617.0,
+   "value": 25615.0,
    "chgPct": null,
    "asOf": "2026-12-29",
    "term": "Gamma flip"
@@ -276,8 +276,8 @@
    "label": "Gold (MCX, Rs/10g)",
    "group": "commodity",
    "unit": "inr",
-   "value": 125386.0,
-   "chgPct": 0.6381,
+   "value": 124901.0,
+   "chgPct": 0.2488,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -316,8 +316,8 @@
    "label": "Silver (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 151584.0,
-   "chgPct": 1.9985,
+   "value": 150472.0,
+   "chgPct": 1.2502,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -346,8 +346,8 @@
    "label": "Copper (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1154.15,
-   "chgPct": 0.6716,
+   "value": 1153.55,
+   "chgPct": 0.6193,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -376,8 +376,8 @@
    "label": "Crude oil (MCX, Rs/bbl)",
    "group": "commodity",
    "unit": "inr",
-   "value": 7587.0,
-   "chgPct": 1.3898,
+   "value": 7540.0,
+   "chgPct": 0.7617,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -416,8 +416,8 @@
    "label": "Natural gas (MCX, Rs/mmBtu)",
    "group": "commodity",
    "unit": "inr",
-   "value": 261.0,
-   "chgPct": 0.4232,
+   "value": 260.5,
+   "chgPct": 0.2309,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -486,8 +486,8 @@
    "label": "Aluminium (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 271.0,
-   "chgPct": -1.8649,
+   "value": 275.2,
+   "chgPct": -0.344,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -506,8 +506,8 @@
    "label": "Zinc (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 365.65,
-   "chgPct": -0.5169,
+   "value": 365.75,
+   "chgPct": -0.4897,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -546,8 +546,8 @@
    "label": "Nickel (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1426.6,
-   "chgPct": -0.2098,
+   "value": 1423.0,
+   "chgPct": -0.4617,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
