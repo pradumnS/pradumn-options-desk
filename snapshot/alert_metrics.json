@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T14:05:10+05:30",
+ "generatedAt": "2026-12-29T14:51:11+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -186,9 +186,9 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 11.64,
+   "value": 13.295,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Implied volatility (IV)"
   },
   {
@@ -196,9 +196,9 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 53.9,
+   "value": 55.8,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "IV percentile"
   },
   {
@@ -206,9 +206,9 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 32.7,
+   "value": 31.8,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "IV percentile"
   },
   {
@@ -218,7 +218,7 @@
    "unit": "x",
    "value": 0.6156941658455081,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Put-call OI ratio"
   },
   {
@@ -226,9 +226,9 @@
    "label": "NIFTY put wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 24000.0,
+   "value": 25200.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Put wall"
   },
   {
@@ -236,9 +236,9 @@
    "label": "NIFTY call wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 27000.0,
+   "value": 25500.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Call wall"
   },
   {
@@ -246,9 +246,9 @@
    "label": "NIFTY max pain (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25400.0,
+   "value": 25350.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Max pain"
   },
   {
@@ -256,9 +256,9 @@
    "label": "NIFTY gamma flip level",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25318.0,
+   "value": 25733.0,
    "chgPct": null,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-28",
    "term": "Gamma flip"
   },
   {
@@ -266,8 +266,8 @@
    "label": "Gold (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3625.5,
-   "chgPct": 0.5045311153916154,
+   "value": 3628.0,
+   "chgPct": 0.573835025966285,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -276,8 +276,8 @@
    "label": "Gold (MCX, Rs/10g)",
    "group": "commodity",
    "unit": "inr",
-   "value": 125469.0,
-   "chgPct": 0.7047,
+   "value": 125542.0,
+   "chgPct": 0.7633,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -286,7 +286,7 @@
    "label": "Gold implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 26.03996320685657,
+   "value": 26.03857822185796,
    "chgPct": null,
    "asOf": "2026-12-28",
    "term": "Commodity implied vol"
@@ -306,8 +306,8 @@
    "label": "Silver (world, USD/oz)",
    "group": "commodity",
    "unit": "usd",
-   "value": 42.665000915527344,
-   "chgPct": 1.4384201675764041,
+   "value": 42.95500183105469,
+   "chgPct": 2.1279135248245984,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -316,8 +316,8 @@
    "label": "Silver (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 150970.0,
-   "chgPct": 1.5853,
+   "value": 151666.0,
+   "chgPct": 2.0536,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -336,8 +336,8 @@
    "label": "Copper (world, USD/lb)",
    "group": "commodity",
    "unit": "usd",
-   "value": 5.492499828338623,
-   "chgPct": 0.22809870842390723,
+   "value": 5.504499912261963,
+   "chgPct": 0.447078341299334,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -346,8 +346,8 @@
    "label": "Copper (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 1152.5,
-   "chgPct": 0.5277,
+   "value": 1154.7,
+   "chgPct": 0.7196,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -366,8 +366,8 @@
    "label": "Crude oil (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 80.55999755859375,
-   "chgPct": 0.43635267188133486,
+   "value": 80.87999725341797,
+   "chgPct": 0.835305044997825,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -376,8 +376,8 @@
    "label": "Crude oil (MCX, Rs/bbl)",
    "group": "commodity",
    "unit": "inr",
-   "value": 7536.0,
-   "chgPct": 0.7083,
+   "value": 7595.0,
+   "chgPct": 1.4967,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -386,7 +386,7 @@
    "label": "Crude oil implied vol",
    "group": "commodity",
    "unit": "%",
-   "value": 39.98044092323482,
+   "value": 39.980000578263216,
    "chgPct": null,
    "asOf": "2026-12-28",
    "term": "Commodity implied vol"
@@ -406,8 +406,8 @@
    "label": "Natural gas (world, USD/MMBtu)",
    "group": "commodity",
    "unit": "usd",
-   "value": 2.756999969482422,
-   "chgPct": 0.18168153533935083,
+   "value": 2.75600004196167,
+   "chgPct": 0.14534696096459854,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -416,8 +416,8 @@
    "label": "Natural gas (MCX, Rs/mmBtu)",
    "group": "commodity",
    "unit": "inr",
-   "value": 259.9,
-   "chgPct": 0.0,
+   "value": 260.1,
+   "chgPct": 0.077,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -486,8 +486,8 @@
    "label": "Aluminium (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 273.7,
-   "chgPct": -0.8872,
+   "value": 274.0,
+   "chgPct": -0.7786,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -506,8 +506,8 @@
    "label": "Zinc (MCX, Rs/kg)",
    "group": "commodity",
    "unit": "inr",
-   "value": 366.1,
-   "chgPct": -0.3945,
+   "value": 367.65,
+   "chgPct": 0.0272,
    "asOf": "2026-12-29",
    "term": "Commodity MCX price"
   },
@@ -566,8 +566,8 @@
    "label": "Brent (world, USD/bbl)",
    "group": "commodity",
    "unit": "usd",
-   "value": 88.44999694824219,
-   "chgPct": 0.34032378578598976,
+   "value": 88.68000030517578,
+   "chgPct": 0.6012464777340742,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -586,8 +586,8 @@
    "label": "Heating oil (ULSD) (world, USD/gal)",
    "group": "commodity",
    "unit": "usd",
-   "value": 3.199199914932251,
-   "chgPct": 0.4332236371355158,
+   "value": 3.1937999725341797,
+   "chgPct": 0.26370199518941373,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
@@ -596,8 +596,8 @@
    "label": "Gasoline (RBOB) (world, USD/gal)",
    "group": "commodity",
    "unit": "usd",
-   "value": 2.4451000690460205,
-   "chgPct": 0.6213992540736513,
+   "value": 2.458699941635132,
+   "chgPct": 1.181064777345009,
    "asOf": "2026-12-29",
    "term": "Commodity world price"
   },
