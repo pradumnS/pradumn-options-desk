@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-29T03:13:06+00:00",
+ "builtAt": "2026-12-29T04:13:08+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 162.7,
-   "chg20": 1.94,
+   "last": 162.67,
+   "chg20": 1.92,
    "high1y": 163.86,
    "date": "2026-12-29"
   },
   "nikkei": {
-   "chg20": 0.34
+   "chg20": 0.21
   },
   "ust": {
    "month": "2026-10-01",
@@ -254,13 +254,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6731,
+   "last": 6.6733,
    "chg20": 0.14,
    "date": "2026-12-29"
   },
   "stocks": {
-   "shanghai": -2.67,
-   "hangseng": -1.35
+   "shanghai": -2.49,
+   "hangseng": -1.26
   },
   "ust": {
    "month": "2026-10-01",
@@ -272,6 +272,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "Australian Dollar struggles to lure buyers amid US-China trade jitters, Fed-RBA divergence",
+    "link": "https://www.fxstreet.com/news/australian-dollar-struggles-to-lure-buyers-amid-us-china-trade-jitters-fed-rba-divergence-202612290316",
+    "publisher": "FXStreet",
+    "date": "2026-12-29",
+    "tier": 2
+   },
    {
     "title": "PBOC sets USD/CNY reference rate at 6.7002 vs. 6.7017 previous",
     "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67002-vs-67017-previous-202612290115",
@@ -296,13 +303,6 @@
    {
     "title": "United States Dollar Index rises on FOMC caution, US-China chip tensions",
     "link": "https://www.fxstreet.com/news/united-states-dollar-index-rises-on-fomc-caution-us-china-chip-tensions-202612280534",
-    "publisher": "FXStreet",
-    "date": "2026-12-28",
-    "tier": 2
-   },
-   {
-    "title": "China's draft \u200cAI \u200claw submitted \u200bto country's top legislature \u200cfor a \u2060first review \u2013 Xinhua",
-    "link": "https://www.fxstreet.com/news/chinas-draft-ai-law-submitted-to-countrys-top-legislature-for-a-first-review-xinhua-202612280528",
     "publisher": "FXStreet",
     "date": "2026-12-28",
     "tier": 2
