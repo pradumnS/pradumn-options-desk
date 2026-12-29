@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-29T02:13:10+00:00",
+ "builtAt": "2026-12-29T03:13:06+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 162.67,
-   "chg20": 1.92,
+   "last": 162.7,
+   "chg20": 1.94,
    "high1y": 163.86,
    "date": "2026-12-29"
   },
   "nikkei": {
-   "chg20": 0.01
+   "chg20": 0.34
   },
   "ust": {
    "month": "2026-10-01",
@@ -85,17 +85,17 @@
     "tier": 1
    },
    {
-    "title": "Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers",
-    "link": "https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642",
-    "publisher": "Investing.com",
+    "title": "Japanese Yen bulls seem hesitant as BoJ uncertainty counters intervention risk",
+    "link": "https://www.fxstreet.com/news/japanese-yen-bulls-seem-hesitant-as-boj-uncertainty-counters-intervention-risk-202612290232",
+    "publisher": "FXStreet",
     "date": "2026-12-29",
     "tier": 2
    },
    {
-    "title": "Japanese Yen underperforms amid wide interest rate differentials",
-    "link": "https://www.fxstreet.com/news/japanese-yen-underperforms-amid-wide-interest-rate-differentials-202612281456",
-    "publisher": "FXStreet",
-    "date": "2026-12-28",
+    "title": "Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers",
+    "link": "https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642",
+    "publisher": "Investing.com",
+    "date": "2026-12-29",
     "tier": 2
    }
   ],
@@ -254,13 +254,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6737,
-   "chg20": 0.15,
+   "last": 6.6731,
+   "chg20": 0.14,
    "date": "2026-12-29"
   },
   "stocks": {
-   "shanghai": -2.77,
-   "hangseng": -1.48
+   "shanghai": -2.67,
+   "hangseng": -1.35
   },
   "ust": {
    "month": "2026-10-01",
