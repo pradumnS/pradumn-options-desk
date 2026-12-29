@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-29T11:14:42+00:00",
+ "builtAt": "2026-12-29T12:16:48+00:00",
  "updated": "2026-12-29",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -2837,33 +2837,33 @@
       "label": "NIFTY 50",
       "unit": "%",
       "base": "2026-12-28",
-      "d1": -0.66,
+      "d1": -0.46,
       "d1Date": "2026-12-29",
       "d5": null,
       "d5Date": null,
-      "x": 1.2
+      "x": 0.9
      },
      {
       "group": "Equities",
       "label": "NIFTY IT",
       "unit": "%",
       "base": "2026-12-28",
-      "d1": -0.79,
+      "d1": -0.37,
       "d1Date": "2026-12-29",
       "d5": null,
       "d5Date": null,
-      "x": 0.8
+      "x": 0.4
      },
      {
       "group": "Equities",
       "label": "NIFTY Bank",
       "unit": "%",
       "base": "2026-12-28",
-      "d1": -0.93,
+      "d1": -0.86,
       "d1Date": "2026-12-29",
       "d5": null,
       "d5Date": null,
-      "x": 1.6
+      "x": 1.4
      },
      {
       "group": "Commodities",
@@ -2903,17 +2903,16 @@
       "label": "NIFTY Energy",
       "unit": "%",
       "base": "2026-12-28",
-      "d1": -0.67,
+      "d1": -0.41,
       "d1Date": "2026-12-29",
       "d5": null,
       "d5Date": null,
-      "x": 1.2
+      "x": 0.7
      }
     ],
     "biggest": [
      "Natural gas (US)",
-     "Dollar index",
-     "NIFTY Bank"
+     "Dollar index"
     ],
     "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
    },
