@@ -16488,7 +16488,107 @@ body { letter-spacing: -.003em; }
       return [c.lab || c.col || c.sec || "Value", c.val, (c.col ? tdxEsc(c.col) + (c.row ? " for " + tdxEsc(c.row) : "") + "." : c.sent ? "&ldquo;" + tdxEsc(c.sent) + "&rdquo;" : tdxEsc(c.sec)), "", "", ""];
     }]
   ];
+  /* headers and labels: what the column or box means. [what, example, how to read, what is good]; "rx:" keys are the Research tab's own */
+  var TDX_HEAD = {
+    "mandi": ["The market yard (APMC) that reported this price, with its district, state, variety and date.", "&ldquo;Porbandar APMC, Gujarat, Lokwan, 30 Dec&rdquo;: the Lokwan wheat price at Porbandar on 30 December.", "Click a mandi&rsquo;s name to see its months since December 2020.", "Trust mandis that report often; one odd day can be a single lot."],
+    "city": ["One of your cities: the middle price of the mandis in and around it.", "&ldquo;Delhi NCR, 6 mandis&rdquo;: the middle of 6 mandis&rsquo; prices.", "The number before the name is the city&rsquo;s place in your order.", "More mandis behind a city = a steadier price."],
+    "\u20b9 / qtl": ["The price per quintal (100 kg): the modal price, the one most lots traded at.", "&#8377;2,500 a quintal = &#8377;25 a kg; a 100-quintal truck = &#8377;2.5 lakh.", "Read down the column to compare places; the Jhansi row is your home price.", "Buying: lower is better. Selling: higher is better."],
+    "vs jhansi": ["This place&rsquo;s price minus Jhansi&rsquo;s, per quintal.", "+&#8377;200 = it pays &#8377;200 a quintal more than Jhansi; &minus;&#8377;200 = &#8377;200 cheaper.", "Plus = a place to sell to; minus = a place to buy from.", "Worth a truck only if the gap beats freight (about &#8377;0.40 a quintal a km) + 2&ndash;3% commission + about 1% loss."],
+    "1 week": ["How much the price here changed against a week ago, per quintal.", "+&#8377;50 = &#8377;50 dearer than last week.", "Plus = rising, minus = falling. Check whether nearby mandis moved too.", "Within &plusmn;2% of the price is a normal week; beyond &plusmn;5% is a big move."],
+    "now": ["The latest price: the average of the newest 7 days.", "", "The columns beside it show how it moved.", "Compare with the 1-year column to see if today is cheap or dear."],
+    "1w": ["Change in the price over 1 week, in percent.", "+2% on &#8377;2,500 = &#8377;50 dearer.", "Plus = rising, minus = falling.", "Normal within &plusmn;2%; big beyond &plusmn;5%."],
+    "1m": ["Change in the price over 1 month, in percent.", "+5% on &#8377;2,500 = &#8377;125 dearer.", "Plus = rising, minus = falling.", "Normal within &plusmn;5%; big beyond &plusmn;10%."],
+    "3m": ["Change in the price over 3 months, in percent.", "+10% on &#8377;2,500 = &#8377;250 dearer.", "Shows the season&rsquo;s direction.", "Normal within &plusmn;10%; big beyond &plusmn;20%."],
+    "6m": ["Change in the price over 6 months, in percent.", "", "Shows harvest to lean season.", "Normal within &plusmn;15%; big beyond &plusmn;25%."],
+    "1y": ["Change against the same time last year, in percent.", "+8% = 8% dearer than a year ago.", "Takes the season out: compares like with like.", "Within &plusmn;10% is ordinary; beyond &plusmn;20% means a short or a big crop."],
+    "year": ["The calendar year of the row.", "", "Read down the rows to compare years.", ""],
+    "year avg": ["The average of that year&rsquo;s 12 monthly prices.", "", "A month above it is a dear month; below it, a cheap one.", "5&ndash;10% a year up is ordinary inflation; 20%+ means a short crop or strong demand."],
+    "market": ["The world price series compared with India: exchange or World Bank series.", "&ldquo;Wheat, US HRW (World Bank)&rdquo;: hard red winter wheat, US export price.", "Each is shown in its own unit and in rupees.", ""],
+    "local": ["The world price turned into rupees per quintal at today&rsquo;s dollar rate.", "281 US$ a tonne &divide; 10 &times; the dollar rate &asymp; &#8377;2,632 a quintal.", "Compare it with the Indian mandi price above it.", "India within about 10% of the world price is normal; 20%+ above invites imports."],
+    "updated": ["The date of the newest price in the row.", "", "Monthly series update once a month.", "Within a month is fresh for a monthly series."],
+    "category": ["Pick a group of crops: cereals, pulses, vegetables and so on.", "", "The Commodity list then shows only that group.", ""],
+    "commodity": ["Pick or type the crop. Hindi names work: gehu, chana, pyaz.", "", "", ""],
+    "state": ["Pick a state, or leave it for all India.", "", "", ""],
+    "district": ["Pick a district inside the state.", "", "", ""],
+    "period": ["How much time the figures cover.", "", "Latest 7 days is the freshest; longer periods are steadier.", ""],
+    "instrument": ["The futures contract shown: exchange and symbol.", "", "", ""],
+    "jhansi": ["The Jhansi mandis&rsquo; price: your home market.", "", "Every &lsquo;vs Jhansi&rsquo; figure is measured against this.", ""],
+    "jhansi now": ["Jhansi&rsquo;s price over the latest 7 days.", "", "", "Below all India = a good place to buy."],
+    "cheapest mandi in india": ["The lowest price reported anywhere in India in the period.", "", "Often a small mandi or a low grade: check the variety.", "A real buying chance only if freight to you is less than the gap."],
+    "all india": ["The middle price of every mandi in India that reported.", "", "The fairest single price for the crop.", ""],
+    "all india now": ["India&rsquo;s middle mandi price over the latest 7 days.", "", "", ""],
+    "on a year ago": ["Price now against the same week a year ago.", "", "Takes the season out.", "Beyond &plusmn;20% = a short or a big crop."],
+    "best month to buy": ["The month that is usually cheapest, from past years.", "", "Plan stock purchases around it.", "A season gap of 8%+ pays for a few months of storage."],
+    "cheapest month to buy": ["The month that is usually cheapest, from past years.", "", "Plan stock purchases around it.", "A season gap of 8%+ pays for a few months of storage."],
+    "world price": ["The international price in rupees per quintal.", "", "", "Compare with India&rsquo;s price."],
+    "world now": ["The latest international price in rupees.", "", "", ""],
+    "latest price": ["The newest settlement price of the contract, in its own unit.", "", "", "Compare it with the lowest and highest on file."],
+    "latest month": ["The average price in the newest full month.", "", "", ""],
+    "change in 1 year": ["Price now against a year ago.", "", "", "Beyond &plusmn;20% is a big year."],
+    "lowest \u00b7 highest": ["The lowest and the highest price on file.", "", "Shows how far this market can swing.", "Near the low end = historically cheap."],
+    "on average": ["How far this month usually sits from its year&rsquo;s average.", "", "Minus = cheap month, plus = dear month.", ""],
+    "most cheaper": ["The year this month was cheapest against its year.", "", "The best case for a buyer.", ""],
+    "most dearer": ["The year this month was dearest against its year.", "", "The best case for a seller.", ""],
+    "went the other way": ["The worst year against the month&rsquo;s usual direction.", "", "The risk if you trade the season.", "Make sure you can survive a year like this."],
+    "all 250 cities": ["The middle price of all 250 cities on the list.", "", "", ""],
+    "rx:area": ["A group of states you could send a truck to from Jhansi.", "&ldquo;Central&rdquo; = UP, MP, Rajasthan, Chhattisgarh.", "Bundelkhand is home: where you buy.", ""],
+    "rx:needs": ["How much more than Bundelkhand the area must pay before a truck there makes money: truck, extra commission, loss and waiting for payment.", "+8% at &#8377;7,400 = the area must pay about &#8377;8,000.", "Compare it with the month figures to its left.", "Under 5% is cheap to reach; over 10% pays only in a clearly better month."],
+    "rx:today": ["What the area actually paid in the last 30 days against Bundelkhand today.", "", "&lsquo;Against history&rsquo; = the area usually pays more but pays less today.", "Good when it beats &lsquo;Needs&rsquo; on many reports."],
+    "rx:market": ["Market depth: how many mandi price reports came from the area in the last 30 days.", "", "Deep 300+, OK 50&ndash;300, Thin under 50.", "Want Deep before sending a full truck without a buyer."],
+    "rx:km": ["Road distance from Jhansi to the area&rsquo;s main wholesale hub.", "", "About 350 km a day on the road.", ""],
+    "rx:truck": ["Freight per quintal from Jhansi to the area.", "&#8377;0.40 &times; 420 km = &#8377;168 a quintal.", "Set your rate in &lsquo;Truck &#8377;/qtl/km&rsquo;.", "A return load cuts it."],
+    "rx:holding": ["Storage for the months you keep it plus interest until the buyer pays.", "", "Away from home buyers pay in about 10 days, so a little more interest.", "A warehouse-receipt loan at 9&ndash;11% lowers it."],
+    "rx:transit": ["Days on the road (about 350 km a day).", "", "", "1&ndash;2 days is easy; 4+ matters for fresh produce."],
+    "rx:loss": ["Weight paid for but not sold: storage loss, shrink on the road and rejection at the yard.", "", "", "Under 2% for grain and pulses; 5&ndash;10% for fresh produce."],
+    "rx:comm.": ["The commission agent&rsquo;s (aadhati&rsquo;s) cut of the sale price.", "2.5% of &#8377;8,000 = &#8377;200 a quintal.", "1% at home, about 2.5% elsewhere.", "A direct buyer may take none."],
+    "rx:paid in": ["Days until the buyer&rsquo;s money reaches you.", "", "Interest runs until then.", "Shorter is better."],
+    "rx:cost to land": ["The lowest price in the area that gets all your money back: buy, fee, loading, truck, storage, interest, loss and commission.", "", "Sell above it to make money.", "Click a figure to see how it is worked out."],
+    "rx:today: buy now, sell now": ["The area&rsquo;s 30-day price, and the profit if you buy in Bundelkhand today and send it straight away (no storage).", "", "Green profit = worth it today; red = a loss.", "Check the verdict and market depth before loading."],
+    "rx:verdict today": ["A quick reading of today&rsquo;s profit and market depth.", "", "Worth a truck: profit above 2% on 50+ reports. Small gain: under 2%. Check first: profit on few reports. Skip: a loss.", "Always confirm with a buyer&rsquo;s quote."],
+    "rx:your quote": ["Type a price a buyer offers you in that area.", "", "The profit after all your costs appears beside it.", "Positive = take it if the buyer is good for the money."],
+    "rx:product": ["What you can make from the raw crop.", "", "", ""],
+    "rx:yield": ["Kg of product from one quintal of raw crop.", "", "", "Ask the mill for its real recovery."],
+    "rx:cost": ["Processing, packing and labour for one quintal.", "", "An estimate.", ""],
+    "rx:break-even": ["The lowest product price per kg that pays back the crop and processing.", "", "", "Sell 10%+ above it to be worth the work."],
+    "rx:sells at \u20b9/kg": ["Where the product sells now: mandi prices near you, a listing, or your own price (type it).", "", "", ""],
+    "rx:margin": ["Profit per quintal of raw crop if you process and sell at that price.", "", "Compare with selling raw.", ""],
+    "rx:licence": ["The licence or registration needed to make and sell it.", "", "", ""],
+    "rx:hard": ["How hard it is to set up: one dot easy, five dots hard.", "", "", ""],
+    "rx:risk": ["Something that can move the price against you.", "", "", ""],
+    "rx:early signal": ["What to watch that warns you before the price moves.", "", "", ""],
+    "rx:price effect": ["How much the price moved in past years when this happened.", "", "Rough ranges.", ""],
+    "rx:your move": ["What to do if the signal shows up.", "", "", ""],
+    "rx:when": ["The time of year.", "", "", ""], "rx:do": ["What to do then.", "", "", ""], "rx:watch": ["What to keep an eye on then.", "", "", ""],
+    "rx:buy \u20b9/qtl": ["Your buying price per quintal. It starts at the usual price of the cheapest month; type your own.", "", "Every cost and profit below changes with it.", ""],
+    "rx:lot, qtl": ["How many quintals you buy.", "100 qtl = 10 tonnes, about one truck.", "", ""],
+    "rx:interest %": ["The yearly interest rate on your money.", "12% a year on &#8377;7,100 = &#8377;71 a quintal a month.", "", "Lower is better: a warehouse-receipt loan is 9&ndash;11%."],
+    "rx:mandi fee %": ["The fee the mandi charges on your purchase.", "1.5% of &#8377;7,100 = &#8377;107 a quintal.", "", ""],
+    "rx:truck \u20b9/qtl/km": ["Freight per quintal per km.", "&#8377;0.40 &times; 420 km = &#8377;168 a quintal to Delhi.", "", "A return load lowers it."],
+    "rx:loading \u20b9": ["Loading and handling per quintal.", "", "", ""],
+    "rx:rejection %": ["Share of the lot the buyer&rsquo;s yard rejects as below grade.", "", "Grade before loading to keep it low.", "0.5% for clean grain; 3%+ for fresh produce."],
+    "rx:sell in": ["The month you plan to sell. The months kept are counted from the buy month.", "", "Both area tables follow it.", ""],
+    "rx:what": ["What the crop is, who buys it and what moves its price.", "", "", ""],
+    "rx:market \u00b7 live data": ["Figures from the mandi data, updated with each run.", "", "Click a number in it for its meaning.", ""],
+    "rx:districts and areas": ["The districts that grow or trade the crop most.", "", "", ""],
+    "rx:price zones": ["The buy-price bands for stocking: safe, stock, just trade, avoid.", "", "Click a price for how it is worked out.", "Stock only in the green zones."],
+    "rx:why": ["The past-years facts behind the zones.", "", "", ""],
+    "rx:your lot": ["How to split your lot between selling soon, stocking and processing at today&rsquo;s price.", "", "", ""]
+  };
+  function tdxHead(el) {
+    var raw = String(el.tagName === "LABEL" && el.childNodes[0] ? el.childNodes[0].textContent : el.textContent).replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""), k = raw.toLowerCase().replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    var rx = !!el.closest("#rx-root, [data-tdx-root]"), mon = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)$/.exec(k);
+    var g = (rx && TDX_HEAD["rx:" + k]) || TDX_HEAD[k];
+    if (!g && /^plan: usual/.test(k)) g = ["Profit if you hold the stock you bought in the cheap month and sell at the usual price of the month you picked in &lsquo;Sell in&rsquo;.", "", "History, not a promise.", "Positive = the plan works there in a typical year."];
+    if (!g && /^your \d+ cities$/.test(k)) g = ["The middle price of the cities on your own list (set in the cities view), for the period.", "&ldquo;40 of 51 reported&rdquo; = 40 of your cities had a mandi price in the period.", "Compare it with Jhansi and all India.", "Above Jhansi = your cities are places to sell to."];
+    if (!g && /^all \d+ cities$/.test(k)) g = ["The middle price of every city on the full list.", "", "", ""];
+    if (!g && /^state share|^main states|^where mandis trade/.test(k)) g = ["The states that grow or trade the crop most, first to last.", "", "", ""];
+    if (!g && / price, last \d+ years$/.test(k)) g = ["The lowest and highest price this month had in the last years shown.", "", "Where today sits in this range tells you if it is cheap or dear.", ""];
+    if (!g && mon) g = [rx ? "This month in each row." : "The average price in this month of each year (one row per year).", "", "Read down a column to compare years; across a row to see the season.", rx ? "" : "Cheap months suit buyers who stock; dear months suit sellers."];
+    if (!g) g = ["A heading for the figures beside or below it.", "", "Click any number under it for its own explanation.", ""];
+    return [raw, raw, g[0], g[1], g[2], g[3]];
+  }
   function tdxExplain(el) {
+    if (el.matches && el.matches(TDX_LAB)) return tdxHead(el);
     var r = el.closest("[data-tdx]");
     if (r) { var a = r.getAttribute("data-tdx").split(":"), e = (TDX.rich[a[0]] || [])[+a[1]]; if (e) return e; }
     var c = tdxCtx(el);
@@ -16500,11 +16600,16 @@ body { letter-spacing: -.003em; }
     return null;
   }
   /* what counts as a number to click */
-  var TDX_SKIP = "button, a, input, select, textarea, label, summary, option, [data-term], .has-term, [role=button], [role=tab], [role=option], [role=combobox], .ix-cbl, .mi-cb, th, svg, canvas, .tdx-pop";
+  var TDX_SKIP = "button, a, input, select, textarea, summary, option, [data-term], .has-term, [role=button], [role=tab], [role=option], [role=combobox], .ix-cbl, .mi-cb, svg, canvas, .tdx-pop";
+  /* headers and labels open what they mean */
+  var TDX_LAB = "th, label, .k, .mh-k, .mi-k, .rx-ak, .ak";
   function tdxTarget(t, root) {
     if (!t || !t.closest || !root.contains(t)) return null;
+    if (t.closest("input, select, textarea, option, button")) return null;
     var r = t.closest("[data-tdx]"); if (r && root.contains(r)) return r;
     if (t.closest(TDX_SKIP)) return null;
+    var lb = t.closest(TDX_LAB);
+    if (lb && root.contains(lb)) { if (lb.closest(".has-term, [data-term]") || lb.querySelector(".has-term, [data-term]") || !tdxTxt(lb)) return null; return lb; }
     var td = t.closest("td");
     if (td) { var inner = td.querySelector("[data-tdx]"); if (inner) return inner; if (!/\d/.test(tdxTxt(td)) || td.querySelector("input, select, button")) return null; var tr = td.parentNode; if (tr.cells[0] === td) return null; return t.closest("b, span, small") && td.contains(t) && tdxTxt(td).length > 24 && /\d/.test(tdxTxt(t)) ? t : td; }
     if (t.closest(".ag-tier, [class*=sub], [class*=src], .sub, .note")) return null;
@@ -16548,9 +16653,9 @@ body { letter-spacing: -.003em; }
   function tdxShow(el) {
     var e = tdxExplain(el); if (!e) return;
     var p = tdxPop(), rows = [["What", e[2]], ["Example", e[3]], ["Read it", e[4]], ["Good", e[5]]].filter(function (r) { return r[1]; });
-    p.innerHTML = '<button type="button" class="tdx-x" aria-label="Close">&times;</button><h4>' + e[0] + '</h4><div class="tdx-big">' + e[1] + "</div><dl>" +
+    p.innerHTML = '<button type="button" class="tdx-x" aria-label="Close">&times;</button><h4>' + e[0] + "</h4>" + (e[1] && e[1] !== e[0] ? '<div class="tdx-big">' + e[1] + "</div>" : "") + "<dl>" +
       rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" + (e[6] ? '<button type="button" class="tdx-act">' + e[6].label + "</button>" : "");
-    TDX.act = e[6] || null;
+    TDX.act = e[6] || null; TDX.at = new Date().getTime();
     p.style.display = "block";
     var b = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
     var x = Math.min(Math.max(12, b.left + b.width / 2 - w / 2), window.innerWidth - w - 12), y = b.bottom + 8;
@@ -16562,6 +16667,7 @@ body { letter-spacing: -.003em; }
     document.addEventListener("click", function (ev) {
       var p = document.getElementById("tdx-pop"), t = ev.target;
       if (p && p.contains(t)) { if (t.closest(".tdx-act") && TDX.act) { var a = TDX.act; tdxHide(); a.run(); } else if (t.closest(".tdx-x")) tdxHide(); return; }
+      if (t && t.closest && t.closest("input, select, textarea")) return;
       var root = tdxRoot(t), el = root ? tdxTarget(t, root) : null;
       if (el) tdxShow(el); else tdxHide();
     });
@@ -16569,13 +16675,13 @@ body { letter-spacing: -.003em; }
       if (ev.key === "Escape") tdxHide();
       else if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.hasAttribute && ev.target.hasAttribute("data-tdx")) { ev.preventDefault(); tdxShow(ev.target); }
     });
-    if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("scroll", function () { if (window.innerWidth > 600) tdxHide(); }, { passive: true });
+    if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("scroll", function () { if (window.innerWidth > 600 && new Date().getTime() - (TDX.at || 0) > 400) tdxHide(); }, { passive: true });
     /* mark what can be clicked, after each render */
     var tdxMark = function () {
       TDX.timer = 0;
       var roots = document.querySelectorAll('#content[data-pg="agri-index"], [data-tdx-root]');
       Array.prototype.forEach.call(roots, function (root) {
-        Array.prototype.forEach.call(root.querySelectorAll("td:not(.tdx-c), [data-tdx]:not(.tdx-c), .v:not(.tdx-c), .s b:not(.tdx-c)"), function (n) { if (tdxTarget(n, root) === n) n.classList.add("tdx-c"); });
+        Array.prototype.forEach.call(root.querySelectorAll("td:not(.tdx-c), [data-tdx]:not(.tdx-c), .v:not(.tdx-c), .s b:not(.tdx-c), th:not(.tdx-c), label:not(.tdx-c), .k:not(.tdx-c), .rx-ak:not(.tdx-c), .ak:not(.tdx-c), .mh-k:not(.tdx-c)"), function (n) { if (tdxTarget(n, root) === n) n.classList.add("tdx-c"); });
       });
     };
     var tdxStart = function () {
