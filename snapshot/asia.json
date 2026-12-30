@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-30T01:13:34+00:00",
+ "builtAt": "2026-12-30T02:13:57+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 162.67,
-   "chg20": 1.22,
+   "last": 162.73,
+   "chg20": 1.26,
    "high1y": 163.86,
    "date": "2026-12-30"
   },
   "nikkei": {
-   "chg20": 0.39
+   "chg20": 0.66
   },
   "ust": {
    "month": "2026-10-01",
@@ -85,15 +85,15 @@
     "tier": 1
    },
    {
-    "title": "Japanese Yen holds steady as intervention risks counter US Dollar strength",
-    "link": "https://www.fxstreet.com/news/japanese-yen-holds-steady-as-intervention-risks-counter-us-dollar-strength-202612291806",
+    "title": "Japanese Yen hovers near multi-month low as intervention risks loom ahead of FOMC Minutes",
+    "link": "https://www.fxstreet.com/news/japanese-yen-hovers-near-multi-month-low-as-intervention-risks-loom-ahead-of-fomc-minutes-202612300116",
     "publisher": "FXStreet",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "tier": 2
    },
    {
-    "title": "Japanese Yen holds losses around 162.80 amid high intervention risks",
-    "link": "https://www.fxstreet.com/news/japanese-yen-holds-losses-around-16280-amid-high-intervention-risks-202612291026",
+    "title": "Japanese Yen holds steady as intervention risks counter US Dollar strength",
+    "link": "https://www.fxstreet.com/news/japanese-yen-holds-steady-as-intervention-risks-counter-us-dollar-strength-202612291806",
     "publisher": "FXStreet",
     "date": "2026-12-29",
     "tier": 2
@@ -254,13 +254,13 @@
    }
   ],
   "yuan": {
-   "last": 6.6624,
-   "chg20": -0.01,
+   "last": 6.6553,
+   "chg20": -0.12,
    "date": "2026-12-30"
   },
   "stocks": {
-   "shanghai": -2.48,
-   "hangseng": -1.77
+   "shanghai": -2.6,
+   "hangseng": -0.85
   },
   "ust": {
    "month": "2026-10-01",
@@ -272,6 +272,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "PBOC sets USD/CNY reference rate at 6.6998 vs. 6.7002 previous",
+    "link": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-66998-vs-67002-previous-202612300115",
+    "publisher": "FXStreet",
+    "date": "2026-12-30",
+    "tier": 2
+   },
    {
     "title": "US defends Cuba strike as China and Russia condemn attack at UN",
     "link": "https://www.fxstreet.com/news/us-defends-cuba-strike-as-china-and-russia-condemn-attack-at-un-202612300014",
@@ -296,13 +303,6 @@
    {
     "title": "China\u2019s Foreign Ministry on US export control bill: We are determined to safeguard our legitimate right",
     "link": "https://www.fxstreet.com/news/chinas-foreign-ministry-on-us-export-control-bill-we-are-determined-to-safeguard-our-legitimate-right-202612280753",
-    "publisher": "FXStreet",
-    "date": "2026-12-28",
-    "tier": 2
-   },
-   {
-    "title": "AUD/USD Price Forecast: Remains depressed below 0.6500 amid US-China trade concerns",
-    "link": "https://www.fxstreet.com/news/aud-usd-price-forecast-remains-depressed-below-06500-amid-us-china-trade-concerns-202612280638",
     "publisher": "FXStreet",
     "date": "2026-12-28",
     "tier": 2
