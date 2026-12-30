@@ -14456,7 +14456,7 @@ body { letter-spacing: -.003em; }
       return '<button class="ag-tab" role="tab" data-agtab="' + t.key + '" aria-selected="' + (t.key === AG_STATE.tab) + '">' + t.label + "</button>";
     }).join("") + "</div>";
     /* The mandi tabs compare markets, not one instrument: no browser. */
-    if (AG_STATE.tab === "prices") return tabs + agSafe(miView);
+    if (AG_STATE.tab === "prices") return tabs + agSafe(mnView);
     if (AG_STATE.tab === "history") return tabs + agSafe(mhView);
     if (AG_STATE.tab === "today") return tabs + agSafe(ixView);
     if (AG_STATE.tab === "futures") return tabs + agSafe(ipView);
@@ -17923,6 +17923,680 @@ body { letter-spacing: -.003em; }
       }
       if (MI_CB.id && !t.closest('[data-mi-cbw="' + MI_CB.id + '"]')) miCbClose();
     });
+  }
+
+  /* ================= INDIA MANDIS (mn*, the design agreed 2026-12-30) =================
+     The Trading data tab keyed "prices". Laid out like International prices:
+     Category, a typeable Commodity box and the Period (Latest 7 days, One
+     day, Range up to 31 days); four tiles (Jhansi, the cheapest mandi in
+     India, the user's 51 cities, all India); side by side the Mandis table
+     (All India, Bundelkhand = 14 districts of UP and MP, or one state;
+     cheapest, latest or dearest first) and the Cities table (the user's 51
+     or all 250, intl_cities.tsv; a city whose own mandis sent nothing shows
+     its state's price); then the analysis, which reads by itself: plain
+     reads, a change table (1W to 1Y), the price over time (1M daily to
+     Since Dec 2020), seasons, and Year by month for All India, Jhansi,
+     Bundelkhand, the 51 cities or any city, district, mandi or state typed
+     in (a click on a row of either table opens it there).
+     Data: mandidb/index.json and one file per day (mandi_india.py),
+     mandidb/mon/c<id>.json (every mandi's monthly mean since Dec 2020),
+     mandidb/rec/c<id>.json (the last 30 days), and the city -> mandi map in
+     intlp/index.json (intl_prices.py), the same one International prices
+     uses. A price is each mandi's newest in the period, one per variety;
+     1 week = against its own newest price in the 7 days before. A price
+     under 0.3 or over 3.5 times the crop's typical one is marked "check"
+     and left out of the cheapest, medians and changes. */
+  var MN = { idx: null, cities: null, err: "", P: null, days: {}, dload: {}, mon: {}, rec: {}, fl: {}, ana: {}, W: null, cache: {} };
+  var MN_DEF = { cid: "", cat: "", mode: "l7", d1: "", d2: "", area: "all", mst: "", mord: "cheap", cset: "51", ord: "list", span: "1y", ymk: "a" };
+  var MN_STATE = (function () {
+    var s = {}, o = {};
+    try { s = JSON.parse(localStorage.getItem("desk-mn") || "{}") || {}; } catch (e) { s = {}; }
+    Object.keys(MN_DEF).forEach(function (k) { o[k] = typeof s[k] === "string" ? s[k] : MN_DEF[k]; });
+    return o;
+  })();
+  var MN_UI = { mshow: 80, place: null, cb: { items: [], act: -1 }, pb: { items: [], act: -1 }, chart: null };
+  var MN_DAY = 864e5, MN_M0 = "2020-12", MN_MAXD = 31;
+  var MN_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MN_BK = { "Uttar Pradesh": ["jhansi", "lalitpur", "jalaun", "hamirpur", "mahoba", "banda", "chitrakut", "chitrakoot"],
+    "Madhya Pradesh": ["sagar", "damoh", "panna", "chhatarpur", "tikamgarh", "niwadi", "niwari", "datia"] };
+  function mnSave() { try { localStorage.setItem("desk-mn", JSON.stringify(MN_STATE)); } catch (e) { /* private window */ } }
+  (function mnCss() {
+    if (typeof document === "undefined" || document.getElementById("mn-css")) return;
+    var el = document.createElement("style");
+    el.id = "mn-css";
+    el.textContent =
+      ".mn-chk{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#b42318;border:1px solid #b42318;border-radius:5px;padding:0 5px;vertical-align:1px}" +
+      ".mn-stsel{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);border-radius:9px;padding:5px 8px;min-height:34px;background:var(--surface);color:var(--ink-2);max-width:240px}" +
+      ".mn-stsel.on{background:var(--ink);color:var(--surface);font-weight:700}" +
+      "table.ix-t tr.more td{text-align:center}table.ix-t tr.more button{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);background:var(--surface);color:var(--ink);border-radius:9px;padding:6px 14px;cursor:pointer}" +
+      "table.ix-t tr[data-mn-pm],table.ix-t tr[data-mn-pc]{cursor:pointer}table.ix-t tr[data-mn-pm]:hover td,table.ix-t tr[data-mn-pc]:hover td{background:rgba(123,63,160,.08)}" +
+      ".mn-chip{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer}.mn-chip:hover{border-color:#7b3fa0;color:#7b3fa0}" +
+      ".mn-pb{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line,#cfc9bd);border-radius:9px;padding:6px 10px;min-height:36px;min-width:250px}" +
+      ".mn-pb.on{border-color:#7b3fa0;outline:1px solid #7b3fa0}" +
+      ".mn-hov{font-size:12.5px;color:var(--ink-2);min-height:19px}" +
+      "#mn-root input[type=date]{min-width:170px}" +
+      ".mn-busy{opacity:.55;transition:opacity .2s}" +
+      "@media (max-width:1050px){.ix-says.mn3{grid-template-columns:minmax(0,1fr)}}" +
+      ".ix-says.mn3{grid-template-columns:repeat(3,minmax(0,1fr))}";
+    document.head.appendChild(el);
+  })();
+
+  /* ---- helpers */
+  function mnPc(v) { return v == null ? "&mdash;" : (Math.abs(v) < 0.05 ? "0.0" : (v > 0 ? "+" : "&minus;") + Math.abs(v).toFixed(1)) + "%"; }
+  function mnAvg(a) { var s = 0, n = 0; for (var i = 0; i < a.length; i++) if (a[i] != null) { s += a[i]; n++; } return n ? s / n : null; }
+  function mnIso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function mnT(s) { return Date.parse(s + "T00:00:00Z"); }
+  function mnDl(s) { s = agS(s); return s.length >= 10 ? +s.slice(8, 10) + " " + MN_MON[+s.slice(5, 7) - 1] : "&mdash;"; }
+  function mnDly(s) { s = agS(s); return s.length >= 10 ? mnDl(s) + " " + s.slice(0, 4) : "&mdash;"; }
+  function mnPlain(h) { return String(h).replace(/<[^>]+>/g, "").replace(/&minus;/g, "\u2212").replace(/&#8377;/g, "\u20b9").replace(/&mdash;/g, "\u2014"); }
+  function mnMIdx(k) { return (+k.slice(0, 4) - +MN_M0.slice(0, 4)) * 12 + (+k.slice(5, 7) - +MN_M0.slice(5, 7)); }
+  function mnIsBk(st, l) { var a = MN_BK[st] || []; for (var i = 0; i < a.length; i++) if (l.indexOf(a[i]) === 0) return true; return false; }
+  function mnHas(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  /* ---- data */
+  function mnLoad() {
+    if (MN.idx || MN.dload.idx) return;
+    MN.dload.idx = true;
+    Promise.all([getJson("mandidb/index.json"), getJson("intlp/index.json").catch(function () { return null; })]).then(function (r) {
+      if (!r[0] || !Array.isArray(r[0].markets) || !Array.isArray(r[0].days)) throw new Error("mandidb/index.json: no markets or days");
+      MN.idx = r[0]; MN.cities = r[1] && Array.isArray(r[1].cities) ? r[1].cities : [];
+      MN.P = mnPrep();
+    }).catch(function (e) { MN.err = agS(e && e.message) || "could not be read"; MN.idx = null; })
+      .then(function () { MN.dload.idx = false; mnRefresh(); });
+  }
+  function mnPrep() {
+    var I = MN.idx, P = {}, re = {};
+    P.mk = agA(I.markets).map(function (m) {
+      if (!Array.isArray(m)) return null;
+      var l = agS(m[1]).toLowerCase();
+      return { st: agS(m[0]), di: agS(m[1]), mk: agS(m[2]), jh: m[0] === "Uttar Pradesh" && l.indexOf("jhansi") === 0, bk: mnIsBk(m[0], l) };
+    });
+    P.city = agA(MN.cities).map(function (x) {
+      var ms = {}; agA(x.ids).forEach(function (i) { ms[i] = 1; });
+      return { r: +x.r, c: agS(x.c), s: agS(x.s), t: !!x.t, ms: ms, n: agA(x.ids).length, sts: agA(x.sts).length ? agA(x.sts) : [agS(x.s)] };
+    });
+    P.jh = P.city.filter(function (C) { return C.c === "Jhansi"; })[0] || null;
+    if (typeof IX_RECAT !== "undefined") Object.keys(IX_RECAT).forEach(function (k) { IX_RECAT[k].forEach(function (n) { re[n] = k; }); });
+    var order = typeof IX_ORDER !== "undefined" ? IX_ORDER : [], mon = agO(I.monthly), seen = {};
+    P.crops = [];
+    agA(I.commodities).forEach(function (c, i) {
+      if (!Array.isArray(c) || !mnHas(mon, String(i))) return;
+      var cat = re[c[0]] || agS(c[1]) || "Others";
+      if (order.length && order.indexOf(cat) < 0) cat = "Forest, herbal & other";
+      P.crops.push({ id: i, name: agS(c[0]), cat: cat });
+      seen[cat] = (seen[cat] || 0) + 1;
+    });
+    P.byId = {}; P.crops.forEach(function (c) { P.byId[c.id] = c; });
+    P.cats = (order.length ? order : Object.keys(seen).sort()).filter(function (k) { return seen[k]; });
+    P.catN = seen;
+    P.held = agA(I.days).map(function (x) { return agS(agO(x).d); }).filter(Boolean);   /* newest first */
+    P.newest = P.held[0]; P.oldest = P.held[P.held.length - 1];
+    P.rec = {}; agA(I.recent).forEach(function (c) { P.rec[c] = 1; });
+    P.nMon = mnMIdx(agS(agO(I.stored).to || P.newest).slice(0, 7)) + 1;
+    /* places for Year by month */
+    var PL = [], sts = {}, dis = {}, dlist = [];
+    P.mk.forEach(function (k, i) {
+      if (!k) return;
+      (sts[k.st] = sts[k.st] || {})[i] = 1;
+      var dk = k.st + "|" + k.di;
+      if (!dis[dk]) { dis[dk] = { st: k.st, di: k.di, bk: k.bk, ms: {}, n: 0 }; dlist.push(dk); }
+      dis[dk].ms[i] = 1; dis[dk].n++;
+    });
+    P.city.forEach(function (C) { if (C.n) PL.push({ t: "City", l: C.c, s: C.s + " \u00b7 " + C.n + " mandis", ms: C.ms, city: C }); });
+    dlist.forEach(function (k) { var x = dis[k]; PL.push({ t: "District", l: x.di, s: x.st + (x.bk ? " \u00b7 Bundelkhand" : "") + " \u00b7 " + x.n + (x.n === 1 ? " mandi" : " mandis"), ms: x.ms, bk: x.bk }); });
+    P.mk.forEach(function (k, i) { if (k) PL.push({ t: "Mandi", l: k.mk, s: k.di + ", " + k.st, m: i }); });
+    Object.keys(sts).sort().forEach(function (st) { PL.push({ t: "State", l: st, s: Object.keys(sts[st]).length + " mandis", ms: sts[st] }); });
+    P.places = PL;
+    P.bkDist = PL.filter(function (p) { return p.t === "District" && p.bk; }).sort(function (a, b) { return a.l < b.l ? -1 : 1; });
+    P.top = {}; P.city.forEach(function (C) { if (C.t) Object.keys(C.ms).forEach(function (i) { P.top[i] = 1; }); });
+    return P;
+  }
+  function mnCrop0() {
+    var P = MN.P, c = P.byId[MN_STATE.cid];
+    if (c) return c;
+    c = P.crops.filter(function (x) { return x.name === "Wheat"; })[0] || P.crops[0];
+    if (c) MN_STATE.cid = String(c.id);
+    return c || null;
+  }
+  /* the period picked, and the 7 days before it for "1 week" */
+  function mnWindow() {
+    var P = MN.P, S = MN_STATE, a, b, t;
+    if (S.mode === "day") { a = b = S.d1 || P.newest; }
+    else if (S.mode === "rng") {
+      a = S.d1 || mnIso(mnT(P.newest) - 6 * MN_DAY); b = S.d2 || P.newest;
+      if (a > b) { t = a; a = b; b = t; }
+      if ((mnT(b) - mnT(a)) / MN_DAY > MN_MAXD - 1) a = mnIso(mnT(b) - (MN_MAXD - 1) * MN_DAY);
+    } else { b = P.newest; a = mnIso(mnT(b) - 6 * MN_DAY); }
+    var pa = mnIso(mnT(a) - 7 * MN_DAY), pb = mnIso(mnT(a) - MN_DAY);
+    var inR = function (x, y) { return P.held.filter(function (d) { return d >= x && d <= y; }); };
+    return { a: a, b: b, days: inR(a, b), prev: inR(pa, pb), key: a + "|" + b };
+  }
+  function mnLab(W) { return W.a === W.b ? mnDly(W.a) : mnDl(W.a) + "&ndash;" + mnDly(W.b); }
+  /* loads the window's day files; true once all are in */
+  function mnDays(W) {
+    var need = W.days.concat(W.prev), ok = true;
+    need.forEach(function (d) {
+      if (MN.days[d]) return;
+      ok = false;
+      if (MN.dload[d]) return;
+      MN.dload[d] = true;
+      getJson("mandidb/" + d + ".json").then(function (F) {
+        var cols = agA(agO(F).cols), im = cols.indexOf("m"), ic = cols.indexOf("c"), iv = cols.indexOf("v"), io = cols.indexOf("modal");
+        MN.days[d] = agA(agO(F).rows).filter(function (r) { return r[io] > 0; }).map(function (r) { return [r[im], r[ic], r[iv] || 0, r[io]]; });
+      }).catch(function () { MN.days[d] = []; })
+        .then(function () { delete MN.dload[d]; mnRefresh(); });
+    });
+    return ok;
+  }
+  function mnIndexW(W) {
+    if (MN.W && MN.W.key === W.key && MN.W.by) return MN.W;
+    W.by = {}; W.pb = {};
+    W.days.forEach(function (d) { MN.days[d].forEach(function (r) { (W.by[r[1]] = W.by[r[1]] || []).push([d, r[0], r[2], r[3]]); }); });
+    W.prev.forEach(function (d) { MN.days[d].forEach(function (r) { (W.pb[r[1]] = W.pb[r[1]] || []).push([d, r[0], r[2], r[3]]); }); });
+    MN.W = W; MN.cache = {};
+    return W;
+  }
+  /* one crop in the period */
+  function mnCrop(c) {
+    if (MN.cache[c]) return MN.cache[c];
+    var W = MN.W, P = MN.P;
+    var latest = function (list) {
+      var m = {};
+      agA(list).forEach(function (r) { var k = r[1] + "_" + r[2], o = m[k]; if (!o || r[0] > o[0]) m[k] = r; });
+      return m;
+    };
+    var now = latest(W.by[c]), was = latest(W.pb[c]);
+    var recs = Object.keys(now).map(function (k) { var r = now[k], w = was[k]; return { d: r[0], m: r[1], v: r[2], p: r[3], w: w ? w[3] : null }; });
+    var t0 = ixMed(recs.map(function (x) { return x.p; }));
+    var odd = function (p) { return t0 != null && (p < t0 * 0.3 || p > t0 * 3.5); };
+    recs.forEach(function (x) { x.odd = odd(x.p); });
+    var good = recs.filter(function (x) { return !x.odd && P.mk[x.m]; });
+    var wasGood = Object.keys(was).map(function (k) { return was[k]; }).filter(function (r) { return !odd(r[3]); });
+    var stv = {};
+    good.forEach(function (x) { var st = P.mk[x.m].st; (stv[st] = stv[st] || []).push(x); });
+    var nM = function (a) { var o = {}; a.forEach(function (x) { o[x.m != null ? x.m : x[1]] = 1; }); return Object.keys(o).length; };
+    var cities = P.city.map(function (C) {
+      var g = good.filter(function (x) { return C.ms[x.m]; });
+      if (g.length) {
+        var w = wasGood.filter(function (r) { return C.ms[r[1]]; });
+        return { C: C, v: { p: ixMed(g.map(function (x) { return x.p; })), n: nM(g), d: g.map(function (x) { return x.d; }).sort().pop(), w: w.length ? ixMed(w.map(function (r) { return r[3]; })) : null } };
+      }
+      var f = null;
+      C.sts.forEach(function (st) { var a = stv[st]; if (a && !f) f = { p: ixMed(a.map(function (x) { return x.p; })), n: nM(a) }; });
+      return { C: C, f: f };
+    });
+    var jhr = cities.filter(function (x) { return x.C === P.jh; })[0];
+    var ch = good.filter(function (x) { return x.w; }).map(function (x) { return (x.p / x.w - 1) * 100; }).sort(function (a, b) { return a - b; });
+    var cut = Math.floor(ch.length * 0.1), mid = ch.slice(cut, ch.length - cut);
+    var states = Object.keys(stv).map(function (st) { return { st: st, n: nM(stv[st]) }; });
+    return (MN.cache[c] = { recs: recs, good: good, typ: ixMed(good.map(function (x) { return x.p; })), cities: cities, jh: jhr && jhr.v ? jhr.v : null,
+      wk: mid.length >= 5 ? mnAvg(mid) : null, states: states, mandis: nM(recs) });
+  }
+  /* monthly (mon/) and daily (rec/) files, loaded per crop */
+  function mnFiles(cid) {
+    var P = MN.P, ok = true;
+    if (!MN.mon[cid]) {
+      ok = false;
+      if (!MN.fl["m" + cid]) {
+        MN.fl["m" + cid] = true;
+        getJson("mandidb/mon/c" + cid + ".json").then(function (F) {
+          var cols = agA(agO(F).cols), im = cols.indexOf("m"), io = cols.indexOf("month"), iv = cols.indexOf("modal");
+          var mo = agA(agO(F).months).map(function (k) { return mnMIdx(agS(k)); });
+          MN.mon[cid] = { n: P.nMon, r: agA(agO(F).rows).filter(function (r) { return r[iv] > 0 && mo[r[io]] >= 0 && mo[r[io]] < P.nMon; }).map(function (r) { return [r[im], mo[r[io]], r[iv]]; }) };
+        }).catch(function () { MN.mon[cid] = { n: P.nMon, r: [] }; })
+          .then(function () { delete MN.fl["m" + cid]; mnRefreshAna(); });
+      }
+    }
+    if (P.rec[cid] && !MN.rec[cid]) {
+      ok = false;
+      if (!MN.fl["r" + cid]) {
+        MN.fl["r" + cid] = true;
+        getJson("mandidb/rec/c" + cid + ".json").then(function (F) {
+          var days = agA(agO(F).days), n = days.length, cols = agA(agO(F).cols), im = cols.indexOf("m"), ii = cols.indexOf("i"), iv = cols.indexOf("modal");
+          if (im < 0) { im = 0; ii = 1; iv = 2; }
+          MN.rec[cid] = { n: n, d0: agS(days[n - 1]), r: agA(agO(F).d).filter(function (r) { return r[iv] > 0; }).map(function (r) { return [r[im], n - 1 - r[ii], r[iv]]; }) };
+        }).catch(function () { MN.rec[cid] = { n: 0, r: [] }; })
+          .then(function () { delete MN.fl["r" + cid]; mnRefreshAna(); });
+      }
+    }
+    return ok;
+  }
+  /* median by month (or day) of the mandis that pass has(); need = fewest mandis */
+  function mnSeries(F, has, need) {
+    var by = [], ms = {}, i;
+    for (i = 0; i < F.n; i++) by.push([]);
+    F.r.forEach(function (r) { if (has(r[0])) { by[r[1]].push(r[2]); ms[r[0]] = 1; } });
+    return { v: by.map(function (a) { return a.length >= (need || 1) ? Math.round(ixMed(a)) : null; }), n: Object.keys(ms).length };
+  }
+  function mnAna(cid) {
+    if (MN.ana[cid]) return MN.ana[cid];
+    var P = MN.P, M = MN.mon[cid], R = MN.rec[cid];
+    var all = function () { return true; }, jh = function (m) { return P.mk[m] && P.mk[m].jh; }, bk = function (m) { return P.mk[m] && P.mk[m].bk; }, top = function (m) { return P.top[m]; };
+    var E = { a: mnSeries(M, all, 3).v, j: mnSeries(M, jh).v, b: mnSeries(M, bk).v, t: mnSeries(M, top).v, n: P.nMon };
+    if (R && R.n) { E.d0 = R.d0; E.da = mnSeries(R, all, 3).v; E.dj = mnSeries(R, jh).v; E.db = mnSeries(R, bk).v; }
+    return (MN.ana[cid] = E);
+  }
+  function mnPlaceSeries(cid, p) {
+    var M = MN.mon[cid];
+    if (!M) return null;
+    return mnSeries(M, p.m != null ? function (m) { return m === p.m; } : function (m) { return p.ms[m]; });
+  }
+
+  /* ---- page */
+  function mnView() {
+    mnLoad();
+    return '<section class="card ix" id="mn-root">' + mnInner() + "</section>";
+  }
+  function mnRefresh() {
+    if (typeof document === "undefined") return;
+    var r = document.getElementById("mn-root");
+    if (r) r.innerHTML = mnInner();
+  }
+  function mnRefreshAna() {
+    if (typeof document === "undefined") return;
+    var a = document.getElementById("mn-ana"), b = document.getElementById("mn-pb"), typing = b && document.activeElement === b, v = typing ? b.value : "";
+    if (!a || !MN.P || !MN.W || !MN.W.by) { mnRefresh(); return; }
+    a.innerHTML = agSafe(mnAnalysis);
+    if (typing) { var nb = document.getElementById("mn-pb"); if (nb) { nb.focus(); nb.value = v; mnPlaceList(); } }
+  }
+  function mnInner() {
+    if (!MN.idx) return MN.err ? '<div class="mi-warn">India mandi prices could not be read (' + esc(MN.err) + ").</div>" : '<p class="ix-sub">Loading India mandi prices&hellip;</p>';
+    var P = MN.P, S = MN_STATE, c = mnCrop0();
+    if (!c || !P.newest) return '<p class="ix-sub">No mandi prices are stored yet.</p>';
+    if (S.cat && P.cats.indexOf(S.cat) < 0) S.cat = "";
+    var W = mnWindow(), ready = mnDays(W);
+    var info = agA(MN.idx.days).filter(function (x) { return x.d === W.b; })[0];
+    var head = '<div class="ix-row">' +
+      '<div class="ix-fl"><label for="mn-cat">Category</label><select id="mn-cat" data-mn-cat="1"><option value="">All categories (' + P.crops.length + ")</option>" +
+        P.cats.map(function (k) { return '<option value="' + esc(k) + '"' + (k === S.cat ? " selected" : "") + ">" + esc(k) + " (" + P.catN[k] + ")</option>"; }).join("") + "</select></div>" +
+      '<div class="ix-fl"><label for="mn-cb">Commodity</label><input id="mn-cb" role="combobox" aria-expanded="false" aria-controls="mn-cbl" autocomplete="off" placeholder="type or pick: gehu, chana, pyaz" value="' + esc(c.name) + '">' +
+        '<ul id="mn-cbl" class="ix-cbl" role="listbox" hidden></ul></div>' +
+      '<div class="ix-fl"><span>Period</span><span class="ix-seg" role="group" aria-label="Period" style="min-height:44px">' +
+        [["l7", "Latest 7 days"], ["day", "One day"], ["rng", "Range"]].map(function (x) { return '<button type="button" data-mn-mode="' + x[0] + '" aria-pressed="' + (S.mode === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</span></div>" +
+      (S.mode !== "l7" ? '<div class="ix-fl"><label for="mn-d1">' + (S.mode === "rng" ? "From" : "Date") + '</label><input type="date" id="mn-d1" data-mn-date="d1" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.a + '"></div>' : "") +
+      (S.mode === "rng" ? '<div class="ix-fl"><label for="mn-d2">To</label><input type="date" id="mn-d2" data-mn-date="d2" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.b + '"></div>' : "") +
+      '<span class="ix-sub" style="padding-bottom:12px">' + mnLab(W) + (W.days.length < (mnT(W.b) - mnT(W.a)) / MN_DAY + 1 ? " &middot; " + W.days.length + (W.days.length === 1 ? " day" : " days") + " with prices" : "") +
+        (info ? " &middot; " + (+info.markets || 0).toLocaleString("en-IN") + " mandis reported on " + mnDl(W.b) : "") +
+        "<br>Days here: " + mnDly(P.oldest) + " to " + mnDly(P.newest) + (MN.idx.trimmed ? " (" + esc(MN.idx.trimmed) + ")" : "") + "</span></div>";
+    if (!ready) return head + '<p class="ix-sub">Loading prices for ' + mnLab(W) + "&hellip;</p>";
+    mnIndexW(W);
+    var X = mnCrop(c.id);
+    return head + '<div class="ix-tiles">' + agSafe(mnTiles, X, W) + "</div>" +
+      '<div class="ix-side"><div class="ix-card">' + agSafe(mnMandis, X, c.name, W) + '</div><div class="ix-card">' + agSafe(mnCities, X, c.name, W) + "</div></div>" +
+      '<div class="ix-card" id="mn-ana">' + agSafe(mnAnalysis) + "</div>" +
+      '<p class="mh-src">Source: Agmarknet mandi modal prices (data.gov.in), Ministry of Agriculture &amp; Farmers Welfare, in &#8377; per quintal (100 kg). Not adjusted for inflation.</p>';
+  }
+  function mnTiles(X, W) {
+    var J = X.jh, ch = null, P = MN.P;
+    X.good.forEach(function (x) { if (!ch || x.p < ch.p) ch = x; });
+    var ck = ch && P.mk[ch.m], top = X.cities.filter(function (x) { return x.C.t && x.v; });
+    var tile = function (cls, k, v, s, vc) { return '<div class="ix-tile' + cls + '"><span class="k">' + k + '</span><span class="v' + (vc ? " " + vc : "") + '">' + v + '</span><span class="s">' + s + "</span></div>"; };
+    return tile(" dark", "Jhansi", J ? ixRs(J.p) : "no price", J ? "per quintal &middot; " + J.n + (J.n === 1 ? " mandi" : " mandis") + " &middot; " + mnDl(J.d) : "no Jhansi mandi in " + mnLab(W)) +
+      tile("", "Cheapest mandi in India", ixRs(ch && ch.p), ck ? esc(ck.mk) + ", " + esc(ck.di) + " &middot; " + mnDl(ch.d) + (J ? " &middot; " + mnPlain(ixSg(ch.p - J.p)) + " vs Jhansi" : "") : "no price in " + mnLab(W), "ix-lo") +
+      tile("", "Your 51 cities", ixRs(ixMed(top.map(function (x) { return x.v.p; }))), "median &middot; " + top.length + " of 51 reported") +
+      tile("", "All India", ixRs(X.typ), "median &middot; " + X.mandis + " mandis" + (X.wk != null ? " &middot; week " + mnPc(X.wk) : ""));
+  }
+  function mnMandis(X, name, W) {
+    var P = MN.P, S = MN_STATE, J = X.jh ? X.jh.p : null;
+    var inA = function (x) { var k = P.mk[x.m]; return k && (S.mst ? k.st === S.mst : S.area === "all" || k.bk); };
+    var sorts = { cheap: function (a, b) { return a.odd - b.odd || a.p - b.p; }, dear: function (a, b) { return a.odd - b.odd || b.p - a.p; },
+      "new": function (a, b) { return (a.d < b.d) - (a.d > b.d) || a.p - b.p; } };
+    var hasSt = X.states.some(function (s) { return s.st === S.mst; });
+    if (S.mst && !hasSt) S.mst = "";
+    var list = X.recs.filter(inA).sort(sorts[S.mord] || sorts.cheap), nm = {};
+    list.forEach(function (x) { nm[x.m] = 1; });
+    var lab = S.mst ? esc(S.mst) : S.area === "bk" ? "Bundelkhand (14 districts of UP and MP)" : "All India";
+    var how = { cheap: "cheapest first", dear: "dearest first", "new": "latest report first" }[S.mord] || "cheapest first";
+    var row = function (x) {
+      var k = P.mk[x.m], vr = agS(agA(MN.idx.varieties)[x.v]);
+      return '<tr class="' + (k.jh ? "home" : "") + '" data-mn-pm="' + x.m + '" title="See its months since Dec 2020"><td><b>' + esc(k.mk) + "</b>" + (x.odd ? '<span class="mn-chk">check</span>' : "") +
+        "<small>" + esc(k.di) + ", " + esc(k.st) + (vr && vr !== "Other" ? " &middot; " + esc(vr) : "") + " &middot; " + mnDl(x.d) + "</small></td>" +
+        '<td class="n"><b>' + ixRs(x.p) + '</b></td><td class="n">' + (k.jh || J == null ? IX_D : ixSg(x.p - J)) + '</td><td class="n">' + (x.w ? ixSg(x.p - x.w) : IX_D) + "</td></tr>";
+    };
+    var states = X.states.slice().sort(function (a, b) { return a.st < b.st ? -1 : 1; });
+    var seg = function (attr, cur, opts) { return '<span class="ix-seg">' + opts.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>"; };
+    return '<div class="ix-bar"><h3>Mandis &middot; ' + esc(name) + "</h3></div>" +
+      '<div class="ix-segs">' + seg("data-mn-area", S.mst ? "" : S.area, [["all", "All India"], ["bk", "Bundelkhand"]]) +
+        '<select class="mn-stsel' + (S.mst ? " on" : "") + '" data-mn-mst="1" aria-label="One state"><option value="">State-wise&hellip;</option>' +
+        states.map(function (s) { return '<option value="' + esc(s.st) + '"' + (s.st === S.mst ? " selected" : "") + ">" + esc(s.st) + " (" + s.n + ")</option>"; }).join("") + "</select>" +
+        seg("data-mn-mord", S.mord, [["cheap", "Cheapest first"], ["new", "Latest"], ["dear", "Dearest"]]) + "</div>" +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Mandi</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
+        '<tr class="grp"><td colspan="4" style="background:rgba(29,95,168,.12)">' + lab + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + Object.keys(nm).length + " mandis, " + list.length + " prices</td></tr>" +
+        (list.length ? list.slice(0, MN_UI.mshow).map(row).join("") : '<tr class="none"><td colspan="4">No ' + esc(name) + " price here in " + mnLab(W) + "</td></tr>") +
+        (list.length > MN_UI.mshow ? '<tr class="more"><td colspan="4"><button type="button" data-mn-more="1">Show all ' + list.length + "</button></td></tr>" : "") +
+      "</tbody></table></div>" +
+      '<span class="ix-sub">Each mandi&rsquo;s newest price in this period, one row per variety; click a row to see its months since Dec 2020. 1 week = against its own newest price in the 7 days before. ' +
+        '<span class="mn-chk" style="margin:0">check</span> = far from the rest (under 30% or over 3.5 times the typical price), kept last.</span>';
+  }
+  function mnCities(X, name, W) {
+    var P = MN.P, S = MN_STATE, J = X.jh ? X.jh.p : null;
+    var val = function (x) { return x.v ? x.v.p : x.f ? x.f.p : null; }, rank = function (x) { return x.v ? 0 : x.f ? 1 : 2; };
+    var sorts = { list: function (a, b) { return a.C.r - b.C.r; },
+      cheap: function (a, b) { return rank(a) - rank(b) || (val(a) || 0) - (val(b) || 0) || a.C.r - b.C.r; },
+      "new": function (a, b) { return rank(a) - rank(b) || (a.v && b.v ? (a.v.d < b.v.d) - (a.v.d > b.v.d) : 0) || (val(a) || 0) - (val(b) || 0) || a.C.r - b.C.r; } };
+    var list = X.cities.filter(function (x) { return S.cset === "250" || x.C.t; }).sort(sorts[S.ord] || sorts.list);
+    var np = list.filter(function (x) { return x.v; }).length, t51 = 0, num = {};
+    P.city.slice().sort(function (a, b) { return a.r - b.r; }).forEach(function (C) { if (C.t) num[C.r] = ++t51; });
+    var how = { list: S.cset === "51" ? "in your order" : "in the order of your 250 list", cheap: "cheapest first", "new": "latest report first" }[S.ord] || "in your order";
+    var row = function (x) {
+      var C = x.C, home = C === P.jh ? " home" : "", n = S.cset === "51" ? num[C.r] : C.r, at = ' data-mn-pc="' + C.r + '" title="See its months since Dec 2020"';
+      if (x.v) return '<tr class="' + home + '"' + at + "><td><b>" + n + ". " + esc(C.c) + "</b><small>" + esc(C.s) + " &middot; " + x.v.n + (x.v.n === 1 ? " mandi" : " mandis") + " &middot; " + mnDl(x.v.d) + "</small></td>" +
+        '<td class="n"><b>' + ixRs(x.v.p) + '</b></td><td class="n">' + (C === P.jh || J == null ? IX_D : ixSg(x.v.p - J)) + '</td><td class="n">' + (x.v.w != null ? ixSg(x.v.p - x.v.w) : IX_D) + "</td></tr>";
+      if (x.f) return '<tr class="' + home + '"' + at + "><td><b>" + n + ". " + esc(C.c) + "</b><small>" + esc(C.s) + ' &middot; <span class="ix-fill">state price</span>, ' + x.f.n + " mandis</small></td>" +
+        '<td class="n"><b class="ix-fill">' + ixRs(x.f.p) + '</b></td><td class="n">' + (J == null ? IX_D : ixSg(x.f.p - J)) + '</td><td class="n">' + IX_D + "</td></tr>";
+      return '<tr class="none' + home + '"><td><b>' + n + ". " + esc(C.c) + "</b><small>" + esc(C.s) + (C.n ? "" : " &middot; no mandi in our data") + '</small></td><td class="n" colspan="3">no price</td></tr>';
+    };
+    var seg = function (attr, cur, opts) { return '<span class="ix-seg">' + opts.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>"; };
+    return '<div class="ix-bar"><h3>Cities &middot; ' + esc(name) + '</h3><div class="ix-segs">' + seg("data-mn-set", S.cset, [["51", "51 cities"], ["250", "All 250"]]) +
+        seg("data-mn-ord", S.ord, [["list", "Your order"], ["cheap", "Cheapest first"], ["new", "Latest"]]) + "</div></div>" +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
+        '<tr class="grp"><td colspan="4" style="background:' + (S.cset === "51" ? "rgba(214,150,40,.16)" : "var(--surface-2)") + '">' + (S.cset === "51" ? "Your 51 cities" : "All 250 cities") + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
+        list.map(row).join("") + "</tbody></table></div>" +
+      '<span class="ix-sub">A city&rsquo;s price = the middle of its district mandis&rsquo; newest prices in this period (the same city map as International prices). <span class="ix-fill">State price</span> = the state&rsquo;s mandis, where the city&rsquo;s own sent none. Click a city to see its months.</span>';
+  }
+
+  /* ---- analysis */
+  function mnMkey(i) { return ixMkey(MN_M0, i); }
+  function mnSeasons(v) {
+    var by = {}, acc = [], yrs = [];
+    v.forEach(function (x, i) { if (x == null) return; var k = mnMkey(i); (by[k.slice(0, 4)] = by[k.slice(0, 4)] || {})[+k.slice(5) - 1] = x; });
+    Object.keys(by).forEach(function (y) {
+      var o = by[y], ks = Object.keys(o);
+      if (ks.length < 10) return;
+      yrs.push(y);
+      var mean = 0; ks.forEach(function (k) { mean += o[k]; }); mean /= ks.length;
+      ks.forEach(function (k) { (acc[k] = acc[k] || []).push((o[k] / mean - 1) * 100); });
+    });
+    if (yrs.length < 2) return null;
+    var pct = MN_MON.map(function (x, i) { return acc[i] && acc[i].length ? mnAvg(acc[i]) : null; }), lo = null, hi = null;
+    pct.forEach(function (p, i) { if (p == null) return; if (lo == null || p < pct[lo]) lo = i; if (hi == null || p > pct[hi]) hi = i; });
+    return { pct: pct, yrs: yrs, cheap: lo, dear: hi };
+  }
+  function mnAnalysis() {
+    var P = MN.P, S = MN_STATE, c = mnCrop0(), name = c.name, W = MN.W, X = mnCrop(c.id), place = MN_UI.place;
+    if (!mnFiles(c.id)) return '<h3 style="font-size:17px">Analysis &middot; ' + esc(name) + '</h3><p class="ix-sub">Loading the monthly prices since Dec 2020&hellip;</p>';
+    var E = mnAna(c.id), n = E.n, J = X.jh ? X.jh.p : null, curM = mnMkey(n - 1), curMon = +curM.slice(5) - 1, lastOf = ixLastOf;
+    if (lastOf(E.a) < 0) return '<h3 style="font-size:17px">Analysis &middot; ' + esc(name) + '</h3><p class="ix-sub">Not enough monthly prices yet.</p>';
+    var chgM = function (a, back) { var i = lastOf(a); return i >= back && a[i] != null && a[i - back] != null ? (a[i] / a[i - back] - 1) * 100 : null; };
+    var last7 = function (a, off) { return a ? mnAvg(a.slice(Math.max(0, a.length - 7 - off), a.length - off)) : null; };
+    var chgW = function (a) { var x = last7(a, 0), y = last7(a, 7); return x != null && y != null ? (x / y - 1) * 100 : null; };
+    var SA = mnSeasons(E.a), SJ = mnSeasons(E.j), gaps = [], i;
+    for (i = Math.max(0, n - 12); i < n; i++) if (E.a[i] && E.j[i]) gaps.push((E.j[i] / E.a[i] - 1) * 100);
+    var usual = gaps.length >= 3 ? ixMed(gaps) : null, says = [], lab = mnLab(W);
+    var ch = null; X.good.forEach(function (x) { if (!ch || x.p < ch.p) ch = x; });
+    if (ch) { var k = P.mk[ch.m]; says.push(["#1d5fa8", "&#8377;", "Cheapest in India, " + lab + ": <b>" + esc(k.mk) + "</b>, " + esc(k.di) + " (" + esc(k.st) + ") at <b>" + ixRs(ch.p) + "</b>" + (J != null ? ", " + (ch.p < J ? ixRs(J - ch.p) + " below Jhansi." : "no cheaper than Jhansi.") : ".") + (k.bk ? " It is in Bundelkhand." : "")]); }
+    var top = X.cities.filter(function (x) { return x.C.t && x.v && x.C !== P.jh; });
+    if (J != null && top.length) {
+      var best = null; top.forEach(function (x) { if (!best || x.v.p > best.v.p) best = x; });
+      says.push(["#b4530a", "&uarr;", "Best of your 51 cities to sell in: <b>" + esc(best.C.c) + "</b> at " + ixRs(best.v.p) + ", <b>" + mnPlain(ixSg(best.v.p - J)) + "</b> over Jhansi. " + '<span class="ix-sub">A gap is not a profit: freight, mandi fee and commission come out of it.</span>']);
+    }
+    var a7 = last7(E.da, 0), j7 = last7(E.dj, 0), useD = S.mode === "l7" && a7 && j7;
+    if (useD || (J != null && X.typ)) {
+      var g = useD ? (j7 / a7 - 1) * 100 : (J / X.typ - 1) * 100;
+      says.push([g < 0 ? "#1f7a4d" : "#b4530a", "&asymp;", "Jhansi is <b>" + (Math.abs(g) < 1 ? "level with" : Math.abs(g).toFixed(1) + "% " + (g < 0 ? "below" : "above")) + "</b> all India " + (useD ? "over the last 7 days" : "in " + lab) +
+        (usual != null ? "; usually " + (Math.abs(usual) < 1 ? "level" : Math.abs(usual).toFixed(1) + "% " + (usual < 0 ? "below" : "above")) + " (last 12 months). " +
+          (Math.abs(g - usual) > 3 ? (g < usual ? "Cheaper than usual: a buying chance at Jhansi." : "Dearer than usual at Jhansi.") : "About its usual gap.") : ".")]);
+    }
+    var past = [];
+    for (i = 0; i < n - 1; i++) if (E.a[i] != null && mnMkey(i).slice(5) === curM.slice(5)) past.push(E.a[i]);
+    var p3 = past.slice(-3), u = mnAvg(p3);
+    if (u && E.a[n - 1] != null) {
+      var gm = (E.a[n - 1] / u - 1) * 100;
+      says.push([gm > 5 ? "#b4530a" : gm < -5 ? "#1f7a4d" : "#5b6573", "&#9719;", MN_MON[curMon] + " " + curM.slice(0, 4) + " so far: <b>" + ixRs(E.a[n - 1]) + "</b>, " + (Math.abs(gm) < 3 ? "<b>about usual</b>" : "<b>" + Math.abs(gm).toFixed(0) + "% " + (gm > 0 ? "dearer" : "cheaper") + " than usual</b>") +
+        " for " + MN_MON[curMon] + " (average " + ixRs(u) + " over the last " + p3.length + (p3.length === 1 ? " year" : " years") + ")." + (gm > 15 ? " A seller&rsquo;s time." : gm < -15 ? " A buyer&rsquo;s time." : "")]);
+    }
+    var y1 = chgM(E.a, 12), y1j = chgM(E.j, 12);
+    if (y1 != null) says.push([y1 >= 0 ? "#b4530a" : "#1f7a4d", y1 >= 0 ? "&uarr;" : "&darr;", "On a year ago: all India <b>" + mnPc(y1) + "</b>" + (y1j != null ? ", Jhansi <b>" + mnPc(y1j) + "</b>" : "") + "."]);
+    if (SA) says.push(["#9a6a00", "&#9684;", "Usually cheapest in <b>" + MN_MON[SA.cheap] + "</b> (" + Math.abs(SA.pct[SA.cheap]).toFixed(1) + "% below its year), dearest in <b>" + MN_MON[SA.dear] + "</b> (+" + SA.pct[SA.dear].toFixed(1) + "%)" + (SJ ? "; at Jhansi cheapest in <b>" + MN_MON[SJ.cheap] + "</b>" : "") + ". " + SA.yrs.length + " full years."]);
+    /* change table */
+    var rows = [["All India", E.a, E.da], ["Jhansi", E.j, E.dj], ["Bundelkhand", E.b, E.db], ["Your 51 cities", E.t, null]];
+    var cc = function (v) { return v == null ? '<td class="n ix-dash">&mdash;</td>' : '<td class="n ' + (v < 0 ? "ix-lo" : "ix-hi") + '"><b>' + mnPc(v) + "</b></td>"; };
+    var chTable = '<div class="ix-card"><h3>Change</h3><div class="ix-wrap" style="max-height:none"><table class="ix-t"><thead><tr><th></th><th class="n">Now</th><th class="n">1W</th><th class="n">1M</th><th class="n">3M</th><th class="n">6M</th><th class="n">1Y</th></tr></thead><tbody>' +
+      rows.map(function (r) { var nv = r[2] ? last7(r[2], 0) : null, li = lastOf(r[1]); return "<tr><td><b>" + r[0] + '</b></td><td class="n"><b>' + ixRs(nv != null ? nv : li >= 0 ? r[1][li] : null) + "</b></td>" + cc(r[2] ? chgW(r[2]) : null) + [1, 3, 6, 12].map(function (b) { return cc(chgM(r[1], b)); }).join("") + "</tr>"; }).join("") +
+      '</tbody></table></div><span class="ix-sub">Now and 1W: 7-day average of the daily middle price against the 7 days before. 1M to 1Y: monthly middle price (this month so far) against that many months back.</span></div>';
+    /* the chosen place (Year by month, and a line on the chart) */
+    var PS = place ? mnPlaceSeries(c.id, place) : null;
+    /* chart */
+    var SP = { "1m": ["d", 30], "6m": ["m", 6], "1y": ["m", 12], "3y": ["m", 36], all: ["m", 999] }[S.span] || ["m", 12];
+    if (SP[0] === "d" && !E.da) SP = ["m", 12];
+    var ser = [];
+    if (SP[0] === "d") {
+      var t0d = mnT(E.d0);
+      ser = [["All India", "#1d5fa8", E.da], ["Jhansi", "#b4530a", E.dj], ["Bundelkhand", "#7a8491", E.db]].map(function (s) { return [s[0], s[1], s[2].map(function (v, k) { return [t0d + k * MN_DAY, v]; })]; });
+    } else {
+      var from = Math.max(0, n - SP[1]);
+      ser = [["All India", "#1d5fa8", E.a], ["Jhansi", "#b4530a", E.j], ["Bundelkhand", "#7a8491", E.b], ["Your 51 cities", "#1f7a4d", E.t]].concat(PS ? [[place.l, "#7b3fa0", PS.v]] : [])
+        .map(function (s) { return [s[0], s[1], s[2].map(function (v, k) { return [mnT(mnMkey(k) + "-15"), v]; }).slice(from)]; });
+    }
+    var vals = []; ser.forEach(function (s) { s[2].forEach(function (p) { if (p[1] != null) vals.push(p[1]); }); });
+    var chart = '<p class="ix-sub">Not enough prices in this span.</p>';
+    MN_UI.chart = null;
+    if (vals.length > 2) {
+      var Wv = 900, H = 280, L = 58, R = 12, Tp = 10, Bt = 26, lo0 = ixMin(vals), hi0 = ixMax(vals), pd = (hi0 - lo0) * 0.08 || 50, lo = lo0 - pd, hi = hi0 + pd;
+      var ts = ser[0][2].map(function (p) { return p[0]; }), t0 = ts[0], t1 = ts[ts.length - 1];
+      var xf = function (t) { return L + (t - t0) / (t1 - t0 || 1) * (Wv - L - R); }, yf = function (v) { return Tp + (hi - v) / (hi - lo) * (H - Tp - Bt); };
+      var gs = "", kk, v2, d2;
+      for (kk = 0; kk < 5; kk++) { v2 = lo + (hi - lo) * (kk + 0.5) / 5; gs += '<line x1="' + L + '" x2="' + (Wv - R) + '" y1="' + yf(v2).toFixed(1) + '" y2="' + yf(v2).toFixed(1) + '" stroke="currentColor" stroke-opacity=".1"/><text x="' + (L - 6) + '" y="' + (yf(v2) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(v2).toLocaleString("en-IN") + "</text>"; }
+      for (kk = 0; kk <= 6; kk++) { d2 = new Date(t0 + (t1 - t0) * kk / 6); gs += '<text x="' + xf(d2.getTime()).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (kk === 0 ? "start" : kk === 6 ? "end" : "middle") + '">' + (SP[0] === "d" ? d2.getUTCDate() + " " + MN_MON[d2.getUTCMonth()] : MN_MON[d2.getUTCMonth()] + " " + String(d2.getUTCFullYear()).slice(2)) + "</text>"; }
+      ser.forEach(function (s, si) {
+        var d = "", pen = false;
+        s[2].forEach(function (p) { if (p[1] == null) { pen = false; return; } d += (pen ? "L" : "M") + xf(p[0]).toFixed(1) + " " + yf(p[1]).toFixed(1); pen = true; });
+        gs += '<path d="' + d + '" fill="none" stroke="' + s[1] + '" stroke-width="' + (si === 0 ? 2.6 : 2) + '"' + (s[0] === "Bundelkhand" ? ' stroke-dasharray="6 4"' : "") + "/>";
+      });
+      gs += '<line id="mn-hl" x1="0" x2="0" y1="' + Tp + '" y2="' + (H - Bt) + '" stroke="currentColor" stroke-opacity="0"/>';
+      chart = '<svg id="mn-chs" viewBox="0 0 ' + Wv + " " + H + '" role="img" aria-label="' + esc(name) + ' price over time">' + gs + "</svg>" +
+        '<div class="mn-hov" id="mn-hov">Move over the chart to read each ' + (SP[0] === "d" ? "day" : "month") + ".</div>" +
+        '<div class="ix-keys">' + ser.map(function (s) { return '<b style="color:' + s[1] + '">' + (s[0] === "Bundelkhand" ? "&#9477; " : "&#9473; ") + esc(s[0]) + "</b>"; }).join("") + "<span>&#8377; per quintal, " + (SP[0] === "d" ? "daily" : "monthly") + " middle price</span></div>";
+      MN_UI.chart = { ser: ser, x: xf, Wv: Wv, daily: SP[0] === "d" };
+    }
+    var segS = '<span class="ix-seg">' + [["1m", "1M daily"], ["6m", "6M"], ["1y", "1Y"], ["3y", "3Y"], ["all", "Since Dec 2020"]].filter(function (x) { return x[0] !== "1m" || E.da; })
+      .map(function (x) { return '<button type="button" data-mn-span="' + x[0] + '" aria-pressed="' + (S.span === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</span>";
+    var seaBars = function (s) {
+      var big = 0; s.pct.forEach(function (p) { big = Math.max(big, Math.abs(p || 0)); }); big = big || 1;
+      return '<div class="ix-sea">' + s.pct.map(function (p, k) { return "<div><b>" + (p == null ? "" : (p >= 0 ? "+" : "&minus;") + Math.abs(p).toFixed(1)) + '</b><i style="height:' + (4 + Math.abs(p || 0) / big * 60).toFixed(0) + "px;background:" + ((p || 0) < 0 ? "#1d5fa8" : "#b4530a") + '"></i>' + MN_MON[k] + "</div>"; }).join("") + "</div>";
+    };
+    /* year by month */
+    var ymSrc = place ? (PS ? PS.v : []) : ({ a: E.a, j: E.j, b: E.b, t: E.t }[S.ymk] || E.a), byY = {};
+    var ymName = place ? place.l + " (" + place.t.toLowerCase() + ")" : { a: "All India", j: "Jhansi", b: "Bundelkhand", t: "Your 51 cities" }[S.ymk] || "All India";
+    ymSrc.forEach(function (v, k) { var key = mnMkey(k); (byY[key.slice(0, 4)] = byY[key.slice(0, 4)] || [])[+key.slice(5) - 1] = v; });
+    var pRead = "", got = ymSrc.filter(function (v) { return v != null; }).length;
+    if (place && !PS) pRead = '<p class="ix-sub">Loading ' + esc(place.l) + "&hellip;</p>";
+    else if (!got) pRead = '<div class="ix-say" style="background:#5b657314"><b class="i" style="background:#5b6573">!</b><span><b>' + esc(ymName) + "</b> sent no " + esc(name) + " price since Dec 2020. Try its district or city.</span></div>";
+    else {
+      var PSs = mnSeasons(ymSrc), g12 = [], li = lastOf(ymSrc), same = [];
+      for (i = Math.max(0, n - 12); i < n; i++) if (ymSrc[i] && E.a[i]) g12.push((ymSrc[i] / E.a[i] - 1) * 100);
+      var gap = g12.length >= 3 ? ixMed(g12) : null;
+      for (i = 0; i < li; i++) if (ymSrc[i] != null && mnMkey(i).slice(5) === mnMkey(li).slice(5)) same.push(ymSrc[i]);
+      var uu = mnAvg(same.slice(-3)), gsm = uu ? (ymSrc[li] / uu - 1) * 100 : null;
+      var bits = ["<b>" + esc(ymName) + "</b>" + (PS ? " &middot; " + PS.n + (PS.n === 1 ? " mandi" : " mandis") : "") + " &middot; prices in " + got + " of " + n + " months. Latest month " + MN_MON[+mnMkey(li).slice(5) - 1] + " " + mnMkey(li).slice(0, 4) + ": <b>" + ixRs(ymSrc[li]) + "</b>" +
+        (gsm != null ? ", " + (Math.abs(gsm) < 3 ? "about usual for that month" : Math.abs(gsm).toFixed(0) + "% " + (gsm > 0 ? "dearer" : "cheaper") + " than usual for that month") : "") + "."];
+      if (gap != null && (place || S.ymk !== "a")) bits.push("Usually <b>" + (Math.abs(gap) < 1 ? "level with" : Math.abs(gap).toFixed(1) + "% " + (gap < 0 ? "below" : "above")) + "</b> all India (last 12 months).");
+      bits.push(PSs ? "Cheapest month usually <b>" + MN_MON[PSs.cheap] + "</b>, dearest <b>" + MN_MON[PSs.dear] + "</b>." : '<span class="ix-sub">Not enough full years for a season.</span>');
+      pRead = '<div class="ix-say" style="background:#7b3fa014"><b class="i" style="background:#7b3fa0">&#9678;</b><span>' + bits.join(" ") + "</span></div>";
+    }
+    var ym = '<div class="ix-wrap" style="max-height:none"><table class="ix-t ix-ym"><thead><tr><th>Year</th>' + MN_MON.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "<th>Year avg</th></tr></thead><tbody>" +
+      Object.keys(byY).filter(function (y) { return byY[y].some(function (v) { return v != null; }); }).sort().reverse().map(function (y) {
+        var r = byY[y], vs = r.filter(function (v) { return v != null; }), a = ixMin(vs), b = ixMax(vs);
+        return "<tr><td>" + y + "</td>" + MN_MON.map(function (m, j) {
+          var v = r[j];
+          if (v == null) return '<td class="ix-dash">&middot;</td>';
+          var f = b > a ? (v - a) / (b - a) : 0.5;
+          return '<td style="background:' + (f < 0.5 ? "rgba(29,95,168," + (0.42 * (1 - 2 * f)).toFixed(2) + ")" : "rgba(180,83,10," + (0.42 * (2 * f - 1)).toFixed(2) + ")") + '">' + Math.round(v).toLocaleString("en-IN") + "</td>";
+        }).join("") + "<td><b>" + Math.round(mnAvg(vs)).toLocaleString("en-IN") + "</b></td></tr>";
+      }).join("") + "</tbody></table></div>";
+    var ymSeg = '<div class="ix-segs" style="align-items:center"><span class="ix-seg">' + [["a", "All India"], ["j", "Jhansi"], ["b", "Bundelkhand"], ["t", "Your 51 cities"]].map(function (x) { return '<button type="button" data-mn-ym="' + x[0] + '" aria-pressed="' + (!place && S.ymk === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</span>" +
+      '<span style="position:relative;display:inline-block"><input id="mn-pb" class="mn-pb' + (place ? " on" : "") + '" role="combobox" aria-expanded="false" aria-controls="mn-pbl" autocomplete="off" aria-label="Any city, district or mandi" placeholder="Any city, district or mandi&hellip;" value="' + (place ? esc(place.l) : "") + '">' +
+      '<ul id="mn-pbl" class="ix-cbl" role="listbox" hidden></ul></span></div>';
+    var chips = !place && S.ymk === "b" ? '<div class="ix-segs"><span class="ix-sub" style="align-self:center">Bundelkhand is these 14 districts, open one:</span>' + P.bkDist.map(function (p) { return '<button type="button" class="mn-chip" data-mn-pk="' + P.places.indexOf(p) + '">' + esc(p.l) + "</button>"; }).join("") + "</div>" : "";
+    var tile = function (k, v, s2, cls) { return '<div class="ix-tile"><span class="k">' + k + '</span><span class="v' + (cls ? " " + cls : "") + '">' + v + '</span><span class="s">' + s2 + "</span></div>"; };
+    var tilesA = '<div class="ix-tiles">' + tile("All India now", ixRs(a7), a7 != null ? "7-day average of the daily middle price" : "no daily file for this crop") +
+      tile("Jhansi now", j7 == null ? "none" : ixRs(j7), j7 == null ? "no Jhansi price in the last 7 days" : "7-day average" + (a7 && j7 ? " &middot; " + mnPc((j7 / a7 - 1) * 100) + " vs India" : "")) +
+      tile("On a year ago", mnPc(y1), "all India, this month against the same month last year", y1 == null ? "" : y1 < 0 ? "ix-lo" : "ix-hi") +
+      tile("Best month to buy", SA ? MN_MON[SA.cheap] : "&mdash;", SA ? Math.abs(SA.pct[SA.cheap]).toFixed(1) + "% below the year &middot; dearest " + MN_MON[SA.dear] : "needs two full years") + "</div>";
+    return '<div class="ix-bar"><h3 style="font-size:17px">Analysis &middot; ' + esc(name) + '</h3><span class="ix-sub">monthly since Dec 2020 &middot; daily for the last 30 days &middot; all on their own, nothing to set</span></div>' +
+      '<div class="ix-says mn3">' + says.map(function (s) { return '<div class="ix-say" style="background:' + s[0] + '14"><b class="i" style="background:' + s[0] + '">' + s[1] + "</b><span>" + s[2] + "</span></div>"; }).join("") + "</div>" + tilesA + chTable +
+      '<div class="ix-two"><div class="ix-card ix-chart"><div class="ix-bar"><h3>Price over time</h3>' + segS + "</div>" + chart + "</div>" +
+      '<div class="ix-card"><h3>Seasons</h3>' + (SA ? '<span class="ix-sub">All India &middot; % against its year &middot; ' + SA.yrs.length + " full years</span>" + seaBars(SA) : '<p class="ix-sub">Needs two full years of prices.</p>') +
+        (SJ ? '<span class="ix-sub">Jhansi</span>' + seaBars(SJ) : "") + '<p class="ix-sub" style="margin:0">Blue = cheaper than its year, orange = dearer. A habit, not a promise: weather and policy break it some years.</p></div></div>' +
+      '<div class="ix-card" id="mn-ymc" style="scroll-margin-top:70px"><div class="ix-bar"><h3>Year by month &middot; ' + esc(ymName) + "</h3>" + ymSeg + "</div>" + chips + pRead +
+        '<span class="ix-sub">&#8377; per quintal, middle of the mandis&rsquo; monthly average &middot; each year blue (its cheapest month) to orange (its dearest) &middot; this month so far &middot; type a place, or click any mandi or city in the tables above</span>' + ym + "</div>";
+  }
+
+  /* ---- boxes: commodity and place */
+  function mnRx(q) {
+    var a = typeof MI_ALIAS !== "undefined" ? MI_ALIAS[q] : null;
+    try { return a ? new RegExp(a, "i") : null; } catch (e) { return null; }
+  }
+  function mnOpenList() {
+    var cb = document.getElementById("mn-cb"), ul = document.getElementById("mn-cbl"), P = MN.P, c = P && mnCrop0();
+    if (!cb || !ul || !c) return;
+    var q = cb.value.replace(/^\s+|\s+$/g, "").toLowerCase(), typed = q && q !== c.name.toLowerCase(), rx = typed ? mnRx(q) : null, cat = MN_STATE.cat;
+    var cnt = function (x) { return MN.W && MN.W.by && MN.W.by[x.id] ? MN.W.by[x.id].length : 0; };
+    var hit = function (x) { var s = x.name.toLowerCase(); return s.indexOf(q) >= 0 || (rx && rx.test(x.name)); };
+    var items = P.crops.filter(function (x) { return (!cat || x.cat === cat) && (!typed || hit(x)); });
+    if (typed) {
+      var rk = function (x) { var s = x.name.toLowerCase(); return s === q ? 0 : s.indexOf(q) === 0 ? 1 : rx && rx.test(x.name) ? 1 : 2; };
+      items.sort(function (a, b) { return rk(a) - rk(b) || cnt(b) - cnt(a); });
+      if (!items.length) items = P.crops.filter(hit);
+    } else items.sort(function (a, b) { return cnt(b) - cnt(a) || (a.name < b.name ? -1 : 1); });
+    MN_UI.cb.items = items; MN_UI.cb.act = -1;
+    ul.innerHTML = items.length ? items.map(function (x, k) { var nn = cnt(x); return '<li role="option" data-mn-k="' + k + '">' + esc(x.name) + "<small>" + (nn ? nn + " prices" : esc(x.cat)) + "</small></li>"; }).join("") : '<li class="none">nothing matches</li>';
+    ul.hidden = false; cb.setAttribute("aria-expanded", "true");
+  }
+  function mnPick(k) {
+    var x = MN_UI.cb.items[k];
+    if (!x) return;
+    MN_STATE.cid = String(x.id);
+    if (MN_STATE.cat && x.cat !== MN_STATE.cat) MN_STATE.cat = x.cat;
+    MN_UI.mshow = 80; mnSave(); mnRefresh();
+  }
+  var MN_TORD = { City: 0, District: 1, Mandi: 2, State: 3 };
+  function mnPlaceList() {
+    var box = document.getElementById("mn-pb"), ul = document.getElementById("mn-pbl"), P = MN.P, c = P && mnCrop0();
+    if (!box || !ul || !c) return;
+    var q = box.value.replace(/^\s+|\s+$/g, "").toLowerCase(), F = MN.mon[c.id], got = null;
+    if (F) { got = {}; F.r.forEach(function (r) { got[r[0]] = 1; }); }
+    var items;
+    if (!q) items = P.city.filter(function (C) { return C.t && C.n; }).sort(function (a, b) { return a.r - b.r; })
+      .map(function (C) { return P.places.filter(function (p) { return p.city === C; })[0]; }).filter(Boolean);
+    else {
+      var r = function (p) { var l = p.l.toLowerCase(); return l === q ? 0 : l.indexOf(q) === 0 ? 1 : l.indexOf(q) >= 0 ? 2 : p.s.toLowerCase().indexOf(q) >= 0 ? 3 : 9; };
+      items = P.places.filter(function (p) { return r(p) < 9 && (p.m == null || !got || got[p.m]); })
+        .sort(function (a, b) { return r(a) - r(b) || MN_TORD[a.t] - MN_TORD[b.t] || (a.l < b.l ? -1 : 1); }).slice(0, 60);
+    }
+    MN_UI.pb.items = items; MN_UI.pb.act = -1;
+    ul.innerHTML = (q ? "" : '<li class="none">Your 51 cities, or type any city, district or mandi</li>') +
+      (items.length ? items.map(function (p, k) { return '<li role="option" data-mn-pi="' + k + '"><span>' + esc(p.l) + "</span><small>" + p.t + " &middot; " + esc(p.s) + "</small></li>"; }).join("")
+        : '<li class="none">nothing matches' + (F ? " with a " + esc(c.name) + " price" : "") + "</li>");
+    ul.hidden = false; box.setAttribute("aria-expanded", "true");
+  }
+  function mnOpenPlace(p) {
+    if (!p) return;
+    MN_UI.place = p; mnRefreshAna();
+    var el = document.getElementById("mn-ymc");
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function mnHover(e) {
+    var C = MN_UI.chart, svg = document.getElementById("mn-chs");
+    if (!C || !svg) return;
+    var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * C.Wv, pts = C.ser[0][2], bi = 0, bd = 1e18;
+    pts.forEach(function (p, i) { var d = Math.abs(C.x(p[0]) - px); if (d < bd) { bd = d; bi = i; } });
+    var t = pts[bi][0], d = new Date(t), lab = C.daily ? d.getUTCDate() + " " + MN_MON[d.getUTCMonth()] + " " + d.getUTCFullYear() : MN_MON[d.getUTCMonth()] + " " + d.getUTCFullYear();
+    var hv = document.getElementById("mn-hov"), hl = document.getElementById("mn-hl");
+    if (hv) hv.innerHTML = "<b>" + lab + "</b> &middot; " + C.ser.map(function (s) { return '<span style="color:' + s[1] + '">' + esc(s[0]) + " " + ixRs(s[2][bi] && s[2][bi][1]) + "</span>"; }).join(" &middot; ");
+    if (hl) { hl.setAttribute("x1", C.x(t)); hl.setAttribute("x2", C.x(t)); hl.setAttribute("stroke-opacity", ".35"); }
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("#mn-root [data-mn-mode], #mn-root [data-mn-area], #mn-root [data-mn-mord], #mn-root [data-mn-set], #mn-root [data-mn-ord], #mn-root [data-mn-span], #mn-root [data-mn-ym], #mn-root [data-mn-more], #mn-root [data-mn-pm], #mn-root [data-mn-pc], #mn-root [data-mn-pk]") : null;
+      if (!t || !MN.P) return;
+      var S = MN_STATE, a = function (k) { return t.getAttribute(k); }, P = MN.P;
+      if (t.hasAttribute("data-mn-pm")) { mnOpenPlace(P.places.filter(function (p) { return p.m === +a("data-mn-pm"); })[0]); return; }
+      if (t.hasAttribute("data-mn-pc")) { mnOpenPlace(P.places.filter(function (p) { return p.city && p.city.r === +a("data-mn-pc"); })[0]); return; }
+      if (t.hasAttribute("data-mn-pk")) { mnOpenPlace(P.places[+a("data-mn-pk")]); return; }
+      if (t.hasAttribute("data-mn-span")) { S.span = a("data-mn-span"); mnSave(); mnRefreshAna(); return; }
+      if (t.hasAttribute("data-mn-ym")) { S.ymk = a("data-mn-ym"); MN_UI.place = null; mnSave(); mnRefreshAna(); return; }
+      if (t.hasAttribute("data-mn-mode")) {
+        var W = MN.W || mnWindow();
+        S.mode = a("data-mn-mode");
+        if (S.mode === "day") S.d1 = W.b;
+        else if (S.mode === "rng") { S.d1 = W.a; S.d2 = W.b; }
+      }
+      if (t.hasAttribute("data-mn-area")) { S.area = a("data-mn-area"); S.mst = ""; MN_UI.mshow = 80; }
+      if (t.hasAttribute("data-mn-mord")) { S.mord = a("data-mn-mord"); MN_UI.mshow = 80; }
+      if (t.hasAttribute("data-mn-set")) S.cset = a("data-mn-set");
+      if (t.hasAttribute("data-mn-ord")) S.ord = a("data-mn-ord");
+      if (t.hasAttribute("data-mn-more")) MN_UI.mshow = 1e6;
+      mnSave(); mnRefresh();
+    });
+    document.addEventListener("change", function (e) {
+      var t = e.target;
+      if (!t || !t.hasAttribute || !MN.P || !t.closest || !t.closest("#mn-root")) return;
+      var S = MN_STATE;
+      if (t.hasAttribute("data-mn-cat")) {
+        S.cat = t.value || "";
+        var c = mnCrop0();
+        if (S.cat && c && c.cat !== S.cat) {
+          var cnt = function (x) { return MN.W && MN.W.by && MN.W.by[x.id] ? MN.W.by[x.id].length : 0; };
+          var top = MN.P.crops.filter(function (x) { return x.cat === S.cat; }).sort(function (x, y) { return cnt(y) - cnt(x); })[0];
+          if (top) S.cid = String(top.id);
+        }
+        MN_UI.mshow = 80; mnSave(); mnRefresh();
+        var cb = document.getElementById("mn-cb"); if (cb) cb.focus();
+      } else if (t.hasAttribute("data-mn-mst")) { S.mst = t.value || ""; MN_UI.mshow = 80; mnSave(); mnRefresh(); }
+      else if (t.hasAttribute("data-mn-date") && t.value) {
+        var W = MN.W || mnWindow();
+        S[t.getAttribute("data-mn-date")] = t.value;
+        if (S.mode === "rng") { if (!S.d1) S.d1 = W.a; if (!S.d2) S.d2 = W.b; }
+        mnSave(); mnRefresh();
+      }
+    });
+    document.addEventListener("focusin", function (e) {
+      var id = e.target && e.target.id;
+      if (id === "mn-cb") { e.target.select(); mnOpenList(); }
+      else if (id === "mn-pb") { e.target.select(); var c = MN.P && mnCrop0(); if (c) mnFiles(c.id); mnPlaceList(); }
+    });
+    document.addEventListener("input", function (e) { var id = e.target && e.target.id; if (id === "mn-cb") mnOpenList(); else if (id === "mn-pb") mnPlaceList(); });
+    document.addEventListener("keydown", function (e) {
+      var box = e.target, id = box && box.id;
+      if (id !== "mn-cb" && id !== "mn-pb") return;
+      var U = id === "mn-cb" ? MN_UI.cb : MN_UI.pb, ul = document.getElementById(id === "mn-cb" ? "mn-cbl" : "mn-pbl"), sel = id === "mn-cb" ? "li[data-mn-k]" : "li[data-mn-pi]";
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (ul.hidden) { if (id === "mn-cb") mnOpenList(); else mnPlaceList(); }
+        U.act = Math.max(0, Math.min(U.items.length - 1, U.act + (e.key === "ArrowDown" ? 1 : -1)));
+        var lis = ul.querySelectorAll(sel);
+        Array.prototype.forEach.call(lis, function (li, k) { li.classList.toggle("act", k === U.act); });
+        if (lis[U.act]) lis[U.act].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (id === "mn-cb") {
+          var q = box.value.replace(/^\s+|\s+$/g, "").toLowerCase(), ex = -1;
+          U.items.forEach(function (x, k) { if (ex < 0 && x.name.toLowerCase() === q) ex = k; });
+          mnPick(U.act >= 0 ? U.act : ex >= 0 ? ex : 0);
+        } else { var p = U.items[U.act >= 0 ? U.act : 0]; if (p) { MN_UI.place = p; mnRefreshAna(); } }
+      } else if (e.key === "Escape") {
+        ul.hidden = true;
+        if (id === "mn-cb") { var c = mnCrop0(); if (c) box.value = c.name; } else box.value = MN_UI.place ? MN_UI.place.l : "";
+      }
+    });
+    document.addEventListener("mousedown", function (e) {
+      var li = e.target && e.target.closest ? e.target.closest("#mn-root li[data-mn-k], #mn-root li[data-mn-pi]") : null;
+      if (!li) return;
+      e.preventDefault();
+      if (li.hasAttribute("data-mn-k")) mnPick(+li.getAttribute("data-mn-k"));
+      else { MN_UI.place = MN_UI.pb.items[+li.getAttribute("data-mn-pi")]; mnRefreshAna(); }
+    });
+    document.addEventListener("focusout", function (e) {
+      var id = e.target && e.target.id;
+      if (id !== "mn-cb" && id !== "mn-pb") return;
+      setTimeout(function () {
+        var ul = document.getElementById(id === "mn-cb" ? "mn-cbl" : "mn-pbl"), box = document.getElementById(id);
+        if (ul) ul.hidden = true;
+        if (id === "mn-cb" && box && document.activeElement !== box && MN.P) { var c = mnCrop0(); if (c) box.value = c.name; }
+      }, 150);
+    });
+    document.addEventListener("mousemove", function (e) { if (e.target && e.target.closest && e.target.closest("#mn-chs")) mnHover(e); });
   }
 
   /* ================= MANDI HISTORY (mh*, mandi_history.py -> snapshot/agrihist/) =================
