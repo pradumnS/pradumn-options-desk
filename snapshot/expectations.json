@@ -1,6 +1,6 @@
 {
  "ready": true,
- "builtAt": "2026-12-30T15:22:26+00:00",
+ "builtAt": "2026-12-30T16:23:28+00:00",
  "updated": "2026-12-30",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
@@ -2529,11 +2529,11 @@
    "releaseAt": "2026-12-30T10:30:00-05:00",
    "releaseIST": "Wed 30 Dec, 21:00 IST",
    "importance": "medium",
-   "released": false,
+   "released": true,
    "surprise": null,
    "reaction": null,
    "outcome": null,
-   "outcomeStatus": null,
+   "outcomeStatus": "pending",
    "scenarios": [
     {
      "if": "Build of 3 mb or more",
