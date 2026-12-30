@@ -22033,6 +22033,9 @@ body { letter-spacing: -.003em; }
       "table.mh-grid th{font-size:11px;color:var(--ink-3);font-weight:700;padding:5px 4px;text-align:right}table.mh-grid th:first-child{text-align:left}" +
       "table.mh-grid td{padding:5px 4px;text-align:right;border-top:1px solid var(--line,#eef0f3)}table.mh-grid td:first-child{text-align:left;font-weight:700}" +
       ".mh-src{font-size:12px;color:var(--ink-3);text-align:center}" +
+      "#mh-root .ix-fl input{min-width:210px}#mh-root .ix-fl select{min-width:200px}.mh-ft{display:flex;gap:6px}#mh-root .mh-ft select{min-width:0;width:100px}" +
+      "#mh-root .mh-seacard{background:var(--surface);border:1px solid var(--line,#e5e1d8);border-radius:16px;padding:12px 14px;margin:0}" +
+      "@media (max-width:600px){#mh-root .ix-fl input,#mh-root .ix-fl select{min-width:0;width:100%}#mh-root .mh-ft select{width:50%}}" +
       "@media (max-width:560px){.mh-sea b{display:none}table.mh-grid{font-size:10.5px}}";
     var el = document.createElement("style");
     el.id = "mh-css";
@@ -22275,7 +22278,7 @@ body { letter-spacing: -.003em; }
     var P = mhPack(), crop = mhCrop(S.cid);
     if (!P) return '<p class="mi-sub">Loading ' + esc(crop[1]) + "&hellip;</p>";
     if (P.err) return '<div class="mi-warn">The history of ' + esc(crop[1]) + " could not be read (" + esc(P.err) + ").</div>";
-    return mhBody(P, crop[1], crop[2], S);
+    return mhBody2(P, crop[1], crop[2], S);
   }
   /* The analysis for one crop and place: tiles, the price line, cheap and
      dear months, arrivals and the year x month grid. S: { st, di, per,
@@ -22347,11 +22350,160 @@ body { letter-spacing: -.003em; }
     return (X.note ? '<div class="mi-warn">' + X.note + "</div>" : "") + head + tiles + chart +
       (seaCard || qCard ? '<div class="mi-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">' + seaCard + qCard + "</div>" : "") + grid;
   }
+  /* ---- the tab's own layout, the same as International prices and India mandis:
+     one row of Category, Commodity, State, District, Period and Years; four
+     tiles (dark first); an Analysis card of plain reads and changes; the
+     price line beside the cheap and dear months; arrivals; year by month. */
+  function mhFl(id, label, ph, hint) {
+    return '<div class="ix-fl" data-mh-cbw="' + id + '"><label for="mh-cb-' + id + '">' + label + "</label>" +
+      '<input id="mh-cb-' + id + '" data-mh-cb="' + id + '" role="combobox" aria-expanded="false" aria-controls="mh-cb-' + id + '-l" aria-autocomplete="list" autocomplete="off" placeholder="' + ph + '" value="' + esc(mhCbText(id)) + '"' + (hint ? ' title="' + esc(hint) + '"' : "") + ">" +
+      '<ul class="mi-cbl ix-cbl" id="mh-cb-' + id + '-l" role="listbox" hidden></ul></div>';
+  }
+  function mhHead2() {
+    var S = MH_STATE, P = S.cid ? MH.crops[S.cid] : null, n = {}, all = mhCrops();
+    all.forEach(function (c) { n[c[2]] = (n[c[2]] || 0) + 1; });
+    var cats = agA(agO(MH.idx).categories).filter(function (c) { return n[c]; });
+    var ys = P && !P.err ? mhYears(P) : [];
+    var seg = function (attr, v, on, lab) { return '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + on + '">' + lab + "</button>"; };
+    var spanOn = function (x) { return x === "all" ? !S.from && !S.to : !!(S.from && !S.to && ys.length && +ys[0] - +S.from + 1 === +x); };
+    var yOpt = function (cur, first) { return '<option value="">' + first + "</option>" + ys.map(function (y) { return '<option value="' + y + '"' + (y === cur ? " selected" : "") + ">" + y + "</option>"; }).join(""); };
+    var I = agO(MH.idx);
+    return '<div class="ix-row">' +
+      '<div class="ix-fl"><label for="mh-cat">Category</label><select id="mh-cat" data-mh="cat"><option value="">All categories (' + all.length + ")</option>" +
+        cats.map(function (c) { return '<option value="' + esc(c) + '"' + (c === S.cat ? " selected" : "") + ">" + esc(c) + " (" + n[c] + ")</option>"; }).join("") + "</select></div>" +
+      mhFl("co", "Commodity", S.cat ? "type or pick a " + S.cat.toLowerCase() : "type or pick: gehu, chana, pyaz", "Hindi names work: chana, gehu, pyaz") +
+      mhFl("st", "State", "All India", "") +
+      mhFl("di", "District", S.st ? "All districts" : "pick a state first", "") +
+      '<div class="ix-fl"><span>Period</span><span class="ix-seg" role="group" aria-label="Period" style="min-height:44px">' + seg("data-mh-per", "m", S.per === "m", "Monthly") + seg("data-mh-per", "w", S.per === "w", "Weekly") + "</span></div>" +
+      '<div class="ix-fl"><span>Years</span><span class="ix-seg" role="group" aria-label="Years" style="min-height:44px">' +
+        [["3", "3Y"], ["5", "5Y"], ["10", "10Y"], ["all", "Since " + (ys.length ? ys[ys.length - 1] : "2001")]].map(function (x) { return seg("data-mh-span", x[0], spanOn(x[0]), x[1]); }).join("") + "</span></div>" +
+      '<div class="ix-fl"><label for="mh-y1">From &ndash; to</label><span class="mh-ft"><select id="mh-y1" data-mh="from" aria-label="From year">' + yOpt(S.from, "First") + '</select><select data-mh="to" aria-label="To year">' + yOpt(S.to, "Latest") + "</select></span></div>" +
+      '<span class="ix-sub" style="padding-bottom:12px">&#8377; per quintal &middot; ' + (S.per === "w" ? "weekly, all India" : "monthly, all India, state or district") +
+        (agS(I.cedaLastMonth) ? " &middot; CEDA to " + esc(mhLabel(agS(I.cedaLastMonth))) + ", then daily mandi prices" : "") + "</span></div>";
+  }
+  function mhBody2(P, name, cat, S) {
+    var X = mhSeries(P, false, S), T = X.t, V = X.v, per = X.weekly ? 52 : 12;
+    var F = mhSeries(P, true, S), FT = F.t, FV = F.v;
+    MH.cur = { t: T, v: V };
+    var last = -1;
+    for (var i = FV.length - 1; i >= 0; i--) if (FV[i] != null) { last = i; break; }
+    var place = X.place.replace(/ \(average of its districts\)$/, "");
+    if (last < 0) return (X.note ? '<div class="mi-warn">' + X.note + "</div>" : "") + '<div class="mi-warn">No prices for ' + esc(name) + " in " + esc(place) + ".</div>";
+    if (!V.some(function (v) { return v != null; })) return '<div class="mi-warn">No prices for ' + esc(name) + " in " + esc(place) + " in these years. Its prices run " + mhLabel(FT[FV.findIndex(function (v) { return v != null; })]) + " to " + mhLabel(FT[last]) + '. <a href="#" data-mh-span="all">Show all years</a></div>';
+    var pc = function (v) { return (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(1) + "%"; };
+    var ago = last - per >= 0 ? FV[last - per] : null, chg = ago ? (FV[last] / ago - 1) * 100 : null;
+    var lo = null, hi = null;
+    V.forEach(function (v, k) { if (v == null) return; if (lo == null || v < V[lo]) lo = k; if (hi == null || v > V[hi]) hi = k; });
+    var sea = X.weekly ? null : mhSeason(T, V), cheap = null, dear = null;
+    if (!X.weekly && (!sea || sea.years < 2)) sea = mhSeason(FT, FV);
+    if (sea && sea.years >= 2) sea.pct.forEach(function (p, m) { if (p == null) return; if (cheap == null || p < sea.pct[cheap]) cheap = m; if (dear == null || p > sea.pct[dear]) dear = m; });
+    var tile = function (k, v, s, cls, dark) { return '<div class="ix-tile' + (dark ? " dark" : "") + '"><span class="k">' + k + '</span><span class="v' + (cls ? " " + cls : "") + '">' + v + '</span><span class="s">' + s + "</span></div>"; };
+    var tiles = '<div class="ix-tiles">' +
+      tile("Latest " + (X.weekly ? "week" : "month") + " &middot; " + esc(place), miQtl(FV[last]), "per quintal &middot; " + mhLabel(FT[last]) + " &middot; " + miKg(FV[last]) + " a kg", "", true) +
+      tile("Change in 1 year", chg == null ? "&mdash;" : pc(chg), ago ? "from " + miQtl(ago) + " in " + mhLabel(FT[last - per]) : "no price a year before", chg == null ? "" : chg < 0 ? "ix-lo" : "ix-hi") +
+      tile("Lowest &middot; highest" + (S.from || S.to ? " (these years)" : ""), miQtl(V[lo]) + ' <span style="font-size:15px;color:var(--ink-3)">&middot;</span> ' + miQtl(V[hi]), mhLabel(T[lo]) + " &middot; " + mhLabel(T[hi])) +
+      (cheap != null ? tile("Cheapest month to buy", MH_MON[cheap], "on average " + Math.abs(sea.pct[cheap]).toFixed(1) + "% below the year &middot; dearest " + MH_MON[dear] + " (+" + sea.pct[dear].toFixed(1) + "%)")
+        : tile("Cheapest month to buy", "&mdash;", X.weekly ? "pick Monthly to see the seasons" : "needs two full years of prices")) + "</div>";
+
+    /* arrivals, all India monthly */
+    var qCard = "", qs = null, peak = null;
+    if (!X.weekly && !S.st) {
+      var Q = agA(agO(P.india).qty), qt = [], qv = [];
+      for (var k = 0; k < (P.months || 0); k++) { var tt = mhMonth(P.start, k), yy = tt.slice(0, 4); if ((!S.from || yy >= S.from) && (!S.to || yy <= S.to)) { qt.push(tt); qv.push(agN(Q[k])); } }
+      MH.curQ = { t: qt, v: qv };
+      if (qv.filter(function (v) { return v != null; }).length > 2) {
+        qs = mhSeason(qt, qv);
+        qs.pct.forEach(function (p, m) { if (p != null && (peak == null || p > qs.pct[peak])) peak = m; });
+        qCard = '<div class="ix-card"><div class="ix-bar"><h3>Arrivals in the mandis &middot; All India</h3><span class="ix-sub">tonnes a month</span></div>' + mhChart(qt, qv, null, null, 180).replace('data-mh-chart="1"', 'data-mh-chart="q"') +
+          '<p class="ix-sub" style="margin:0">' + (peak != null && qs.years >= 2 ? "Most arrives in <b>" + MH_MON[peak] + "</b> (" + Math.round(qs.pct[peak]) + "% above an average month). " : "") + "Heavy arrivals usually mean lower prices: the harvest months.</p></div>";
+      }
+    }
+
+    /* plain reads */
+    var says = [];
+    if (!X.weekly) (function () {
+      var mk = FT[last].slice(5, 7), past = [];
+      for (var j = last - 12; j >= 0 && past.length < 3; j -= 12) if (FV[j] != null && FT[j].slice(5, 7) === mk) past.push(FV[j]);
+      if (past.length < 2) return;
+      var u = past.reduce(function (a, b) { return a + b; }, 0) / past.length, g = (FV[last] / u - 1) * 100, mn = MH_MON[+mk - 1];
+      says.push([g > 5 ? "#b4530a" : g < -5 ? "#1f7a4d" : "#5b6573", "&asymp;", mhLabel(FT[last]) + " is <b>" + (Math.abs(g) < 5 ? "about usual" : Math.abs(g).toFixed(0) + "% " + (g > 0 ? "dearer" : "cheaper") + " than usual") + "</b> for " + mn + ": " +
+        miQtl(FV[last]) + " against an average " + miQtl(u) + " in the last " + past.length + " " + mn + "s." + (g > 15 ? " A seller&rsquo;s time; buyers wait if they can." : g < -15 ? " A buyer&rsquo;s time." : "")]);
+    })();
+    if (chg != null) {
+      var b5 = !X.weekly && last >= 60 && FV[last - 60] ? FV[last - 60] : null, cagr = b5 ? (Math.pow(FV[last] / b5, 1 / 5) - 1) * 100 : null;
+      says.push([chg >= 0 ? "#b4530a" : "#1f7a4d", chg >= 0 ? "&uarr;" : "&darr;", "<b>" + pc(chg) + "</b> on a year ago" + (cagr != null ? "; over 5 years <b>" + pc(cagr) + " a year</b> (" + miQtl(b5) + " &rarr; " + miQtl(FV[last]) + ")" : "") + ". " +
+        (Math.abs(chg) > 20 ? "A big year: a short or a big crop, or a policy move." : cagr != null && Math.abs(chg - cagr) < 4 ? "In line with its usual yearly rise." : "")]);
+    }
+    if (cheap != null) {
+      var rows = sea.by[cheap] || [], same = rows.filter(function (r) { return r[1] < 0; }).length;
+      says.push(["#9a6a00", "&#9719;", "Usually cheapest in <b>" + MH_MON[cheap] + "</b> (" + Math.abs(sea.pct[cheap]).toFixed(1) + "% below its year, in " + same + " of " + rows.length + " years), dearest in <b>" + MH_MON[dear] + "</b> (+" + sea.pct[dear].toFixed(1) + "%)." +
+        (sea.pct[dear] - sea.pct[cheap] >= 8 ? " A swing big enough to pay for a few months of storage." : " A small swing: storage rarely pays on the season alone.")]);
+    }
+    var IA = null;
+    if (S.st && !X.weekly) {
+      IA = mhSeries(P, true, { per: "m", st: "", di: "", from: "", to: "" });
+      var gs = [];
+      for (var j2 = Math.max(0, last - 11); j2 <= last; j2++) if (FV[j2] != null && IA.v[j2] != null) gs.push((FV[j2] / IA.v[j2] - 1) * 100);
+      gs.sort(function (a, b) { return a - b; });
+      if (gs.length >= 3) { var gm = gs[gs.length >> 1]; says.push(["#1d5fa8", "&#8377;", esc(place) + " runs <b>" + pc(gm) + "</b> against all India over the last 12 months. " + (gm < -3 ? "A cheaper place to buy." : gm > 3 ? "A dearer market: a place to sell to." : "Close to the all-India price.")]); }
+    } else if (peak != null && qs && qs.years >= 2) {
+      says.push(["#1d5fa8", "&#9881;", "Most arrives in <b>" + MH_MON[peak] + "</b> (" + Math.round(qs.pct[peak]) + "% above an average month)" + (cheap != null ? (Math.abs(peak - cheap) <= 1 || Math.abs(peak - cheap) === 11 ? ", right when it is cheapest: the harvest pushes the price down." : "; the cheapest month is " + MH_MON[cheap] + ".") : ".")]);
+    }
+
+    /* changes over 1 month to 10 years */
+    var backs = X.weekly ? [[4, "1M"], [13, "3M"], [26, "6M"], [52, "1Y"], [156, "3Y"]] : [[1, "1M"], [3, "3M"], [6, "6M"], [12, "1Y"], [36, "3Y"], [60, "5Y"], [120, "10Y"]];
+    var chRow = function (lab, a) {
+      var e = -1; for (var q = a.length - 1; q >= 0; q--) if (a[q] != null) { e = q; break; }
+      return "<tr><td><b>" + esc(lab) + "</b></td>" + backs.map(function (b) { var v = e >= b[0] && a[e - b[0]] != null ? (a[e] / a[e - b[0]] - 1) * 100 : null; return v == null ? '<td class="n ix-dash">&mdash;</td>' : '<td class="n ' + (v < 0 ? "ix-lo" : "ix-hi") + '"><b>' + pc(v) + "</b></td>"; }).join("") + "</tr>";
+    };
+    var chRows = chRow(place, FV);
+    if (S.st && S.di) chRows += chRow(S.st, mhSeries(P, true, { per: "m", st: S.st, di: "", from: "", to: "" }).v);
+    if (IA) chRows += chRow("All India", IA.v);
+    var chTable = '<div class="ix-card"><h3>Change</h3><div class="ix-wrap" style="max-height:none"><table class="ix-t"><thead><tr><th></th>' + backs.map(function (b) { return '<th class="n">' + b[1] + "</th>"; }).join("") + "</tr></thead><tbody>" + chRows +
+      '</tbody></table></div><span class="ix-sub">Latest ' + (X.weekly ? "week" : "month") + " against the same point that far back. Not adjusted for inflation (about 5% a year).</span></div>";
+
+    var chart = '<div class="ix-card"><div class="ix-bar"><h3>Price over the years &middot; ' + esc(place) + '</h3><span class="ix-sub">' + mhLabel(T[0]) + " &ndash; " + mhLabel(T[T.length - 1]) + ' &middot; <a href="#" data-mh-csv="1">Download CSV</a></span></div>' + mhChart(T, V, X.lo, X.hi) +
+      '<div class="ix-keys"><b style="color:#1d5fa8">&#9473; Modal price</b>' + (X.lo ? '<b style="color:#1d5fa8;opacity:.55">&#9632; min&ndash;max of the month</b>' : "") + "<span>&#8377; per quintal &middot; move over the chart for the value</span></div></div>";
+    var seaCard = sea && sea.years >= 2 ? mhSeaCard(sea, miQtl, "Blue months are cheaper than that year&rsquo;s average, orange dearer. Buying in the blue months and selling in the orange ones is the seasonal trade; it fails in years of a crop failure or a government move (MSP, stock limits, export rules).").replace('class="mi-card mh-seacard"', 'class="ix-card mi-card mh-seacard"') : "";
+
+    var grid = "";
+    if (!X.weekly) {
+      var byY = {};
+      T.forEach(function (t, q) { (byY[t.slice(0, 4)] = byY[t.slice(0, 4)] || [])[+t.slice(5, 7) - 1] = V[q]; });
+      var yrs = Object.keys(byY).sort().reverse().slice(0, 26);
+      grid = '<div class="ix-card"><div class="ix-bar"><h3>Year by month &middot; ' + esc(place) + '</h3><span class="ix-sub">&#8377; per quintal &middot; each year blue (its cheapest) to orange (its dearest)</span></div><div class="ix-wrap" style="max-height:none"><table class="ix-t ix-ym"><thead><tr><th>Year</th>' +
+        MH_MON.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "</tr></thead><tbody>" + yrs.map(function (y) {
+          var row = byY[y], vs = row.filter(function (v) { return v != null; });
+          if (!vs.length) return "";
+          var a = Math.min.apply(null, vs), b = Math.max.apply(null, vs);
+          return "<tr><td>" + y + "</td>" + MH_MON.map(function (m, j) {
+            var v = row[j];
+            if (v == null) return '<td class="ix-dash">&middot;</td>';
+            var f = b > a ? (v - a) / (b - a) : 0.5;
+            return '<td style="background:' + (f < 0.5 ? "rgba(29,95,168," + (0.42 * (1 - 2 * f)).toFixed(2) + ")" : "rgba(180,83,10," + (0.42 * (2 * f - 1)).toFixed(2) + ")") + '">' + Math.round(v).toLocaleString("en-IN") + "</td>";
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div></div>";
+    }
+    var src = P.recentFrom ? '<span class="ix-sub">to ' + mhLabel(mhMonth(P.start, P.months - 1)) + ": CEDA until " + mhLabel(mhMonth(P.recentFrom, -1)) + ", then the desk&rsquo;s own daily mandi prices (data.gov.in) averaged by " + (X.weekly ? "week" : "month") + "</span>" : "";
+    return (X.note ? '<div class="mi-warn">' + X.note + "</div>" : "") + tiles +
+      '<div class="ix-card"><div class="ix-bar"><h3 style="font-size:17px">Analysis &middot; ' + esc(name) + " &middot; " + esc(place) + "</h3>" + src + "</div>" +
+      (says.length ? '<div class="ix-says">' + says.map(function (s) { return '<div class="ix-say" style="background:' + s[0] + '1f"><b class="i" style="background:' + s[0] + '">' + s[1] + "</b><span>" + s[2] + "</span></div>"; }).join("") + "</div>" : "") + chTable +
+      '<div class="ix-two">' + chart + (seaCard || '<div class="ix-card"><h3>Cheap and dear months</h3><p class="ix-sub">' + (X.weekly ? "Pick Monthly to see the seasons." : "Needs two full years of prices.") + "</p></div>") + "</div>" +
+      qCard + grid + "</div>";
+  }
+  /* no crop picked yet: open on wheat (the first of the quick list that has a history) */
+  function mhDefault() {
+    var S = MH_STATE;
+    if (!MH.idx || (S.cid && mhCrop(S.cid))) return;
+    var q = MH_QUICK.map(function (n) { return mhCrops().filter(function (c) { return c[1] === n; })[0]; }).filter(Boolean)[0];
+    if (q) { S.cid = q[0]; S.st = ""; S.di = ""; }
+  }
   function mhView() {
     mhLoadIndex();
+    mhDefault();
     var I = agO(MH.idx);
-    return '<section class="card" id="mh-root">' +
-      '<div id="mh-head">' + (MH.idx ? mhHead() : "") + "</div>" +
+    return '<section class="card ix" id="mh-root">' +
+      '<div id="mh-head">' + (MH.idx ? mhHead2() : "") + "</div>" +
       '<div id="mh-out" style="display:flex;flex-direction:column;gap:16px">' + mhResults() + "</div>" +
       '<p class="mh-src">Source: <a href="https://agmarknet.ceda.ashoka.edu.in/" target="_blank" rel="noopener">CEDA Agri Market Data</a>, Centre for Economic Data &amp; Analysis, Ashoka University, from the Ministry of Agriculture&rsquo;s Agmarknet' +
       (agS(I.cedaLastMonth) ? " to " + esc(mhLabel(agS(I.cedaLastMonth))) + "; after that, the desk&rsquo;s own daily mandi prices from data.gov.in (Agmarknet), averaged the same way" : "") + "</p>" +
@@ -22360,7 +22512,8 @@ body { letter-spacing: -.003em; }
   }
   function mhRefresh(all) {
     if (typeof document === "undefined" || !document.getElementById("mh-root")) return;
-    if (all) { var h = document.getElementById("mh-head"); if (h && MH.idx) h.innerHTML = mhHead(); }
+    mhDefault();
+    if (all) { var h = document.getElementById("mh-head"); if (h && MH.idx) h.innerHTML = mhHead2(); }
     var o = document.getElementById("mh-out");
     if (o) o.innerHTML = mhResults();
   }
@@ -22506,7 +22659,8 @@ body { letter-spacing: -.003em; }
       MH_CB.act = +li[pos].getAttribute("data-i");
       li[pos].scrollIntoView({ block: "nearest" });
     };
-    document.addEventListener("focusin", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-mh-cb")) mhCbOpen(t.getAttribute("data-mh-cb"), true); });
+    document.addEventListener("focusin", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-mh-cb")) { mhCbOpen(t.getAttribute("data-mh-cb"), true); try { t.select(); } catch (x) { /* old browser */ } MH_CB.fresh = true; } });
+    document.addEventListener("mouseup", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-mh-cb") && MH_CB.fresh) { e.preventDefault(); MH_CB.fresh = false; } });
     document.addEventListener("input", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-mh-cb")) mhCbOpen(t.getAttribute("data-mh-cb"), false); });
     document.addEventListener("keydown", function (e) {
       var t = e.target;
