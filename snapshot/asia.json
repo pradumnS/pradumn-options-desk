@@ -1,11 +1,11 @@
 {
  "ready": true,
- "builtAt": "2026-12-30T13:27:24+00:00",
+ "builtAt": "2026-12-30T14:22:16+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
   "flags": [
-   "the yen is weak at 162.5 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 162.4 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-25",
@@ -34,8 +34,8 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 162.53,
-   "chg20": 1.13,
+   "last": 162.41,
+   "chg20": 1.06,
    "high1y": 163.86,
    "date": "2026-12-30"
   },
@@ -85,16 +85,16 @@
     "tier": 1
    },
    {
-    "title": "Asian FX: Yen nears intervention levels as dollar heads for decade-best year",
-    "link": "https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083",
-    "publisher": "Investing.com",
+    "title": "Japanese Yen trims gains with Fed meeting minutes in focus",
+    "link": "https://www.fxstreet.com/news/japanese-yen-trims-gains-with-fed-meeting-minutes-in-focus-202612301304",
+    "publisher": "FXStreet",
     "date": "2026-12-30",
     "tier": 2
    },
    {
-    "title": "Japanese Yen gains ground as intervention risks grow, traders await Fed Minutes",
-    "link": "https://www.fxstreet.com/news/japanese-yen-gains-ground-as-intervention-risks-grow-traders-await-fed-minutes-202612300655",
-    "publisher": "FXStreet",
+    "title": "Asian FX: Yen nears intervention levels as dollar heads for decade-best year",
+    "link": "https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083",
+    "publisher": "Investing.com",
     "date": "2026-12-30",
     "tier": 2
    }
@@ -254,7 +254,7 @@
    }
   ],
   "yuan": {
-   "last": 6.6519,
+   "last": 6.652,
    "chg20": -0.17,
    "date": "2026-12-30"
   },
