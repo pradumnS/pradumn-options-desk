@@ -19693,9 +19693,9 @@ body { letter-spacing: -.003em; }
   }
   function ipView() {
     var all = agEntries(), E = agEntry(AG_STATE.inst);
-    if (!all.length) return '<section class="card" id="ip-root"><p class="mi-sub">Loading the instrument list&hellip;</p></section>';
+    if (!all.length) return '<section class="card ix" id="ip-root"><p class="mi-sub">Loading the instrument list&hellip;</p></section>';
     if (!E) E = all.filter(function (e) { return e.key === "CORN"; })[0] || all[0];
-    return '<section class="card" id="ip-root">' + ipHead(E, all) + '<div style="display:flex;flex-direction:column;gap:16px">' + agSafe(ipBody, E) + "</div>" +
+    return '<section class="card ix" id="ip-root">' + ipHead2(E, all) + '<div style="display:flex;flex-direction:column;gap:16px">' + agSafe(ipBody2, E) + "</div>" +
       '<p class="mh-src">Sources: Yahoo Finance daily futures (CBOT, ICE, CME), NCDEX and MCX bhavcopies, World Bank Pink Sheet, FAO, WFP India food prices and the other series in the instrument&rsquo;s own line above.</p>' +
       '<p class="mi-sub" style="margin:0"><b>How to read it.</b> Prices are in each market&rsquo;s own unit and currency, as traded: futures are the front contract, so a price can step when one contract rolls into the next. ' +
       "A month&rsquo;s value is the average of its sessions. Not adjusted for inflation.</p></section>";
@@ -19779,6 +19779,178 @@ body { letter-spacing: -.003em; }
     var mid = seaCard && deskCard ? '<div class="mi-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">' + seaCard + deskCard + "</div>" : seaCard || deskCard;
     return head + tiles + chart + mid + grid + plan;
   }
+  /* ---- the tab's own layout since 2026-12-30, the same as International prices:
+     one row of Group, Instrument, Region, Period and Years; four tiles (dark
+     first); an Analysis card of plain reads and changes; the price line
+     beside the cheap and dear months; the desk's call; year by month. */
+  var IP_CB = { items: [], act: -1, fresh: false };
+  function ipPool() {
+    var S = AG_STATE, rg = S.region || "all", grp = S.grp || "";
+    return agEntries().filter(function (e) { return (!grp || e.group === grp) && (rg === "all" || e.region === rg); })
+      .sort(function (a, b) { return a.tier - b.tier || (a.label < b.label ? -1 : 1); });
+  }
+  function ipLis(items) {
+    return items.length ? items.map(function (e, k) { return '<li role="option" data-ipk="' + k + '" data-agk="' + esc(e.key) + '"><span>' + esc(e.label) + "</span><small>" + esc(e.exchange || "series") + " &middot; T" + Math.min(Math.max(e.tier, 1), 3) + "</small></li>"; }).join("") : '<li class="none">Nothing matches</li>';
+  }
+  function ipHead2(E, all) {
+    var S = AG_STATE, rg = S.region || "all", grp = S.grp || "", n = {};
+    all.forEach(function (e) { if (rg === "all" || e.region === rg) n[e.group] = (n[e.group] || 0) + 1; });
+    var tot = all.filter(function (e) { return rg === "all" || e.region === rg; }).length;
+    var seg = function (attr, v, on, lab, dis) { return '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + on + '"' + (dis ? ' disabled title="Monthly prices only" style="opacity:.4;cursor:default"' : "") + ">" + lab + "</button>"; };
+    var hasDaily = E && (E.from === "desk" || agS(agO(E.entry).frequency) !== "monthly");
+    if (!hasDaily && IP_STATE.per === "d") IP_STATE.per = "m";
+    var span = IP_STATE.span, per = IP_STATE.per, t = E ? Math.min(Math.max(E.tier, 1), 3) : 0;
+    return '<div class="ix-row">' +
+      '<div class="ix-fl"><label for="ip-grp">Group</label><select id="ip-grp" data-ip-grp="1"><option value="">All groups (' + tot + ")</option>" +
+        AG_GROUPS.filter(function (g) { return n[g[0]]; }).map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === grp ? " selected" : "") + ">" + g[1] + " (" + n[g[0]] + ")</option>"; }).join("") + "</select></div>" +
+      '<div class="ix-fl"><label for="ip-cb">Instrument</label><input id="ip-cb" role="combobox" aria-expanded="false" aria-controls="ip-cbl" autocomplete="off" placeholder="type or pick: corn, sugar, jeera, onion" value="' + esc(E ? E.label : "") + '">' +
+        '<ul id="ip-cbl" class="ix-cbl" role="listbox" hidden>' + ipLis(IP_CB.items = ipPool()) + "</ul></div>" +
+      '<div class="ix-fl"><span>Region</span><span class="ix-seg" role="group" aria-label="Region" style="min-height:44px">' + seg("data-ip-rg", "all", rg === "all", "All") + seg("data-ip-rg", "intl", rg === "intl", "World") + seg("data-ip-rg", "india", rg === "india", "India") + "</span></div>" +
+      '<div class="ix-fl"><span>Period</span><span class="ix-seg" role="group" aria-label="Period" style="min-height:44px">' + seg("data-ip-per", "m", per === "m", "Monthly") + seg("data-ip-per", "d", per === "d", "Daily", !hasDaily) + "</span></div>" +
+      '<div class="ix-fl"><span>Years</span><span class="ix-seg" role="group" aria-label="Years" style="min-height:44px">' +
+        [["1", "1Y"], ["3", "3Y"], ["5", "5Y"], ["10", "10Y"], ["all", "All"]].map(function (c) { return seg("data-ip-span", c[0], per === "m" && span === c[0], c[1]); }).join("") + "</span></div>" +
+      '<span class="ix-sub" style="padding-bottom:12px">' + (E ? '<span class="ag-tier ag-t' + t + '">T' + t + "</span> " + esc(E.exchange || "series") + " &middot; " : "") + all.length + " instruments: CBOT, ICE, CME, NCDEX, MCX, world and Indian retail</span></div>";
+  }
+  function ipBody2(E) {
+    var D = ipData(E), nm = esc(E.label), t = Math.min(Math.max(E.tier, 1), 3);
+    var note = t === 3 ? "A reference price: no exchange contract, so no trade plan." : E.from !== "desk" ? "Exchange futures without a usable option on this desk: prices and seasons only." : "";
+    if (D.loading) return D.err ? '<div class="mi-warn">The history of ' + nm + " could not be read (" + esc(D.err) + ").</div>" : '<p class="ix-sub">Loading ' + nm + "&hellip;</p>";
+    var MT = D.months.t, MV = D.months.v, daily = IP_STATE.per === "d" && D.daily.length > 20;
+    if (IP_STATE.per === "d" && !daily && D.daily.length <= 20) IP_STATE.per = "m";
+    var T, V;
+    if (daily) { T = D.daily.map(function (r) { return r[0]; }); V = D.daily.map(function (r) { return r[1]; }); }
+    else {
+      var lastY = MT.length ? +MT[MT.length - 1].slice(0, 4) : 0, from = IP_STATE.span === "all" ? 0 : lastY - +IP_STATE.span + 1, keep = [];
+      MT.forEach(function (m, i) { if (+m.slice(0, 4) >= from) keep.push(i); });
+      T = keep.map(function (i) { return MT[i]; }); V = keep.map(function (i) { return MV[i]; });
+    }
+    var fv = MV.filter(function (v) { return v != null; });
+    if (!fv.length && !D.daily.length) return '<div class="mi-warn">No prices are stored for ' + nm + ".</div>";
+    var pc = function (v) { return (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(1) + "%"; }, u = esc(D.unit);
+    var lastP = agN(E.last) != null ? E.last : D.daily.length ? D.daily[D.daily.length - 1][1] : fv[fv.length - 1];
+    var lastD = agS(E.asOf) || (D.daily.length ? D.daily[D.daily.length - 1][0] : MT[MT.length - 1]);
+    var ago = null, agoD = "", chg = null;
+    if (D.daily.length > 200) { var b = tdBack(D.daily, 365); if (b && b[0] !== D.daily[D.daily.length - 1][0]) { ago = b[1]; agoD = b[0]; chg = (lastP / ago - 1) * 100; } }
+    var li = -1;
+    for (var i = MV.length - 1; i >= 0; i--) if (MV[i] != null) { li = i; break; }
+    if (chg == null && li >= 12 && MV[li - 12] != null) { ago = MV[li - 12]; agoD = MT[li - 12]; chg = (MV[li] / ago - 1) * 100; }
+    var lo = null, hi = null;
+    V.forEach(function (v, k) { if (v == null) return; if (lo == null || v < V[lo]) lo = k; if (hi == null || v > V[hi]) hi = k; });
+    var sea = mhSeason(MT, MV), cheap = null, dear = null;
+    if (sea && sea.years >= 2) sea.pct.forEach(function (p, m) { if (p == null) return; if (cheap == null || p < sea.pct[cheap]) cheap = m; if (dear == null || p > sea.pct[dear]) dear = m; });
+    var tile = function (k, v, s, c2, dark) { return '<div class="ix-tile' + (dark ? " dark" : "") + '"><span class="k">' + k + '</span><span class="v' + (c2 ? " " + c2 : "") + '">' + v + '</span><span class="s">' + s + "</span></div>"; };
+    var tiles = '<div class="ix-tiles">' +
+      tile("Latest price &middot; " + nm, agFx(lastP), u + " &middot; " + ipLabel(lastD) + (agN(E.chg) != null ? " &middot; " + tdSg(E.chg, 2).replace(/<[^>]+>/g, "") + (D.daily.length ? " on the day" : " on the last reading") : ""), "", true) +
+      tile("Change in 1 year", chg == null ? "&mdash;" : pc(chg), ago ? "from " + agFx(ago) + (agoD.length > 7 ? " on " : " in ") + ipLabel(agoD) : "no price a year before", chg == null ? "" : chg < 0 ? "ix-lo" : "ix-hi") +
+      tile("Lowest &middot; highest" + (daily ? " (last year)" : IP_STATE.span === "all" ? "" : " (these years)"), lo == null ? "&mdash;" : agFx(V[lo]) + ' <span style="font-size:15px;color:var(--ink-3)">&middot;</span> ' + agFx(V[hi]), lo == null ? "" : ipLabel(T[lo]) + " &middot; " + ipLabel(T[hi])) +
+      (cheap != null ? tile("Cheapest month to buy", MH_MON[cheap], "on average " + Math.abs(sea.pct[cheap]).toFixed(1) + "% below the year &middot; dearest " + MH_MON[dear] + " (+" + sea.pct[dear].toFixed(1) + "%)")
+        : tile("Cheapest month to buy", "&mdash;", "needs two full years of prices")) + "</div>";
+
+    /* plain reads, from the monthly averages */
+    var says = [];
+    if (li >= 24) (function () {
+      var mk = MT[li].slice(5, 7), past = [];
+      for (var j = li - 12; j >= 0 && past.length < 3; j -= 12) if (MV[j] != null) past.push(MV[j]);
+      if (past.length < 2) return;
+      var av = past.reduce(function (a, c) { return a + c; }, 0) / past.length, g = (MV[li] / av - 1) * 100, mn = MH_MON[+mk - 1];
+      says.push([g > 5 ? "#b4530a" : g < -5 ? "#1f7a4d" : "#5b6573", "&asymp;", ipLabel(MT[li]) + " averaged <b>" + (Math.abs(g) < 5 ? "about usual" : Math.abs(g).toFixed(0) + "% " + (g > 0 ? "dearer" : "cheaper") + " than usual") + "</b> for " + mn + ": " + agFx(MV[li]) + " against " + agFx(av) + " in the last " + past.length + " " + mn + "s."]);
+    })();
+    if (chg != null) {
+      var b5 = li >= 60 && MV[li - 60] ? MV[li - 60] : null, cagr = b5 ? (Math.pow(MV[li] / b5, 1 / 5) - 1) * 100 : null;
+      says.push([chg >= 0 ? "#b4530a" : "#1f7a4d", chg >= 0 ? "&uarr;" : "&darr;", "<b>" + pc(chg) + "</b> on a year ago" + (cagr != null ? "; over 5 years <b>" + pc(cagr) + " a year</b> (" + agFx(b5) + " &rarr; " + agFx(MV[li]) + ")" : "") + "." + (Math.abs(chg) > 25 ? " A big year for this market." : "")]);
+    }
+    if (li >= 24) {
+      var w = MV.slice(Math.max(0, li - 59), li + 1).filter(function (v) { return v != null; }), a5 = Math.min.apply(null, w), z5 = Math.max.apply(null, w), pos = z5 > a5 ? (lastP - a5) / (z5 - a5) : 0.5;
+      says.push(["#1d5fa8", "&#8597;", "In its 5-year range " + agFx(a5) + " &ndash; " + agFx(z5) + " the price sits in the <b>" + (pos < 0.34 ? "lower third: historically cheap" : pos > 0.66 ? "upper third: historically dear" : "middle") + "</b> (" + Math.round(Math.max(0, Math.min(1, pos)) * 100) + "% of the way up)."]);
+    }
+    if (cheap != null) {
+      var rows = sea.by[cheap] || [], same = rows.filter(function (r) { return r[1] < 0; }).length;
+      says.push(["#9a6a00", "&#9719;", "Usually cheapest in <b>" + MH_MON[cheap] + "</b> (" + Math.abs(sea.pct[cheap]).toFixed(1) + "% below its year, in " + same + " of " + rows.length + " years), dearest in <b>" + MH_MON[dear] + "</b> (+" + sea.pct[dear].toFixed(1) + "%)."]);
+    }
+    var backs = [[1, "1M"], [3, "3M"], [6, "6M"], [12, "1Y"], [36, "3Y"], [60, "5Y"], [120, "10Y"]];
+    var chTable = li < 1 ? "" : '<div class="ix-card"><h3>Change</h3><div class="ix-wrap" style="max-height:none"><table class="ix-t"><thead><tr><th></th>' + backs.map(function (b2) { return '<th class="n">' + b2[1] + "</th>"; }).join("") + "</tr></thead><tbody><tr><td><b>" + nm + "</b></td>" +
+      backs.map(function (b2) { var v = li >= b2[0] && MV[li - b2[0]] != null ? (MV[li] / MV[li - b2[0]] - 1) * 100 : null; return v == null ? '<td class="n ix-dash">&mdash;</td>' : '<td class="n ' + (v < 0 ? "ix-lo" : "ix-hi") + '"><b>' + pc(v) + "</b></td>"; }).join("") +
+      '</tr></tbody></table></div><span class="ix-sub">Monthly average of the latest month against the same month that far back, in ' + u + ". Not adjusted for inflation.</span></div>";
+
+    var chart = '<div class="ix-card"><div class="ix-bar"><h3>Price over the ' + (daily ? "last year" : "years") + '</h3><span class="ix-sub">' + ipLabel(T[0]) + " &ndash; " + ipLabel(T[T.length - 1]) + "</span></div>" + ipChart(T, V) +
+      '<div class="ix-keys"><b style="color:#1d5fa8">&#9473; ' + (daily ? "Daily close" : "Monthly average") + "</b><span>" + u + " &middot; move over the chart for the value</span></div></div>";
+    var seaCard = sea && sea.years >= 2 ? mhSeaCard(sea, agFx, "Blue months are cheaper than that year&rsquo;s average, orange dearer. A tendency, not a promise: weather, policy and stocks break it in some years.").replace('class="mi-card mh-seacard"', 'class="ix-card mi-card mh-seacard"')
+      : '<div class="ix-card"><h3>Cheap and dear months</h3><p class="ix-sub">Needs two full years of prices.</p></div>';
+    var deskCard = "";
+    if (E.from === "desk" && D.I && !agS(D.I.error)) {
+      var I = D.I, SD = agO(I.side), RG = agO(I.range), side = agS(SD.side);
+      var call = side ? agSideWord(side) : I.status === "suspended" ? "Suspended" : SD.code === "nooption" ? "No option: trend and range only" : "No side call";
+      deskCard = '<div class="ix-card"><div class="ix-bar"><h3>What the options desk says</h3><span class="ix-sub">' + esc(agS(I.venue) || E.exchange) + "</span></div>" +
+        '<div style="font-size:22px;font-weight:800;color:' + agSideColor(side) + '">' + call + "</div>" +
+        (agS(SD.why) ? '<p class="ix-sub" style="margin:0;font-size:13px;line-height:1.55;color:var(--ink-2)">' + esc(agS(SD.why)) + "</p>" : "") +
+        (agN(RG.lo1) != null && agN(RG.hi1) != null ? '<p class="ix-sub" style="margin:0">Likely range by ' + agD(RG.expiry) + ": <b>" + agFx(RG.lo1) + " &ndash; " + agFx(RG.hi1) + "</b> (two times in three)</p>" : "") + "</div>";
+    }
+    var grid = "";
+    if (!daily && MT.length) {
+      var byY = {};
+      T.forEach(function (tt, k) { (byY[tt.slice(0, 4)] = byY[tt.slice(0, 4)] || [])[+tt.slice(5, 7) - 1] = V[k]; });
+      var yrs = Object.keys(byY).sort().reverse().slice(0, 26);
+      grid = '<div class="ix-card"><div class="ix-bar"><h3>Year by month</h3><span class="ix-sub">' + u + ' &middot; each year blue (its cheapest) to orange (its dearest)</span></div><div class="ix-wrap" style="max-height:none"><table class="ix-t ix-ym"><thead><tr><th>Year</th>' +
+        MH_MON.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "</tr></thead><tbody>" + yrs.map(function (yy) {
+          var row = byY[yy], vs = row.filter(function (v) { return v != null; });
+          if (!vs.length) return "";
+          var a = Math.min.apply(null, vs), bb = Math.max.apply(null, vs);
+          return "<tr><td>" + yy + "</td>" + MH_MON.map(function (m, j) {
+            var v = row[j];
+            if (v == null) return '<td class="ix-dash">&middot;</td>';
+            var f = bb > a ? (v - a) / (bb - a) : 0.5;
+            return '<td style="background:' + (f < 0.5 ? "rgba(29,95,168," + (0.42 * (1 - 2 * f)).toFixed(2) + ")" : "rgba(180,83,10," + (0.42 * (2 * f - 1)).toFixed(2) + ")") + '">' + agFx(v) + "</td>";
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div></div>";
+    }
+    var plan = E.from === "desk" && D.I ? '<details class="td-more"><summary>Trade plan, levels, events and contract specs<span>the full desk read</span></summary><div class="td-in">' +
+      (agS(D.I.error) ? agErrorView(D.I, "today") : agSafe(agToday, D.I)) + "</div></details>" : "";
+    return tiles +
+      '<div class="ix-card"><div class="ix-bar"><h3 style="font-size:17px">Analysis &middot; ' + nm + " &middot; " + esc(E.exchange || "series") + '</h3><span class="ix-sub">' + esc(D.src) + (note ? " &middot; " + note : "") + "</span></div>" +
+      (says.length ? '<div class="ix-says">' + says.map(function (s) { return '<div class="ix-say" style="background:' + s[0] + '1f"><b class="i" style="background:' + s[0] + '">' + s[1] + "</b><span>" + s[2] + "</span></div>"; }).join("") + "</div>" : "") + chTable +
+      '<div class="ix-two">' + chart + seaCard + "</div>" + deskCard + grid + "</div>" + plan;
+  }
+  /* the Instrument box: the whole list on focus, typing narrows it */
+  function ipCbOpen() {
+    var box = document.getElementById("ip-cb"), ul = document.getElementById("ip-cbl");
+    if (!box || !ul) return;
+    var E = agEntry(AG_STATE.inst), q = box.value.replace(/^\s+|\s+$/g, "").toLowerCase();
+    if (E && q === E.label.toLowerCase()) q = "";
+    var pool = ipPool(), hit = function (e) { return !q || (e.label + " " + e.key + " " + (e.exchange || "")).toLowerCase().indexOf(q) >= 0; };
+    var items = pool.filter(hit);
+    if (!items.length && q) items = agEntries().filter(hit);
+    items.sort(function (a, b) { var pa = a.label.toLowerCase().indexOf(q) === 0 ? 0 : 1, pb = b.label.toLowerCase().indexOf(q) === 0 ? 0 : 1; return pa - pb || a.tier - b.tier || (a.label < b.label ? -1 : 1); });
+    IP_CB.items = items.slice(0, 300); IP_CB.act = -1;
+    ul.innerHTML = ipLis(IP_CB.items);
+    ul.hidden = false; box.setAttribute("aria-expanded", "true");
+  }
+  function ipCbPick(k) {
+    var e = IP_CB.items[k], ul = document.getElementById("ip-cbl");
+    if (ul) ul.hidden = true;
+    if (!e) return;
+    AG_STATE.inst = e.key; AG_STATE.h = null;
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("focusin", function (e) { if (e.target && e.target.id === "ip-cb") { try { e.target.select(); } catch (x) { /* old browser */ } IP_CB.fresh = true; ipCbOpen(); } });
+    document.addEventListener("mouseup", function (e) { if (e.target && e.target.id === "ip-cb" && IP_CB.fresh) { e.preventDefault(); IP_CB.fresh = false; } });
+    document.addEventListener("input", function (e) { if (e.target && e.target.id === "ip-cb") ipCbOpen(); });
+    document.addEventListener("mousedown", function (e) { var li = e.target && e.target.closest ? e.target.closest("#ip-cbl li[data-ipk]") : null; if (li) { e.preventDefault(); ipCbPick(+li.getAttribute("data-ipk")); } });
+    document.addEventListener("focusout", function (e) {
+      if (!e.target || e.target.id !== "ip-cb") return;
+      setTimeout(function () { var ul = document.getElementById("ip-cbl"), box = document.getElementById("ip-cb"), E = agEntry(AG_STATE.inst); if (ul) ul.hidden = true; if (box && document.activeElement !== box && E) box.value = E.label; }, 150);
+    });
+    document.addEventListener("keydown", function (e) {
+      var box = e.target; if (!box || box.id !== "ip-cb") return;
+      var ul = document.getElementById("ip-cbl");
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault(); if (ul.hidden) ipCbOpen();
+        IP_CB.act = Math.max(0, Math.min(IP_CB.items.length - 1, IP_CB.act + (e.key === "ArrowDown" ? 1 : -1)));
+        Array.prototype.forEach.call(ul.querySelectorAll("li[data-ipk]"), function (li, k) { li.classList.toggle("act", k === IP_CB.act); if (k === IP_CB.act) li.scrollIntoView({ block: "nearest" }); });
+      } else if (e.key === "Enter") { e.preventDefault(); if (IP_CB.items.length) ipCbPick(IP_CB.act >= 0 ? IP_CB.act : 0); }
+      else if (e.key === "Escape") { ul.hidden = true; var E = agEntry(AG_STATE.inst); if (E) box.value = E.label; }
+    });
+  }
   if (typeof document !== "undefined" && document.addEventListener) {
     var ipPick = function (val) {
       var v = agS(val).trim().toLowerCase();
@@ -19820,6 +19992,8 @@ body { letter-spacing: -.003em; }
       ".ip-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important}" +
       ".ip-seg{display:flex;min-height:44px}.ip-seg button{flex:1;font-size:13px;min-height:44px}" +
       "#ip-root .mh-grid td{white-space:nowrap}" +
+      "#ip-root .ix-fl input{min-width:260px}#ip-root .ix-fl{position:relative}#ip-root .ix-tile.dark .s span{color:inherit}" +
+      "@media (max-width:760px){#ip-root .ix-fl input{min-width:0;width:100%}#ip-root .ix-row>.ix-fl{flex:1 1 100%}}" +
       "@media (max-width:760px){.ip-row{grid-template-columns:1fr!important}}";
     document.head.appendChild(el);
   })();
