@@ -1,11 +1,11 @@
 {
  "ready": true,
- "builtAt": "2026-12-30T00:58:14+00:00",
+ "builtAt": "2026-12-30T01:13:34+00:00",
  "japan": {
   "state": "amber",
   "headline": "Japan is worth watching",
   "flags": [
-   "the yen is weak at 162.8 per dollar, near where Japan has stepped in before"
+   "the yen is weak at 162.7 per dollar, near where Japan has stepped in before"
   ],
   "jgb": {
    "date": "2026-12-25",
@@ -34,13 +34,13 @@
    "month": "2026-11-01"
   },
   "yen": {
-   "last": 162.75,
-   "chg20": 1.27,
+   "last": 162.67,
+   "chg20": 1.22,
    "high1y": 163.86,
    "date": "2026-12-30"
   },
   "nikkei": {
-   "chg20": 0.66
+   "chg20": 0.39
   },
   "ust": {
    "month": "2026-10-01",
@@ -254,9 +254,9 @@
    }
   ],
   "yuan": {
-   "last": 6.7052,
-   "chg20": 0.62,
-   "date": "2026-12-29"
+   "last": 6.6624,
+   "chg20": -0.01,
+   "date": "2026-12-30"
   },
   "stocks": {
    "shanghai": -2.48,
@@ -272,6 +272,13 @@
    "bn": 3482.4
   },
   "heads": [
+   {
+    "title": "US defends Cuba strike as China and Russia condemn attack at UN",
+    "link": "https://www.fxstreet.com/news/us-defends-cuba-strike-as-china-and-russia-condemn-attack-at-un-202612300014",
+    "publisher": "FXStreet",
+    "date": "2026-12-30",
+    "tier": 2
+   },
    {
     "title": "Australian Dollar struggles to lure buyers amid US-China trade jitters, Fed-RBA divergence",
     "link": "https://www.fxstreet.com/news/australian-dollar-struggles-to-lure-buyers-amid-us-china-trade-jitters-fed-rba-divergence-202612290316",
@@ -296,13 +303,6 @@
    {
     "title": "AUD/USD Price Forecast: Remains depressed below 0.6500 amid US-China trade concerns",
     "link": "https://www.fxstreet.com/news/aud-usd-price-forecast-remains-depressed-below-06500-amid-us-china-trade-concerns-202612280638",
-    "publisher": "FXStreet",
-    "date": "2026-12-28",
-    "tier": 2
-   },
-   {
-    "title": "United States Dollar Index rises on FOMC caution, US-China chip tensions",
-    "link": "https://www.fxstreet.com/news/united-states-dollar-index-rises-on-fomc-caution-us-china-chip-tensions-202612280534",
     "publisher": "FXStreet",
     "date": "2026-12-28",
     "tier": 2
