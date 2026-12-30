@@ -18222,7 +18222,7 @@ body { letter-spacing: -.003em; }
     mnIndexW(W);
     var X = mnCrop(c.id);
     return head + '<div class="ix-tiles">' + agSafe(mnTiles, X, W) + "</div>" +
-      '<div class="ix-side"><div class="ix-card">' + agSafe(mnMandis, X, c.name, W) + '</div><div class="ix-card">' + agSafe(mnCities, X, c.name, W) + "</div></div>" +
+      '<div class="ix-side"><div class="ix-card">' + agSafe(function () { return mnMandis(X, c.name, W); }) + '</div><div class="ix-card">' + agSafe(function () { return mnCities(X, c.name, W); }) + "</div></div>" +
       '<div class="ix-card" id="mn-ana">' + agSafe(mnAnalysis) + "</div>" +
       '<p class="mh-src">Source: Agmarknet mandi modal prices (data.gov.in), Ministry of Agriculture &amp; Farmers Welfare, in &#8377; per quintal (100 kg). Not adjusted for inflation.</p>';
   }
