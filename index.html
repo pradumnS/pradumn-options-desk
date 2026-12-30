@@ -2352,6 +2352,20 @@ table.dt td.mac-india { white-space: normal; min-width: 260px; max-width: 520px;
 .ds-method[open] > summary::before { content: "\2212 "; }
 .ds-method > summary:hover { color: var(--ink-2); }
 .ds-method p { margin: 4px 0 0; line-height: 1.55; color: var(--ink-2); max-width: 110ch; }
+/* Trading data reads darker: secondary grey takes the second ink in every theme and roast */
+#content[data-pg="agri-index"] { --ink-3: var(--ink-2); }
+/* dark themes: the up/down and good/bad colours are tuned for light paper; lift them so they read on dark */
+:root[data-theme="dark"] #content[data-pg="agri-index"] .ix-lo { color: #8bbcf2; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .ix-hi { color: #f2a865; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx .rx-ok, :root[data-theme="dark"] #content[data-pg="agri-index"] .rx small.rx-ok { color: #6fd39e; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx .rx-bad, :root[data-theme="dark"] #content[data-pg="agri-index"] .rx small.rx-bad { color: #ff8a80; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx .rx-mid, :root[data-theme="dark"] #content[data-pg="agri-index"] .rx small.rx-mid { color: #f2a865; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx-tag.rx-u, :root[data-theme="dark"] #content[data-pg="agri-index"] .rx-tag.rx-a { color: #f2b27a; background: rgba(242,168,101,.16); }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx-tag.rx-n { color: #7fdcab; background: rgba(111,211,158,.16); }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx-tag.rx-d { color: #8bbcf2; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .rx-warn { color: #f2b27a; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .ix-fill { color: #8bbcf2; }
+:root[data-theme="dark"] #content[data-pg="agri-index"] .mn-chk { color: #ff8a80; border-color: #ff8a80; }
 </style>
 <style>
 /* ============================================================
@@ -16539,6 +16553,28 @@ body { letter-spacing: -.003em; }
   ];
 
 
+  /* Risks and calendar for crops without a full profile, 30 Dec 2026 */
+  var RS_EXTRA = {
+    "Bengal Gram (Gram)(Whole)": {
+      risk: [["Government selling", "NAFED / Bharat Dal sales from the record 4.5 mn t pulses buffer, announced after sowing", "caps rallies; &minus;5&ndash;10% in weeks", "do not hold for a spike; sell a tranche into every rally"],
+             ["Import duty cut", "customs notice cutting chana&rsquo;s 10% duty (it was nil in 2024) or yellow peas&rsquo; 30% (besan substitute)", "&minus;5&ndash;10%, fastest in besan-grade chana", "sell part at once; hold only bold grade"],
+             ["Harvest rain or hail", "Feb&ndash;Mar IMD warnings for MP and Bundelkhand", "spoiled grain cheap; good bold grain dearer", "buy only dry, bold, unspotted grain; check moisture"],
+             ["Pulse beetle (dhora) in store", "holes and powder in bags after 2&ndash;3 months", "5&ndash;10% weight loss, then rejection by mills", "dry below 12% moisture, fumigate, hermetic bags or a WDRA warehouse"],
+             ["Stock limits", "price up fast + ministry statements (as in June 2024)", "forced selling by traders", "keep stock within limits; declare on the stock portal"],
+             ["Small crop (upside)", "2026&ndash;27 sowing about 18&ndash;20% below last year (Dec 2026 reports)", "supports price into 2027", "stock more at harvest if the mandi trades near or below MSP"],
+             ["No hedge", "NCDEX chana futures suspended till 31 Mar 2027", "&mdash;", "sell in tranches; MSP &#8377;5,875 is the floor only for lots the government buys"]],
+      cal: [["Jan", "sell old stock to dal mills", "frost, final sowing area, Australian arrivals"],
+            ["Feb", "clean and fumigate the store; line up buyers", "hail / rain warnings; first arrivals MP and Maharashtra"],
+            ["Mar&ndash;Apr", "main buying at Bundelkhand mandis (Jhansi, Lalitpur, Mauranipur)", "MSP &#8377;5,875 vs mandi rate; state procurement start dates"],
+            ["May&ndash;Jun", "store the stock share; take an e-NWR loan", "procurement totals, monsoon onset"],
+            ["Jul&ndash;Aug", "hold", "kharif pulse sowing (tur, moong, urad); government stock sales"],
+            ["Sep&ndash;Nov", "sell in thirds: Navratri, Diwali, wedding besan demand", "rabi sowing pace from mid-Oct"],
+            ["Dec", "exit what is left before the new crop", "sowing area, Australian harvest size"]],
+      src: "researched, 30 Dec 2026: MSP (PIB, Oct 2025), SEBI order 27 Mar 2026, import duty and sowing reports (BigMint, Informist, Dec 2026)"
+    }
+  };
+
+
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   /* areas you can ship to; km = Jhansi to the area's main wholesale hub by road (approx.). Tamil Nadu, Kerala and the north-east are left out: their mandi prices are close to retail. */
   var AREAS = [
@@ -16773,12 +16809,13 @@ body { letter-spacing: -.003em; }
         routes.map(function (o) { return "<tr><td><b>" + o.r.name + "</b></td><td class=\"rx-n\">" + o.r.rec + " kg" + (o.r.byp ? " + " + o.r.byp + " kg " + o.r.bypN : "") + '</td><td class="rx-n">' + rs(o.r.cost) + '</td><td class="rx-n"><b>' + rs(o.be) + '</b></td><td class="rx-n"><input class="rx-fnd" type="number" data-rxp="' + o.ri + '" value="' + (o.P ? Math.round(o.P) : "") + '"> <small>' + o.basis + '</small></td><td class="rx-n ' + (o.net == null ? "" : cl(o.net)) + '"><b>' + rs(o.net) + "</b></td><td>" + esc(o.r.lic || "") + '</td><td><span class="rx-dots">' + rxRep("&#9679;", o.r.diff) + rxRep("&#9675;", 5 - o.r.diff) + "</span></td></tr>"; }).join("") +
         '</tbody></table></div><span class="rx-sub">Bulk sale to traders, kirana, hotels (2% + &#8377;2/kg). Costs to make are estimates <span class="rx-tag rx-a">assumed</span>. Own brand online: Amazon/Flipkart ~&#8377;150 per 1 kg parcel all-in; Blinkit/Zepto keep 35&ndash;45% of MRP + &#8377;25&ndash;30k per product per city to list.</span>' + (PR && PR.procNote ? '<span class="rx-sub">' + mk(PR.procNote) + "</span>" : ""));
     }
-    if (PR && PR.risk) h += card("Risks &middot; what to watch", "if it happens, what you do",
+    var XR = (typeof RS_EXTRA !== "undefined" && RS_EXTRA[U.crop]) || {}, RK = (PR && PR.risk) || XR.risk, CL = (PR && PR.cal) || XR.cal;
+    if (RK) h += card("Risks &middot; what to watch", "if it happens, what you do",
       '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>Risk</th><th>Early signal</th><th>Price effect</th><th>Your move</th></tr></thead><tbody>' +
-      PR.risk.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div>" + mk('<span class="rx-sub">From your trader sheet {new}{sheet}. Price effects are rough ranges from past years.</span>'));
-    if (PR && PR.cal) h += card("Calendar &middot; your year", "",
+      RK.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div>" + mk('<span class="rx-sub">' + (XR.src ? "Sources: " + XR.src + "." : "From your trader sheet {new}{sheet}.") + ' Price effects are rough ranges from past years.</span>'));
+    if (CL) h += card("Calendar &middot; your year", "",
       '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>When</th><th>Do</th><th>Watch</th></tr></thead><tbody>' +
-      PR.cal.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody></table></div>" + mk('<span class="rx-sub">From your trader sheet {new}</span>'));
+      CL.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody></table></div>" + mk('<span class="rx-sub">' + (XR.src ? "Dates are the usual ones; check each year." : "From your trader sheet {new}") + "</span>"));
 
     /* fees */
     h += card("Fees &middot; used for every crop", "", '<div class="rx-dl">' + RS_FEES.map(function (f) { return "<span><b>" + f[0].replace(/ \(.*\)$/, "") + ":</b> " + f[1] + (f[2] === "a" ? ' <span class="rx-tag rx-a">assumed</span>' : "") + "</span>"; }).join("") + RS_FEES2.map(function (f) { return "<span><b>" + f[0] + ":</b> " + mk(f[1]) + "</span>"; }).join("") + "</div>" +
@@ -42542,6 +42579,8 @@ body { letter-spacing: -.003em; }
       if (typeof lcMarketLink === "function" && (state.page !== "india-index" || state.view === "today"))
         learn = lcMarketLink(state.page);
     } catch (e) { learn = ""; }
+    /* the page key on #content lets a page tune its own tokens (Trading data: darker secondary text) */
+    document.getElementById("content").setAttribute("data-pg", state.page);
     document.getElementById("content").innerHTML = learn + (head ? nfxSafe(head, m) : "") + renderer(m);
     attachHovers();
     if (state.page === "india-index" && state.view === "learning" && typeof lcAfter === "function") lcAfter();
