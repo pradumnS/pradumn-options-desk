@@ -14163,7 +14163,8 @@ body { letter-spacing: -.003em; }
   var AG_TABS = [
     { key: "prices", label: "India mandis" },
     { key: "history", label: "Mandi history" },
-    { key: "today", label: "International prices" }
+    { key: "today", label: "International prices" },
+    { key: "futures", label: "Exchange futures" }
   ];
   var AG_GROUPS = [["grains", "Grains"], ["oilseeds", "Oilseeds &amp; oils"], ["pulses", "Pulses"], ["spices", "Spices"],
     ["vegetables", "Vegetables"], ["fruits", "Fruits"], ["softs", "Softs"], ["livestock", "Livestock &amp; dairy"],
@@ -14174,6 +14175,8 @@ body { letter-spacing: -.003em; }
     var sub = String(NAV_HASH.sub || ""), ex = String(NAV_HASH.exp || "");
     if (AG_TABS.some(function (t) { return t.key === sub; })) AG_STATE.tab = sub;
     if (ex) AG_STATE.inst = ex.toUpperCase();
+    /* an older link to one instrument on International prices opens it on Exchange futures */
+    if (sub === "today" && ex) AG_STATE.tab = "futures";
   })();
 
   function agO(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
@@ -14421,7 +14424,7 @@ body { letter-spacing: -.003em; }
       if (!t.hasAttribute("data-agtab")) window.scrollTo(0, y);
     });
   }
-  function agHashSub() { return AG_STATE.tab + "/" + AG_STATE.inst; }
+  function agHashSub() { return AG_STATE.tab === "today" ? "today" : AG_STATE.tab + "/" + AG_STATE.inst; }
 
   getJson("agridesk.json").then(function (d) {
     AG = d && typeof d === "object" ? d : {};
@@ -14455,7 +14458,8 @@ body { letter-spacing: -.003em; }
     /* The mandi tabs compare markets, not one instrument: no browser. */
     if (AG_STATE.tab === "prices") return tabs + agSafe(miView);
     if (AG_STATE.tab === "history") return tabs + agSafe(mhView);
-    if (AG_STATE.tab === "today") return tabs + agSafe(ipView);
+    if (AG_STATE.tab === "today") return tabs + agSafe(ixView);
+    if (AG_STATE.tab === "futures") return tabs + agSafe(ipView);
     if (AG_STATE.tab === "mandi") return intro + tabs + agSafe(tdWorld);
     var cur = "";
     if (E) {
@@ -15697,8 +15701,491 @@ body { letter-spacing: -.003em; }
     });
   }
 
-  /* ================= INTERNATIONAL PRICES (ip*) =================
+  /* ================= INTERNATIONAL PRICES (ix*) =================
      The Trading data tab keyed "today" (labelled International prices),
+     redesigned 2026-12-30 with the user: one Category box and a typeable
+     Commodity box (every commodity the mandis report, grouped); four tiles
+     (Jhansi, the user's 51 cities, all 250, the world price); side by side
+     the India table (the user's 250 cities, intl_cities.tsv: 51 or all 250,
+     in the user's order, cheapest first or latest first; a city with no
+     mandi shows its state's price) and the international table (world
+     prices in Rs per quintal, then the countries nearest India first, with
+     each one's financial capital, capital and hub; city prices abroad fill
+     in as their sources are added); and the analysis: periods 1M to Since
+     2021 (daily, weekly, monthly), plain reads, a change table, India
+     against the world, seasons and a year-by-month grid.
+     Data: snapshot/intlp/ (intl_prices.py): index.json, one file per
+     commodity. The exchange-futures view that used to sit here (ip*) is the
+     Exchange futures tab. */
+  var IX = { idx: null, files: {}, loading: {}, err: "" };
+  var IX_STATE = { name: "Wheat", cat: null, ord: "list", set: "51", span: "1y" };
+  try {
+    var ixSaved = JSON.parse(localStorage.getItem("desk-ix") || "null");
+    if (ixSaved && typeof ixSaved === "object") ["name", "cat", "ord", "set", "span"].forEach(function (k) { if (typeof ixSaved[k] === "string" || ixSaved[k] === null) IX_STATE[k] = ixSaved[k]; });
+  } catch (e) { /* private window */ }
+  function ixSave() { try { localStorage.setItem("desk-ix", JSON.stringify(IX_STATE)); } catch (e) { /* private window */ } }
+  var IX_RECAT = {
+    "Vegetables": ["Cucumbar(Kheera)", "Colacasia", "Thondekai", "Seemebadnekai", "Sweet Saag", "Thogrikai", "Amranthas Red", "Field Bean(Anumulu)", "Balekai", "Brocoli", "Taro (Arvi) Stem", "Lotus Sticks", "Water chestnut", "Cowpea(Veg)", "Green Avare(W)", "Alsandikai", "Chapparad Avare", "Wild Cucumber", "Delha"],
+    "Spices": ["Corriander seed", "Soanf", "Sompu", "Rayee", "mango powder"],
+    "Oilseeds": ["Ground Nut Seed", "Gurellu", "Chiaseeds"],
+    "Cereals & millets": ["Sajje", "Same/Savi", "Rajgir", "Sabu Dan"],
+    "Pulses": ["Mataki", "Other Pulses"],
+    "Fruits": ["Seetapal", "Chakotha", "Blueberry", "Persimon(Japani Fal)", "Borehannu", "Grapes", "Strawberry"],
+    "Dry fruits & nuts": ["Dry Grapes", "dried mango"],
+    "Flowers": ["Anthorium", "Kankambra", "Tulip", "Lotus", "Marget", "Raibel", "Jaffri"],
+    "Plantation & beverages": ["Arecanut(Betelnut/Supari)", "Betelnuts", "Patti Calcutta"],
+    "Fibres": ["Lint"],
+    "Livestock & poultry": ["Cow", "Ox", "Sheep", "Goat", "She Buffalo", "He Buffalo", "Bull", "Calf", "Ram", "Cock", "Hen"],
+    "Fish & seafood": ["Fish"],
+    "Dairy & eggs": ["Egg", "Ghee", "buttery"],
+    "Forest, herbal & other": ["Wood", "Firewood", "Mahua", "Soapnut(Antawala/Retha)", "Rambans(Agave /Century plant)", "BOP", "White Muesli", "Mahedi", "Dhaincha", "Neem Seed", "Mentha Oil", "gulli", "Isabgul(Psyllium)"]
+  };
+  var IX_ORDER = ["Cereals & millets", "Pulses", "Dal (processed)", "Oilseeds", "Edible oils", "Vegetables", "Fruits", "Dry fruits & nuts", "Spices", "Flowers",
+    "Sugar & jaggery", "Plantation & beverages", "Fibres", "Fish & seafood", "Dairy & eggs", "Livestock & poultry", "Fodder & feed", "Forest, herbal & other"];
+  /* [ring, country, currency, [[city, role]]]  role: b both, m financial capital, c capital, h hub */
+  var IX_COUNTRIES = [
+    ["1", "Nepal", "NPR", [["Kathmandu", "b"]]], ["1", "Bangladesh", "BDT", [["Dhaka", "b"], ["Chattogram", "h"]]], ["1", "Pakistan", "PKR", [["Karachi", "m"], ["Islamabad", "c"], ["Lahore", "h"]]],
+    ["1", "Sri Lanka", "LKR", [["Colombo", "b"]]], ["1", "Afghanistan", "AFN", [["Kabul", "b"]]], ["1", "Bhutan", "BTN", [["Thimphu", "b"]]], ["1", "Maldives", "MVR", [["Mal&eacute;", "b"]]],
+    ["2", "UAE", "AED", [["Dubai", "m"], ["Abu Dhabi", "c"]]], ["2", "Saudi Arabia", "SAR", [["Riyadh", "b"], ["Jeddah", "h"]]], ["2", "Oman", "OMR", [["Muscat", "b"]]], ["2", "Qatar", "QAR", [["Doha", "b"]]],
+    ["2", "Kuwait", "KWD", [["Kuwait City", "b"]]], ["2", "Bahrain", "BHD", [["Manama", "b"]]],
+    ["3", "Myanmar", "MMK", [["Yangon", "m"], ["Naypyidaw", "c"]]], ["3", "Thailand", "THB", [["Bangkok", "b"]]], ["3", "Malaysia", "MYR", [["Kuala Lumpur", "b"]]], ["3", "Singapore", "SGD", [["Singapore", "b"]]],
+    ["3", "Indonesia", "IDR", [["Jakarta", "b"]]], ["3", "Vietnam", "VND", [["Ho Chi Minh City", "m"], ["Hanoi", "c"]]], ["3", "Philippines", "PHP", [["Manila", "b"]]], ["3", "China", "CNY", [["Shanghai", "m"], ["Beijing", "c"]]],
+    ["3", "Japan", "JPY", [["Tokyo", "b"]]], ["3", "South Korea", "KRW", [["Seoul", "b"]]],
+    ["4", "Iran", "IRR", [["Tehran", "b"]]], ["4", "Uzbekistan", "UZS", [["Tashkent", "b"]]], ["4", "Kazakhstan", "KZT", [["Almaty", "m"], ["Astana", "c"]]], ["4", "Turkey", "TRY", [["Istanbul", "m"], ["Ankara", "c"]]],
+    ["5", "United Kingdom", "GBP", [["London", "b"]]], ["5", "France", "EUR", [["Paris", "b"]]], ["5", "Germany", "EUR", [["Frankfurt", "m"], ["Berlin", "c"]]], ["5", "Italy", "EUR", [["Milan", "m"], ["Rome", "c"]]],
+    ["5", "Spain", "EUR", [["Madrid", "b"]]], ["5", "Netherlands", "EUR", [["Amsterdam", "b"], ["Rotterdam", "h"]]], ["5", "Russia", "RUB", [["Moscow", "b"]]],
+    ["6", "Egypt", "EGP", [["Cairo", "b"]]], ["6", "Kenya", "KES", [["Nairobi", "b"], ["Mombasa", "h"]]], ["6", "Nigeria", "NGN", [["Lagos", "m"], ["Abuja", "c"]]], ["6", "South Africa", "ZAR", [["Johannesburg", "m"], ["Pretoria", "c"]]],
+    ["6", "United States", "USD", [["New York", "m"], ["Washington DC", "c"], ["Chicago", "h"]]], ["6", "Canada", "CAD", [["Toronto", "m"], ["Ottawa", "c"]]], ["6", "Brazil", "BRL", [["S&atilde;o Paulo", "m"], ["Bras&iacute;lia", "c"]]],
+    ["6", "Australia", "AUD", [["Sydney", "m"], ["Canberra", "c"]]]];
+  var IX_RINGS = [["1", "Neighbours (SAARC)", "rgba(29,95,168,.10)"], ["2", "Gulf", "rgba(180,83,10,.10)"], ["3", "East &amp; South-East Asia", "rgba(31,122,77,.10)"],
+    ["4", "West &amp; Central Asia", "rgba(110,60,170,.10)"], ["5", "Europe", "rgba(180,35,24,.09)"], ["6", "Africa, Americas, Oceania", "rgba(120,130,145,.12)"]];
+  var IX_ROLE = { m: '<span class="ix-role">financial capital</span>', c: '<span class="ix-role">capital</span>', h: '<span class="ix-role hub">hub</span>', b: "" };
+  var IX_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], IX_DAY = 864e5, IX_D = '<span class="ix-dash">&mdash;</span>';
+  (function ixCss() {
+    if (typeof document === "undefined" || document.getElementById("ix-css")) return;
+    var css =
+      ".ix{display:flex;flex-direction:column;gap:14px;padding:16px 18px}" +
+      ".ix .ix-card{background:var(--surface);border:1px solid var(--line,#e5e1d8);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}" +
+      ".ix-sub{color:var(--ink-3);font-size:12.5px}" +
+      ".ix-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}" +
+      ".ix-fl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink-3);position:relative}" +
+      ".ix-fl label{margin:0;min-height:0}" +
+      ".ix-fl select,.ix-fl input{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line,#cfc9bd);border-radius:10px;padding:9px 12px;min-height:44px;min-width:260px}" +
+      ".ix-fl input:focus,.ix-fl select:focus{outline:2px solid var(--ink);outline-offset:-1px}" +
+      ".ix-cbl{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line,#cfc9bd);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:320px;overflow-y:auto;min-width:300px}" +
+      ".ix-cbl[hidden]{display:none}" +
+      ".ix-cbl li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}" +
+      ".ix-cbl li small{color:var(--ink-3);font-size:12px;white-space:nowrap}" +
+      ".ix-cbl li.act,.ix-cbl li:hover{background:var(--surface-2)}.ix-cbl li.none{cursor:default;color:var(--ink-3)}" +
+      ".ix-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}" +
+      ".ix-tile{border:1px solid var(--line,#e5e1d8);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--surface)}" +
+      ".ix-tile .k{font-size:12px;color:var(--ink-3);font-weight:600}.ix-tile .v{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}.ix-tile .s{font-size:12.5px;color:var(--ink-3)}" +
+      ".ix-tile.dark{background:var(--ink);border-color:var(--ink)}.ix-tile.dark .k{color:var(--surface-2);opacity:.85}.ix-tile.dark .v{color:var(--surface)}.ix-tile.dark .s{color:var(--surface-2);opacity:.85}" +
+      ".ix-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}" +
+      ".ix-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}" +
+      ".ix h3{margin:0;font-size:15.5px}" +
+      ".ix-segs{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".ix-seg{display:inline-flex;border:1px solid var(--line,#cfc9bd);border-radius:9px;overflow:hidden}" +
+      ".ix-seg button{font:inherit;font-size:13px;border:0;background:none;padding:6px 12px;min-height:34px;cursor:pointer;color:var(--ink-2)}" +
+      ".ix-seg button[aria-pressed=true]{background:var(--ink);color:var(--surface);font-weight:700}" +
+      ".ix-wrap{overflow:auto;border:1px solid var(--line,#e5e1d8);border-radius:12px;max-height:72vh}" +
+      "table.ix-t{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}" +
+      "table.ix-t th{background:var(--surface-2);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-3);padding:8px;white-space:nowrap;position:sticky;top:0;z-index:2}" +
+      "table.ix-t td{padding:7px 8px;border-top:1px solid var(--line,#efebe3);vertical-align:top;color:var(--ink)}" +
+      "table.ix-t td small{display:block;color:var(--ink-3);font-size:11.5px}" +
+      "table.ix-t .n{text-align:right;white-space:nowrap}" +
+      "table.ix-t tr.grp td{font-weight:800;font-size:13px;padding:8px;position:sticky;top:32px;z-index:1;background:var(--surface-2)}" +
+      "table.ix-t tr.home td{background:rgba(214,150,40,.13)}" +
+      "table.ix-t tr.none td{color:var(--ink-3);opacity:.8}" +
+      ".ix-lo{color:#1d5fa8}.ix-hi{color:#b4530a}.ix-dash{color:var(--ink-3);opacity:.7}" +
+      ".ix-fill{color:#1d5fa8;font-style:italic}" +
+      ".ix-role{font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border-radius:5px;padding:1px 6px;margin-left:6px;white-space:nowrap}" +
+      ".ix-role.hub{background:rgba(29,95,168,.12);color:#1d5fa8}" +
+      ".ix-says{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}" +
+      ".ix-say{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;display:flex;gap:10px;color:var(--ink)}" +
+      ".ix-say b.i{flex:0 0 26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}" +
+      ".ix-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}" +
+      ".ix-chart svg{width:100%;height:auto;display:block}.ix-chart text{font-size:11px;fill:var(--ink-3)}" +
+      ".ix-keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}" +
+      ".ix-sea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:96px}" +
+      ".ix-sea div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:10.5px;color:var(--ink-3)}" +
+      ".ix-sea i{width:100%;border-radius:3px 3px 0 0}.ix-sea b{font-size:9.5px;font-weight:600;color:var(--ink-2)}" +
+      "table.ix-ym td,table.ix-ym th{text-align:right;padding:6px 7px;white-space:nowrap}table.ix-ym td:first-child,table.ix-ym th:first-child{text-align:left;font-weight:700}" +
+      "@media (max-width:1050px){.ix-says,.ix-two,.ix-side{grid-template-columns:minmax(0,1fr)}.ix-wrap{max-height:none}.ix-tiles{grid-template-columns:1fr 1fr}}" +
+      "@media (max-width:600px){.ix-fl{flex:1 1 100%}.ix-fl select,.ix-fl input{min-width:0;width:100%}.ix-tile .v{font-size:21px}}";
+    var el = document.createElement("style");
+    el.id = "ix-css";
+    el.textContent = css;
+    document.head.appendChild(el);
+  })();
+
+  /* ---- helpers */
+  function ixRs(v) { return v == null ? IX_D : "&#8377;" + Math.round(v).toLocaleString("en-IN"); }
+  function ixSg(v) {
+    if (v == null) return IX_D;
+    if (Math.round(v) === 0) return "0";
+    return (v > 0 ? '<span class="ix-hi">+' : '<span class="ix-lo">&minus;') + "&#8377;" + Math.abs(Math.round(v)).toLocaleString("en-IN") + "</span>";
+  }
+  function ixPc(v) { return v == null ? "&mdash;" : (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(1) + "%"; }
+  function ixMed(a) { a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : null; }
+  function ixMin(a) { return Math.min.apply(null, a); }
+  function ixMax(a) { return Math.max.apply(null, a); }
+  function ixSum(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+  function ixAsOf() { return Date.parse(agS(agO(IX.idx).asOf) + "T00:00:00Z") || Date.now(); }
+  function ixAgo(n) { var d = new Date(ixAsOf() - n * IX_DAY); return d.getUTCDate() + " " + IX_MON[d.getUTCMonth()]; }
+  function ixDlab(s) { s = agS(s); return s.length >= 10 ? +s.slice(8, 10) + " " + IX_MON[+s.slice(5, 7) - 1] + " " + s.slice(0, 4) : "&mdash;"; }
+  function ixMkey(m0, i) { var d = new Date(Date.UTC(+m0.slice(0, 4), +m0.slice(5, 7) - 1 + i, 1)), m = d.getUTCMonth() + 1; return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m; }
+  function ixLastOf(a) { for (var i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; }
+
+  /* ---- data */
+  function ixLoad() {
+    if (IX.idx || IX.loading.idx) return;
+    IX.loading.idx = true;
+    getJson("intlp/index.json").then(function (d) {
+      if (!d || typeof d !== "object" || !Array.isArray(d.commod)) throw new Error("intlp/index.json: no commodity list");
+      var re = {};
+      Object.keys(IX_RECAT).forEach(function (k) { IX_RECAT[k].forEach(function (n) { re[n] = k; }); });
+      d.commod.forEach(function (x) { if (re[x[0]]) x[1] = re[x[0]]; else if (x[1] === "Others" || x[1] === "Livestock, dairy & fish" || IX_ORDER.indexOf(x[1]) < 0) x[1] = "Forest, herbal & other"; });
+      d.cats = IX_ORDER.filter(function (k) { return d.commod.some(function (x) { return x[1] === k; }); });
+      d.jh = agA(d.cities).filter(function (r) { return r.c === "Jhansi"; })[0] || null;
+      IX.idx = d;
+    }).catch(function (e) { IX.err = agS(e && e.message) || "could not be read"; IX.idx = null; })
+      .then(function () { IX.loading.idx = false; ixRefresh(); });
+  }
+  function ixCur() {
+    var C = agA(agO(IX.idx).commod), i;
+    for (i = 0; i < C.length; i++) if (C[i][0] === IX_STATE.name) return C[i];
+    for (i = 0; i < C.length; i++) if (C[i][0] === "Wheat") return C[i];
+    return C[0] || null;
+  }
+  function ixFile(x) {
+    if (!x) return null;
+    if (IX.files[x[3]]) return IX.files[x[3]];
+    if (!IX.loading[x[3]]) {
+      IX.loading[x[3]] = true;
+      getJson("intlp/" + x[3]).then(function (d) { IX.files[x[3]] = d && typeof d === "object" ? d : { p: {}, f: {} }; })
+        .catch(function () { IX.files[x[3]] = { p: {}, f: {}, err: true }; })
+        .then(function () { delete IX.loading[x[3]]; ixRefresh(); });
+    }
+    return null;
+  }
+  function ixRefresh() {
+    if (typeof document === "undefined") return;
+    var r = document.getElementById("ix-root");
+    if (r) r.innerHTML = ixInner();
+  }
+
+  /* ---- page */
+  function ixView() {
+    ixLoad();
+    return '<section class="card ix" id="ix-root">' + ixInner() + "</section>";
+  }
+  function ixInner() {
+    if (!IX.idx) return IX.err ? '<div class="mi-warn">International prices could not be read (' + esc(IX.err) + ").</div>" : '<p class="ix-sub">Loading international prices&hellip;</p>';
+    var I = IX.idx, x = ixCur();
+    if (!x) return '<p class="ix-sub">No commodity has a price yet.</p>';
+    if (IX_STATE.cat && I.cats.indexOf(IX_STATE.cat) < 0) IX_STATE.cat = null;
+    var F = ixFile(x), name = x[0];
+    var head = '<div class="ix-row">' +
+      '<div class="ix-fl"><label for="ix-cat">Category</label><select id="ix-cat" data-ix-cat="1"><option value="">All categories (' + I.commod.length + ")</option>" +
+        I.cats.map(function (k) { var n = I.commod.filter(function (c) { return c[1] === k; }).length; return '<option value="' + esc(k) + '"' + (k === IX_STATE.cat ? " selected" : "") + ">" + esc(k) + " (" + n + ")</option>"; }).join("") + "</select></div>" +
+      '<div class="ix-fl"><label for="ix-cb">Commodity</label><input id="ix-cb" role="combobox" aria-expanded="false" aria-controls="ix-cbl" autocomplete="off" placeholder="type or pick" value="' + esc(name) + '">' +
+        '<ul id="ix-cbl" class="ix-cbl" role="listbox" hidden></ul></div>' +
+      '<span class="ix-sub" style="padding-bottom:12px">India: newest 7 days to ' + ixDlab(I.asOf) + " &middot; &#8377; at US$1 = &#8377;" + agFx(agO(I.fx).usd, 2) + "</span></div>";
+    if (!F) return head + '<p class="ix-sub">Loading ' + esc(name) + "&hellip;</p>";
+    return head + agSafe(ixTop, x, F) + '<div class="ix-card" id="ix-ana">' + agSafe(ixAna, x, F) + "</div>" +
+      '<p class="mh-src">Sources: India, Agmarknet mandi modal prices (data.gov.in), Ministry of Agriculture &amp; Farmers Welfare; world, World Bank Pink Sheet (monthly), Zhengzhou Commodity Exchange and CME futures (daily), converted at today&rsquo;s rate. Not adjusted for inflation.</p>';
+  }
+  function ixTop(x, F) {
+    var I = IX.idx, name = x[0], S = IX_STATE, cities = agA(I.cities), JH = I.jh;
+    var P = function (r) { return agO(F.p)[r.r] || null; }, FL = function (r) { return !P(r) ? agO(F.f)[r.r] || null : null; };
+    var J = JH && P(JH) ? P(JH)[0] : null, priced = cities.filter(P), top = priced.filter(function (r) { return r.t; }), B = agA(F.bench)[0];
+    var tile = function (cls, k, v, s) { return '<div class="ix-tile' + cls + '"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="s">' + s + "</span></div>"; };
+    var tiles = '<div class="ix-tiles">' +
+      tile(" dark", "Jhansi", J == null ? "no price" : ixRs(J), J == null ? "no Jhansi mandi in 30 days" : "per quintal &middot; " + P(JH)[2] + " mandis") +
+      tile("", "Your 51 cities", ixRs(ixMed(top.map(function (r) { return P(r)[0]; }))), "median &middot; " + top.length + " of 51 reported") +
+      tile("", "All 250 cities", ixRs(ixMed(priced.map(function (r) { return P(r)[0]; }))), "median &middot; " + priced.length + " of 250 reported") +
+      tile("", "World price", B ? ixRs(B[1]) : IX_D, B ? esc(B[0]) + " &middot; " + esc(B[2]) + (J != null ? " &middot; Jhansi " + ixSg(J - B[1]).replace(/<[^>]+>/g, "") : "") : "no world exchange price for " + esc(name)) + "</div>";
+    var row = function (r) {
+      var p = P(r), f = FL(r), home = JH && r.r === JH.r ? " home" : "";
+      if (p) return '<tr class="' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + " &middot; " + p[2] + (p[2] === 1 ? " mandi" : " mandis") + " &middot; " + ixAgo(p[3]) + '</small></td><td class="n"><b>' + ixRs(p[0]) + '</b></td><td class="n">' + (home || J == null ? IX_D : ixSg(p[0] - J)) + '</td><td class="n">' + (p[1] != null ? ixSg(p[0] - p[1]) : IX_D) + "</td></tr>";
+      if (f) return '<tr class="' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + ' &middot; <span class="ix-fill">state price</span>, ' + f[1] + ' mandis</small></td><td class="n"><b class="ix-fill">' + ixRs(f[0]) + '</b></td><td class="n">' + (J == null ? IX_D : ixSg(f[0] - J)) + '</td><td class="n">' + IX_D + "</td></tr>";
+      return '<tr class="none' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + (r.m ? "" : " &middot; no mandi") + '</small></td><td class="n" colspan="3">no price</td></tr>';
+    };
+    var val = function (r) { return P(r) ? P(r)[0] : FL(r) ? FL(r)[0] : null; }, rank = function (r) { return P(r) ? 0 : FL(r) ? 1 : 2; };
+    var sorts = {
+      list: function (a, b) { return a.r - b.r; },
+      cheap: function (a, b) { return rank(a) - rank(b) || (val(a) || 0) - (val(b) || 0) || a.r - b.r; },
+      "new": function (a, b) { return rank(a) - rank(b) || (P(a) && P(b) ? P(a)[3] - P(b)[3] : 0) || (val(a) || 0) - (val(b) || 0) || a.r - b.r; }
+    };
+    if (!sorts[S.ord]) S.ord = "list";
+    if (S.set !== "250") S.set = "51";
+    var list = cities.filter(function (r) { return S.set === "250" || r.t; }).sort(sorts[S.ord]), np = list.filter(P).length;
+    var how = { list: S.set === "51" ? "in your order" : "in the order of your 250 list", cheap: "cheapest first", "new": "latest report first" }[S.ord];
+    var seg = function (attr, v, cur, lab) { return '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + (cur === v) + '">' + lab + "</button>"; };
+    var india = '<div class="ix-card"><div class="ix-bar"><h3>India &middot; ' + esc(name) + '</h3><span class="ix-segs">' +
+      '<span class="ix-seg" role="group" aria-label="Cities">' + seg("data-ix-set", "51", S.set, "51 cities") + seg("data-ix-set", "250", S.set, "All 250") + "</span>" +
+      '<span class="ix-seg" role="group" aria-label="Order">' + seg("data-ix-ord", "list", S.ord, "Your order") + seg("data-ix-ord", "cheap", S.ord, "Cheapest first") + seg("data-ix-ord", "new", S.ord, "Latest") + "</span></span></div>" +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
+      '<tr class="grp"><td colspan="4" style="background:' + (S.set === "51" ? "rgba(29,95,168,.10)" : "var(--surface-2)") + '">' + (S.set === "51" ? "Your 51 cities" : "All 250 cities") + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
+      list.map(row).join("") + "</tbody></table></div>" +
+      '<p class="ix-sub" style="margin:0">Mandi modal price, newest 7 days. ' + (cities.some(FL) ? '<span class="ix-fill">State price</span> = the state&rsquo;s mandis, where the city has none. ' : "") + "1 week = change against the 7 days before.</p></div>";
+    var h = '<tr class="grp"><td colspan="4">World price</td></tr>';
+    h += agA(F.bench).map(function (b) { return "<tr><td><b>" + esc(b[0]) + "</b><small>" + esc(b[4]) + '</small></td><td class="n"><b>' + ixRs(b[1]) + '</b></td><td class="n">' + esc(b[2]) + "</td><td>" + ixDlab(b[3]) + "</td></tr>"; }).join("") ||
+      '<tr class="none"><td colspan="4">No world exchange or World Bank price for ' + esc(name) + "</td></tr>";
+    IX_RINGS.forEach(function (g) {
+      h += '<tr class="grp"><td colspan="4" style="background:' + g[2] + '">' + g[1] + "</td></tr>";
+      IX_COUNTRIES.filter(function (c) { return c[0] === g[0]; }).forEach(function (c) {
+        c[3].forEach(function (ct) {
+          h += '<tr class="none"><td><b style="color:var(--ink)">' + ct[0] + "</b>" + IX_ROLE[ct[1]] + "<small>" + c[1] + '</small></td><td class="n">' + IX_D + '</td><td class="n">' + IX_D + "<small>" + c[2] + '</small></td><td><small style="display:inline">not collected yet</small></td></tr>';
+        });
+      });
+    });
+    var world = '<div class="ix-card"><div class="ix-bar"><h3>International &middot; ' + esc(name) + '</h3><span class="ix-sub">nearest to India first</span></div>' +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Market</th><th class="n">&#8377; / qtl</th><th class="n">Local</th><th>Updated</th></tr></thead><tbody>' + h + "</tbody></table></div>" +
+      '<p class="ix-sub" style="margin:0">World price: World Bank monthly and exchange futures, in &#8377; per quintal at today&rsquo;s rate. City prices abroad fill in as each country&rsquo;s source is added.</p></div>';
+    return tiles + '<div class="ix-side">' + india + world + "</div>";
+  }
+
+  /* ---- analysis */
+  function ixSeasons(m0, vals) {
+    var by = {}, acc = [], yrs = [];
+    vals.forEach(function (v, i) { if (v == null) return; var d = new Date(Date.UTC(+m0.slice(0, 4), +m0.slice(5, 7) - 1 + i, 1)), y = d.getUTCFullYear(); (by[y] = by[y] || {})[d.getUTCMonth()] = v; });
+    Object.keys(by).forEach(function (y) {
+      var o = by[y], ks = Object.keys(o);
+      if (ks.length < 10) return;
+      yrs.push(y);
+      var mean = ixSum(ks.map(function (k) { return o[k]; })) / ks.length;
+      ks.forEach(function (k) { (acc[k] = acc[k] || []).push((o[k] / mean - 1) * 100); });
+    });
+    if (yrs.length < 2) return null;
+    var pct = IX_MON.map(function (m, i) { return acc[i] && acc[i].length ? ixSum(acc[i]) / acc[i].length : null; }), g = pct.filter(function (v) { return v != null; });
+    return { pct: pct, yrs: yrs, cheap: pct.indexOf(ixMin(g)), dear: pct.indexOf(ixMax(g)) };
+  }
+  function ixSeaBars(S) {
+    var big = ixMax(S.pct.map(function (p) { return Math.abs(p || 0); })) || 1;
+    return '<div class="ix-sea">' + S.pct.map(function (p, i) {
+      return "<div><b>" + (p == null ? "" : (p >= 0 ? "+" : "&minus;") + Math.abs(p).toFixed(1)) + '</b><i style="height:' + (4 + Math.abs(p || 0) / big * 58).toFixed(0) + "px;background:" + ((p || 0) < 0 ? "#1d5fa8" : "#b4530a") + '"></i>' + IX_MON[i].slice(0, 1) + "</div>";
+    }).join("") + "</div>";
+  }
+  function ixAna(x, F) {
+    var name = esc(x[0]), A = F.ana, Wd = F.world, DD = F.daily, span = IX_STATE.span;
+    var SPANS = { "1m": [30, "d"], "3m": [91, "d"], "6m": [182, "w"], "1y": [365, "m"], "3y": [1096, "m"], all: [1e5, "m"] };
+    if (!SPANS[span]) span = IX_STATE.span = "1y";
+    var segS = '<span class="ix-seg">' + [["1m", "1M"], ["3m", "3M"], ["6m", "6M"], ["1y", "1Y"], ["3y", "3Y"], ["all", "Since 2021"]].map(function (s) {
+      return '<button type="button" data-ix-span="' + s[0] + '" aria-pressed="' + (span === s[0]) + '">' + s[1] + "</button>";
+    }).join("") + "</span>";
+    var head = '<div class="ix-bar"><h3 style="font-size:17px">Analysis &middot; ' + name + "</h3>" + segS + "</div>";
+    if (!A || !agA(A.a).length) return head + '<p class="ix-sub">Not enough monthly prices yet.</p>';
+    var n = A.a.length, SP = SPANS[span];
+    var aY = (function () { var i = ixLastOf(A.a); return i >= 12 && A.a[i - 12] != null ? (A.a[i] / A.a[i - 12] - 1) * 100 : null; })();
+    var ia = ixLastOf(A.a), aNow = A.a[ia], wv = Wd ? Wd.v : [], wY = Wd && wv.length > 12 ? (wv[wv.length - 1] / wv[wv.length - 13] - 1) * 100 : null;
+    var gaps = [];
+    A.a.forEach(function (v, i) { if (i >= n - 12 && v != null && A.j[i] != null) gaps.push((A.j[i] / v - 1) * 100); });
+    var jg = gaps.length >= 3 ? ixMed(gaps) : null, S = ixSeasons(A.m0, A.a), SW = Wd && Wd.m.length ? ixSeasons(Wd.m[0], Wd.v) : null;
+    var B = agA(F.bench)[0];
+    var d0 = Date.parse(agS(IX.idx.d0) + "T00:00:00Z");
+    var dser = function (k) { var out = []; if (DD) DD[k].forEach(function (v, i) { if (v != null) out.push([d0 + i * IX_DAY, v]); }); return out; };
+    var mser = function (a, m0) { var out = []; a.forEach(function (v, i) { if (v != null) out.push([Date.UTC(+m0.slice(0, 4), +m0.slice(5, 7) - 1 + i, 15), v]); }); return out; };
+    var wk = function (ser) {
+      var by = {};
+      ser.forEach(function (p) { var d = new Date(p[0]), mon = p[0] - ((d.getUTCDay() + 6) % 7) * IX_DAY; (by[mon] = by[mon] || []).push(p[1]); });
+      return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return [t, ixSum(by[t]) / by[t].length]; });
+    };
+    var DA = dser("a"), DJ = dser("j");
+    var endT = DD ? d0 + (DD.a.length - 1) * IX_DAY : Date.UTC(+A.m0.slice(0, 4), +A.m0.slice(5, 7) - 1 + n - 1, 15), startT = endT - SP[0] * IX_DAY;
+    var sA, sJ;
+    if (SP[1] === "m" || !DD) { sA = mser(A.a, A.m0); sJ = mser(A.j, A.m0); }
+    else { sA = DA; sJ = DJ; if (SP[1] === "w") { sA = wk(sA); sJ = wk(sJ); } }
+    var after = function (p) { return p[0] >= startT; };
+    sA = sA.filter(after); sJ = sJ.filter(after);
+    var sW = Wd ? mser(Wd.v, Wd.m[0]) : [];
+    if (sW.length) {
+      var t0s = Math.max(startT, sA.length ? sA[0][0] : startT), inW = sW.filter(function (p) { return p[0] > t0s; }), prA = sW.filter(function (p) { return p[0] <= t0s; }), pr = prA[prA.length - 1], nx = inW[0];
+      sW = pr && nx ? [[t0s, pr[1] + (nx[1] - pr[1]) * (t0s - pr[0]) / (nx[0] - pr[0])]].concat(inW) : pr ? [[t0s, pr[1]]] : inW;
+    }
+    /* changes: 7-day averages for 1M / 3M / 6M, monthly for 1Y; world monthly */
+    var avg7 = function (ser, t) { var w = ser.filter(function (p) { return p[0] <= t && p[0] > t - 7 * IX_DAY; }).map(function (p) { return p[1]; }); return w.length ? ixSum(w) / w.length : null; };
+    var chgD = function (ser, days) { if (ser.length < 10) return null; var tE = ser[ser.length - 1][0], a = avg7(ser, tE), b = avg7(ser, tE - days * IX_DAY); return a != null && b != null ? (a / b - 1) * 100 : null; };
+    var chgM = function (a, back) { var i = ixLastOf(a); return i >= back && a[i - back] != null ? (a[i] / a[i - back] - 1) * 100 : null; };
+    var CH = [["All India", [chgD(DA, 30), chgD(DA, 91), chgD(DA, 182), chgM(A.a, 12)]], ["Jhansi", [chgD(DJ, 30), chgD(DJ, 91), chgD(DJ, 182), chgM(A.j, 12)]]];
+    if (Wd) CH.push(["World", [chgM(Wd.v, 1), chgM(Wd.v, 3), chgM(Wd.v, 6), chgM(Wd.v, 12)]]);
+    var cc = function (v) { return v == null ? '<td class="n ix-dash">&mdash;</td>' : '<td class="n ' + (v < 0 ? "ix-lo" : "ix-hi") + '"><b>' + ixPc(v) + "</b></td>"; };
+    var chTable = '<div class="ix-card"><h3>Change</h3><div class="ix-wrap" style="max-height:none"><table class="ix-t"><thead><tr><th></th><th class="n">1M</th><th class="n">3M</th><th class="n">6M</th><th class="n">1Y</th></tr></thead><tbody>' +
+      CH.map(function (c) { return "<tr><td><b>" + c[0] + "</b></td>" + c[1].map(cc).join("") + "</tr>"; }).join("") +
+      '</tbody></table></div><span class="ix-sub">India: 7-day average against the 7 days that far back (1 year: same month). World: monthly price.</span></div>';
+    var dNow = DA.length ? avg7(DA, DA[DA.length - 1][0]) : aNow, jNow = DJ.length ? avg7(DJ, DJ[DJ.length - 1][0]) : null;
+    /* plain reads */
+    var says = [], gapW = B && dNow ? (dNow / B[1] - 1) * 100 : null;
+    if (gapW != null) says.push(["#1d5fa8", "&#8377;", "India&rsquo;s mandi price (" + ixRs(dNow) + ") is <b>" + Math.abs(gapW).toFixed(0) + "% " + (gapW < 0 ? "below" : "above") + "</b> the world price (" + ixRs(B[1]) + ", " + esc(B[0].replace(/ \(.*\)/, "")) + "). " +
+      (gapW < -10 ? "India is cheaper: exporting can pay." : gapW > 10 ? "India is dearer: imports would undercut it, if duty allows." : "Close to the world price.") + ' <span class="ix-sub">Before freight, import duty and quality differences.</span>']);
+    else says.push(["#1d5fa8", "&#8377;", "No world price for " + name + " in the desk&rsquo;s data yet. Compare it with the city prices abroad as they are added; until then, Indian supply and demand are the guide."]);
+    if (aY != null) says.push([aY >= 0 ? "#b4530a" : "#1f7a4d", aY >= 0 ? "&uarr;" : "&darr;", "In India it is <b>" + ixPc(aY) + "</b> on a year ago" +
+      (wY != null ? ", the world <b>" + ixPc(wY) + "</b>. " + ((aY >= 0) !== (wY >= 0) ? "They moved apart: an Indian story (crop, policy), not a world one." : "Both moved the same way: a world story.") : ".")]);
+    (function () {
+      var im = ixLastOf(A.a), mk = ixMkey(A.m0, im), past = [];
+      A.a.forEach(function (v, i) { if (v != null && i < im && ixMkey(A.m0, i).slice(5) === mk.slice(5)) past.push(v); });
+      past = past.slice(-3);
+      if (past.length < 2) return;
+      var u = ixSum(past) / past.length, g = (A.a[im] / u - 1) * 100, mn = IX_MON[+mk.slice(5) - 1];
+      says.push([g > 5 ? "#b4530a" : g < -5 ? "#1f7a4d" : "#5b6573", "&asymp;", "For " + mn + " it is <b>" + (Math.abs(g) < 5 ? "about usual" : Math.abs(g).toFixed(0) + "% " + (g > 0 ? "dearer" : "cheaper") + " than usual") + "</b>: " +
+        ixRs(A.a[im]) + " against an average " + ixRs(u) + " in the last " + past.length + " " + mn + "s." + (g > 15 ? " A seller&rsquo;s time; buyers wait if they can." : g < -15 ? " A buyer&rsquo;s time." : "")]);
+    })();
+    if (S) says.push(["#9a6a00", "&#9719;", "Usually cheapest in <b>" + IX_MON[S.cheap] + "</b> (" + Math.abs(S.pct[S.cheap]).toFixed(1) + "% below its year), dearest in <b>" + IX_MON[S.dear] + "</b> (+" + S.pct[S.dear].toFixed(1) + "%)." +
+      (jg != null ? " Jhansi runs <b>" + ixPc(jg) + "</b> against all India." : "")]);
+    var tile = function (k, v, s2) { return '<div class="ix-tile"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="s">' + s2 + "</span></div>"; };
+    var tiles = '<div class="ix-tiles">' + tile("All India now", ixRs(dNow), DA.length ? "7-day average of the daily median" : "monthly median") +
+      tile("Jhansi now", jNow == null ? "none" : ixRs(jNow), jNow == null ? "no Jhansi price in the last 7 days" : "7-day average") +
+      tile("World now", B ? ixRs(B[1]) : "&mdash;", B ? esc(B[0]) + " &middot; " + ixDlab(B[3]) : "no world price") +
+      tile("Best month to buy", S ? IX_MON[S.cheap] : "&mdash;", S ? Math.abs(S.pct[S.cheap]).toFixed(1) + "% below the year &middot; " + S.yrs.length + " years" : "needs two full years") + "</div>";
+    /* chart on a time axis: % moved since the first point when a world line is drawn, else Rs */
+    var useIdx = !!Wd && sW.length >= 2;
+    var idx = function (ser) { return ser.length ? ser.map(function (p) { return [p[0], (p[1] / ser[0][1] - 1) * 100]; }) : []; };
+    var pA = useIdx ? idx(sA) : sA, pJ = useIdx ? idx(sJ) : sJ, pW = useIdx ? idx(sW) : [];
+    var allv = pA.concat(pJ, pW).map(function (p) { return p[1]; });
+    var chart = '<p class="ix-sub">Not enough prices in this period.</p>';
+    if (pA.length >= 2) {
+      var narrow = typeof window !== "undefined" && window.innerWidth < 640, Wv = narrow ? 420 : 900, H = narrow ? 300 : 260, L = narrow ? 44 : 56, R = 12, Tp = 10, Bt = 26;
+      var lo0 = ixMin(allv), hi0 = ixMax(allv), pd = (hi0 - lo0) * 0.08 || 5, lo = lo0 - pd, hi = hi0 + pd;
+      var t0 = Math.min(pA[0][0], pW.length ? pW[0][0] : Infinity), t1 = endT;
+      var X = function (t) { return L + (t - t0) / (t1 - t0 || 1) * (Wv - L - R); }, Y = function (v) { return Tp + (hi - v) / (hi - lo) * (H - Tp - Bt); };
+      var gapMs = SP[1] === "d" ? 4 * IX_DAY : SP[1] === "w" ? 15 * IX_DAY : 45 * IX_DAY;
+      var path = function (ser, gm) { var d = "", prev = null; ser.forEach(function (p) { d += (prev != null && p[0] - prev <= (gm || gapMs) ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1) + " "; prev = p[0]; }); return d; };
+      var dots = function (ser, col) { return ser.length > 40 ? "" : ser.map(function (p) { return '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="2.6" fill="' + col + '"></circle>'; }).join(""); };
+      var g = "", k, v;
+      for (k = 0; k < 4; k++) {
+        v = lo + (hi - lo) * (k + 0.5) / 4;
+        g += '<line x1="' + L + '" x2="' + (Wv - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="currentColor" stroke-opacity=".1"></line><text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' +
+          (useIdx ? (v >= 0 ? "+" : "") + v.toFixed(Math.abs(hi - lo) < 8 ? 1 : 0) + "%" : Math.round(v).toLocaleString("en-IN")) + "</text>";
+      }
+      if (useIdx && lo < 0 && hi > 0) g += '<line x1="' + L + '" x2="' + (Wv - R) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="currentColor" stroke-opacity=".35"></line>';
+      var nT = narrow ? 3 : 7;
+      for (k = 0; k <= nT; k++) {
+        var t = t0 + (t1 - t0) * k / nT, dd = new Date(t);
+        g += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (k === 0 ? "start" : k === nT ? "end" : "middle") + '">' + (SP[0] <= 182 ? dd.getUTCDate() + " " + IX_MON[dd.getUTCMonth()] : IX_MON[dd.getUTCMonth()] + " " + String(dd.getUTCFullYear()).slice(2)) + "</text>";
+      }
+      g += (useIdx ? '<path d="' + path(pW, 45 * IX_DAY) + '" fill="none" stroke="#7a8491" stroke-width="2.2" stroke-dasharray="6 5"></path>' + dots(pW, "#7a8491") : "") +
+        '<path d="' + path(pA) + '" fill="none" stroke="#1d5fa8" stroke-width="2.4"></path>' + dots(pA, "#1d5fa8") + '<path d="' + path(pJ) + '" fill="none" stroke="#b4530a" stroke-width="2.4"></path>' + dots(pJ, "#b4530a");
+      var per = { d: "daily", w: "weekly", m: "monthly" }[DD ? SP[1] : "m"], wl = Wd && Wd.m.length ? Wd.m[Wd.m.length - 1] : "";
+      chart = '<svg viewBox="0 0 ' + Wv + " " + H + '" role="img" aria-label="' + name + ' price, India and world">' + g + "</svg>" +
+        '<div class="ix-keys"><b style="color:#1d5fa8">&#9473; All India</b><b style="color:#b4530a">&#9473; Jhansi</b>' +
+        (useIdx ? '<b style="color:#7a8491">&#9477; World (' + esc(Wd.lab) + ", monthly)</b><span>India " + per + " &middot; % change from the first point: one scale for &#8377; and US$</span>"
+          : "<span>&#8377; per quintal, " + per + (Wd ? " &middot; the world price is monthly (latest " + (wl ? IX_MON[+wl.slice(5) - 1] + " " + wl.slice(0, 4) : "&mdash;") + "), too few points to draw over this period" : " &middot; no world price for " + name) + "</span>") + "</div>";
+    }
+    /* year x month, all India */
+    var byY = {};
+    A.a.forEach(function (v, i) { var kk = ixMkey(A.m0, i); (byY[kk.slice(0, 4)] = byY[kk.slice(0, 4)] || [])[+kk.slice(5, 7) - 1] = v; });
+    var ym = '<div class="ix-wrap" style="max-height:none"><table class="ix-t ix-ym"><thead><tr><th>Year</th>' + IX_MON.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      Object.keys(byY).filter(function (yy) { return byY[yy].filter(function (q) { return q != null; }).length > 1; }).sort().reverse().map(function (yy) {
+        var r = byY[yy], vs = r.filter(function (q) { return q != null; }), a = ixMin(vs), b = ixMax(vs);
+        return "<tr><td>" + yy + "</td>" + IX_MON.map(function (m, j) {
+          var q = r[j];
+          if (q == null) return '<td class="ix-dash">&middot;</td>';
+          var f = b > a ? (q - a) / (b - a) : 0.5;
+          return '<td style="background:' + (f < 0.5 ? "rgba(29,95,168," + (0.42 * (1 - 2 * f)).toFixed(2) + ")" : "rgba(180,83,10," + (0.42 * (2 * f - 1)).toFixed(2) + ")") + '">' + q.toLocaleString("en-IN") + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>";
+    return head +
+      '<div class="ix-says">' + says.map(function (s) { return '<div class="ix-say" style="background:' + s[0] + '1f"><b class="i" style="background:' + s[0] + '">' + s[1] + "</b><span>" + s[2] + "</span></div>"; }).join("") + "</div>" + tiles + chTable +
+      '<div class="ix-two"><div class="ix-card ix-chart"><h3>' + (Wd ? "India against the world" : "Price over time") + "</h3>" + chart + "</div>" +
+      '<div class="ix-card"><h3>Seasons</h3>' + (S ? '<span class="ix-sub">India &middot; % against its year</span>' + ixSeaBars(S) : '<p class="ix-sub">Needs two full years of prices.</p>') +
+      (SW ? '<span class="ix-sub">World &middot; ' + esc(Wd.lab) + "</span>" + ixSeaBars(SW) : "") +
+      '<p class="ix-sub" style="margin:0">Blue = cheaper than the year, orange = dearer. A habit, not a promise: weather and policy break it some years.</p></div></div>' +
+      '<div class="ix-card"><div class="ix-bar"><h3>Year by month &middot; All India</h3><span class="ix-sub">&#8377; per quintal &middot; each year blue (its cheapest) to orange (its dearest)</span></div>' + ym + "</div>";
+  }
+
+  /* ---- events: buttons, the Category box and the typeable Commodity box */
+  var IX_CB = { act: -1, items: [] };
+  function ixOpenList() {
+    var cb = document.getElementById("ix-cb"), ul = document.getElementById("ix-cbl"), x = ixCur();
+    if (!cb || !ul || !IX.idx || !x) return;
+    var C = IX.idx.commod, cat = IX_STATE.cat, q = cb.value.replace(/^\s+|\s+$/g, "").toLowerCase(), typed = q && q !== x[0].toLowerCase();
+    var items = C.filter(function (c) { return (!cat || c[1] === cat) && (!typed || c[0].toLowerCase().indexOf(q) >= 0); })
+      .sort(function (a, b) { return a[0].localeCompare(b[0]); });
+    if (typed) {
+      var rk = function (c) { var s = c[0].toLowerCase(); return s === q ? 0 : s.indexOf(q) === 0 ? 1 : 2; };
+      items.sort(function (a, b) { return rk(a) - rk(b) || a[0].localeCompare(b[0]); });
+      if (!items.length) items = C.filter(function (c) { return c[0].toLowerCase().indexOf(q) >= 0; });
+    }
+    IX_CB.items = items; IX_CB.act = -1;
+    ul.innerHTML = items.length ? items.map(function (c, k) { return '<li role="option" data-ix-k="' + k + '">' + esc(c[0]) + "<small>" + (cat ? c[2] + (c[2] === 1 ? " city" : " cities") : esc(c[1])) + "</small></li>"; }).join("")
+      : '<li class="none">nothing matches</li>';
+    ul.hidden = false; cb.setAttribute("aria-expanded", "true");
+  }
+  function ixCloseList() {
+    var cb = document.getElementById("ix-cb"), ul = document.getElementById("ix-cbl");
+    if (ul) ul.hidden = true;
+    if (cb) cb.setAttribute("aria-expanded", "false");
+  }
+  function ixPick(k) {
+    var c = IX_CB.items[k];
+    if (!c) return;
+    IX_STATE.name = c[0];
+    if (IX_STATE.cat && c[1] !== IX_STATE.cat) IX_STATE.cat = c[1];
+    ixSave(); ixCloseList(); ixRefresh();
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-ix-ord], [data-ix-set], [data-ix-span]") : null;
+      if (!t || !document.getElementById("ix-root")) return;
+      if (t.hasAttribute("data-ix-ord")) IX_STATE.ord = t.getAttribute("data-ix-ord");
+      if (t.hasAttribute("data-ix-set")) IX_STATE.set = t.getAttribute("data-ix-set");
+      if (t.hasAttribute("data-ix-span")) {
+        IX_STATE.span = t.getAttribute("data-ix-span");
+        ixSave();
+        var a = document.getElementById("ix-ana"), x = ixCur(), F = ixFile(x);
+        if (a && F) { a.innerHTML = agSafe(ixAna, x, F); return; }
+      }
+      ixSave(); ixRefresh();
+    });
+    document.addEventListener("change", function (e) {
+      var t = e.target;
+      if (!t || !t.hasAttribute || !t.hasAttribute("data-ix-cat") || !IX.idx) return;
+      IX_STATE.cat = t.value || null;
+      var x = ixCur();
+      if (IX_STATE.cat && x && x[1] !== IX_STATE.cat) {
+        var top = IX.idx.commod.filter(function (c) { return c[1] === IX_STATE.cat; }).sort(function (a, b) { return b[2] - a[2]; })[0];
+        if (top) IX_STATE.name = top[0];
+      }
+      ixSave(); ixRefresh();
+      var cb = document.getElementById("ix-cb");
+      if (cb) cb.focus();
+    });
+    document.addEventListener("focusin", function (e) { if (e.target && e.target.id === "ix-cb") { e.target.select(); ixOpenList(); } });
+    document.addEventListener("input", function (e) { if (e.target && e.target.id === "ix-cb") ixOpenList(); });
+    document.addEventListener("keydown", function (e) {
+      var cb = e.target;
+      if (!cb || cb.id !== "ix-cb") return;
+      var ul = document.getElementById("ix-cbl");
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (ul.hidden) ixOpenList();
+        IX_CB.act = Math.max(0, Math.min(IX_CB.items.length - 1, IX_CB.act + (e.key === "ArrowDown" ? 1 : -1)));
+        Array.prototype.forEach.call(ul.children, function (li, k) { li.classList.toggle("act", k === IX_CB.act); });
+        if (ul.children[IX_CB.act]) ul.children[IX_CB.act].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        var q = cb.value.replace(/^\s+|\s+$/g, "").toLowerCase(), ex = -1;
+        IX_CB.items.forEach(function (c, k) { if (ex < 0 && c[0].toLowerCase() === q) ex = k; });
+        ixPick(IX_CB.act >= 0 ? IX_CB.act : ex >= 0 ? ex : 0);
+      } else if (e.key === "Escape") {
+        ixCloseList();
+        var x = ixCur(); if (x) cb.value = x[0];
+      }
+    });
+    document.addEventListener("mousedown", function (e) {
+      var li = e.target && e.target.closest ? e.target.closest("li[data-ix-k]") : null;
+      if (li) { e.preventDefault(); ixPick(+li.getAttribute("data-ix-k")); }
+    });
+    document.addEventListener("focusout", function (e) {
+      if (!e.target || e.target.id !== "ix-cb") return;
+      setTimeout(function () { ixCloseList(); var cb = document.getElementById("ix-cb"), x = ixCur(); if (cb && x && document.activeElement !== cb) cb.value = x[0]; }, 120);
+    });
+  }
+
+  /* ================= INTERNATIONAL PRICES (ip*) =================
+     The Trading data tab keyed "futures" (labelled Exchange futures; until
+     2026-12-30 this was the International prices tab, keyed "today"),
      redrawn 2026-12-28 in the Mandi history design: one search row
      (Instrument, Group, Region, Period), quick picks, four tiles, the price
      over the years, cheap and dear months, and a year-by-month grid. For an
