@@ -1,8 +1,8 @@
 {
  "ready": true,
- "builtAt": "2026-12-30T02:13:58+00:00",
- "updated": "2026-12-29",
- "researchAge": 1,
+ "builtAt": "2026-12-30T02:37:01+00:00",
+ "updated": "2026-12-30",
+ "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
   "US": "United States",
@@ -2574,7 +2574,7 @@
    "previous": 49.4,
    "previousNote": "November 49.4 (October 49.3, September 50.1), a second month below 50 (NBS, 1 Dec). The NBS publishes on the last day of the month.",
    "why": "Year-end read on China's factories: below 50 again would weigh on copper, oil and NIFTY Metal into the new year.",
-   "coverageNote": "Added 26 Nov; the date follows the NBS pattern of releasing on the last day of the month and is not yet confirmed on its calendar. No forecast exists yet; polls publish about 28-30 Dec. 27 Dec: still no poll; November actual (49.4) filled in as the previous. Reuters and Bloomberg polls usually appear 29-30 Dec. 28 Dec: no poll yet. 29 Dec: searched again; no poll or consensus published yet.",
+   "coverageNote": "Added 26 Nov; the date follows the NBS pattern of releasing on the last day of the month and is not yet confirmed on its calendar. No forecast exists yet; polls publish about 28-30 Dec. 27 Dec: still no poll; November actual (49.4) filled in as the previous. Reuters and Bloomberg polls usually appear 29-30 Dec. 28 Dec: no poll yet. 29 Dec: searched again; no poll or consensus published yet. 30 Dec: Commercial Times (27 Dec) carries three directional views (Golden Credit, CLIC, DBS) with no number; no Reuters or Bloomberg poll found yet. Trading Economics calendar (30 Dec) shows a 49.5 consensus and 49.5 model forecast.",
    "releaseAt": "2026-12-31T09:30:00+08:00",
    "releaseIST": "Thu 31 Dec, 07:00 IST",
    "importance": "high",
@@ -2600,12 +2600,66 @@
    "thin": true,
    "countryName": "China",
    "days": 1,
-   "views": [],
-   "summary": null,
+   "views": [
+    {
+     "source": "Wang Qing, Golden Credit Rating (Dongfang Jincheng), via Commercial Times",
+     "type": "Rating agency",
+     "view": "December PMI has room to rebound; whether it gets back above 50 depends on how fast the investment-stabilisation policies land (no number)",
+     "published": "2026-12-27",
+     "link": "https://www.ctee.com.tw/news/20261227700014-430105",
+     "old": false
+    },
+    {
+     "source": "Wen Tao, China Logistics Information Center, via Commercial Times",
+     "type": "Research house",
+     "view": "Expects manufacturing to keep recovering in December from 49.4 (no number)",
+     "published": "2026-12-27",
+     "link": "https://www.ctee.com.tw/news/20261227700014-430105",
+     "old": false
+    },
+    {
+     "source": "Zhou Honglei, DBS Hong Kong, via Commercial Times",
+     "type": "Bank",
+     "view": "Expects little change in December; a clear shift only after the Lunar New Year in February 2027 (no number)",
+     "published": "2026-12-27",
+     "link": "https://www.ctee.com.tw/news/20261227700014-430105",
+     "old": false
+    },
+    {
+     "source": "Trading Economics calendar consensus",
+     "type": "Poll of economists",
+     "view": "Consensus 49.5 for the December NBS manufacturing PMI (November 49.4)",
+     "value": 49.5,
+     "published": "2026-12-30",
+     "link": "https://tradingeconomics.com/china/business-confidence",
+     "old": false
+    },
+    {
+     "source": "Trading Economics model",
+     "type": "Model",
+     "view": "TEForecast 49.5 for December, still below the 50 line (contraction)",
+     "value": 49.5,
+     "published": "2026-12-30",
+     "link": "https://tradingeconomics.com/china/business-confidence",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 2,
+    "low": 49.5,
+    "high": 49.5,
+    "median": 49.5
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [
+    "Bank",
+    "Model",
+    "Poll of economists",
+    "Rating agency",
+    "Research house"
+   ]
   },
   {
    "id": "cal-2026-12-31-WD-EIA natural gas storage",
@@ -2788,8 +2842,8 @@
   },
   {
    "id": "us-ism-mfg-2026-12",
-   "date": "2027-01-04",
-   "time": "10:00 am New York (first business day of the month, since 1 Jan is a holiday; ISM calendar not confirmed)",
+   "date": "2027-01-05",
+   "time": "10:00 am New York (Tuesday 5 Jan per the Trading Economics and FxEmpire calendars; ISM's own calendar not confirmed)",
    "country": "US",
    "category": "Activity",
    "event": "US ISM Manufacturing PMI, December",
@@ -2798,9 +2852,9 @@
    "previous": 55.4,
    "previousNote": "November: 55.4 (October 55.5; consensus 55.0), an 11th month of expansion; new orders 56.9, production 54.8, employment 54.2, prices paid 70.2 from 75.2 (ISM, 1 Dec).",
    "why": "The first hard read on December activity, four days before the December payrolls and three weeks before the 27 Jan FOMC. Prices paid near 70 keeps a January or March hike priced; a fall in new orders would be the first sign the 2026 hikes are biting.",
-   "coverageNote": "Added 7 Dec. No consensus exists yet; the Bloomberg and Reuters medians appear the week before release. The S&P Global flash PMI (mid-December) is the first steer. 27 Dec: no consensus published yet (FinanceCalendar notes none as of late December); ISM says manufacturing expanded for an 11th month in November. 28 Dec: still no ISM consensus. The S&P Global flash manufacturing PMI (16 Dec) fell to 52.2 from 53.8 against 54.0 expected, with output at 49.2, the first contraction since May 2025 (S&P Global commentary, 17 Dec); the final S&P PMI also comes on 4 Jan. 29 Dec: FxEmpire's calendar lists the release for Tue 5 Jan 2027 with \"forecast not out yet\"; The Right Trader estimates Mon 4 Jan. ISM's own calendar is behind a login, so the 4 Jan date stays unconfirmed.",
-   "releaseAt": "2027-01-04T10:00:00-05:00",
-   "releaseIST": "Mon 04 Jan, 20:30 IST",
+   "coverageNote": "Added 7 Dec. No consensus exists yet; the Bloomberg and Reuters medians appear the week before release. The S&P Global flash PMI (mid-December) is the first steer. 27 Dec: no consensus published yet (FinanceCalendar notes none as of late December); ISM says manufacturing expanded for an 11th month in November. 28 Dec: still no ISM consensus. The S&P Global flash manufacturing PMI (16 Dec) fell to 52.2 from 53.8 against 54.0 expected, with output at 49.2, the first contraction since May 2025 (S&P Global commentary, 17 Dec); the final S&P PMI also comes on 4 Jan. 29 Dec: FxEmpire's calendar lists the release for Tue 5 Jan 2027 with \"forecast not out yet\"; The Right Trader estimates Mon 4 Jan. ISM's own calendar is behind a login, so the 4 Jan date stays unconfirmed. 30 Dec: Trading Economics lists the release for Tue 5 Jan, 15:00 GMT, with 55.5 shown in both the consensus and forecast columns; date moved to 5 Jan to match two calendars.",
+   "releaseAt": "2027-01-05T10:00:00-05:00",
+   "releaseIST": "Tue 05 Jan, 20:30 IST",
    "importance": "high",
    "released": false,
    "surprise": null,
@@ -2823,13 +2877,30 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 5,
-   "views": [],
-   "summary": null,
+   "days": 6,
+   "views": [
+    {
+     "source": "Trading Economics calendar",
+     "type": "Model",
+     "view": "55.5 for December (November 55.4); the page shows 55.5 in both the consensus and model columns",
+     "value": 55.5,
+     "published": "2026-12-30",
+     "link": "https://tradingeconomics.com/united-states/business-confidence",
+     "old": false
+    }
+   ],
+   "summary": {
+    "n": 1,
+    "low": 55.5,
+    "high": 55.5,
+    "median": 55.5
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [
+    "Model"
+   ]
   },
   {
    "id": "cal-2027-01-06-WD-EIA Short-Term Energy Outlook",
@@ -2903,7 +2974,7 @@
    "previous": null,
    "previousNote": "Q1 2026-27 grew 7.8% on the new 2022-23 base series (MoSPI). The RBI forecaster panel (103rd round, 4 Dec) sees 7.3% for 2026-27, 7.1% in Q3 and 6.8% in Q4, with a 6.0-7.6% range.",
    "why": "The first official full-year number and the base for the 1 Feb Union Budget arithmetic: a print above 7% backs RBI patience on rates; a miss revives cut talk and fiscal slippage worries.",
-   "coverageNote": "Added 29 Dec. MoSPI usually publishes the first advance estimate around 7 January; the 2027 date is not yet confirmed. Only the RBI SPF median was found; bank forecasts (SBI, ICRA, Barclays) usually appear in the first week of January.",
+   "coverageNote": "Added 29 Dec. MoSPI usually publishes the first advance estimate around 7 January; the 2027 date is not yet confirmed. Only the RBI SPF median was found; bank forecasts (SBI, ICRA, Barclays) usually appear in the first week of January. 30 Dec: RBI's 4 Dec projection (7.5%, from 7.1%) added; no bank forecast of the advance estimate found yet.",
    "releaseAt": "2027-01-07T16:00:00+05:30",
    "releaseIST": "Thu 07 Jan, 16:00 IST",
    "importance": "high",
@@ -2942,6 +3013,16 @@
      "published": "2026-12-04",
      "link": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24131",
      "old": true
+    },
+    {
+     "source": "Reserve Bank of India (MPC, 4 Dec)",
+     "type": "Central bank",
+     "view": "Real GDP growth 7.5% for 2026-27, raised from 7.1%; Q3 7.5%, Q4 7.1%",
+     "value": 7.5,
+     "revisedFrom": 7.1,
+     "published": "2026-12-04",
+     "link": "https://www.angelone.in/news/economy/rbi-mpc-projects-fy27-gdp-growth-at-7-5-raises-inflation-forecast-to-5-3",
+     "old": true
     }
    ],
    "summary": null,
@@ -2949,6 +3030,7 @@
    "verdict": null,
    "printGuide": null,
    "types": [
+    "Central bank",
     "Poll of economists"
    ]
   },
@@ -2994,7 +3076,7 @@
    "previous": -6,
    "previousNote": "November -6k against about 90k expected; unemployment 4.0% (from 4.1%); hourly pay +0.2% m/m, 3.0% y/y; 78k of downward revisions (BLS, 4 Dec).",
    "why": "After November's surprise drop, December payrolls decide whether the Fed's January meeting brings another hike or a pause.",
-   "coverageNote": "Added 5 Dec; date assumed from the BLS pattern (first Friday after the week containing the 12th, shifted by the New Year holiday) and not yet confirmed on its schedule. No forecasts exist yet. 27 Dec: BLS confirms 8 Jan. Continuum's +125k is the only forecast found; the Bloomberg and Reuters consensus publish in the first week of January. 28 Dec: searched again; no new forecast published over the holiday. 29 Dec: searched again; no poll or consensus published yet.",
+   "coverageNote": "Added 5 Dec; date assumed from the BLS pattern (first Friday after the week containing the 12th, shifted by the New Year holiday) and not yet confirmed on its schedule. No forecasts exist yet. 27 Dec: BLS confirms 8 Jan. Continuum's +125k is the only forecast found; the Bloomberg and Reuters consensus publish in the first week of January. 28 Dec: searched again; no new forecast published over the holiday. 29 Dec: searched again; no poll or consensus published yet. 30 Dec: Trading Economics model forecast +25k added; its calendar shows no consensus yet.",
    "releaseAt": "2027-01-08T08:30:00-05:00",
    "releaseIST": "Fri 08 Jan, 19:00 IST",
    "importance": "high",
@@ -3029,18 +3111,28 @@
      "published": "2026-12-17",
      "link": "https://continuumeconomics.com/a/5eaa7dac/preview-due-january-8-us-december-employment-non-farm-payrolls-a-rebound-after-a-weak-month",
      "old": false
+    },
+    {
+     "source": "Trading Economics model",
+     "type": "Model",
+     "view": "TEForecast +25k December payrolls after November's -6k; unemployment last 4.0%",
+     "value": 25,
+     "published": "2026-12-30",
+     "link": "https://tradingeconomics.com/united-states/non-farm-payrolls",
+     "old": false
     }
    ],
    "summary": {
-    "n": 1,
-    "low": 125,
+    "n": 2,
+    "low": 25,
     "high": 125,
-    "median": 125
+    "median": 75.0
    },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
+    "Model",
     "Research house"
    ]
   },
@@ -3131,7 +3223,7 @@
    "previous": 6.17,
    "previousNote": "November 6.17% (October 6.09%), a second month above the RBI's 6% ceiling but below the 6.30% Reuters median; food 9.04%, rural 6.74%, urban 5.46%.",
    "why": "The last CPI before the February RBI meeting: the RBI's 6.3% average for October-December needs about 6.5% in December; anything near 6% argues the hiking cycle is done at 6%.",
-   "coverageNote": "Added 27 Dec from the MoSPI release note (12 Jan 2027). No forecast exists yet; SBI, Union Bank and the Reuters poll usually publish 5-10 Jan.",
+   "coverageNote": "Added 27 Dec from the MoSPI release note (12 Jan 2027). No forecast exists yet; SBI, Union Bank and the Reuters poll usually publish 5-10 Jan. 30 Dec: only the RBI's quarterly projection (Q3 6.3%) found; no Reuters, Informist or bank poll for December yet (they appear about 7-9 Jan).",
    "releaseAt": "2027-01-12T16:00:00+05:30",
    "releaseIST": "Tue 12 Jan, 16:00 IST",
    "importance": "high",
@@ -3157,12 +3249,24 @@
    "thin": true,
    "countryName": "India",
    "days": 13,
-   "views": [],
+   "views": [
+    {
+     "source": "Reserve Bank of India (MPC, 4 Dec)",
+     "type": "Central bank",
+     "view": "CPI inflation 6.3% average for October-December (Q3 2026-27) and 6.1% for January-March; 5.3% for 2026-27, from 5.2%. A quarterly average, not a December forecast",
+     "value": 6.3,
+     "published": "2026-12-04",
+     "link": "https://www.angelone.in/news/economy/rbi-mpc-projects-fy27-gdp-growth-at-7-5-raises-inflation-forecast-to-5-3",
+     "old": true
+    }
+   ],
    "summary": null,
    "actual": null,
    "verdict": null,
    "printGuide": null,
-   "types": []
+   "types": [
+    "Central bank"
+   ]
   },
   {
    "id": "eia-steo-2027-01",
@@ -3334,7 +3438,8 @@
      "value": 0.24,
      "published": "2026-12-24",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-     "old": false
+     "stale": true,
+     "old": true
     },
     {
      "source": "Continuum Economics",
@@ -3343,6 +3448,15 @@
      "value": 0.2,
      "published": "2026-12-22",
      "link": "https://continuumeconomics.com/a/3143e5a4/preview-due-january-13-us-december-cpi-core-rate-may-provide-some-relief",
+     "old": false
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "December core CPI 0.24% m/m (2.93% y/y); headline 0.02% m/m (3.40% y/y) (updated 29 Dec, unchanged)",
+     "value": 0.24,
+     "published": "2026-12-29",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
     }
    ],
@@ -3589,6 +3703,51 @@
    ]
   },
   {
+   "id": "us-ppi-2026-12",
+   "date": "2027-01-14",
+   "time": "8:30 am New York (BLS January 2027 schedule)",
+   "country": "US",
+   "category": "Inflation",
+   "event": "US producer prices, December",
+   "metric": "PPI final demand, year on year",
+   "unit": "%",
+   "previous": 5.7,
+   "previousNote": "November final demand -0.1% m/m, 5.7% y/y (October revised to 6.3%); energy -6.8%, goods -1.4%, services +0.5% (BLS, 15 Dec).",
+   "why": "Comes a day after the December CPI and two weeks before the 27 Jan FOMC: services PPI feeds core PCE, so a warm services print keeps the January hike priced even if energy drags the headline lower.",
+   "coverageNote": "Added 30 Dec from the BLS January 2027 schedule (Thu 14 Jan, 8:30 am). No forecast exists yet; the Bloomberg and Reuters consensus appear the week before release.",
+   "releaseAt": "2027-01-14T08:30:00-05:00",
+   "releaseIST": "Thu 14 Jan, 19:00 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "PPI 6% y/y or more, services strong",
+     "then": "January hike odds firm: 2-year yields and the dollar up, gold and silver lower, the rupee weaker, NIFTY softer."
+    },
+    {
+     "if": "5.0% to 5.9% (energy-led easing)",
+     "then": "Little change: core PCE mapping matters more; the dollar, yields and gold trade on the CPI reaction."
+    },
+    {
+     "if": "Below 5.0% with services flat or down",
+     "then": "Pipeline easing: yields and the dollar dip, gold firmer, the rupee and NIFTY get relief as pause talk grows."
+    }
+   ],
+   "thin": true,
+   "countryName": "United States",
+   "days": 15,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
+  },
+  {
    "id": "cal-2027-01-14-WD-EIA natural gas storage",
    "date": "2027-01-14",
    "time": null,
@@ -3735,7 +3894,7 @@
    "previous": 4.4,
    "previousNote": "Q3 2026 about 4.4% (Bloomberg median), a second straight quarter below the 'around 5%' target; November activity missed on output (4.6%), retail sales (0.5%) and investment (-8.9% YTD).",
    "why": "Decides whether Beijing hit its 2026 target and how much stimulus the March NPC brings; drives copper, oil and NIFTY Metal.",
-   "coverageNote": "Added 27 Dec. The October Reuters poll (4.5% for Q4) is the only forecast found; December polls usually publish 14-17 Jan.",
+   "coverageNote": "Added 27 Dec. The October Reuters poll (4.5% for Q4) is the only forecast found; December polls usually publish 14-17 Jan. 30 Dec: Citi's 2026 (about 4.6%) and 2027 (4.1%) calls read from search results only (The Standard page returns 403); Daiwa's 23 Dec China outlook (2027: 4.4%) is a PDF that could not be read. The October Reuters poll (Q4 4.5%) is still the only quarterly number; the January Reuters poll appears about 14-16 Jan.",
    "releaseAt": "2027-01-19T10:00:00+08:00",
    "releaseIST": "Tue 19 Jan, 07:30 IST",
    "importance": "high",
@@ -3770,6 +3929,14 @@
      "published": "2026-10-15",
      "link": "https://kfgo.com/2026/10/15/china-q3-growth-set-to-pick-up-on-stimulus-keeping-2026-goal-within-reach-reuters-poll/",
      "old": true
+    },
+    {
+     "source": "Citi (via The Standard, Hong Kong)",
+     "type": "Bank",
+     "view": "Growth on track for about 4.6% in 2026, meeting the target; slowing to 4.1% in 2027 on export and property headwinds (Q4 number not read: page blocked)",
+     "published": "2026-12",
+     "link": "https://www.thestandard.com.hk/finance/article/350740/Chinas-2027-GDP-growth-to-slow-to-41-percent-on-export-property-headwinds-Citi",
+     "old": true
     }
    ],
    "summary": null,
@@ -3777,6 +3944,7 @@
    "verdict": null,
    "printGuide": null,
    "types": [
+    "Bank",
     "Poll of economists"
    ]
   },
@@ -3965,7 +4133,7 @@
    "previous": 2.6,
    "previousNote": "November core 2.6% y/y (October 2.2%), in line with consensus; headline 2.5%; ex fresh food and energy 2.2% (Statistics Bureau, 18 Dec). Tokyo's December core rose to 3.1%.",
    "why": "Lands the morning of the 22 Jan Bank of Japan decision; Tokyo's 3.1% points to a national pickup that could revive January hike talk.",
-   "coverageNote": "Added 28 Dec. No forecast exists yet; consensus appears about a week before release. The date follows the Statistics Bureau pattern (Friday around the 20th) and should be confirmed.",
+   "coverageNote": "Added 28 Dec. No forecast exists yet; consensus appears about a week before release. The date follows the Statistics Bureau pattern (Friday around the 20th) and should be confirmed. 30 Dec: Trading Economics lists the release at 23:30 GMT on 21 Jan (8:30 am Tokyo, 22 Jan), matching the date here; no consensus yet. Tokyo December core CPI rose to 3.1% from 2.9%, a lead for the national figure.",
    "releaseAt": "2027-01-22T08:30:00+09:00",
    "releaseIST": "Fri 22 Jan, 05:00 IST",
    "importance": "medium",
@@ -4295,6 +4463,16 @@
      "view": "December core PCE 0.28% m/m (3.38% y/y); headline 0.15% m/m (3.57% y/y) (updated 24 Dec)",
      "value": 0.28,
      "published": "2026-12-24",
+     "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Cleveland Fed inflation nowcast",
+     "type": "Central bank",
+     "view": "December core PCE 0.28% m/m (3.38% y/y); headline PCE 0.15% m/m (3.57% y/y); Q4 core PCE 3.65% annualised (updated 29 Dec)",
+     "value": 0.28,
+     "published": "2026-12-29",
      "link": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
      "old": false
     }
@@ -4630,6 +4808,51 @@
    ],
    "dateConfirmed": false,
    "detail": "US oil and gas rigs, Friday 13:00 New York; a slow read on future US supply."
+  },
+  {
+   "id": "cn-pmi-2027-01",
+   "date": "2027-01-31",
+   "time": "9:30 am Beijing (NBS last-day-of-month pattern; 31 Jan is a Sunday, the NBS publishes anyway)",
+   "country": "CN",
+   "category": "Activity",
+   "event": "China official PMI, January",
+   "metric": "Manufacturing PMI",
+   "unit": "",
+   "previous": null,
+   "previousNote": "December due 31 Dec (consensus 49.5, Trading Economics); November 49.4, October 49.3.",
+   "why": "The first 2027 read on China's factories, distorted by the timing of the Lunar New Year (6 Feb 2027): a pre-holiday dip below 49 would weigh on copper and oil; a move above 50 would back the stimulus story.",
+   "coverageNote": "Added 30 Dec. Date from the NBS pattern, not yet on its 2027 calendar. No forecast exists yet; polls appear in the last week of January. The previous will be filled from the 31 Dec release.",
+   "releaseAt": "2027-01-31T09:30:00+08:00",
+   "releaseIST": "Sun 31 Jan, 07:00 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "PMI 50.0 or higher",
+     "then": "Yuan firms, copper up 1-2%, oil and silver supported; NIFTY Metal gains; Asia risk appetite improves."
+    },
+    {
+     "if": "49.0 to 49.9",
+     "then": "Muted: holiday distortion assumed; copper range-bound; little effect on NIFTY, the rupee or US yields."
+    },
+    {
+     "if": "Below 49.0",
+     "then": "Copper and oil fall 1-2%, yuan softer, China stimulus bets rise; cheaper oil helps the rupee and Indian OMCs."
+    }
+   ],
+   "thin": true,
+   "countryName": "China",
+   "days": 32,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "in-budget-2027-28",
@@ -5632,20 +5855,72 @@
    "published": "2026-08-07",
    "link": "https://oilprice.com/Latest-Energy-News/World-News/Citi-Lifts-Brent-Outlook-but-Still-Sees-Oil-Falling-in-2027.html",
    "old": true
+  },
+  {
+   "asset": "NIFTY 50",
+   "source": "ICICI Direct (via Multibagg roundup)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "30,000 by end-2027 (base case)",
+   "value": 30000,
+   "published": "2026-12-24",
+   "link": "https://www.multibagg.ai/market-pulse/articles/nifty-2027-brokerage-targets",
+   "old": false
+  },
+  {
+   "asset": "NIFTY 50",
+   "source": "Jefferies (via Multibagg roundup)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "29,500 by end-2027",
+   "value": 29500,
+   "published": "2026-12-24",
+   "link": "https://www.multibagg.ai/market-pulse/articles/nifty-2027-brokerage-targets",
+   "old": false
+  },
+  {
+   "asset": "NIFTY 50",
+   "source": "PL Capital (via Multibagg roundup)",
+   "type": "Research house",
+   "horizon": "December 2027",
+   "view": "Base case 29,500; bull 32,700, bear 23,600",
+   "value": 29500,
+   "published": "2026-12-24",
+   "link": "https://www.multibagg.ai/market-pulse/articles/nifty-2027-brokerage-targets",
+   "range": [
+    23600,
+    32700
+   ],
+   "old": false
+  },
+  {
+   "asset": "NIFTY 50",
+   "source": "Kotak Neo (via Multibagg roundup)",
+   "type": "Research house",
+   "horizon": "December 2027",
+   "view": "Base case 28,980; bull 32,200, bear 25,760",
+   "value": 28980,
+   "published": "2026-12-24",
+   "link": "https://www.multibagg.ai/market-pulse/articles/nifty-2027-brokerage-targets",
+   "range": [
+    25760,
+    32200
+   ],
+   "old": false
   }
  ],
  "byType": {
-  "Bank": 77,
-  "Research house": 15,
+  "Bank": 81,
+  "Research house": 18,
+  "Central bank": 16,
   "Media": 12,
-  "Central bank": 12,
-  "Poll of economists": 10,
+  "Poll of economists": 11,
   "Market pricing": 7,
+  "Model": 4,
   "Government": 4,
   "Independent analyst": 3,
-  "Prediction market": 1,
-  "Model": 1,
-  "Rating agency": 1
+  "Rating agency": 2,
+  "Prediction market": 1
  },
  "surpriseIndex": {
   "US": {
@@ -5658,10 +5933,10 @@
   }
  },
  "counts": {
-  "events": 50,
-  "withViews": 21,
-  "thin": 28,
-  "views": 67,
-  "outlooks": 76
+  "events": 52,
+  "withViews": 24,
+  "thin": 30,
+  "views": 79,
+  "outlooks": 80
  }
 }
