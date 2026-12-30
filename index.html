@@ -15718,10 +15718,11 @@ body { letter-spacing: -.003em; }
      commodity. The exchange-futures view that used to sit here (ip*) is the
      Exchange futures tab. */
   var IX = { idx: null, files: {}, loading: {}, err: "" };
-  var IX_STATE = { name: "Wheat", cat: null, ord: "list", set: "51", span: "1y" };
+  var IX_CH = null;   /* the drawn chart, for the hover readout */
+  var IX_STATE = { name: "Wheat", cat: null, ord: "list", set: "51", span: "1y", per: "" };   /* per: "" = newest 7 days, "YYYY-MM" = that month */
   try {
     var ixSaved = JSON.parse(localStorage.getItem("desk-ix") || "null");
-    if (ixSaved && typeof ixSaved === "object") ["name", "cat", "ord", "set", "span"].forEach(function (k) { if (typeof ixSaved[k] === "string" || ixSaved[k] === null) IX_STATE[k] = ixSaved[k]; });
+    if (ixSaved && typeof ixSaved === "object") ["name", "cat", "ord", "set", "span", "per"].forEach(function (k) { if (typeof ixSaved[k] === "string" || ixSaved[k] === null) IX_STATE[k] = ixSaved[k]; });
   } catch (e) { /* private window */ }
   function ixSave() { try { localStorage.setItem("desk-ix", JSON.stringify(IX_STATE)); } catch (e) { /* private window */ } }
   var IX_RECAT = {
@@ -15891,24 +15892,89 @@ body { letter-spacing: -.003em; }
         I.cats.map(function (k) { var n = I.commod.filter(function (c) { return c[1] === k; }).length; return '<option value="' + esc(k) + '"' + (k === IX_STATE.cat ? " selected" : "") + ">" + esc(k) + " (" + n + ")</option>"; }).join("") + "</select></div>" +
       '<div class="ix-fl"><label for="ix-cb">Commodity</label><input id="ix-cb" role="combobox" aria-expanded="false" aria-controls="ix-cbl" autocomplete="off" placeholder="type or pick" value="' + esc(name) + '">' +
         '<ul id="ix-cbl" class="ix-cbl" role="listbox" hidden></ul></div>' +
-      '<span class="ix-sub" style="padding-bottom:12px">India: newest 7 days to ' + ixDlab(I.asOf) + " &middot; &#8377; at US$1 = &#8377;" + agFx(agO(I.fx).usd, 2) + "</span></div>";
+      ixPerHtml(I) +
+      '<span class="ix-sub" style="padding-bottom:12px">' + (IX_STATE.per ? "India and world: monthly averages for " + ixMlab(IX_STATE.per) : "India: newest 7 days to " + ixDlab(I.asOf)) + " &middot; &#8377; at US$1 = &#8377;" + agFx(agO(I.fx).usd, 2) + "</span></div>";
     if (!F) return head + '<p class="ix-sub">Loading ' + esc(name) + "&hellip;</p>";
     return head + agSafe(ixTop, x, F) + '<div class="ix-card" id="ix-ana">' + agSafe(ixAna, x, F) + "</div>" +
       '<p class="mh-src">Sources: India, Agmarknet mandi modal prices (data.gov.in), Ministry of Agriculture &amp; Farmers Welfare; world, World Bank Pink Sheet (monthly), Zhengzhou Commodity Exchange and CME futures (daily), converted at today&rsquo;s rate. Not adjusted for inflation.</p>';
   }
+  /* ---- the Month view: one month of city prices (mandidb/mon, shared with India mandis) and world prices (F.wm) */
+  function ixMlab(k) { return k && k.length >= 7 ? IX_MON[+k.slice(5, 7) - 1] + " " + k.slice(0, 4) : "&mdash;"; }
+  function ixPerHtml(I) {
+    var per = IX_STATE.per, last = agS(I.asOf).slice(0, 7), opts = [], k = last, guard = 0;
+    while (k >= "2020-12" && guard++ < 400) { opts.push(k); var y = +k.slice(0, 4), m = +k.slice(5, 7) - 1; if (m === 0) { y--; m = 12; } k = y + "-" + (m < 10 ? "0" : "") + m; }
+    return '<div class="ix-fl"><span>Period</span><span class="ix-seg" role="group" aria-label="Period" style="min-height:44px">' +
+      '<button type="button" data-ix-per="" aria-pressed="' + !per + '">Latest 7 days</button><button type="button" data-ix-per="' + (per || last) + '" aria-pressed="' + !!per + '">Month</button></span></div>' +
+      (per ? '<div class="ix-fl"><label for="ix-month">Month</label><select id="ix-month" data-ix-month="1" style="min-width:150px">' +
+        opts.map(function (o) { return '<option value="' + o + '"' + (o === per ? " selected" : "") + ">" + ixMlab(o) + "</option>"; }).join("") + "</select></div>" : "");
+  }
+  /* rows [mandi, global month index, modal] of every crop id with this name; null while loading */
+  function ixMonRows(name) {
+    if (typeof MN === "undefined") return { r: [] };
+    if (!MN.P) { mnLoad(); return null; }
+    var ids = MN.P.crops.filter(function (c) { return c.name === name; }).map(function (c) { return c.id; }), out = [], wait = false;
+    ids.forEach(function (cid) {
+      if (MN.mon[cid]) { out = out.concat(MN.mon[cid].r); return; }
+      wait = true;
+      if (MN.fl["m" + cid]) return;
+      MN.fl["m" + cid] = true;
+      getJson("mandidb/mon/c" + cid + ".json").then(function (F) { MN.mon[cid] = mnParseMon(F); })
+        .catch(function () { MN.mon[cid] = { n: MN.P.nMon, r: [] }; })
+        .then(function () { delete MN.fl["m" + cid]; ixRefresh(); });
+    });
+    return wait ? null : { r: out };
+  }
+  /* each mandi's price in month k and the month before: {now: {m: v}, was: {m: v}} */
+  function ixMonthBy(name, k) {
+    var R = ixMonRows(name);
+    if (!R) return null;
+    var gi = mnMIdx(k), now = {}, was = {};
+    R.r.forEach(function (r) { if (r[1] === gi) (now[r[0]] = now[r[0]] || []).push(r[2]); else if (r[1] === gi - 1) (was[r[0]] = was[r[0]] || []).push(r[2]); });
+    var avg = function (o) { Object.keys(o).forEach(function (m) { o[m] = ixSum(o[m]) / o[m].length; }); return o; };
+    return { now: avg(now), was: avg(was) };
+  }
+  /* F.p / F.f shaped for month k: rank -> [price, the month before, mandis, 0] and rank -> [state price, mandis] */
+  function ixMonthPF(I, name, k) {
+    var B = ixMonthBy(name, k);
+    if (!B) return null;
+    var p = {}, f = {}, mk = MN.P.mk, st = {};
+    Object.keys(B.now).forEach(function (m) { var x = mk[m]; if (x) (st[x.st] = st[x.st] || []).push(B.now[m]); });
+    agA(I.cities).forEach(function (r) {
+      var v = [], w = [];
+      agA(r.ids).forEach(function (m) { if (B.now[m] != null) v.push(B.now[m]); if (B.was[m] != null) w.push(B.was[m]); });
+      if (v.length) { p[r.r] = [Math.round(ixMed(v)), w.length ? Math.round(ixMed(w)) : null, v.length, 0]; return; }
+      var sts = agA(r.sts).length ? agA(r.sts) : [r.s];
+      for (var i = 0; i < sts.length; i++) if (st[sts[i]]) { f[r.r] = [Math.round(ixMed(st[sts[i]])), st[sts[i]].length]; break; }
+    });
+    return { p: p, f: f };
+  }
+  /* the world rows for month k, shaped like F.bench, from F.wm */
+  function ixMonthBench(F, k) {
+    var W = agA(F.wm);
+    return agA(F.bench).map(function (b, i) {
+      var s = agO(W[i]), j = agA(s.m).indexOf(k);
+      return j < 0 || agA(s.rs)[j] == null ? [b[0], null, "no price that month", null, b[4]] : [b[0], s.rs[j], agFx(s.nat[j], 2) + " " + agS(s.unit), k, b[4]];
+    });
+  }
   function ixTop(x, F) {
-    var I = IX.idx, name = x[0], S = IX_STATE, cities = agA(I.cities), JH = I.jh;
+    var I = IX.idx, name = x[0], S = IX_STATE, cities = agA(I.cities), JH = I.jh, per = S.per;
+    if (per) {
+      var PF = ixMonthPF(I, name, per);
+      if (!PF) return '<p class="ix-sub">Loading the ' + ixMlab(per) + " prices&hellip;</p>";
+      F = { p: PF.p, f: PF.f, bench: ixMonthBench(F, per) };
+      if (S.ord === "new") S.ord = "list";
+    }
     var P = function (r) { return agO(F.p)[r.r] || null; }, FL = function (r) { return !P(r) ? agO(F.f)[r.r] || null : null; };
     var J = JH && P(JH) ? P(JH)[0] : null, priced = cities.filter(P), top = priced.filter(function (r) { return r.t; }), B = agA(F.bench)[0];
     var tile = function (cls, k, v, s) { return '<div class="ix-tile' + cls + '"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="s">' + s + "</span></div>"; };
     var tiles = '<div class="ix-tiles">' +
-      tile(" dark", "Jhansi", J == null ? "no price" : ixRs(J), J == null ? "no Jhansi mandi in 30 days" : "per quintal &middot; " + P(JH)[2] + " mandis") +
+      tile(" dark", "Jhansi", J == null ? "no price" : ixRs(J), J == null ? (per ? "no Jhansi mandi in " + ixMlab(per) : "no Jhansi mandi in 30 days") : "per quintal &middot; " + P(JH)[2] + " mandis" + (per ? " &middot; " + ixMlab(per) + " average" : "")) +
       tile("", "Your 51 cities", ixRs(ixMed(top.map(function (r) { return P(r)[0]; }))), "median &middot; " + top.length + " of 51 reported") +
       tile("", "All 250 cities", ixRs(ixMed(priced.map(function (r) { return P(r)[0]; }))), "median &middot; " + priced.length + " of 250 reported") +
-      tile("", "World price", B ? ixRs(B[1]) : IX_D, B ? esc(B[0]) + " &middot; " + esc(B[2]) + (J != null ? " &middot; Jhansi " + ixSg(J - B[1]).replace(/<[^>]+>/g, "") : "") : "no world exchange price for " + esc(name)) + "</div>";
+      tile("", "World price", B && B[1] != null ? ixRs(B[1]) : IX_D, B ? esc(B[0]) + " &middot; " + esc(B[2]) + (J != null && B[1] != null ? " &middot; Jhansi " + ixSg(J - B[1]).replace(/<[^>]+>/g, "") : "") : "no world exchange price for " + esc(name)) + "</div>";
     var row = function (r) {
       var p = P(r), f = FL(r), home = JH && r.r === JH.r ? " home" : "";
-      if (p) return '<tr class="' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + " &middot; " + p[2] + (p[2] === 1 ? " mandi" : " mandis") + " &middot; " + ixAgo(p[3]) + '</small></td><td class="n"><b>' + ixRs(p[0]) + '</b></td><td class="n">' + (home || J == null ? IX_D : ixSg(p[0] - J)) + '</td><td class="n">' + (p[1] != null ? ixSg(p[0] - p[1]) : IX_D) + "</td></tr>";
+      if (p) return '<tr class="' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + " &middot; " + p[2] + (p[2] === 1 ? " mandi" : " mandis") + " &middot; " + (per ? ixMlab(per) : ixAgo(p[3])) + '</small></td><td class="n"><b>' + ixRs(p[0]) + '</b></td><td class="n">' + (home || J == null ? IX_D : ixSg(p[0] - J)) + '</td><td class="n">' + (p[1] != null ? ixSg(p[0] - p[1]) : IX_D) + "</td></tr>";
       if (f) return '<tr class="' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + ' &middot; <span class="ix-fill">state price</span>, ' + f[1] + ' mandis</small></td><td class="n"><b class="ix-fill">' + ixRs(f[0]) + '</b></td><td class="n">' + (J == null ? IX_D : ixSg(f[0] - J)) + '</td><td class="n">' + IX_D + "</td></tr>";
       return '<tr class="none' + home + '"><td><b>' + esc(r.c) + "</b><small>" + esc(r.s) + (r.m ? "" : " &middot; no mandi") + '</small></td><td class="n" colspan="3">no price</td></tr>';
     };
@@ -15916,22 +15982,23 @@ body { letter-spacing: -.003em; }
     var sorts = {
       list: function (a, b) { return a.r - b.r; },
       cheap: function (a, b) { return rank(a) - rank(b) || (val(a) || 0) - (val(b) || 0) || a.r - b.r; },
+      dear: function (a, b) { return rank(a) - rank(b) || (val(b) || 0) - (val(a) || 0) || a.r - b.r; },
       "new": function (a, b) { return rank(a) - rank(b) || (P(a) && P(b) ? P(a)[3] - P(b)[3] : 0) || (val(a) || 0) - (val(b) || 0) || a.r - b.r; }
     };
     if (!sorts[S.ord]) S.ord = "list";
     if (S.set !== "250") S.set = "51";
     var list = cities.filter(function (r) { return S.set === "250" || r.t; }).sort(sorts[S.ord]), np = list.filter(P).length;
-    var how = { list: S.set === "51" ? "in your order" : "in the order of your 250 list", cheap: "cheapest first", "new": "latest report first" }[S.ord];
+    var how = { list: S.set === "51" ? "in your order" : "in the order of your 250 list", cheap: "cheapest first", dear: "dearest first: where it sells for most", "new": "latest report first" }[S.ord];
     var seg = function (attr, v, cur, lab) { return '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + (cur === v) + '">' + lab + "</button>"; };
     var india = '<div class="ix-card"><div class="ix-bar"><h3>India &middot; ' + esc(name) + '</h3><span class="ix-segs">' +
       '<span class="ix-seg" role="group" aria-label="Cities">' + seg("data-ix-set", "51", S.set, "51 cities") + seg("data-ix-set", "250", S.set, "All 250") + "</span>" +
-      '<span class="ix-seg" role="group" aria-label="Order">' + seg("data-ix-ord", "list", S.ord, "Your order") + seg("data-ix-ord", "cheap", S.ord, "Cheapest first") + seg("data-ix-ord", "new", S.ord, "Latest") + "</span></span></div>" +
-      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
-      '<tr class="grp"><td colspan="4" style="background:' + (S.set === "51" ? "rgba(29,95,168,.10)" : "var(--surface-2)") + '">' + (S.set === "51" ? "Your 51 cities" : "All 250 cities") + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
+      '<span class="ix-seg" role="group" aria-label="Order">' + seg("data-ix-ord", "list", S.ord, "Your order") + seg("data-ix-ord", "cheap", S.ord, "Cheapest first") + seg("data-ix-ord", "dear", S.ord, "Dearest first") + (per ? "" : seg("data-ix-ord", "new", S.ord, "Latest")) + "</span></span></div>" +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">' + (per ? "1 month" : "1 week") + '</th></tr></thead><tbody>' +
+      '<tr class="grp"><td colspan="4" style="background:' + (S.set === "51" ? "rgba(29,95,168,.10)" : "var(--surface-2)") + '">' + (S.set === "51" ? "Your 51 cities" : "All 250 cities") + (per ? " &middot; " + ixMlab(per) : "") + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
       list.map(row).join("") + "</tbody></table></div>" +
-      '<p class="ix-sub" style="margin:0">Mandi modal price, newest 7 days. ' + (cities.some(FL) ? '<span class="ix-fill">State price</span> = the state&rsquo;s mandis, where the city has none. ' : "") + "1 week = change against the 7 days before.</p></div>";
-    var h = '<tr class="grp"><td colspan="4">World price</td></tr>';
-    h += agA(F.bench).map(function (b) { return "<tr><td><b>" + esc(b[0]) + "</b><small>" + esc(b[4]) + '</small></td><td class="n"><b>' + ixRs(b[1]) + '</b></td><td class="n">' + esc(b[2]) + "</td><td>" + ixDlab(b[3]) + "</td></tr>"; }).join("") ||
+      '<p class="ix-sub" style="margin:0">' + (per ? "Mandi modal price, " + ixMlab(per) + " average (each mandi&rsquo;s monthly mean, the middle of the city&rsquo;s mandis). " : "Mandi modal price, newest 7 days. ") + (cities.some(FL) ? '<span class="ix-fill">State price</span> = the state&rsquo;s mandis, where the city has none. ' : "") + (per ? "1 month = change against the month before." : "1 week = change against the 7 days before.") + "</p></div>";
+    var h = '<tr class="grp"><td colspan="4">World price' + (per ? " &middot; " + ixMlab(per) + " average" : "") + "</td></tr>";
+    h += agA(F.bench).map(function (b) { return "<tr" + (b[1] == null ? ' class="none"' : "") + "><td><b>" + esc(b[0]) + "</b><small>" + esc(b[4]) + '</small></td><td class="n"><b>' + ixRs(b[1]) + '</b></td><td class="n">' + esc(b[2]) + "</td><td>" + (per ? (b[3] ? ixMlab(b[3]) : IX_D) : ixDlab(b[3])) + "</td></tr>"; }).join("") ||
       '<tr class="none"><td colspan="4">No world exchange or World Bank price for ' + esc(name) + "</td></tr>";
     IX_RINGS.forEach(function (g) {
       h += '<tr class="grp"><td colspan="4" style="background:' + g[2] + '">' + g[1] + "</td></tr>";
@@ -15943,7 +16010,7 @@ body { letter-spacing: -.003em; }
     });
     var world = '<div class="ix-card"><div class="ix-bar"><h3>International &middot; ' + esc(name) + '</h3><span class="ix-sub">nearest to India first</span></div>' +
       '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Market</th><th class="n">&#8377; / qtl</th><th class="n">Local</th><th>Updated</th></tr></thead><tbody>' + h + "</tbody></table></div>" +
-      '<p class="ix-sub" style="margin:0">World price: World Bank monthly and exchange futures, in &#8377; per quintal at today&rsquo;s rate. City prices abroad fill in as each country&rsquo;s source is added.</p></div>';
+      '<p class="ix-sub" style="margin:0">World price: World Bank monthly and exchange futures' + (per ? " (the month&rsquo;s average)" : "") + ", in &#8377; per quintal at today&rsquo;s rate. City prices abroad fill in as each country&rsquo;s source is added.</p></div>";
     return tiles + '<div class="ix-side">' + india + world + "</div>";
   }
 
@@ -16067,7 +16134,11 @@ body { letter-spacing: -.003em; }
       g += (useIdx ? '<path d="' + path(pW, 45 * IX_DAY) + '" fill="none" stroke="#7a8491" stroke-width="2.2" stroke-dasharray="6 5"></path>' + dots(pW, "#7a8491") : "") +
         '<path d="' + path(pA) + '" fill="none" stroke="#1d5fa8" stroke-width="2.4"></path>' + dots(pA, "#1d5fa8") + '<path d="' + path(pJ) + '" fill="none" stroke="#b4530a" stroke-width="2.4"></path>' + dots(pJ, "#b4530a");
       var per = { d: "daily", w: "weekly", m: "monthly" }[DD ? SP[1] : "m"], wl = Wd && Wd.m.length ? Wd.m[Wd.m.length - 1] : "";
-      chart = '<svg viewBox="0 0 ' + Wv + " " + H + '" role="img" aria-label="' + name + ' price, India and world">' + g + "</svg>" +
+      g += '<line id="ix-hl" x1="0" x2="0" y1="' + Tp + '" y2="' + (H - Bt) + '" stroke="currentColor" stroke-opacity="0"></line>';
+      IX_CH = { X: X, t0: t0, t1: t1, L: L, R: R, Wv: Wv, gap: gapMs, monthly: per === "monthly", unit: Wd ? agS(Wd.unit) : "",
+        s: [["All India", "#1d5fa8", sA, 0], ["Jhansi", "#b4530a", sJ, 0]].concat(useIdx ? [["World", "#7a8491", sW, 1]] : []) };
+      chart = '<div id="ix-chw"><svg viewBox="0 0 ' + Wv + " " + H + '" role="img" aria-label="' + name + ' price, India and world">' + g + "</svg></div>" +
+        '<div class="mn-hov" id="ix-hov">Move over the chart to read each point.</div>' +
         '<div class="ix-keys"><b style="color:#1d5fa8">&#9473; All India</b><b style="color:#b4530a">&#9473; Jhansi</b>' +
         (useIdx ? '<b style="color:#7a8491">&#9477; World (' + esc(Wd.lab) + ", monthly)</b><span>India " + per + " &middot; % change from the first point: one scale for &#8377; and US$</span>"
           : "<span>&#8377; per quintal, " + per + (Wd ? " &middot; the world price is monthly (latest " + (wl ? IX_MON[+wl.slice(5) - 1] + " " + wl.slice(0, 4) : "&mdash;") + "), too few points to draw over this period" : " &middot; no world price for " + name) + "</span>") + "</div>";
@@ -16126,8 +16197,9 @@ body { letter-spacing: -.003em; }
   }
   if (typeof document !== "undefined") {
     document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("[data-ix-ord], [data-ix-set], [data-ix-span]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("[data-ix-ord], [data-ix-set], [data-ix-span], [data-ix-per]") : null;
       if (!t || !document.getElementById("ix-root")) return;
+      if (t.hasAttribute("data-ix-per")) IX_STATE.per = t.getAttribute("data-ix-per") || "";
       if (t.hasAttribute("data-ix-ord")) IX_STATE.ord = t.getAttribute("data-ix-ord");
       if (t.hasAttribute("data-ix-set")) IX_STATE.set = t.getAttribute("data-ix-set");
       if (t.hasAttribute("data-ix-span")) {
@@ -16140,6 +16212,7 @@ body { letter-spacing: -.003em; }
     });
     document.addEventListener("change", function (e) {
       var t = e.target;
+      if (t && t.hasAttribute && t.hasAttribute("data-ix-month") && IX.idx) { IX_STATE.per = t.value || ""; ixSave(); ixRefresh(); return; }
       if (!t || !t.hasAttribute || !t.hasAttribute("data-ix-cat") || !IX.idx) return;
       IX_STATE.cat = t.value || null;
       var x = ixCur();
@@ -16150,6 +16223,17 @@ body { letter-spacing: -.003em; }
       ixSave(); ixRefresh();
       var cb = document.getElementById("ix-cb");
       if (cb) cb.focus();
+    });
+    document.addEventListener("mousemove", function (e) {
+      var svg = e.target && e.target.closest ? e.target.closest("#ix-chw svg") : null, C = IX_CH;
+      if (!svg || !C) return;
+      var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * C.Wv;
+      var t = C.t0 + (px - C.L) / (C.Wv - C.L - C.R) * (C.t1 - C.t0);
+      var near = function (ser) { var b = null; ser.forEach(function (p) { if (!b || Math.abs(p[0] - t) < Math.abs(b[0] - t)) b = p; }); return b && Math.abs(b[0] - t) <= C.gap ? b : null; };
+      var d = new Date(t), lab = C.monthly ? IX_MON[d.getUTCMonth()] + " " + d.getUTCFullYear() : d.getUTCDate() + " " + IX_MON[d.getUTCMonth()] + " " + d.getUTCFullYear();
+      var hv = document.getElementById("ix-hov"), hl = document.getElementById("ix-hl");
+      if (hv) hv.innerHTML = "<b>" + lab + "</b> &middot; " + C.s.map(function (x) { var p = near(x[2]); return '<span style="color:' + x[1] + '">' + x[0] + " " + (!p ? "&mdash;" : x[3] ? agFx(p[1], 2) + " " + esc(C.unit) : ixRs(p[1])) + "</span>"; }).join(" &middot; ");
+      if (hl) { var xx = Math.max(C.L, Math.min(C.Wv - C.R, px)); hl.setAttribute("x1", xx); hl.setAttribute("x2", xx); hl.setAttribute("stroke-opacity", ".35"); }
     });
     document.addEventListener("focusin", function (e) { if (e.target && e.target.id === "ix-cb") { e.target.select(); ixOpenList(); } });
     document.addEventListener("input", function (e) { if (e.target && e.target.id === "ix-cb") ixOpenList(); });
@@ -18002,7 +18086,7 @@ body { letter-spacing: -.003em; }
       MN.idx = r[0]; MN.cities = r[1] && Array.isArray(r[1].cities) ? r[1].cities : [];
       MN.P = mnPrep();
     }).catch(function (e) { MN.err = agS(e && e.message) || "could not be read"; MN.idx = null; })
-      .then(function () { MN.dload.idx = false; mnRefresh(); });
+      .then(function () { MN.dload.idx = false; mnRefresh(); if (typeof ixRefresh === "function" && document.getElementById("ix-root")) ixRefresh(); });
   }
   function mnPrep() {
     var I = MN.idx, P = {}, re = {};
@@ -18139,11 +18223,7 @@ body { letter-spacing: -.003em; }
       ok = false;
       if (!MN.fl["m" + cid]) {
         MN.fl["m" + cid] = true;
-        getJson("mandidb/mon/c" + cid + ".json").then(function (F) {
-          var cols = agA(agO(F).cols), im = cols.indexOf("m"), io = cols.indexOf("month"), iv = cols.indexOf("modal");
-          var mo = agA(agO(F).months).map(function (k) { return mnMIdx(agS(k)); });
-          MN.mon[cid] = { n: P.nMon, r: agA(agO(F).rows).filter(function (r) { return r[iv] > 0 && mo[r[io]] >= 0 && mo[r[io]] < P.nMon; }).map(function (r) { return [r[im], mo[r[io]], r[iv]]; }) };
-        }).catch(function () { MN.mon[cid] = { n: P.nMon, r: [] }; })
+        getJson("mandidb/mon/c" + cid + ".json").then(function (F) { MN.mon[cid] = mnParseMon(F); }).catch(function () { MN.mon[cid] = { n: P.nMon, r: [] }; })
           .then(function () { delete MN.fl["m" + cid]; mnRefreshAna(); });
       }
     }
@@ -18160,6 +18240,11 @@ body { letter-spacing: -.003em; }
       }
     }
     return ok;
+  }
+  function mnParseMon(F) {
+    var P = MN.P, cols = agA(agO(F).cols), im = cols.indexOf("m"), io = cols.indexOf("month"), iv = cols.indexOf("modal");
+    var mo = agA(agO(F).months).map(function (k) { return mnMIdx(agS(k)); });
+    return { n: P.nMon, r: agA(agO(F).rows).filter(function (r) { return r[iv] > 0 && mo[r[io]] >= 0 && mo[r[io]] < P.nMon; }).map(function (r) { return [r[im], mo[r[io]], r[iv]]; }) };
   }
   /* median by month (or day) of the mandis that pass has(); need = fewest mandis */
   function mnSeries(F, has, need) {
