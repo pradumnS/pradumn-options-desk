@@ -16283,6 +16283,310 @@ body { letter-spacing: -.003em; }
     });
   }
 
+  /* ================= EXPLAIN ANY NUMBER (tdx*, Trading data) =================
+     Every number on the Trading data page opens a small box: what it is, a
+     worked example, how to read it, and what number is good. A module can
+     register its own wording (tdxReg -> data-tdx on the element); everything
+     else is explained from its column header, row, tile label or sentence. */
+  var TDX = { rich: {}, n: 0 };
+  function tdxReset(ns) { TDX.rich[ns] = []; }
+  /* e = [title, big figure, what, example, how to read, what is good, optional action {label, run}] */
+  function tdxReg(ns, e) { (TDX.rich[ns] = TDX.rich[ns] || []).push(e); return ' data-tdx="' + ns + ":" + (TDX.rich[ns].length - 1) + '"'; }
+  function tdxTxt(el) { return el ? String(el.innerText || el.textContent || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : ""; }
+  function tdxEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function tdxNum(s) { var m = String(s).replace(/\u2212/g, "-").replace(/[,\u20b9\s]/g, "").match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; }
+  function tdxRs(v) { if (v == null || isNaN(v)) return "&mdash;"; return (v < 0 ? "&minus;" : "") + "&#8377;" + Math.abs(Math.round(v)).toLocaleString("en-IN"); }
+  function tdxLk(v) { var a = Math.abs(v); return "&#8377;" + (a >= 1e7 ? (a / 1e7).toFixed(2) + " crore" : a >= 1e5 ? (a / 1e5).toFixed(2) + " lakh" : Math.round(a).toLocaleString("en-IN")); }
+  var TDX_MON = { jan: "January", feb: "February", mar: "March", apr: "April", may: "May", jun: "June", jul: "July", aug: "August", sep: "September", oct: "October", nov: "November", dec: "December" };
+  var TDX_PER = { "1w": ["week", 2, 5], "1week": ["week", 2, 5], "week": ["week", 2, 5], "1m": ["month", 5, 10], "3m": ["3 months", 10, 20], "6m": ["6 months", 15, 25], "1y": ["year", 20, 35], "changein1year": ["year", 20, 35] };
+  /* the element's context: tab, section, column, row, tile label, sentence */
+  function tdxCtx(el) {
+    var c = { el: el, val: tdxTxt(el), col: "", row: "", sec: "", lab: "", note: "", sent: "", rowEl: null };
+    var sec = el.closest("section, .card, .ix-card, .mi-card, .rx-sec, .sec");
+    var h = sec && sec.querySelector("h2, h3, .ix-h, .mi-h");
+    c.sec = tdxTxt(h);
+    var td = el.closest("td");
+    if (td) {
+      var tr = td.parentNode, tb = td.closest("table"), i = 0, p = td;
+      while ((p = p.previousElementSibling)) i += p.colSpan || 1;
+      var hr = tb.tHead && tb.tHead.rows.length ? tb.tHead.rows[tb.tHead.rows.length - 1] : tb.rows[0], j = 0;
+      if (hr && hr !== tr) for (var k = 0; k < hr.cells.length; k++) { if (j <= i && i < j + (hr.cells[k].colSpan || 1)) { c.col = tdxTxt(hr.cells[k]); break; } j += hr.cells[k].colSpan || 1; }
+      c.row = tr.cells[0] && tr.cells[0] !== td ? tdxTxt(tr.cells[0].querySelector("b") || tr.cells[0]).replace(/^\d+\.\s*/, "") : "";
+      c.first = tr.cells[0] === td;
+      c.rowEl = tr;
+      c.rowCells = [];
+      for (var q = 0; q < tr.cells.length; q++) { c.rowCells.push([hr && hr !== tr ? tdxTxt(hr.cells[q]) : "", tdxTxt(tr.cells[q])]); }
+    } else {
+      var tile = tdxTile(el);
+      if (tile) {
+        c.lab = tdxTxt(tile.querySelector(".k")); c.note = tdxTxt(tile.querySelector(".s"));
+        var v = tile.querySelector(".v"); if (v && v.contains(el)) c.val = tdxTxt(v);
+        if (c.note && tile.querySelector(".s").contains(el)) { c.sent = c.note; }
+      } else {
+        var par = el.parentElement;
+        while (par && tdxTxt(par).length < tdxTxt(el).length + 8 && par.parentElement && !par.matches("section, .card")) par = par.parentElement;
+        c.sent = tdxTxt(par).slice(0, 260);
+        var kk = par && par.querySelector(".k, .mh-k, .mi-k"); if (kk && !kk.contains(el)) c.lab = tdxTxt(kk);
+        var pv = el.previousElementSibling, nx = el.nextElementSibling;
+        var okLab = function (x) { return x && x.length <= 30 && (/^\d{4}$/.test(x) || !/\d/.test(x)); };
+        if (!c.lab && pv && okLab(tdxTxt(pv))) c.lab = tdxTxt(pv);
+        var pt = tdxTxt(el.parentElement).replace(c.val, "").replace(/^\s+|\s+$/g, "");
+        if (!c.lab && okLab(pt)) c.lab = pt;
+        if (nx && tdxTxt(nx).length <= 12) c.after = tdxTxt(nx);
+        /* bars of a 12-month season chart: the bar's place gives the month */
+        var bar = el.parentElement, bs = bar && bar.parentElement ? bar.parentElement.children : [];
+        if (bs.length === 12) { for (var b = 0; b < 12; b++) if (bs[b] === bar) c.mon = b; }
+      }
+    }
+    var m = c.sec.match(/\u00b7\s*(.+)$/), cb = document.querySelector('#content input[role=combobox], [data-tdx-root] input[role=combobox], #content input[list]');
+    c.crop = m ? m[1] : cb && cb.value ? cb.value : "this crop";
+    var st = tdxTxt(sec).slice(0, 400), um = st.match(/US cents\/\w+|USD\/\w+|US\$\/\w+|cents per \w+/i);
+    c.num = tdxNum(c.val); c.pct = /%/.test(c.val); c.rs = /\u20b9/.test(c.val); c.signed = /^[+\u2212-]/.test(c.val);
+    c.colL = c.col.toLowerCase(); c.labL = c.lab.toLowerCase(); c.sentL = c.sent.toLowerCase();
+    c.where = c.row || c.lab || c.sec;
+    c.secL = c.sec.toLowerCase();
+    c.unit = c.rs || /\u20b9|qtl|quintal/i.test(st) && !um ? "&#8377;/quintal" : um ? um[0] : /futures|exchange|bushel/i.test(st) ? "the exchange's own unit" : "&#8377;/quintal";
+    return c;
+  }
+  function tdxSame(c, re) { if (!c.rowCells) return null; for (var i = 0; i < c.rowCells.length; i++) if (re.test(c.rowCells[i][0])) return tdxNum(c.rowCells[i][1]); return null; }
+  /* rules: first one whose test passes writes the box */
+  var TDX_RULES = [
+    [function (c) { return c.mon != null && c.num != null && /season|cheap and dear|month/i.test(c.sec + " " + c.sent); }, function (c) {
+      var mon = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][c.mon], p = c.num;
+      return [mon + " &middot; usual season", c.val + "%", "How far the " + mon + " price usually sits from the year's average. " + c.val + " means " + Math.abs(p) + "% " + (p >= 0 ? "above" : "below") + " the average.",
+        "If the year's average is &#8377;2,500, " + mon + " is usually about " + tdxRs(2500 * (1 + p / 100)) + ".",
+        "Bars below the line are the cheap months (harvest arrivals); above the line, the dear months (stocks running low).",
+        "Buy for stock in a month around &minus;4% or lower and sell around +4% or higher: an 8% swing pays for 3&ndash;4 months of storage and interest."];
+    }],
+    [function (c) { return /^\d{4}$/.test(c.lab) && c.pct; }, function (c) {
+      return [c.lab + " &middot; that month against its year", c.val, "In " + c.lab + ", the month you picked was " + Math.abs(c.num) + "% " + (c.num >= 0 ? "dearer" : "cheaper") + " than " + c.lab + "'s average price.",
+        "If " + c.lab + " averaged &#8377;2,500, this month was about " + tdxRs(2500 * (1 + c.num / 100)) + ".", "Read down the years: if most are the same sign, the season is a habit you can plan on.",
+        "A habit worth trading shows the same sign in about 2 years out of 3 and a size of 3% or more."];
+    }],
+    [function (c) { return /most (dearer|cheaper)|went the other way/i.test(c.lab); }, function (c) {
+      var other = /other way/i.test(c.lab);
+      return [c.lab, c.val, other ? "The worst year for this month's usual direction: the month went " + Math.abs(c.num) + "% the opposite way." : "The biggest gap this month ever had from its year's average: " + c.val + ".",
+        c.note ? tdxEsc(c.note) + "." : "", other ? "This is the risk: a season is a habit, not a rule." : "This is the best case, not the usual case.",
+        other ? "If you plan a stock trade on the season, make sure you can live through a year like this one." : "Plan on the 'On average' figure; treat this one as a lucky year."];
+    }],
+    [function (c) { return /^(dates on file|cases|episodes|weeks|spells|years)$/i.test(c.col || c.lab) && c.num != null && !c.pct && !c.rs; }, function (c) {
+      return [c.where + " &middot; how many", c.val, "How many past cases the desk has on file for this row.", c.num + " cases: each figure next to it is an average of these.",
+        "More cases = a more trustworthy average.", "30 or more is solid; under 10 is thin, so read the average as a rough hint."];
+    }],
+    [function (c) { return /^(low|high)$/i.test(c.col) && c.row && c.num != null; }, function (c) {
+      var lo = /low/i.test(c.col), pc = (c.row.match(/(\d+)\s*%/) || [])[1], band = /(\d+)-(\d+)%/.exec(c.row);
+      return [c.row + " &middot; " + c.col.toLowerCase() + " edge", c.val, "The " + (lo ? "lower" : "upper") + " edge of the expected range: the band where the price should end by the next expiry" + (pc ? " about " + pc + "% of the time" : band ? " in " + (band[2] - band[1]) + "% of past cases" : "") + ".",
+        "If it ends " + (lo ? "below" : "above") + " " + c.val + ", the move was bigger than this band allows.", "Sigma bands come from volatility; History bands from past moves of the same length; Implied from option prices.",
+        "Sell options outside the 2-sigma edges only with a stop; inside the 1-sigma band, price spends most of its time."];
+    }],
+    [function (c) { return /^move$/i.test(c.col) && /\u00b1/.test(c.val); }, function (c) {
+      return [c.row + " &middot; move", c.val, "How far the price can go either way by the next expiry inside this band.", "At 445, " + c.val + " is about &plusmn;" + Math.round(445 * c.num / 100 * 10) / 10 + " points.",
+        "The band edges are the Low and High next to it.", "A bigger figure means a jumpier market: smaller positions, wider stops."];
+    }],
+    [function (c) { return /^\d+(\.\d+)?x/.test(c.val); }, function (c) {
+      return [c.where + " &middot; " + (c.col || "ratio"), c.val, "How big the price move is on this report day compared with an ordinary day. " + c.val.split(" ")[0] + " means " + c.num + " times a normal day's move.",
+        "If an ordinary day moves 1%, a report day moves about " + c.num + "%.", "Above 1x: the report moves the market. Around 1x: it hardly matters.",
+        "1.5x or more is a report to plan around: smaller size before it, or wait for it."];
+    }],
+    [function (c) { return /latest price|last price|^price$/i.test(c.lab || c.col) && c.num != null && !c.rs; }, function (c) {
+      return [c.lab || c.col, c.val, "The latest settlement price of this futures contract, in the exchange's own unit (for example US cents per bushel on CBOT, or rupees per quintal on NCDEX).",
+        "Corn at 445.25 cents a bushel is US$4.45 a bushel, about US$175 a tonne.", "Compare it with the lowest and highest tiles and the year table to see whether it is cheap or dear for its history.",
+        "In the lower third of its 5-year range = cheap; upper third = dear. A long low price often precedes farmers planting less."];
+    }],
+    [function (c) { return /lowest|highest/i.test(c.lab) && /\u00b7|\u2013/.test(c.val); }, function (c) {
+      var p = c.val.replace(/,/g, "").match(/\d+(\.\d+)?/g) || [];
+      return [c.lab, c.val, "The lowest and the highest price on file for this contract" + (c.note ? " (" + tdxEsc(c.note) + ")" : "") + ".", p[1] ? "The top was " + Math.round(p[1] / p[0] * 10) / 10 + " times the bottom." : "",
+        "Shows how far this market can swing over many years.", "Today's price closer to the low end = historically cheap; near the high = historically dear."];
+    }],
+    [function (c) { return /^(1 ?w|1 ?week|week|1 ?m|3 ?m|6 ?m|1 ?y|change in 1 year)$/i.test(c.col || c.lab) && (c.pct || c.rs || c.num === 0); }, function (c) {
+      if (!c.pct) {
+        var pr = tdxSame(c, /\u20b9 ?\/ ?qtl|^now$/i), pd = pr && c.num ? Math.round(c.num / (pr - c.num) * 1000) / 10 : 0;
+        return [c.where + " &middot; change in a week", c.val, c.num ? "How much the price here moved in the last week: " + tdxRs(Math.abs(c.num)) + " a quintal " + (c.num > 0 ? "dearer" : "cheaper") + " than a week ago." : "The price here is the same as a week ago.",
+          pr ? "Now " + tdxRs(pr) + "; a week ago " + tdxRs(pr - c.num) + (pd ? " (" + (pd > 0 ? "+" : "&minus;") + Math.abs(pd) + "%)." : ".") : "On 100 quintals that is " + tdxLk(Math.abs(c.num) * 100) + ".",
+          "Plus = getting dearer, minus = getting cheaper. One mandi can jump on a single big or poor-grade lot; check whether nearby mandis moved too.",
+          "Within &plusmn;2% (about &plusmn;&#8377;50 on &#8377;2,500) is normal for a week. Beyond &plusmn;5% is a big move: find out why before you trade on it."];
+      }
+      var per = TDX_PER[(c.col || c.lab).toLowerCase().replace(/\s+/g, "")] || ["period", 5, 10], p = c.num, now = tdxSame(c, /^(now|\u20b9 ?\/ ?qtl)$/i);
+      return [c.where + " &middot; change in a " + per[0], c.val,
+        "How much the price moved in the last " + per[0] + ". " + c.val + " means it is " + Math.abs(p) + "% " + (p >= 0 ? "dearer" : "cheaper") + " than a " + per[0] + " ago.",
+        now ? "Now " + tdxRs(now) + "; a " + per[0] + " ago it was about " + tdxRs(now / (1 + p / 100)) + "." : "A price of &#8377;2,500 with " + c.val + " was about " + tdxRs(2500 / (1 + p / 100)) + " a " + per[0] + " ago.",
+        "Plus = getting dearer, minus = getting cheaper. If only one place moved and All India did not, the cause is local (rain, a holiday, one big buyer).",
+        "Normal: within &plusmn;" + per[1] + "%. Big: beyond &plusmn;" + per[2] + "%. " + (Math.abs(p) > per[2] ? "<b>This is a big move.</b> " : Math.abs(p) <= per[1] ? "This is a normal move. " : "This is a fair-sized move. ") + "Falling prices suit a buyer who will stock; rising prices suit someone selling stock."];
+    }],
+    [function (c) { return /vs jhansi/i.test(c.col) || /jhansi/i.test(c.sentL) && c.rs && c.signed; }, function (c) {
+      var d = c.num;
+      return [c.where + " &middot; against Jhansi", c.val, "Price here minus the price in Jhansi, per quintal. " + (d >= 0 ? c.val + " means this market pays " + tdxRs(Math.abs(d)) + " more than Jhansi." : c.val + " means it is " + tdxRs(Math.abs(d)) + " cheaper than Jhansi."),
+        "On one truck of 100 quintals that is " + tdxLk(Math.abs(d) * 100) + ". Freight from Jhansi is about &#8377;0.40 per quintal per km: Delhi ~&#8377;170, Mumbai ~&#8377;430.",
+        "Plus = a place to sell to. Minus = a place to buy from. Part of any gap is grade and local fees.",
+        "Worth a truck only if the gap is bigger than freight + 2&ndash;3% commission + about 1% loss. Under &#8377;100 is noise."];
+    }],
+    [function (c) { return /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(c.col) && /^\d{4}$/.test(c.row) && c.num != null; }, function (c) {
+      var mon = TDX_MON[c.colL.slice(0, 3)], avg = tdxSame(c, /year ?avg|average/i), cur = c.rs || c.unit.indexOf("quintal") > 0 ? tdxRs(c.num) : c.val;
+      var rowN = (c.rowCells || []).map(function (x) { return /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(x[0]) ? [x[0], tdxNum(x[1])] : null; }).filter(function (x) { return x && x[1] != null; });
+      var lo = rowN.slice().sort(function (a, b) { return a[1] - b[1]; })[0], hi = rowN.slice().sort(function (a, b) { return b[1] - a[1]; })[0];
+      return [mon + " " + c.row, c.val, "The average price of " + c.crop + " in " + mon + " " + c.row + (c.unit.indexOf("quintal") > 0 ? ", in &#8377; per quintal (100 kg)." : ", in " + c.unit + "."),
+        avg ? c.val + " against that year's average " + avg.toLocaleString("en-IN") + ": " + Math.abs(Math.round((c.num / avg - 1) * 1000) / 10) + "% " + (c.num >= avg ? "above" : "below") + "." :
+          lo && hi && lo[1] ? "In " + c.row + " the price ran from " + lo[1].toLocaleString("en-IN") + " (" + lo[0] + ") to " + hi[1].toLocaleString("en-IN") + " (" + hi[0] + "); " + mon + " was " + Math.round((c.num / lo[1] - 1) * 1000) / 10 + "% above the cheapest month." : "Read along the row to see how the price moved through " + c.row + ".",
+        "Read across a row to see the season: the cheap months usually come with the harvest, the dear ones when stocks run low. Read down a column to compare years.",
+        "Buy for stock in the cheap months and sell in the dear ones, but only if the gap beats storage and interest (about 1&ndash;1.5% a month)."];
+    }],
+    [function (c) { return /year ?avg|^average$/i.test(c.col); }, function (c) {
+      return ["Average for " + c.row, c.val, "The average of the 12 monthly prices in " + c.row + ".", "Compare it with the year above or below to see whether " + c.crop + " got dearer or cheaper year on year.",
+        "A month above the average is a dear month; below it, a cheap month.", "A rise of 5&ndash;10% a year is ordinary inflation; 20%+ means a short crop or strong demand."];
+    }],
+    [function (c) { return /updated|date|as of/i.test(c.col) || /^\d{1,2} [A-Z][a-z]{2}( \d{4})?$/.test(c.val); }, function (c) {
+      return [c.where + " &middot; date", c.val, "The date of the newest price in this row.", "A price from 28 Dec read on 30 Dec is 2 days old.",
+        "Mandis close on holidays and some report only a few days a week.", "Within a week is fresh. Older than two weeks: few trades, so treat the price with care."];
+    }],
+    [function (c) { return /reported|mandis|reports|cities/i.test(c.sentL || c.note) && /\bof \d+|\d+ mandis|\d+ reports/i.test(c.val); }, function (c) {
+      var n = tdxNum(c.val);
+      return ["How many reported", c.val, "How many mandis or cities sent a price for " + c.crop + " in this period.", n + " places reporting means the middle price comes from " + n + " separate markets.",
+        "More places = a more reliable price that one big lot cannot swing.", "20 or more is solid; under 5 is thin, so check before you trust it."];
+    }],
+    [function (c) { return /\u2013|\bto\b/.test(c.val) && c.num != null && !c.pct; }, function (c) {
+      var p = c.val.replace(/\u2212/g, "-").replace(/,/g, "").match(/-?\d+(\.\d+)?/g) || [], lo = +p[0], hi = +p[1];
+      return [(c.lab || c.where) + " &middot; range", c.val, "The lowest and highest price in this period.", hi ? "From " + lo.toLocaleString("en-IN") + " to " + hi.toLocaleString("en-IN") + ": the top was " + Math.round((hi / lo - 1) * 100) + "% above the bottom." : c.val,
+        "Today's price near the bottom of the range = cheap for this period; near the top = dear.", "For a buyer, the lower third of the range is the good zone; for a seller, the top third."];
+    }],
+    [function (c) { return /\d+ of \d+/.test(c.val); }, function (c) {
+      var p = c.val.match(/(\d+) of (\d+)/);
+      return [(c.lab || c.sec) + " &middot; up years", c.val, "In " + p[1] + " of the last " + p[2] + " years the price rose in this month.", Math.round(p[1] / p[2] * 100) + "% of years.",
+        "Above half: this month usually brings a rise. Below half: usually a fall.", "Trust a season only when it holds in about 2 years out of 3 (" + Math.ceil(p[2] * 2 / 3) + " of " + p[2] + ") or more."];
+    }],
+    [function (c) { return /price, last \d+ years|on average|below the year|above the year/i.test(c.lab + " " + c.sent) && c.pct; }, function (c) {
+      return [(c.lab || c.sec), c.val, "How far this month's price usually sits from the year's average. " + c.val + " means " + Math.abs(c.num) + "% " + (c.num >= 0 ? "above" : "below") + " the average.",
+        "If the year's average is 100, this month is about " + Math.round(100 + c.num) + ".", "Minus months are the cheap season; plus months the dear season.", "A season worth trading is a gap of 5% or more between the cheapest and dearest months, held most years."];
+    }],
+    [function (c) { return c.pct && /above|below/.test(c.val + " " + c.sentL); }, function (c) {
+      return [c.where + " &middot; gap", c.val, "How far this price is from the one it is compared with, in percent. Sentence: &ldquo;" + tdxEsc(c.sent || c.note) + "&rdquo;",
+        "At &#8377;2,500, " + Math.abs(c.num) + "% is about " + tdxRs(25 * Math.abs(c.num)) + " a quintal.", "Above = dearer here; below = cheaper here.", "Gaps under 3% are usually grade and noise; 5%+ is a real difference."];
+    }],
+    [function (c) { return c.rs && c.signed; }, function (c) {
+      return [c.where + " &middot; difference", c.val, "A difference in price per quintal" + (c.sent ? ": &ldquo;" + tdxEsc(c.sent) + "&rdquo;" : "") + ".", "On 100 quintals that is " + tdxLk(Math.abs(c.num) * 100) + ".",
+        "Plus = more than the price it is compared with; minus = less.", "Under &#8377;100 a quintal is noise. A gap that beats freight and commission is worth acting on."];
+    }],
+    [function (c) { return /world/i.test(c.lab + " " + c.row) && c.rs; }, function (c) {
+      var usd = (c.note + " " + c.row).match(/([\d,.]+) ?USD\/mt/);
+      return [(c.lab || c.row).replace(/ \(.*$/, "") + " &middot; world price in rupees", c.val, "The international price of " + c.crop + " turned into rupees per quintal at today&rsquo;s dollar rate" + (usd ? " (from " + usd[1] + " US$ a tonne)" : "") + ". It is not what an importer pays: add freight, duty and port costs.",
+        usd ? usd[1] + " US$ a tonne &divide; 10 quintals &times; the dollar rate &asymp; " + c.val + " a quintal." : "", "Compare it with India&rsquo;s mandi price: if India is far above the world price, imports or lower duty can pull Indian prices down.",
+        "India within about 10% of the world price is normal. India 20%+ above invites imports; far below invites exports, if they are allowed."];
+    }],
+    [function (c) { return c.rs || /\u20b9 ?\/ ?qtl|^now$|local|price/i.test(c.col); }, function (c) {
+      var v = c.num, ctx = c.lab ? c.lab + (c.note ? " (" + c.note + ")" : "") : c.where;
+      var low = /cheap|lowest|low/i.test(c.lab + c.note), hiS = /dear|highest|high/i.test(c.lab + c.note);
+      return [ctx.replace(/^(.{70}).+$/, "$1&hellip;") + " &middot; price", c.val,
+        "The middle (modal) price of " + c.crop + " " + (c.lab ? "for &ldquo;" + tdxEsc(c.lab) + "&rdquo;" : "in " + tdxEsc(c.where)) + ", per quintal (100 kg): the price most lots traded at." + (low ? " This is the cheapest place in the list." : hiS ? " This is the dearest place in the list." : ""),
+        v ? tdxRs(v) + "/qtl = &#8377;" + (v / 100).toFixed(2) + " a kg. One truck of 100 qtl = " + tdxLk(v * 100) + "." : "",
+        "Compare it with Jhansi and All India. &lsquo;Modal&rsquo; ignores the odd very cheap or very dear lot, so it is the fair price of an average lot.",
+        "Buying: lower is better. Selling: higher is better. Near the year's low is a good time to buy for stock; near the high, a good time to sell."];
+    }],
+    [function (c) { return c.pct; }, function (c) {
+      return [c.lab || c.where, c.val, (c.col ? tdxEsc(c.col) + " for " + tdxEsc(c.where) + ": " : "") + c.val + " is a change or gap in percent" + (c.sent ? " (&ldquo;" + tdxEsc(c.sent) + "&rdquo;)" : "") + ".",
+        "At &#8377;2,500, " + Math.abs(c.num) + "% is about " + tdxRs(25 * Math.abs(c.num)) + " a quintal.", "Plus = higher, minus = lower than what it is compared with.", "Within &plusmn;3% is small; beyond &plusmn;10% is a big difference."];
+    }],
+    [function () { return true; }, function (c) {
+      return [c.lab || c.col || c.sec || "Value", c.val, (c.col ? tdxEsc(c.col) + (c.row ? " for " + tdxEsc(c.row) : "") + "." : c.sent ? "&ldquo;" + tdxEsc(c.sent) + "&rdquo;" : tdxEsc(c.sec)), "", "", ""];
+    }]
+  ];
+  function tdxExplain(el) {
+    var r = el.closest("[data-tdx]");
+    if (r) { var a = r.getAttribute("data-tdx").split(":"), e = (TDX.rich[a[0]] || [])[+a[1]]; if (e) return e; }
+    var c = tdxCtx(el);
+    for (var i = 0; i < TDX_RULES.length; i++) if (TDX_RULES[i][0](c)) {
+      var out = TDX_RULES[i][1](c);
+      if (c.rowEl && (c.rowEl.hasAttribute("data-mn-pm") || c.rowEl.hasAttribute("data-mn-pc"))) { var row = c.rowEl; out = out.slice(0, 6).concat([{ label: "See its months", run: function () { row.cells[0].click(); } }]); }
+      return out;
+    }
+    return null;
+  }
+  /* what counts as a number to click */
+  var TDX_SKIP = "button, a, input, select, textarea, label, summary, option, [data-term], .has-term, [role=button], [role=tab], [role=option], [role=combobox], .ix-cbl, .mi-cb, th, svg, canvas, .tdx-pop";
+  function tdxTarget(t, root) {
+    if (!t || !t.closest || !root.contains(t)) return null;
+    var r = t.closest("[data-tdx]"); if (r && root.contains(r)) return r;
+    if (t.closest(TDX_SKIP)) return null;
+    var td = t.closest("td");
+    if (td) { var inner = td.querySelector("[data-tdx]"); if (inner) return inner; if (!/\d/.test(tdxTxt(td)) || td.querySelector("input, select, button")) return null; var tr = td.parentNode; if (tr.cells[0] === td) return null; return t.closest("b, span, small") && td.contains(t) && tdxTxt(td).length > 24 && /\d/.test(tdxTxt(t)) ? t : td; }
+    if (t.closest(".ag-tier, [class*=sub], [class*=src], .sub, .note")) return null;
+    var tile = tdxTile(t);
+    if (tile && root.contains(tile)) { var v = tile.querySelector(".v"); return v && /\d/.test(tdxTxt(v)) ? v : null; }
+    if (t.closest(".k, .mh-k, .mi-k, .ix-keys, .lc-link, [class*=learn]")) return null;
+    if (t.children && t.children.length) return null;
+    var s = tdxTxt(t);
+    return s && /\d/.test(s) && s.length <= 40 && !/^part \d/i.test(s) ? t : null;
+  }
+  /* a tile: a box with a label (.k) and a value (.v) */
+  function tdxTile(t) {
+    var x = t.closest(".ix-tile, .mi-tile, .kp");
+    if (x) return x;
+    for (var p = t, i = 0; p && i < 3; p = p.parentElement, i++) if (p.querySelector && p.querySelector(":scope > .v") && p.querySelector(":scope > .k")) return p;
+    return null;
+  }
+  function tdxRoot(t) { return t && t.closest ? t.closest('#content[data-pg="agri-index"], [data-tdx-root]') : null; }
+  function tdxPop() {
+    var p = document.getElementById("tdx-pop");
+    if (p) return p;
+    var css = document.createElement("style");
+    css.id = "tdx-css";
+    css.textContent =
+      ".tdx-pop{position:fixed;z-index:9999;max-width:390px;width:calc(100vw - 24px);background:var(--surface,#fff);color:var(--ink,#1d232b);border:2px solid var(--ink,#1d232b);border-radius:12px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.5;display:none}" +
+      ".tdx-pop h4{margin:0 0 4px;font-size:15.5px;padding-right:28px;color:var(--ink,#1d232b)}" +
+      ".tdx-pop .tdx-big{font-size:24px;font-weight:800;line-height:1.15;margin-bottom:8px;color:#c8371e}" +
+      ":root[data-theme=dark] .tdx-pop .tdx-big{color:#ff8a6b}" +
+      ".tdx-pop dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px}" +
+      ".tdx-pop dt{font-weight:700;font-size:12px;color:var(--ink-2,var(--ink2,#4a5562));padding-top:2px}.tdx-pop dd{margin:0}" +
+      ".tdx-pop .tdx-x{position:absolute;top:6px;right:6px;background:none;border:0;color:var(--ink,#1d232b);font-size:20px;line-height:1;padding:6px 10px;cursor:pointer}" +
+      ".tdx-pop .tdx-act{margin-top:10px;font:inherit;font-weight:700;border:0;border-radius:8px;padding:8px 14px;background:var(--ink,#1d232b);color:var(--surface,#fff);cursor:pointer}" +
+      ".tdx-c{cursor:pointer}.tdx-c:hover{outline:2px solid #c8371e;outline-offset:-2px;border-radius:4px}" +
+      "@media(max-width:600px){.tdx-pop{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-width:none;max-height:70vh;overflow:auto}}";
+    document.head.appendChild(css);
+    p = document.createElement("div");
+    p.id = "tdx-pop"; p.className = "tdx-pop"; p.setAttribute("role", "dialog"); p.setAttribute("aria-live", "polite");
+    document.body.appendChild(p);
+    return p;
+  }
+  function tdxShow(el) {
+    var e = tdxExplain(el); if (!e) return;
+    var p = tdxPop(), rows = [["What", e[2]], ["Example", e[3]], ["Read it", e[4]], ["Good", e[5]]].filter(function (r) { return r[1]; });
+    p.innerHTML = '<button type="button" class="tdx-x" aria-label="Close">&times;</button><h4>' + e[0] + '</h4><div class="tdx-big">' + e[1] + "</div><dl>" +
+      rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" + (e[6] ? '<button type="button" class="tdx-act">' + e[6].label + "</button>" : "");
+    TDX.act = e[6] || null;
+    p.style.display = "block";
+    var b = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+    var x = Math.min(Math.max(12, b.left + b.width / 2 - w / 2), window.innerWidth - w - 12), y = b.bottom + 8;
+    if (y + h > window.innerHeight - 12) y = Math.max(12, b.top - h - 8);
+    p.style.left = x + "px"; p.style.top = y + "px";
+  }
+  function tdxHide() { var p = document.getElementById("tdx-pop"); if (p) p.style.display = "none"; }
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", function (ev) {
+      var p = document.getElementById("tdx-pop"), t = ev.target;
+      if (p && p.contains(t)) { if (t.closest(".tdx-act") && TDX.act) { var a = TDX.act; tdxHide(); a.run(); } else if (t.closest(".tdx-x")) tdxHide(); return; }
+      var root = tdxRoot(t), el = root ? tdxTarget(t, root) : null;
+      if (el) tdxShow(el); else tdxHide();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") tdxHide();
+      else if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.hasAttribute && ev.target.hasAttribute("data-tdx")) { ev.preventDefault(); tdxShow(ev.target); }
+    });
+    if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("scroll", function () { if (window.innerWidth > 600) tdxHide(); }, { passive: true });
+    /* mark what can be clicked, after each render */
+    var tdxMark = function () {
+      TDX.timer = 0;
+      var roots = document.querySelectorAll('#content[data-pg="agri-index"], [data-tdx-root]');
+      Array.prototype.forEach.call(roots, function (root) {
+        Array.prototype.forEach.call(root.querySelectorAll("td:not(.tdx-c), [data-tdx]:not(.tdx-c), .v:not(.tdx-c), .s b:not(.tdx-c)"), function (n) { if (tdxTarget(n, root) === n) n.classList.add("tdx-c"); });
+      });
+    };
+    var tdxStart = function () {
+      if (typeof MutationObserver === "undefined" || !document.querySelectorAll) return;
+      var tdxObs = new MutationObserver(function () { if (!TDX.timer) TDX.timer = setTimeout(tdxMark, 120); });
+      var c = document.getElementById("content") || document.body; if (!c) return;
+      tdxObs.observe(c, { childList: true, subtree: true }); tdxMark();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tdxStart); else tdxStart();
+  }
+
   /* ================= RESEARCH (rx*) =================
      Any crop, from the mandi data: an About card (researched profile where one
      exists, mandi data otherwise), buy zones for stocking, which areas pay more
@@ -16393,6 +16697,13 @@ body { letter-spacing: -.003em; }
       ".rx-warn{background:rgba(180,83,10,.1);border-radius:10px;padding:8px 12px;color:" + o + "}" +
       ".rx-dots{letter-spacing:1px;font-size:11px;white-space:nowrap}" +
       ".rx-sec p{margin:0}" +
+      ".rx-wp td.rx-hp{background:rgba(31,122,77,.30);font-weight:700}.rx-wp td.rx-hn{background:rgba(31,122,77,.09)}.rx-wp td.rx-hx{background:rgba(180,35,24,.14)}.rx-wp td.rx-hb{font-weight:800}" +
+      ".rx-wp th.rx-cur,.rx-wp td.rx-cur{box-shadow:inset 2px 0 #c8371e,inset -2px 0 #c8371e}.rx-wp th.rx-cur{color:#c8371e}" +
+      ".rx-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink-2)}.rx-key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line,#e5e1d8)}" +
+      ".rx-key i.rx-hp{background:rgba(31,122,77,.30)}.rx-key i.rx-hn{background:rgba(31,122,77,.09)}.rx-key i.rx-hx{background:rgba(180,35,24,.14)}.rx-key i.rx-cur{box-shadow:inset 2px 0 #c8371e,inset -2px 0 #c8371e}" +
+      ".rx-tag.rx-x{background:rgba(180,35,24,.14);color:" + r + "}" +
+      ".rx-vd{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:1px 9px;background:rgba(127,127,127,.12)}.rx-vd.rx-ok{background:rgba(31,122,77,.15)}.rx-vd.rx-mid{background:rgba(180,83,10,.14)}.rx-vd.rx-bad{background:rgba(180,35,24,.13)}" +
+      ".rx-tgl{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}" +
       "@media(max-width:1000px){.rx-ab3{grid-template-columns:minmax(0,1fr)}}" +
       "@media(max-width:560px){.rx-sec{padding:12px}.rx-ah h2{font-size:18px}.rx-top .ix-fl{flex:1 1 100%}.rx-top input{width:100%}.rx-top .rx-tf{margin-left:0;padding-bottom:0}}";
     var el = document.createElement("style");
@@ -18756,6 +19067,7 @@ body { letter-spacing: -.003em; }
 
 
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   /* areas you can ship to; km = Jhansi to the area's main wholesale hub by road (approx.). Tamil Nadu, Kerala and the north-east are left out: their mandi prices are close to retail. */
   var AREAS = [
     { k: "bund", lab: "Bundelkhand", sub: "where you buy", st: [], km: 0, local: 1 },
@@ -18857,9 +19169,13 @@ body { letter-spacing: -.003em; }
   }
 
   function mk(x) { return String(x).replace(/\{new\}/g, RS_MARK_NEW ? ' <span class="rx-tag rx-n">new</span>' : "").replace(/\{sheet\}/g, ' <span class="rx-tag rx-u">to confirm</span>'); }
-  function heatCell(v, strong) { if (v == null) return "<td>&middot;</td>"; var a = Math.min(1, Math.abs(v) / 30); return '<td style="background:' + (v > 0 ? "rgba(31,122,77," : "rgba(180,35,24,") + (0.05 + a * 0.4).toFixed(2) + ")" + (strong ? ";font-weight:800;outline:2px solid #1f7a4d;outline-offset:-2px" : "") + '">' + (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(0) + "</td>"; }
+  /* a number that explains itself when clicked (tdx: the Trading data explain box) */
+  function X(e, html) { return "<span" + tdxReg("rx", e) + ' tabindex="0">' + html + "</span>"; }
+  function sg0(v) { var r = Math.round(v); return r === 0 ? "0" : (r > 0 ? "+" : "&minus;") + Math.abs(r); }
+  function heatCell(v, strong, e) { if (v == null) return "<td>&middot;</td>"; var a = Math.min(1, Math.abs(v) / 30); return "<td" + (e ? tdxReg("rx", e) + ' tabindex="0"' : "") + ' style="background:' + (v > 0 ? "rgba(31,122,77," : "rgba(180,35,24,") + (0.05 + a * 0.4).toFixed(2) + ")" + (strong ? ";font-weight:800;outline:2px solid #1f7a4d;outline-offset:-2px" : "") + '">' + sg0(v) + "</td>"; }
 
   function rxInner() {
+    tdxReset("rx");
     if (!RX.idx) return RX.err ? '<div class="rx-warn">Research data could not be read (' + esc(RX.err) + ").</div>" : '<p class="rx-sub">Loading research&hellip;</p>';
     if (!rxHas(U.crop)) U.crop = rxHas("Ginger (Green)") ? "Ginger (Green)" : RX.idx.crops[0][0];
     var c = rxFile(U.crop);
@@ -18900,7 +19216,7 @@ body { letter-spacing: -.003em; }
       (PR ? li(PR.gradeK || "Dry / export grade:", PR.grade) + li("Government view:", PR.gov) + li("Near Jhansi:", PR.near) : li("Near Jhansi:", (function () { var a = []; ["Uttar Pradesh", "Madhya Pradesh"].forEach(function (s2) { ((c.states[s2] || {}).dl || []).forEach(function (d) { if (/Jhansi|Lalitpur|Jalaun|Mahoba|Banda|Hamirpur|Tikamgarh|Niwari|Chhatarpur|Sagar|Datia|Damoh|Panna/.test(d)) a.push(d); }); }); return a.length ? a.join(" &middot; ") : "no Bundelkhand mandi in the top districts"; })()));
     var c3 = li("Through mandis", (q ? (flowers ? Math.round(q).toLocaleString("en-IN") + " units" : tonnes(q)) + " in " + lastY : "&mdash;") + (q && q5 ? " &middot; " + pc((q / q5 - 1) * 100) + " vs 5 yrs before" : "") + (value && !flowers ? " &middot; ~" + lk(value) : "")) +
       (PR ? li("Arrivals", "most " + list(harvest) + " &middot; fewest " + list(leanA)) : "") +
-      li(M.srcName + " price", (M.liveB ? rs(M.liveB) + "/qtl today &middot; " : "") + "cheapest " + list(cheap) + " &middot; dearest " + list(dear)) +
+      li(M.srcName + " price", (M.liveB ? X([M.srcName + " price today", rs(M.liveB), "The middle price in " + M.srcName + " mandis over the last 30 days, per quintal.", rs(M.liveB) + "/qtl = &#8377;" + (M.liveB / 100).toFixed(2) + " a kg; 100 qtl = " + lk(M.liveB * 100) + ".", "Compare it with the usual " + MON[M.buyM] + " price " + rs(M.B) + " (the cheapest month).", M.liveB <= M.B * 1.03 ? "At or near the usual low: a fair time to buy." : "Above the usual low by " + pc((M.liveB / M.B - 1) * 100) + ": buying now is dearer than in season."], rs(M.liveB)) + "/qtl today &middot; " : "") + "cheapest " + list(cheap) + " &middot; dearest " + list(dear)) +
       (demandM.length ? li("Demand peaks", list(demandM) + ": price up while plenty arrives (buyers pulling)") : "") +
       (PR && PR.extra3 ? PR.extra3.map(function (r) { return li(r[0], mk(r[1])); }).join("") : "") +
       li("Keeps", M.store ? "up to " + M.store.keep + " months (" + M.store.how + "), ~" + (M.store.wl + M.store.rot) + "% lost a month" : "only days: sell fresh or process");
@@ -18910,9 +19226,16 @@ body { letter-spacing: -.003em; }
       '<div class="rx-ab3"><div><span class="rx-ak">What</span><ul>' + c1 + '</ul></div><div><span class="rx-ak">' + (PR ? (ranks.every(function (r) { return !r[1]; }) ? "Main states &middot; rough order" : "State share &middot; 1st to " + ranks.length + "th") : "Where mandis trade it &middot; 1st to 7th") + "</span><ul>" + c2 + '</ul></div><div><span class="rx-ak">Market &middot; live data</span><ul>' + c3 + "</ul></div></div>" +
       '<div class="rx-dl"><span class="rx-ak">' + (PR ? "Districts and areas" : "Top mandi districts") + "</span>" + dl.map(function (r) { return "<span><b>" + r[0] + ":</b> " + r[1] + "</span>"; }).join("") + "</div>" +
       '<div class="rx-wrap"><table class="rx-heat"><thead><tr><th></th>' + MON.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      "<tr><td>Arrivals in mandis</td>" + arr.map(function (v) { return heatCell(v == null ? null : -v); }).join("") + "</tr>" +
-      "<tr><td>Price, all India</td>" + M.iIdx.map(function (v) { return heatCell(v); }).join("") + "</tr>" +
-      (/india/i.test(M.srcName) ? "" : "<tr><td>Price, " + M.srcName + "</td>" + M.sIdx.map(function (v) { return heatCell(v); }).join("") + "</tr>") +
+      "<tr><td>Arrivals in mandis</td>" + arr.map(function (v, mm) { return heatCell(v == null ? null : -v, false, v == null ? null : [MONL[mm] + " &middot; arrivals", (v >= 0 ? "+" : "&minus;") + Math.abs(Math.round(v)) + "%",
+        "How much " + nice(U.crop) + " reaches the mandis in " + MONL[mm] + " compared with an average month (last 5 years). The cell shows it the other way round (" + sg0(-v) + ") so that red = many arriving.",
+        "If an average month brings 1,000 tonnes, " + MON[mm] + " brings about " + Math.round(1000 * (1 + v / 100)).toLocaleString("en-IN") + " tonnes.",
+        "Many arrivals (red) push the price down; few arrivals (green) let it rise.", "Buy in heavy months (+20% or more arriving); sell in thin months (&minus;20% or less)."]); }).join("") + "</tr>" +
+      "<tr><td>Price, all India</td>" + M.iIdx.map(function (v, mm) { return heatCell(v, false, v == null ? null : [MONL[mm] + " &middot; price, all India", sg0(v) + "%",
+        "How far the all-India price in " + MONL[mm] + " usually sits from the year&rsquo;s average (middle year 2016&ndash;2026).", "If the year averages &#8377;" + Math.round(M.ref).toLocaleString("en-IN") + ", " + MON[mm] + " is usually about " + rs(M.ref * (1 + v / 100)) + ".",
+        "Green = dearer than the average month; red = cheaper.", "The gap between the cheapest and dearest month is the room a stockist has: it must beat storage and interest (about 1&ndash;1.5% a month)."]); }).join("") + "</tr>" +
+      (/india/i.test(M.srcName) ? "" : "<tr><td>Price, " + M.srcName + "</td>" + M.sIdx.map(function (v, mm) { return heatCell(v, false, v == null ? null : [MONL[mm] + " &middot; price, " + M.srcName, sg0(v) + "%",
+        "How far the " + M.srcName + " price in " + MONL[mm] + " usually sits from its year&rsquo;s average (middle year since 2016).", "At today&rsquo;s level, " + MON[mm] + " is usually about " + rs(M.E(mm)) + " here.",
+        "This is the season you buy into. Red months are the cheap ones.", "Buy in the red months and plan to sell in the green ones, if the gap beats your holding cost."]); }).join("") + "</tr>") +
       (PR && PR.row12 ? PR.row12.map(function (r) { return "<tr><td>" + mk(r[0]) + "</td>" + r[1].map(function (x) { return '<td class="rx-lvl rx-lvl-' + x.replace(/&\w+;/g, "") + '">' + x + "</td>"; }).join("") + "</tr>"; }).join("") : "") + "</tbody></table></div>" +
       '<span class="rx-sub">' + (PR ? "Profile: " + PR.src + ". " : "No researched profile yet: states ranked by mandi districts trading it, not production share. ") + "Market column and table: mandi data, update themselves. Table: % above (green) or below (red) the yearly average, middle year 2016&ndash;2026; arrivals red = many arriving.</span></section>";
 
@@ -18940,12 +19263,13 @@ body { letter-spacing: -.003em; }
     /* buy */
     var b1, b2;
     if (Z) {
-      b1 = '<li class="rx-zl"><i class="rx-zd rx-z1"></i><b>Safe stock</b> below ' + rs(Z.safe) + " &middot; even a poor year leaves 10%</li>" +
-        '<li class="rx-zl"><i class="rx-zd rx-z2"></i><b>Stock</b> ' + rs(Z.safe) + "&ndash;" + rs(Z.stock) + " &middot; a typical year leaves 10%</li>" +
-        '<li class="rx-zl"><i class="rx-zd rx-z3"></i><b>Just trade</b> ' + rs(Z.stock) + "&ndash;" + rs(Z.even) + " &middot; resell within days</li>" +
+      var zE = function (nm, v, what, good) { return X([nm + " zone", rs(v), what, "Bought at " + rs(v) + ", kept " + Z.t + " mo and sold in " + Z.o.A.lab + " in " + MON[(M.buyM + Z.t) % 12] + " (" + Z.n + " past years checked).", "Zones move with today&rsquo;s price level and your costs in the tables below.", good], rs(v)); };
+      b1 = '<li class="rx-zl"><i class="rx-zd rx-z1"></i><b>Safe stock</b> below ' + zE("Safe stock", Z.safe, "The highest price at which stocking still leaves a 10% profit even in a poor year (the second-worst of the past years).", "Buying under this is the safest stock you can take on.") + " &middot; even a poor year leaves 10%</li>" +
+        '<li class="rx-zl"><i class="rx-zd rx-z2"></i><b>Stock</b> ' + rs(Z.safe) + "&ndash;" + zE("Stock", Z.stock, "The highest price at which a typical year leaves a 10% profit after all costs.", "Between the safe line and this, stock part of the lot and sell the rest soon.") + " &middot; a typical year leaves 10%</li>" +
+        '<li class="rx-zl"><i class="rx-zd rx-z3"></i><b>Just trade</b> ' + rs(Z.stock) + "&ndash;" + zE("Just trade", Z.even, "Above the stock line and up to break-even: a typical year only pays back your costs, so don&rsquo;t hold.", "Buy here only to resell within days, where a buyer pays more.") + " &middot; resell within days</li>" +
         '<li class="rx-zl"><i class="rx-zd rx-z4"></i><b>Avoid stocking</b> above ' + rs(Z.even) + " &middot; buy only against an order</li>";
       b2 = "<li><b>Best past use</b> buy " + MON[M.buyM] + " &middot; keep " + Z.t + " mo &middot; sell " + MON[(M.buyM + Z.t) % 12] + " in " + Z.o.A.lab + "</li>" +
-        "<li><b>Rise</b> typical " + pc((Z.typ - 1) * 100) + " &middot; poor year " + pc((Z.poor - 1) * 100) + " (" + Z.n + " years)</li>" +
+        "<li><b>Rise</b> typical " + X(["Typical rise", pc((Z.typ - 1) * 100), "How much the price rose from " + MON[M.buyM] + " to " + MON[(M.buyM + Z.t) % 12] + " in the middle of the past " + Z.n + " years.", "Bought at " + rs(M.E(M.buyM)) + ", a typical year sells at about " + rs(M.E(M.buyM) * Z.typ) + ".", "This rise has to pay storage, interest, truck and loss.", "A rise above about 10% for a few months of storage makes a good stocking crop."], pc((Z.typ - 1) * 100)) + " &middot; poor year " + X(["Poor-year rise", pc((Z.poor - 1) * 100), "The rise in the second-worst of the past " + Z.n + " years: a bad but not freak year.", "Bought at " + rs(M.E(M.buyM)) + ", a poor year sells at about " + rs(M.E(M.buyM) * Z.poor) + ".", "If this is negative, stocking can lose money in a bad year.", "Positive here means even bad years have paid."], pc((Z.poor - 1) * 100)) + " (" + Z.n + " years)</li>" +
         "<li><b>Cost to hold</b> " + rs(Z.L.cost - Z.L.parts.buy) + "/qtl storage, interest, truck &middot; " + Math.round((1 - Z.L.kept) * 100) + "% weight lost</li>" +
         "<li><b>Basis</b> today&rsquo;s level (" + M.refBasis + ") &times; the usual season since 2016</li>";
       if (PR && PR.signals) b2 += PR.signals.map(function (r) { return "<li><b>" + r[0] + "</b> " + mk(r[1]) + "</li>"; }).join("");
@@ -18956,37 +19280,115 @@ body { letter-spacing: -.003em; }
     var b3 = "<li><b>Usual " + MON[M.buyM] + " price</b> " + rs(M.B) + (U.buy ? " (yours)" : " &middot; today " + rs(M.liveB || M.E(M.curM))) + " &rarr; <b class=\"" + (zone === "safe" || zone === "stock" ? "rx-ok" : zone === "trade" ? "rx-mid" : "rx-bad") + "\">" + ZN[zone] + "</b></li>" +
       '<li class="rx-rk">' + split.map(function (x) { return "<span><b>" + x[1] + "%</b> " + x[0].toLowerCase() + "</span>"; }).join("") + "</li>" +
       split.map(function (x) { return "<li><b>" + x[0] + "</b> " + Math.round(U.lot * x[1] / 100) + " qtl &middot; " + how[x[0]] + "</li>"; }).join("") +
-      "<li><b>Money</b> about " + lk(U.lot * (M.B * (1 + U.mfee / 100) + U.load)) + " for " + U.lot + " qtl</li>" +
+      "<li><b>Money</b> about " + X(["Money needed", lk(U.lot * (M.B * (1 + U.mfee / 100) + U.load)), "Cash to buy your lot, before storage, truck and interest.", U.lot + " qtl &times; (" + rs(M.B) + " + " + U.mfee + "% fee + &#8377;" + U.load + " loading).", "Interest on this runs at " + U.rate + "% a year while you hold.", "Keep about 10&ndash;15% more as a buffer for freight and price swings."], lk(U.lot * (M.B * (1 + U.mfee / 100) + U.load))) + " for " + U.lot + " qtl</li>" +
       (M.store ? "<li><b>Cheaper money</b> " + mk("e-NWR loan on stock in a WDRA-registered store: about 60&ndash;70% of value at 9&ndash;11% instead of " + U.rate + "% {new}{sheet}") + "</li>" : "") +
       (PR && PR.lot ? PR.lot.map(function (r) { return "<li><b>" + r[0] + "</b> " + mk(r[1]) + "</li>"; }).join("") : "");
     h += card("Buy &middot; at what price", "per quintal, in today&rsquo;s rupees", '<div class="rx-ab3">' + box("Price zones", b1) + box("Why", b2) + box("Your lot", b3) + "</div>");
 
-    /* areas */
+    /* the sell plan both area tables use */
+    var m = U.m != null ? U.m : M.buyM, t = (m - M.buyM + 12) % 12, canKeep = t <= M.maxT;
+    var LB = landed(M, M.areas[0], t, M.B);
+    var repN = function (o) { if (o.A.local) return null; var n = 0; o.A.st.forEach(function (s2) { if (c.live[s2]) n += c.live[s2][1]; }); return n; };
+    var depth = function (n) { return n >= 300 ? "Deep" : n >= 50 ? "OK" : "Thin"; };
+    var needG = function (o) { return (landed(M, o, t, M.B).be / LB.be - 1) * 100; };
+    var p1 = function (v) { return (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(1) + "%"; };
+    var sgr = function (v) { return (v >= 0 ? "+" : "&minus;") + "&#8377;" + Math.abs(Math.round(v)).toLocaleString("en-IN"); };
+
+    /* areas: where to send a truck */
     var A = M.areas.slice(1);
     var bestM = MON.map(function (x, mm) { var b = null; A.forEach(function (o) { if (o.prem[mm] != null && (!b || o.prem[mm] > b.prem[mm])) b = o; }); return b; });
-    h += card("Who pays more &middot; area and month", "% vs " + M.srcName + " same month, middle year since 2016 &middot; history, not a promise",
-      A.length ? '<div class="rx-wrap"><table class="rx-heat"><thead><tr><th>Area</th>' + MON.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "<th>30 days</th><th>Reports</th><th>km</th></tr></thead><tbody>" +
-      A.map(function (o) { return "<tr><td><b>" + o.A.lab + "</b> <small>" + o.A.sub + "</small></td>" + o.prem.map(function (v, mm) { return heatCell(v, bestM[mm] === o && v > 3); }).join("") + "<td>" + (o.live && M.liveB ? pc((o.live / M.liveB - 1) * 100) : "&middot;") + "</td><td>" + (function () { var n = 0; o.A.st.forEach(function (s2) { if (c.live[s2]) n += c.live[s2][1]; }); return n || "&middot;"; })() + "</td><td>" + o.km + "</td></tr>"; }).join("") +
-      (PR && PR.horeca ? "<tr><td><b>Hotel demand</b> <small>hotels, restaurants, caterers</small>" + mk("{sheet}") + "</td>" + PR.horeca.map(function (x) { return '<td class="rx-lvl rx-lvl-' + x + '">' + x + "</td>"; }).join("") + "<td></td><td></td><td></td></tr>" : "") +
-      '</tbody></table></div><span class="rx-sub">Outlined = usually pays most that month. Part of a gap is grade; ship only when the gap beats the cost below (often 5&ndash;15% for far areas). Tamil Nadu, Kerala and the north-east left out (near-retail prices). Reports = mandi price reports in the last 30 days: how deep the market is. A big premium on few reports is not a market for a full truck.</span>' : "<p>No other area has enough prices for this crop.</p>");
+    h += card("Where to send a truck &middot; area and month", "% more or less than " + M.srcName + " pays in the same month, middle year since 2016 &middot; history, not a promise",
+      A.length ? '<div class="rx-wrap"><table class="rx-heat rx-wp"><thead><tr><th>Area</th>' + MON.map(function (x, mm) { return "<th" + (mm === m ? ' class="rx-cur"' : "") + ">" + x + "</th>"; }).join("") + "<th>Needs</th><th>Today</th><th>Market</th><th>km</th></tr></thead><tbody>" +
+      A.map(function (o) {
+        var g = needG(o), n = repN(o), d30 = o.live && M.liveB ? (o.live / M.liveB - 1) * 100 : null, against = d30 != null && o.prem[m] != null && o.prem[m] > 5 && d30 < 0;
+        var cells = o.prem.map(function (v, mm) {
+          if (v == null) return "<td" + (mm === m ? ' class="rx-cur"' : "") + ">&middot;</td>";
+          var best = bestM[mm] === o && v > 3, cls = (v >= g ? "rx-hp" : v >= 0.5 ? "rx-hn" : v <= -0.5 ? "rx-hx" : "") + (best ? " rx-hb" : "") + (mm === m ? " rx-cur" : "");
+          return "<td" + tdxReg("rx", [o.A.lab + " &middot; " + MONL[mm], sg0(v) + "%",
+            "In " + MONL[mm] + ", mandis in " + o.A.lab + " (" + o.A.sub + ") usually paid " + (Math.round(v) === 0 ? "about the same as " : Math.abs(Math.round(v)) + "% " + (v > 0 ? "more" : "less") + " than ") + M.srcName + ". Middle year since 2016.",
+            "If " + M.srcName + " pays " + rs(M.E(mm)) + " in " + MON[mm] + " (its usual price at today&rsquo;s level), " + o.A.lab + " pays about " + rs(M.E(mm) * (1 + v / 100)) + ".",
+            "Dark green: the gap pays for the truck there. Pale green: more, but the truck eats it. Red: less than at home.",
+            o.A.lab + " needs about <b>" + p1(g) + "</b> to cover truck, commission, loss and waiting for payment. Above that is profit; below it, sell at home." + (best ? " It is the best area in " + MON[mm] + "." : "")]) +
+            ' tabindex="0"' + (cls ? ' class="' + cls + '"' : "") + ">" + sg0(v) + "</td>";
+        }).join("");
+        var eNeed = [o.A.lab + " &middot; needs", p1(g), "How much more than " + M.srcName + " " + o.A.lab + " must pay before a truck there makes money. It covers the truck (" + o.km + " km), commission (" + o.comm + "% against 1% at home), interest while you wait to be paid, and loss on the road.",
+          "Cost to land in " + M.srcName + " " + rs(LB.be) + "; in " + o.A.lab + " " + rs(LB.be * (1 + g / 100)) + " &rarr; " + p1(g) + ".", "Compare it with the month&rsquo;s figure. A month above this = profit.", "Smaller is better. Under 5% is cheap to reach; over 10% pays only in a clearly better month."];
+        var eToday = d30 == null ? null : [o.A.lab + " &middot; last 30 days", p1(d30).replace(".0%", "%"), "What " + o.A.lab + " mandis actually paid in the last 30 days, against " + M.srcName + " today (" + rs(M.liveB) + ").",
+          rs(M.liveB) + " &times; " + (1 + d30 / 100).toFixed(2) + " &asymp; " + rs(o.live) + ".",
+          (against ? "<b>Warning:</b> history says " + o.A.lab + " pays more in " + MON[m] + ", but right now it pays less. Ask a buyer there before you ship. " : "") + "This is today&rsquo;s market, not the usual one.",
+          "Good when it beats " + p1(g) + " <i>and</i> rests on many reports." + (n < 50 ? " Here only " + n + " reports: thin, so treat it as a rumour." : "")];
+        var eRep = [o.A.lab + " &middot; market depth", depth(n), "How many mandi price reports came from " + o.A.lab + " in the last 30 days: " + n + ". More reports means more buyers and a truer price.",
+          n + " reports &divide; 30 days &asymp; " + Math.max(1, Math.round(n / 30)) + " a day.", "Deep (300+): a full truck sells easily. OK (50&ndash;300): fine with a buyer lined up. Thin (under 50): the price may be one trader&rsquo;s deal.",
+          "Want 300+ before you send " + U.lot + " qtl without a buyer."];
+        var eKm = [o.A.lab + " &middot; distance", o.km + " km", "Road distance from Jhansi to the main wholesale hub in " + o.A.lab + ".", "At &#8377;" + U.fr + " a quintal a km: " + o.km + " &times; " + U.fr + " = " + rs(o.km * U.fr) + " a quintal.",
+          "About 350 km a day: " + Math.max(1, Math.ceil(o.km / 350)) + " day(s) on the road.", "Closer is cheaper and loses less on the way. Over 900 km needs a strong price gap."];
+        return '<tr><td><b>' + o.A.lab + "</b> <small>" + o.A.sub + "</small></td>" + cells +
+          "<td>" + X(eNeed, p1(g)) + "</td>" +
+          "<td>" + (eToday ? '<span class="' + (d30 >= g ? "rx-ok" : d30 < 0 ? "rx-bad" : "") + '">' + X(eToday, sg0(d30) + "%") + "</span>" + (against ? ' <span class="rx-tag rx-x">against history</span>' : "") : "&middot;") + "</td>" +
+          "<td>" + (n ? X(eRep, depth(n)) + " <small>" + n + "</small>" : "&middot;") + "</td><td>" + X(eKm, o.km) + "</td></tr>";
+      }).join("") +
+      (PR && PR.horeca ? "<tr><td><b>Hotel demand</b> <small>hotels, restaurants, caterers</small>" + mk("{sheet}") + "</td>" + PR.horeca.map(function (x) { return '<td class="rx-lvl rx-lvl-' + x + '">' + x + "</td>"; }).join("") + "<td></td><td></td><td></td><td></td></tr>" : "") +
+      '</tbody></table></div><div class="rx-key"><span><i class="rx-hp"></i>pays enough for the truck</span><span><i class="rx-hn"></i>more, but the truck eats it</span><span><i class="rx-hx"></i>less than at home</span><span><b>Bold</b> = best area that month</span><span><i class="rx-cur"></i>' + MON[m] + ", your sell month</span></div>" +
+      '<span class="rx-sub">Click any number for what it means. Part of a gap is grade. Tamil Nadu, Kerala and the north-east are left out (their mandi prices are near retail). Market = price reports in the last 30 days: a big premium on few reports is not a market for a full truck.</span>' : "<p>No other area has enough prices for this crop.</p>");
 
-    /* costs */
-    var m = U.m != null ? U.m : M.buyM, t = (m - M.buyM + 12) % 12, canKeep = t <= M.maxT;
+    /* costs: what you make in each area */
     var ctl = '<div class="rx-ctl">' + [["buy", "Buy &#8377;/qtl", Math.round(M.B)], ["lot", "Lot, qtl", U.lot], ["rate", "Interest %", U.rate], ["mfee", "Mandi fee %", U.mfee], ["fr", "Truck &#8377;/qtl/km", U.fr], ["load", "Loading &#8377;", U.load], ["rej", "Rejection %", U.rej != null ? U.rej : (F.perish ? 3 : 0.5)]].map(function (f) { return "<label>" + f[1] + '<input type="number" step="any" data-rxu="' + f[0] + '" value="' + f[2] + '"></label>'; }).join("") +
       '<label>Sell in<select data-rxu="m">' + MON.map(function (x, i) { return '<option value="' + i + '"' + (i === m ? " selected" : "") + ">" + x + (i === M.buyM ? " (at once)" : " (+" + ((i - M.buyM + 12) % 12) + " mo)") + "</option>"; }).join("") + "</select></label></div>";
-    h += card("Sell &middot; your cost in each area", "bought " + MON[M.buyM] + " at " + rs(M.B) + ", sold " + MON[m] + (t ? " (kept " + t + " mo)" : " (at once)"), ctl +
+    var eB = ["Your buy price", rs(M.B), (U.buy ? "The price you typed." : "The usual " + MONL[M.buyM] + " price in " + M.srcName + " (the cheapest month), at today&rsquo;s price level.") + " Change it in the boxes below.",
+      U.lot + " qtl &times; " + rs(M.B) + " = " + lk(U.lot * M.B) + ", plus " + U.mfee + "% mandi fee and &#8377;" + U.load + "/qtl loading.", "Every &lsquo;cost to land&rsquo; starts from this.", "Lower is better: each &#8377;100 cheaper adds about &#8377;100 a quintal to every profit."];
+    var eLive = M.liveB ? [M.srcName + " today", rs(M.liveB), "The middle price in Bundelkhand mandis over the last 30 days.", "Used for the &lsquo;Today&rsquo; column: buy now at " + rs(M.liveB) + " and send it straight away.",
+      "Compare it with each area&rsquo;s 30-day price.", M.liveB > M.B ? "It is " + rs(M.liveB - M.B) + " above the usual " + MON[M.buyM] + " price: buying now is dearer than in season." : "It is at or below the usual " + MON[M.buyM] + " price: a good time to buy."] : null;
+    h += card("What you make in each area", "bought " + MON[M.buyM] + " at " + X(eB, rs(M.B)) + ", sold " + MON[m] + (t ? " (kept " + t + " mo)" : " (at once)") + (eLive ? " &middot; Bundelkhand today " + X(eLive, rs(M.liveB)) : ""), ctl +
       (canKeep ? "" : '<p class="rx-warn">Keeps only ' + M.maxT + " mo: selling in " + MON[m] + " means buying fresh nearer the time.</p>") +
-      '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>Area</th><th class="rx-n">Truck</th><th class="rx-n">Keep + interest</th><th class="rx-n">Transit</th><th class="rx-n">Loss</th><th class="rx-n">Comm.</th><th class="rx-n">Paid in</th><th class="rx-n">Need at least</th><th class="rx-n">History says</th><th class="rx-n">Trade today</th><th class="rx-n">If you find</th></tr></thead><tbody>' +
+      '<div><button type="button" class="rx-tgl" data-rxdet="1">' + (U.det ? "Hide cost breakdown" : "Show cost breakdown") + "</button></div>" +
+      '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>Area</th>' + (U.det ? '<th class="rx-n">Truck</th><th class="rx-n">Holding</th><th class="rx-n">Transit</th><th class="rx-n">Loss</th><th class="rx-n">Comm.</th><th class="rx-n">Paid in</th>' : "") +
+      '<th class="rx-n">Cost to land</th><th class="rx-n">Plan: usual ' + MON[m] + '</th><th class="rx-n">Today: buy now, sell now</th><th>Verdict today</th><th class="rx-n">Your quote</th></tr></thead><tbody>' +
       M.areas.map(function (o) {
-        var L = landed(M, o, t, M.B), LT = M.liveB ? landed(M, o, 0, M.liveB) : null, hist = o.prem[m] != null ? M.E(m) * (1 + o.prem[m] / 100) : null, f = U.found[o.A.k];
-        var mg = function (n) { return '<small class="' + cl(n) + '">' + (n >= 0 ? "+" : "&minus;") + rs(Math.abs(n)).replace("&minus;", "") + "</small>"; };
-        return "<tr><td><b>" + o.A.lab + '</b></td><td class="rx-n">' + rs(L.parts.truck) + '</td><td class="rx-n">' + rs(L.parts.keep + L.parts.interest) + '</td><td class="rx-n">' + (L.parts.days ? L.parts.days + " d" : "&middot;") + '</td><td class="rx-n">' + Math.round((1 - L.kept) * 100) + '%</td><td class="rx-n">' + o.comm + '%</td><td class="rx-n">' + L.parts.pay + ' d</td><td class="rx-n"><b>' + rs(L.be) + '</b></td><td class="rx-n">' + (hist ? rs(hist) + " " + mg(L.net(hist)) : "&middot;") + '</td><td class="rx-n">' + (LT && o.live && !o.A.local ? rs(o.live) + " " + mg(LT.net(o.live)) : o.A.local && o.live ? rs(o.live) : "&middot;") + '</td><td class="rx-n"><input class="rx-fnd" type="number" placeholder="&#8377;/qtl" data-rxf="' + o.A.k + '" value="' + (f || "") + '"> ' + (f ? mg(L.net(f)) : "") + "</td></tr>";
-      }).join("") + '</tbody></table></div><span class="rx-sub">Per quintal. Need = price there that pays back buy, fee, loading, truck, storage, interest, loss and commission. History = that area&rsquo;s usual price that month in today&rsquo;s rupees. Trade today = buy here at ' + rs(M.liveB) + ", sell there at its 30-day price. Loss = storage loss + shrink in transit (about 1% a day for fresh produce) + rejection at the yard. Interest runs to the day you are paid (aadhati 7&ndash;15 days). " + mk("A truck back from Delhi empty costs &#8377;60&ndash;80/qtl more: book a return load. {new}{sheet}") + " Type a quote to see your margin.</span>");
+        var L = landed(M, o, t, M.B), P = L.parts, LT = M.liveB ? landed(M, o, 0, M.liveB) : null, hist = o.prem[m] != null ? M.E(m) * (1 + o.prem[m] / 100) : null, f = U.found[o.A.k];
+        var hp = hist ? L.net(hist) : null, tp = LT && o.live && !o.A.local ? LT.net(o.live) : null, n = repN(o), g = needG(o), lab = o.A.lab, lossP = (1 - L.kept) * 100;
+        var vd = o.A.local ? null : tp == null ? ["No live price", ""] : tp < 0 ? ["Skip", "rx-bad"] : n < 50 ? ["Check first", "rx-mid"] : tp < 0.02 * LT.cost ? ["Small gain", "rx-mid"] : ["Worth a truck", "rx-ok"];
+        var mg = function (v) { return '<small class="' + cl(v) + '">' + sgr(v) + "</small>"; };
+        var cells = "";
+        if (U.det) {
+          cells += '<td class="rx-n">' + X([lab + " &middot; truck", rs(P.truck), "Freight to move one quintal from Jhansi to " + lab + ".", P.truck ? "&#8377;" + U.fr + " &times; " + o.km + " km = " + rs(P.truck) + " a quintal; on " + U.lot + " qtl " + lk(P.truck * U.lot) + "." : "You sell where you buy: no truck.",
+            "Paid on every quintal you send.", "Lower is better. Book a return load: a truck back from Delhi empty costs &#8377;60&ndash;80 a quintal more."], rs(P.truck)) + "</td>";
+          cells += '<td class="rx-n">' + X([lab + " &middot; holding", rs(P.keep + P.interest), "Storage for the " + t + " month(s) you keep it, plus interest on your money until the buyer pays you.",
+            "Storage " + rs(P.keep) + " + interest " + rs(P.interest) + " (" + U.rate + "% a year on " + rs(M.B) + " for " + t + " mo and " + P.pay + " days waiting for payment).",
+            o.A.local ? "At home you are paid in about 2 days." : "Buyers away from home pay in about 10 days, so you pay a little more interest than at home.", "Lower is better. A warehouse-receipt (e-NWR) loan at 9&ndash;11% instead of " + U.rate + "% cuts it."], rs(P.keep + P.interest)) + "</td>";
+          cells += '<td class="rx-n">' + (P.days ? X([lab + " &middot; transit", P.days + " d", "Days the goods spend on the road.", "About 350 km a day: " + o.km + " km = " + P.days + " day(s).",
+            "Longer trips mean more drying and, for fresh produce, about 1% loss a day.", "1&ndash;2 days is easy; 4+ days matters for anything fresh."], P.days + " d") : "&middot;") + "</td>";
+          cells += '<td class="rx-n">' + X([lab + " &middot; loss", Math.round(lossP) + "%", "Weight you paid for but cannot sell: storage loss, shrink on the road and rejection at the yard.",
+            "Storage " + Math.round(((M.store ? M.store.wl + M.store.rot : 0) * t) * 10) / 10 + "% + road " + P.shr + "% + rejection " + P.rej + "%. On " + U.lot + " qtl about " + Math.round(U.lot * lossP / 100 * 10) / 10 + " qtl.",
+            "Already counted in the cost to land.", "Under 2% is normal for grain and pulses; fresh produce often 5&ndash;10%."], Math.round(lossP) + "%") + "</td>";
+          cells += '<td class="rx-n">' + X([lab + " &middot; commission", o.comm + "%", "What the commission agent (aadhati) keeps from the sale price.", "At " + rs(hist || M.B) + ", " + o.comm + "% = " + rs((hist || M.B) * o.comm / 100) + " a quintal.",
+            "1% when you sell yourself at home; about " + F.comm + "% through an agent elsewhere.", "Lower is better; a direct buyer (mill, exporter, processor) may take none."], o.comm + "%") + "</td>";
+          cells += '<td class="rx-n">' + X([lab + " &middot; paid in", P.pay + " d", "Days until the buyer&rsquo;s money reaches you.", "Interest keeps running: " + rs(M.B) + " &times; " + U.rate + "% &divide; 365 &times; " + P.pay + " &asymp; " + rs(M.B * U.rate / 36500 * P.pay) + " a quintal.",
+            "Agents usually pay in 7&ndash;15 days.", "Shorter is better. Ask a new buyer for payment on delivery."], P.pay + " d") + "</td>";
+        }
+        var eNd = [lab + " &middot; cost to land", rs(L.be), "The lowest price in " + lab + " that gets all your money back: buy price, mandi fee, loading, truck, storage, interest, loss and commission.",
+          rs(M.B) + " + " + U.mfee + "% fee + &#8377;" + U.load + " loading = " + rs(P.buy) + "; + truck " + rs(P.truck) + " + storage and interest " + rs(P.keep + P.interest) + " = " + rs(L.cost) + "; &divide; " + L.kept.toFixed(3) + " for loss &divide; " + (1 - o.comm / 100).toFixed(3) + " for commission &asymp; " + rs(L.be) + ".",
+          "Sell above this and you make money; below it, you lose.", o.A.local ? "This is the bar every other area is measured against." : "It is " + p1(g) + " above " + M.srcName + "&rsquo;s " + rs(LB.be) + ": what " + lab + " must pay extra."];
+        var eH = hist ? [lab + " &middot; usual " + MONL[m] + " price", rs(hist), "What " + lab + " usually pays in " + MONL[m] + ", at today&rsquo;s price level (middle year since 2016).",
+          "Profit: " + rs(hist) + " &times; " + L.kept.toFixed(3) + " kept &times; (1 &minus; " + o.comm + "%) &minus; " + rs(L.cost) + " cost = " + sgr(hp) + " a quintal; on " + U.lot + " qtl " + (hp < 0 ? "&minus;" : "") + lk(Math.abs(hp * U.lot)) + ".",
+          "This is the plan for stock bought in " + MON[M.buyM] + ". History, not a promise.", hp >= 0 ? "Positive: the plan works here in a typical year." : "Negative: in a typical year this plan loses money here."] : null;
+        var eT = o.live ? (o.A.local ? [lab + " &middot; today", rs(o.live), "The middle Bundelkhand price over the last 30 days: what you would pay to buy today.", "Other areas&rsquo; &lsquo;Today&rsquo; profits assume you buy at this price now.", "Compare it with the usual " + MON[M.buyM] + " price " + rs(M.B) + ".", "Lower is better for buying."] :
+          tp == null ? null : [lab + " &middot; today", rs(o.live), "The middle price in " + lab + " mandis over the last 30 days (" + n + " reports).",
+            "Buy at " + rs(M.liveB) + " in Bundelkhand today and send it now (no storage): profit " + sgr(tp) + " a quintal, " + (tp < 0 ? "&minus;" : "") + lk(Math.abs(tp * U.lot)) + " on " + U.lot + " qtl.",
+            (o.prem[m] != null && o.prem[m] > 5 && o.live < M.liveB ? "<b>Warning:</b> " + lab + " usually pays more, but today it pays " + rs(M.liveB - o.live) + " less than Bundelkhand. " : "") + "Today&rsquo;s trade needs no storage.",
+            "A profit on a Deep market (300+ reports) is worth a truck; on a Thin one (" + n + " reports here" + (n < 50 ? ", thin" : "") + "), phone a buyer first."]) : null;
+        var eV = vd ? [lab + " &middot; verdict", vd[0], "A quick reading of the &lsquo;Today&rsquo; column and market depth.", tp == null ? "No live price in " + lab + " in the last 30 days." : "Profit today " + sgr(tp) + " a quintal on " + n + " price reports.",
+          "Worth a truck: profit above 2% of cost on 50+ reports. Small gain: profit, but under 2%. Check first: profit on under 50 reports. Skip: a loss.", "Always confirm with a buyer&rsquo;s quote before loading: type it in &lsquo;Your quote&rsquo;."] : null;
+        return "<tr><td><b>" + lab + "</b></td>" + cells + '<td class="rx-n"><b>' + X(eNd, rs(L.be)) + "</b></td>" +
+          '<td class="rx-n">' + (eH ? X(eH, rs(hist)) + " " + mg(hp) : "&middot;") + "</td>" +
+          '<td class="rx-n">' + (eT ? X(eT, rs(o.live)) + (tp != null ? " " + mg(tp) : "") : "&middot;") + "</td>" +
+          "<td>" + (vd ? X(eV, '<span class="rx-vd ' + vd[1] + '">' + vd[0] + "</span>") : '<span class="rx-sub">home</span>') + "</td>" +
+          '<td class="rx-n"><input class="rx-fnd" type="number" placeholder="&#8377;/qtl" data-rxf="' + o.A.k + '" value="' + (f || "") + '"> ' + (f ? X([lab + " &middot; your quote", rs(f), "The price a buyer in " + lab + " offered you.", "Profit: " + rs(f) + " &times; " + L.kept.toFixed(3) + " kept &times; (1 &minus; " + o.comm + "%) &minus; " + rs(L.cost) + " = " + sgr(L.net(f)) + " a quintal.", "Uses your March plan costs (stock you hold).", L.net(f) >= 0 ? "Positive: take it if the buyer is good for the money." : "Negative: below your cost to land " + rs(L.be) + "."], mg(L.net(f))) : "") + "</td></tr>";
+      }).join("") + '</tbody></table></div><span class="rx-sub">Per quintal, after every cost. <b>Plan</b> = stock bought in ' + MON[M.buyM] + " at " + rs(M.B) + ", sold at the usual " + MON[m] + " price there. <b>Today</b> = buy here at " + rs(M.liveB) + " now and sell there now. Click any number for how it is worked out. Type a buyer&rsquo;s price in &lsquo;Your quote&rsquo; to see your profit." + mk(" {new}") + "</span>");
 
     /* process */
     if (routes.length) {
       h += card("Process &middot; instead of selling raw", "per quintal bought at " + rs(M.B), '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>Product</th><th class="rx-n">Yield</th><th class="rx-n">Cost</th><th class="rx-n">Break-even</th><th class="rx-n">Sells at &#8377;/kg</th><th class="rx-n">Margin</th><th>Licence</th><th>Hard</th></tr></thead><tbody>' +
-        routes.map(function (o) { return "<tr><td><b>" + o.r.name + "</b></td><td class=\"rx-n\">" + o.r.rec + " kg" + (o.r.byp ? " + " + o.r.byp + " kg " + o.r.bypN : "") + '</td><td class="rx-n">' + rs(o.r.cost) + '</td><td class="rx-n"><b>' + rs(o.be) + '</b></td><td class="rx-n"><input class="rx-fnd" type="number" data-rxp="' + o.ri + '" value="' + (o.P ? Math.round(o.P) : "") + '"> <small>' + o.basis + '</small></td><td class="rx-n ' + (o.net == null ? "" : cl(o.net)) + '"><b>' + rs(o.net) + "</b></td><td>" + esc(o.r.lic || "") + '</td><td><span class="rx-dots">' + rxRep("&#9679;", o.r.diff) + rxRep("&#9675;", 5 - o.r.diff) + "</span></td></tr>"; }).join("") +
+        routes.map(function (o) { var pn = o.r.name.split(" (")[0]; return "<tr><td><b>" + o.r.name + "</b></td><td class=\"rx-n\">" + X([pn + " &middot; yield", o.r.rec + " kg", "How many kg of " + pn.toLowerCase() + " one quintal (100 kg) of raw crop gives" + (o.r.byp ? ", plus " + o.r.byp + " kg " + o.r.bypN + " to sell" : "") + ".", "100 kg in &rarr; " + o.r.rec + " kg out.", "The rest is husk, water or waste.", "Ask the mill for its real recovery: a few kg either way changes the margin a lot."], o.r.rec + " kg" + (o.r.byp ? " + " + o.r.byp + " kg " + o.r.bypN : "")) + '</td><td class="rx-n">' + X([pn + " &middot; cost to make", rs(o.r.cost), "Milling or processing, packing and labour for one quintal of raw crop.", "Added to the buy price " + rs(M.B) + " + fee + loading.", "An estimate: get a quote from a local unit.", "Lower is better."], rs(o.r.cost)) + '</td><td class="rx-n"><b>' + X([pn + " &middot; break-even", rs(o.be) + "/kg", "The lowest selling price per kg of " + pn.toLowerCase() + " that pays back the raw crop and processing.", "(" + rs(o.base) + " cost &minus; by-product) &divide; " + o.r.rec + " kg, plus 2% + &#8377;2/kg selling cost &asymp; " + rs(o.be) + "/kg.", "Sell above this and you profit.", "Compare it with the &lsquo;Sells at&rsquo; price: a gap of 10%+ is worth doing."], rs(o.be)) + '</b></td><td class="rx-n"><input class="rx-fnd" type="number" data-rxp="' + o.ri + '" value="' + (o.P ? Math.round(o.P) : "") + '"> <small>' + o.basis + '</small></td><td class="rx-n ' + (o.net == null ? "" : cl(o.net)) + '"><b>' + (o.net == null ? rs(o.net) : X([pn + " &middot; margin", rs(o.net), "Profit per quintal of raw crop if you process it and sell at the price beside it.", o.r.rec + " kg &times; (" + rs(o.P) + " &times; 0.98 &minus; &#8377;2) &minus; " + rs(o.base) + " cost = " + rs(o.net) + ".", "Compare it with selling raw in the table above.", o.net >= 0 ? "Positive: processing pays at this price." : "Negative: sell raw instead."], rs(o.net))) + "</b></td><td>" + esc(o.r.lic || "") + '</td><td><span class="rx-dots">' + rxRep("&#9679;", o.r.diff) + rxRep("&#9675;", 5 - o.r.diff) + "</span></td></tr>"; }).join("") +
         '</tbody></table></div><span class="rx-sub">Bulk sale to traders, kirana, hotels (2% + &#8377;2/kg). Costs to make are estimates <span class="rx-tag rx-a">assumed</span>. Own brand online: Amazon/Flipkart ~&#8377;150 per 1 kg parcel all-in; Blinkit/Zepto keep 35&ndash;45% of MRP + &#8377;25&ndash;30k per product per city to list.</span>' + (PR && PR.procNote ? '<span class="rx-sub">' + mk(PR.procNote) + "</span>" : ""));
     }
     var XR = (typeof RS_EXTRA !== "undefined" && RS_EXTRA[U.crop]) || {}, RK = (PR && PR.risk) || XR.risk, CL = (PR && PR.cal) || XR.cal, RSRC = PR && PR.risk ? (PR.sheet ? "" : PR.src) : XR.src;
@@ -19021,6 +19423,7 @@ body { letter-spacing: -.003em; }
       if ((k = t.getAttribute("data-rxf"))) { U.found[k] = v > 0 ? v : null; rxRefresh(); return; }
       if ((k = t.getAttribute("data-rxp")) != null) { U.over[k] = v > 0 ? v : null; rxRefresh(); }
     });
+    document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("#rx-root [data-rxdet]") : null; if (b) { U.det = !U.det; rxRefresh(); } });
     document.addEventListener("focusin", function (e) { if (e.target && e.target.id === "rx-crop") { RX_UI.fresh = true; e.target.select(); rxOpenList(); } });
     document.addEventListener("mouseup", function (e) { if (e.target && e.target.id === "rx-crop" && RX_UI.fresh) { e.preventDefault(); RX_UI.fresh = false; } });
     document.addEventListener("input", function (e) { if (e.target && e.target.id === "rx-crop") rxOpenList(); });
@@ -19053,6 +19456,7 @@ body { letter-spacing: -.003em; }
   try { var rxSaved = JSON.parse(localStorage.getItem("desk-rx") || "null"); if (rxSaved && typeof rxSaved === "object") ["crop", "cat", "lot", "rate", "mfee", "fr", "load"].forEach(function (k) { if (rxSaved[k] != null) U[k] = rxSaved[k]; }); } catch (e) { /* private window */ }
   return function () { rxCss(); rxLoad(); return '<section class="rx" id="rx-root">' + agSafe(rxInner) + "</section>"; };
   })();
+
   /* ================= INTERNATIONAL PRICES (ip*) =================
      The Trading data tab keyed "futures" (labelled Exchange futures; until
      2026-12-30 this was the International prices tab, keyed "today"),
@@ -21382,6 +21786,8 @@ body { letter-spacing: -.003em; }
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest("#mn-root [data-mn-mode], #mn-root [data-mn-area], #mn-root [data-mn-mord], #mn-root [data-mn-set], #mn-root [data-mn-ord], #mn-root [data-mn-span], #mn-root [data-mn-ym], #mn-root [data-mn-more], #mn-root [data-mn-pm], #mn-root [data-mn-pc], #mn-root [data-mn-pk]") : null;
       if (!t || !MN.P) return;
+      /* a number in a place row opens its explain box (tdx), which carries a "See its months" button; the name still opens the place */
+      if ((t.hasAttribute("data-mn-pm") || t.hasAttribute("data-mn-pc")) && typeof tdxShow === "function") { var cell = e.target.closest("td"); if (cell && cell !== t.cells[0] && /\d/.test(cell.textContent || "")) return; }
       var S = MN_STATE, a = function (k) { return t.getAttribute(k); }, P = MN.P;
       if (t.hasAttribute("data-mn-pm")) { mnOpenPlace(P.places.filter(function (p) { return p.m === +a("data-mn-pm"); })[0]); return; }
       if (t.hasAttribute("data-mn-pc")) { mnOpenPlace(P.places.filter(function (p) { return p.city && p.city.r === +a("data-mn-pc"); })[0]); return; }
