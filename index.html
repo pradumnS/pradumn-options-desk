@@ -14164,6 +14164,7 @@ body { letter-spacing: -.003em; }
     { key: "prices", label: "India mandis" },
     { key: "history", label: "Mandi history" },
     { key: "today", label: "International prices" },
+    { key: "research", label: "Research" },
     { key: "futures", label: "Exchange futures" }
   ];
   var AG_GROUPS = [["grains", "Grains"], ["oilseeds", "Oilseeds &amp; oils"], ["pulses", "Pulses"], ["spices", "Spices"],
@@ -14424,7 +14425,7 @@ body { letter-spacing: -.003em; }
       if (!t.hasAttribute("data-agtab")) window.scrollTo(0, y);
     });
   }
-  function agHashSub() { return AG_STATE.tab === "today" ? "today" : AG_STATE.tab + "/" + AG_STATE.inst; }
+  function agHashSub() { return AG_STATE.tab === "today" || AG_STATE.tab === "research" ? AG_STATE.tab : AG_STATE.tab + "/" + AG_STATE.inst; }
 
   getJson("agridesk.json").then(function (d) {
     AG = d && typeof d === "object" ? d : {};
@@ -14459,6 +14460,7 @@ body { letter-spacing: -.003em; }
     if (AG_STATE.tab === "prices") return tabs + agSafe(mnView);
     if (AG_STATE.tab === "history") return tabs + agSafe(mhView);
     if (AG_STATE.tab === "today") return tabs + agSafe(ixView);
+    if (AG_STATE.tab === "research") return tabs + agSafe(rxView);
     if (AG_STATE.tab === "futures") return tabs + agSafe(ipView);
     if (AG_STATE.tab === "mandi") return intro + tabs + agSafe(tdWorld);
     var cur = "";
@@ -16266,6 +16268,447 @@ body { letter-spacing: -.003em; }
       setTimeout(function () { ixCloseList(); var cb = document.getElementById("ix-cb"), x = ixCur(); if (cb && x && document.activeElement !== cb) cb.value = x[0]; }, 120);
     });
   }
+
+  /* ================= RESEARCH (rx*) =================
+     Any crop, from the mandi data: an About card (researched profile where one
+     exists, mandi data otherwise), buy zones for stocking, which areas pay more
+     by month, the landed cost of selling in each area, processing break-evens
+     and the fees used. Data: snapshot/research/ (research_data.py, refreshed
+     with the mandi run). Everything private to one closure; only rxView is shared. */
+  var rxView = (function () {
+  var RX = { idx: null, files: {}, loading: {}, err: "" };
+  function rxRep(s, n) { var o = ""; for (var i = 0; i < n; i++) o += s; return o; }
+  function rxHas(n) { return !!(RX.idx && RX.idx.crops.some(function (x) { return x[0] === n; })); }
+  function rxCat(n) { var x = RX.idx && RX.idx.crops.filter(function (y) { return y[0] === n; })[0]; return (x && x[1]) || "Others"; }
+  function rxLoad() {
+    if (RX.idx || RX.loading.idx) return;
+    RX.loading.idx = true;
+    getJson("research/index.json").then(function (d) {
+      if (!d || !Array.isArray(d.crops) || !d.crops.length) throw new Error("research/index.json: no crop list");
+      RX.idx = d;
+    }).catch(function (e) { RX.err = agS(e && e.message) || "could not be read"; })
+      .then(function () { RX.loading.idx = false; rxRefresh(); });
+  }
+  function rxFile(n) {
+    if (RX.files[n]) return RX.files[n];
+    var x = RX.idx.crops.filter(function (y) { return y[0] === n; })[0];
+    if (x && !RX.loading[n]) {
+      RX.loading[n] = true;
+      getJson("research/" + x[2]).then(function (d) { d.live = d.live || {}; d.pl = d.pl || {}; d.states = d.states || {}; d.years = d.years || {}; RX.files[n] = d; })
+        .catch(function () { RX.files[n] = { name: n, cat: x[1], states: {}, years: {}, live: {}, pl: {}, india: [], prof: [], months0: "2016-01" }; })
+        .then(function () { delete RX.loading[n]; rxRefresh(); });
+    }
+    return null;
+  }
+  function rxRefresh() {
+    if (typeof document === "undefined") return;
+    var r = document.getElementById("rx-root");
+    if (r) r.innerHTML = agSafe(rxInner);
+  }
+  function rxSave() { try { localStorage.setItem("desk-rx", JSON.stringify({ crop: U.crop, lot: U.lot, rate: U.rate, mfee: U.mfee, fr: U.fr, load: U.load })); } catch (e) { /* private window */ } }
+  function rxCss() {
+    if (typeof document === "undefined" || document.getElementById("rx-css")) return;
+    var g = "#1f7a4d", r = "#b42318", o = "#b4530a";
+    var css =
+      ".rx{display:flex;flex-direction:column;gap:14px;padding:4px 0}" +
+      ".rx-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}" +
+      ".rx-tt{font-size:17px;align-self:center}" +
+      ".rx-top label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin:0}" +
+      ".rx-top select,.rx-top input{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line,#cfc9bd);border-radius:8px;padding:5px 8px;min-height:36px}" +
+      ".rx-top input{width:240px;max-width:100%}.rx-tf{margin-left:auto;font-size:12px;color:var(--ink-3);align-self:center}" +
+      ".rx-sec{background:var(--surface);border:1px solid var(--line,#e5e1d8);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}" +
+      ".rx-ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:7px}" +
+      ".rx-ah h2{margin:0;font-size:21px}.rx-ah span{color:var(--ink-3);font-size:12.5px}" +
+      ".rx-ab3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}" +
+      ".rx-ab3>div{background:var(--surface-2,#f1eee7);border-radius:12px;padding:10px 12px;min-width:0}" +
+      ".rx-ak{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}" +
+      ".rx-ab3 ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.45}" +
+      ".rx-ab3 li.rx-rk{list-style:none;margin-left:-16px;display:flex;flex-wrap:wrap;gap:2px 12px}" +
+      ".rx-zl{list-style:none;margin-left:-16px}.rx-zl b{white-space:nowrap}" +
+      ".rx-zd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}" +
+      ".rx-z1{background:" + g + "}.rx-z2{background:#7fb89a}.rx-z3{background:#d08a3a}.rx-z4{background:" + r + "}" +
+      ".rx-dl{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:12.5px;color:var(--ink-2);line-height:1.5}.rx-dl .rx-ak{width:100%;margin:0}" +
+      ".rx-wrap{overflow-x:auto;border:1px solid var(--line,#e5e1d8);border-radius:12px}" +
+      ".rx table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}" +
+      ".rx th{background:var(--surface-2,#f1eee7);text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-3);padding:6px;white-space:nowrap}" +
+      ".rx td{padding:5px 6px;border-top:1px solid var(--line,#efebe3);vertical-align:top;color:var(--ink)}" +
+      ".rx td small{font-size:11px;color:var(--ink-3)}" +
+      ".rx .rx-n{text-align:right;white-space:nowrap}" +
+      ".rx-heat td,.rx-heat th{text-align:center;padding:5px 3px;font-size:12px}.rx-heat td:first-child,.rx-heat th:first-child{text-align:left;white-space:nowrap}" +
+      ".rx .rx-ok,.rx small.rx-ok{color:" + g + "}.rx .rx-bad,.rx small.rx-bad{color:" + r + "}.rx .rx-mid,.rx small.rx-mid{color:" + o + "}" +
+      ".rx-sub{color:var(--ink-3);font-size:12px}" +
+      ".rx-tag{display:inline-block;font-size:10px;font-weight:700;border-radius:5px;padding:0 5px;white-space:nowrap}" +
+      ".rx-tag.rx-a{background:rgba(180,83,10,.14);color:" + o + "}.rx-tag.rx-d{background:rgba(29,95,168,.14);color:#3b7bc4}" +
+      ".rx-ctl{display:flex;flex-wrap:wrap;gap:8px 10px}.rx-ctl label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:700;color:var(--ink-3);margin:0}" +
+      ".rx-ctl input,.rx-ctl select{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line,#cfc9bd);border-radius:8px;padding:4px 6px;min-height:34px;width:120px}" +
+      ".rx input.rx-fnd{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line,#cfc9bd);border-radius:7px;padding:3px 5px;width:80px;text-align:right}" +
+      ".rx-warn{background:rgba(180,83,10,.1);border-radius:10px;padding:8px 12px;color:" + o + "}" +
+      ".rx-dots{letter-spacing:1px;font-size:11px;white-space:nowrap}" +
+      ".rx-sec p{margin:0}" +
+      "@media(max-width:1000px){.rx-ab3{grid-template-columns:minmax(0,1fr)}}" +
+      "@media(max-width:560px){.rx-sec{padding:12px}.rx-ah h2{font-size:18px}}";
+    var el = document.createElement("style");
+    el.id = "rx-css";
+    el.textContent = css;
+    document.head.appendChild(el);
+  }
+  /* Crop-type knowledge for the Research page. Numbers marked a:1 are estimates to replace with local quotes.
+     store: ways to keep the raw crop. wl = weight lost %/month, rot = spoiled %/month, cost = Rs/qtl/month.
+     routes: ways to process. rec = % of raw weight you get as product; cost = Rs per qtl raw; prod = mandi series for its price;
+     price = Rs/kg default when no mandi series; ch = channels it can go to; lic = licence needed; diff 1-5; cap = most share of a lot. */
+  var RS_CAT = {
+    "Cereals & millets": { perish: 0, comm: 2.5, use: "Staple food, eaten every day; demand is steady all year. Mills, flour makers, feed and the government (MSP procurement) buy the most.",
+      why: "Prices are lowest just after harvest, when farmers sell to repay loans, and rise slowly until the next harvest.",
+      store: [{ how: "Own godown, bags, fumigated", keep: 12, wl: 0.15, rot: 0.1, cost: 10, a: 1, note: "Rats, insects and moisture; fumigate and keep off the floor." },
+              { how: "WDRA warehouse (receipt you can borrow against)", keep: 12, wl: 0.1, rot: 0.05, cost: 12, a: 1, note: "Banks lend up to about 70% of value against the receipt." }],
+      routes: [{ name: "Grind to flour (chakki atta)", rec: 95, cost: 150, a: 1, ch: ["bulk", "retail", "ecom"], lic: "FSSAI registration", diff: 2, cap: 25, note: "Small chakki or job work at a flour mill." }] },
+    "Pulses": { perish: 0, comm: 2.5, use: "Dal is eaten daily across India; India imports pulses, so demand exceeds home supply. Dal mills, wholesalers and kirana buy.",
+      why: "Cheapest at harvest (rabi pulses Mar&ndash;Apr, kharif Oct&ndash;Nov). Prices rise into festivals and the lean months; imports and government stock releases can cap them.",
+      store: [{ how: "Own godown, bags, fumigated", keep: 9, wl: 0.2, rot: 0.3, cost: 12, a: 1, note: "Pulse beetle is the main risk; fumigate every 2&ndash;3 months." },
+              { how: "WDRA warehouse", keep: 12, wl: 0.1, rot: 0.1, cost: 14, a: 1, note: "Receipt can be pledged for a loan." }],
+      routes: [{ name: "Mill into dal", rec: 72, cost: 250, a: 1, ch: ["bulk", "retail", "ecom", "qc"], lic: "FSSAI registration or licence", diff: 3, cap: 30, note: "Job work at a dal mill; husk and brokens sell as cattle feed." }] },
+    "Oilseeds": { perish: 0, comm: 2.5, use: "Crushed for cooking oil and oil cake (cattle feed). Oil mills buy most of it; India imports about 60% of its edible oil.",
+      why: "Cheapest at harvest; later prices follow world edible-oil prices and import duty as much as the local season.",
+      store: [{ how: "Own godown, bags", keep: 9, wl: 0.2, rot: 0.2, cost: 12, a: 1, note: "Keep dry: damp seed loses oil and grows fungus." },
+              { how: "WDRA warehouse", keep: 12, wl: 0.1, rot: 0.1, cost: 14, a: 1, note: "Receipt can be pledged for a loan." }],
+      routes: [{ name: "Crush for oil (kachi ghani / expeller)", rec: 33, cost: 300, a: 1, ch: ["bulk", "retail", "ecom"], lic: "FSSAI licence", diff: 3, cap: 25, byp: 62, bypP: 25, bypN: "oil cake", note: "You also get about 62 kg of oil cake, sold as cattle feed." }] },
+    "Spices": { perish: 0, comm: 2.5, use: "Used in every kitchen, by masala makers and exporters. Demand is steady all year; whole spices, powders and blends.",
+      why: "Cheapest at harvest; prices swing a lot with crop size and exports.",
+      store: [{ how: "Dry godown, lined bags", keep: 12, wl: 0.2, rot: 0.2, cost: 15, a: 1, note: "Moisture and insects; keep sealed." }],
+      routes: [{ name: "Grind to powder", rec: 95, cost: 1500, a: 1, ch: ["bulk", "retail", "ecom", "qc"], lic: "FSSAI registration, lab test", diff: 3, cap: 25, note: "Job grinding about Rs 15/kg; powder sells branded or loose." }] },
+    "Vegetables": { perish: 1, comm: 6, use: "Bought fresh every day by households, hotels and dhabas. Big city terminal markets (Azadpur, Vashi, Bowenpally) set the price.",
+      why: "Prices are set by arrivals: they crash when the main growing belt harvests and jump when rain, heat or transport cut supply.",
+      store: [{ how: "No storage: sell within days", keep: 0.3, wl: 4, rot: 6, cost: 0, a: 1, note: "Leafy and soft vegetables spoil in days." }],
+      routes: [{ name: "Dehydrate (flakes or powder)", rec: 9, cost: 1200, a: 1, ch: ["bulk", "ecom"], lic: "FSSAI licence", diff: 4, cap: 10, note: "Needs a dryer; buyers are food processors and ready-mix makers." }] },
+    "Fruits": { perish: 1, comm: 6, use: "Eaten fresh; demand rises in summer and in festivals. Cities and hotels pay most.",
+      why: "Each fruit has a short season; prices are lowest at its peak and highest at its start and end.",
+      store: [{ how: "No storage: sell within days", keep: 0.3, wl: 3, rot: 5, cost: 0, a: 1, note: "Ripening and bruising; handle in crates." },
+              { how: "Cold store (fruit-specific)", keep: 2, wl: 1.5, rot: 2, cost: 200, a: 1, note: "Only some fruits store: apple, pomegranate, kinnow, banana for ripening." }],
+      routes: [{ name: "Pulp, juice or jam", rec: 45, cost: 1500, a: 1, ch: ["bulk"], lic: "FSSAI licence", diff: 5, cap: 10, note: "Needs a processing unit or a contract with one." }] },
+    "Flowers": { perish: 1, comm: 10, use: "Weddings, temples, festivals and decoration. Demand is driven by the calendar, not by daily need.",
+      why: "Prices jump in Navratri, Dussehra, Diwali and the wedding months (Nov&ndash;Feb), and crash after them; daily prices swing a lot.",
+      store: [{ how: "No storage: sell the same day", keep: 0.05, wl: 10, rot: 20, cost: 0, a: 1, note: "Loose flowers last 1&ndash;2 days; cut flowers a few days in a cold room." }],
+      routes: [{ name: "Dry the petals (for colour, incense, pooja)", rec: 12, cost: 800, a: 1, ch: ["bulk", "ecom"], diff: 4, cap: 10, lic: "none for non-food", note: "Buyers: holi colour makers, incense makers, natural dye units." },
+               { name: "Make garlands for local sale", rec: 95, cost: 1500, a: 1, ch: ["retail"], diff: 2, cap: 30, lic: "none", note: "Labour is the main cost; sells at temples and events." }] },
+    "Dry fruits & nuts": { perish: 0, comm: 2.5, use: "Festival gifting (Diwali), winter eating and sweets. Demand peaks Oct&ndash;Jan.",
+      why: "Imports set much of the price; festival demand lifts it before Diwali.",
+      store: [{ how: "Cold or dry godown", keep: 9, wl: 0.2, rot: 0.3, cost: 25, a: 1, note: "Rancidity and insects; nuts keep best cool." }], routes: [] },
+    "Fibres": { perish: 0, comm: 2.5, use: "Spinning mills and ginners; exports matter.", why: "Follows world prices and mill demand.",
+      store: [{ how: "Godown", keep: 12, wl: 0.1, rot: 0.1, cost: 10, a: 1, note: "Fire and moisture." }], routes: [] }
+  };
+  RS_CAT["Others"] = RS_CAT["Spices"]; RS_CAT["Dal (processed)"] = RS_CAT["Pulses"]; RS_CAT["Edible oils"] = RS_CAT["Oilseeds"];
+  RS_CAT["Sugar & jaggery"] = RS_CAT["Cereals & millets"]; RS_CAT["Fodder & feed"] = RS_CAT["Fibres"]; RS_CAT["Plantation & beverages"] = RS_CAT["Spices"];
+  RS_CAT[""] = RS_CAT["Spices"]; RS_CAT["Livestock, dairy & fish"] = RS_CAT["Vegetables"];
+
+  /* crop overrides: only what differs from its type */
+  var RS_CROP = {
+    "Ginger (Green)": { label: "Ginger (fresh)", perish: 1, buyM: 1, use: "All year in cooking and masala chai; more in winter (adrak chai, colds, sonth laddoo). About 80% is eaten fresh; dry ginger goes to masala, ayurveda and tea blends.",
+      store: [{ how: "Open shed", keep: 1, wl: 9, rot: 6, cost: 0, note: "Shrivels and sprouts; farmers with poor storage lose about a quarter." },
+              { how: "Cold store 12&ndash;14&deg;C, 85&ndash;90% humidity", keep: 5, wl: 1.5, rot: 1, cost: 150, a: 1, note: "Best stores lost 12&ndash;15% in a year (rot under 17%). Below 12&deg;C chilling damage." }],
+      routes: [{ name: "Dry it into sonth", rec: 21, cost: 300, a: 1, price: 152, ch: ["bulk"], lic: "FSSAI registration", diff: 2, cap: 30, note: "Peel and sun-dry 8&ndash;12 days; variety decides the yield (19&ndash;25%)." },
+               { name: "Dry and grind to powder", rec: 20, cost: 600, a: 1, price: 280, ch: ["bulk", "ecom", "qc"], lic: "FSSAI registration, lab test", diff: 3, cap: 20, note: "Powder bulk listings Rs 180&ndash;390/kg; retail 100 g Rs 73&ndash;90." },
+               { name: "Ginger-garlic paste", rec: 190, cost: 9000, a: 1, price: 170, ch: ["bulk"], lic: "FSSAI licence (manufacturing)", diff: 4, cap: 5, note: "1:1 with garlic (cost includes 100 kg garlic, salt, oil, tubs). Keeps 30&ndash;45 days in a fridge: sell only what local hotels take." }],
+      src: ["Spices Board, ginger cultivation practices", "USDA handbook 66: ginger storage"] },
+    "Potato": { perish: 0, buyM: 2, comm: 6, use: "The most eaten vegetable; households, chips and fries makers. Demand is steady all year.",
+      why: "Harvest Feb&ndash;Mar floods the market; cold-stored potato comes out from May to November and its price climbs till the new crop.",
+      store: [{ how: "Cold store 2&ndash;4&deg;C (season rent)", keep: 8, wl: 0.6, rot: 0.4, cost: 35, a: 1, note: "UP sets cold-store rents each season (about Rs 250&ndash;300 a quintal for the season)." }],
+      routes: [{ name: "Chips / flakes (only with a processor contract)", rec: 25, cost: 1500, a: 1, ch: ["bulk"], lic: "FSSAI licence", diff: 5, cap: 5, note: "Processors buy chipping varieties on contract; table potatoes do not suit." }] },
+    "Onion": { perish: 0, buyM: 3, comm: 6, use: "Daily cooking everywhere; one of the most price-sensitive foods in India. Exports matter; the government curbs them when prices rise.",
+      why: "Rabi onion (Mar&ndash;May) is the one that stores; prices rise Aug&ndash;Nov until the kharif crop arrives. Export bans and buffer releases cut rallies.",
+      store: [{ how: "Ventilated onion store (chawl)", keep: 6, wl: 3, rot: 3, cost: 20, a: 1, note: "Losses of 30&ndash;40% over 5&ndash;6 months are common." }],
+      routes: [{ name: "Dehydrate (flakes or powder)", rec: 12, cost: 1500, a: 1, price: 180, ch: ["bulk", "ecom"], lic: "FSSAI licence", diff: 4, cap: 10, note: "Gujarat (Mahuva) units dominate; white onion preferred." }] },
+    "Garlic": { perish: 0, buyM: 3, use: "Daily cooking, pickles, ayurveda. Steady demand.",
+      store: [{ how: "Ventilated store, dry", keep: 8, wl: 1.5, rot: 1, cost: 20, a: 1, note: "Dry bulbs keep for months; damp ones sprout and rot." }],
+      routes: [{ name: "Peel and dehydrate to flakes/powder", rec: 35, cost: 1500, a: 1, price: 250, ch: ["bulk", "ecom"], lic: "FSSAI licence", diff: 4, cap: 10, note: "" }] },
+    "Tomato": { perish: 1, comm: 6, why: "Very volatile: a heat wave or heavy rain in the growing belts can triple prices in weeks, and a glut can crash them below picking cost." ,
+      routes: [{ name: "Puree / sauce (processor contract)", rec: 20, cost: 1000, a: 1, ch: ["bulk"], lic: "FSSAI licence", diff: 5, cap: 5, note: "Processors pay little; only for gluts." }] },
+    "Bengal Gram (Gram)(Whole)": { label: "Chana (gram)", buyM: 2,
+      routes: [{ name: "Mill into chana dal", rec: 75, cost: 250, a: 1, prod: "Bengal Gram Dal (Chana Dal)", price: 85, ch: ["bulk", "retail", "ecom"], lic: "FSSAI registration", diff: 3, cap: 30, note: "Job work at a dal mill." },
+               { name: "Mill into besan (gram flour)", rec: 70, cost: 400, a: 1, prod: "Gramflour", price: 75, ch: ["bulk", "retail", "ecom"], lic: "FSSAI registration", diff: 3, cap: 20, note: "Sweet shops, namkeen makers and kirana." }] },
+    "Wheat": { buyM: 3, routes: [{ name: "Grind to atta", rec: 95, cost: 150, a: 1, prod: "Wheat Atta", price: 32, ch: ["bulk", "retail", "ecom"], lic: "FSSAI registration", diff: 2, cap: 25, note: "Chakki or job work." }] },
+    "Mustard": { buyM: 2, routes: [{ name: "Kachi ghani mustard oil", rec: 33, cost: 300, a: 1, prod: "Mustard Oil", price: 150, ch: ["bulk", "retail", "ecom"], lic: "FSSAI licence", diff: 3, cap: 25, byp: 62, bypP: 25, bypN: "mustard cake", note: "Plus about 62 kg mustard cake for cattle feed." }] },
+    "Marigold (Calcutta)": { use: "Garlands for weddings, temples and every festival; the biggest flower by volume in India.", why: "Highest in Navratri&ndash;Diwali (Oct&ndash;Nov) and wedding dates; crashes the day after a festival." }
+  };
+
+  /* Indian fees shared by every crop (s = published source, a = estimate) */
+  var RS_FEES = [
+    ["Mandi fee where you buy (MP 1.5% since 2026; UP about 2%)", "1.5&ndash;2% of price", "s"],
+    ["Commission in a distant mandi", "grains and pulses about 2.5%; fruit and vegetables about 6%; flowers about 10%", "s"],
+    ["Truck, full load", "Rs 4 per tonne per km (Rs 0.40 per quintal per km)", "s"],
+    ["GST", "raw produce 0%; dal, flour, oil, dry spice, powder, paste 5%; 18% on platform fees", "s"],
+    ["FSSAI", "basic registration Rs 100 a year up to Rs 1.5 crore turnover; state licence above", "s"],
+    ["Amazon / Flipkart (grocery)", "commission 0% under Rs 1,000; closing fee Rs 5&ndash;45; courier Rs 55&ndash;72 per 500 g; ads and returns about 13%", "s"],
+    ["Blinkit / Zepto / Instamart", "35&ndash;45% of MRP all-in; Rs 25,000&ndash;30,000 per product per city to list", "s"],
+    ["Bulk sale to traders, kirana, hotels", "about 2% for freight and credit; Rs 2/kg bags", "a"],
+    ["Interest on your money", "12% a year", "a"]
+  ];
+
+  /* Researched crop profiles: the About card. Rows are shown as written; states = [state (share), districts and areas]. */
+  var RS_HINDI = { "Wheat": "Gehun", "Mustard": "Sarson", "Bengal Gram (Gram)(Whole)": "Chana", "Soyabean": "Soyabean", "Onion": "Pyaz", "Potato": "Aloo", "Garlic": "Lahsun", "Tomato": "Tamatar", "Marigold (Calcutta)": "Genda", "Ginger (Green)": "Adrak", "Green Gram (Moong)(Whole)": "Moong", "Black Gram (Urad Beans)(Whole)": "Urad", "Arhar (Tur/Red Gram)(Whole)": "Arhar / Tur", "Lentil (Masur)(Whole)": "Masoor", "Paddy (Common)": "Dhan", "Maize": "Makka", "Bajra (Pearl Millet/Cumbu)": "Bajra", "Jowar (Sorghum)": "Jowar", "Groundnut": "Moongphali", "Coriander seed": "Dhaniya", "Cumin Seed (Jeera)": "Jeera", "Turmeric": "Haldi", "Green Chilli": "Hari mirch", "Cauliflower": "Phool gobhi", "Cabbage": "Patta gobhi", "Brinjal": "Baingan", "Peas Wet": "Matar", "Banana": "Kela", "Mango": "Aam", "Rose (Local)": "Gulab" };
+  var RS_PROFILE = {
+    "Ginger (Green)": {
+      what: [["Planted", "Apr&ndash;Jun &middot; <b>harvested</b> Dec&ndash;Mar (north/central), to Jun (south) &middot; 7&ndash;9 months in ground"],
+             ["Traded as (of 100 kg grown)", "green/fresh 50 &middot; dry sonth 20 &middot; paste 10 &middot; seed kept 20 &middot; oil/oleoresin 1&ndash;2 &middot; powder is ground sonth"],
+             ["India grows", "26 lakh t (2025-26) &middot; 45% of world &middot; #1 spice by volume"]],
+      share: [["Madhya Pradesh", "24%"], ["Karnataka", "13%"], ["Odisha", "10%"], ["Maharashtra", "9%"], ["Assam", "7%"], ["Mizoram", "6%"], ["West Bengal", "5%"], ["Kerala", "~1%"]],
+      grade: "Wayanad (KL) &middot; Hassan, Shimoga (KA) &middot; Meghalaya &middot; Mizoram",
+      gov: "NITI Aayog named Mizoram &ldquo;Ginger Capital of India&rdquo;; 22 districts carry ginger as ODOP under PMFME (35% subsidy on processing units); Spices Board pushes dry/organic export from the North-East",
+      near: "Niwari (~70 km) &middot; Tikamgarh (~100 km) &middot; Baruasagar, Jhansi (unverified)",
+      dist: [["Madhya Pradesh", "Niwari &middot; Tikamgarh &middot; Chhindwara (&ldquo;Ginger City&rdquo;) &middot; Betul (Bhainsdehi, Multai) &middot; Balaghat &middot; Seoni &middot; Mandla &middot; Barwani"],
+             ["Karnataka", "Hassan &middot; Shimoga &middot; Mysuru &middot; Kodagu &middot; Bidar"], ["Odisha", "Koraput"],
+             ["Maharashtra", "Satara (Vai, Karad, Patan) &middot; Nagpur (Kamthi) &middot; Chandrapur"], ["Assam", "Karbi Anglong &middot; West Karbi Anglong &middot; Dima Hasao"],
+             ["Mizoram", "Saitual"], ["West Bengal", "Darjeeling &middot; Jalpaiguri &middot; Kalimpong"], ["Kerala", "Wayanad (Sulthan Bathery, Mananthavady)"],
+             ["Others", "West Khasi Hills &middot; Longding &middot; Lower Dibang Valley &middot; Pakke Kessang &middot; Longleng &middot; Chandel &middot; Pherzawl &middot; South Sikkim &middot; Sirmaur &middot; Tehri &middot; Panchkula &middot; Balod"]],
+      src: "researched profile, 30 Dec 2026"
+    }
+  };
+
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  /* areas you can ship to; km = Jhansi to the area's main wholesale hub by road (approx.). Tamil Nadu, Kerala and the north-east are left out: their mandi prices are close to retail. */
+  var AREAS = [
+    { k: "bund", lab: "Bundelkhand", sub: "where you buy", st: [], km: 0, local: 1 },
+    { k: "cen", lab: "Central", sub: "UP, MP, Rajasthan, Chhattisgarh", st: ["Uttar Pradesh", "Madhya Pradesh", "Rajasthan", "Chhattisgarh", "Chattisgarh"], km: 350 },
+    { k: "ncr", lab: "Delhi NCR", sub: "Azadpur, Narela, Najafgarh", st: ["NCT of Delhi"], km: 420 },
+    { k: "nor", lab: "North", sub: "Punjab, Haryana, Himachal, J&amp;K, Uttarakhand", st: ["Punjab", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Uttarakhand", "Chandigarh"], km: 720 },
+    { k: "wes", lab: "West", sub: "Maharashtra, Gujarat, Goa", st: ["Maharashtra", "Gujarat", "Goa"], km: 1000 },
+    { k: "eas", lab: "East", sub: "Bihar, West Bengal, Odisha, Jharkhand", st: ["Bihar", "West Bengal", "Odisha", "Jharkhand"], km: 950 },
+    { k: "sou", lab: "South", sub: "Telangana, Andhra, Karnataka", st: ["Telangana", "Andhra Pradesh", "Karnataka"], km: 1300 }
+  ];
+  var RS_TIPS = {
+    "Cereals & millets": "Moisture under 12%, few broken or shrivelled grains, no insects. Mills pay for clean, uniform lots.",
+    "Pulses": "Moisture 10&ndash;12%, bold and uniform seed, no weevil holes. Dal mills check recovery: a sample milled is the best test.",
+    "Oilseeds": "Moisture under 8%, clean seed; oil mills pay by oil content, so ask for a test.",
+    "Spices": "Dry, clean, good colour and aroma; exporters and masala makers pay for grade.",
+    "Vegetables": "Firm, uniform size, no cuts or rot; grade before loading: mixed lots sell at the price of the worst.",
+    "Fruits": "Uniform size and ripeness; pack in crates, never sacks.",
+    "Flowers": "Picked the same morning, tight buds or fresh bloom; sell within a day."
+  };
+  var U = { crop: "Ginger (Green)", lot: 100, buy: null, rate: 12, mfee: 1.5, load: 40, fr: 0.40, m: null, found: {}, over: {} };
+
+  function rs(v) { return v == null || isNaN(v) ? "&mdash;" : (Math.round(v) < 0 ? "&minus;" : "") + "&#8377;" + Math.abs(Math.round(v)).toLocaleString("en-IN"); }
+  function lk(v) { if (v == null || isNaN(v)) return "&mdash;"; var a = Math.abs(v); return (v < 0 ? "&minus;" : "") + "&#8377;" + (a >= 1e7 ? Math.round(a / 1e7).toLocaleString("en-IN") + " crore" : a >= 1e5 ? (a / 1e5).toFixed(2) + " lakh" : Math.round(a).toLocaleString("en-IN")); }
+  function pc(v) { return v == null || isNaN(v) ? "&mdash;" : (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(0) + "%"; }
+  function cl(v) { return v > 0.5 ? "rx-ok" : v < -0.5 ? "rx-bad" : "rx-mid"; }
+  function med(a) { a = a.filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); if (!a.length) return null; var h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; }
+  function low2(a) { a = a.filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); return a.length >= 4 ? a[1] : a[0]; }
+  function rxEscUnused(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nice(n) { return (RS_CROP[n] && RS_CROP[n].label) || n; }
+  function tonnes(t) { return t >= 1e6 ? (t / 1e6).toFixed(1) + " million tonnes" : t >= 1e3 ? Math.round(t / 1e3).toLocaleString("en-IN") + " thousand tonnes" : Math.round(t) + " tonnes"; }
+  function facts(n, c) { var b = RS_CAT[c.cat] || RS_CAT[""], o = RS_CROP[n] || {}, f = {}, k; for (k in b) f[k] = b[k]; for (k in o) f[k] = o[k]; return f; }
+  function list(a) { return a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function Y0(c) { return +c.months0.slice(0, 4); }
+  function at(c, ser, y, m) { y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; var i = (y - Y0(c)) * 12 + m; return ser && i >= 0 && i < ser.length ? ser[i] : null; }
+  function season(c, ser) {
+    var acc = []; for (var y = Y0(c); y <= 2026; y++) { var row = [], s = 0, n = 0; for (var m = 0; m < 12; m++) { var v = at(c, ser, y, m); row.push(v); if (v) { s += v; n++; } } if (n < 9) continue; s /= n; row.forEach(function (v, m) { if (v) (acc[m] = acc[m] || []).push(v / s * 100 - 100); }); }
+    return MON.map(function (x, m) { return acc[m] && acc[m].length >= 2 ? med(acc[m]) : null; });
+  }
+  function cnt(a) { return a.filter(function (v) { return v != null; }).length; }
+
+  function model(name) {
+    var c = RX.files[name], F = facts(name, c), M = { c: c, F: F, name: name };
+    c.live = c.live || {}; c.rep = c.rep || {};
+    var cand = [[c.bund, "Bundelkhand"], [c.states["Madhya Pradesh"] && c.states["Madhya Pradesh"].p, "Madhya Pradesh"], [c.states["Uttar Pradesh"] && c.states["Uttar Pradesh"].p, "Uttar Pradesh"], [c.india, "All India"]];
+    M.iIdx = season(c, c.india);
+    for (var i = 0; i < cand.length; i++) { if (!cand[i][0]) continue; var si = season(c, cand[i][0]); if (cnt(si) >= 8 || i === cand.length - 1) { M.src = cand[i][0]; M.srcName = cand[i][1]; M.sIdx = cnt(si) >= 8 ? si : M.iIdx; break; } }
+    var vv = M.sIdx.filter(function (v) { return v != null; });
+    M.buyM = F.buyM != null ? F.buyM : vv.length ? M.sIdx.indexOf(Math.min.apply(null, vv)) : 0;
+    /* today's level: the live price, taken out of its season, so every month's expected price is in today's rupees */
+    var curM = new Date(RX.idx.asOf).getMonth(), liveB = c.liveB ? c.liveB[0] : null;
+    if (liveB) { M.ref = liveB / (1 + (M.sIdx[curM] || 0) / 100); M.refBasis = "Bundelkhand mandis, last 30 days: " + rs(liveB); }
+    else { var last = M.src.filter(function (v) { return v; }).slice(-12); M.ref = med(last); M.refBasis = "last 12 months in " + M.srcName + " (CEDA)"; }
+    M.liveB = liveB; M.curM = curM;
+    M.E = function (m) { return M.ref * (1 + (M.sIdx[((m % 12) + 12) % 12] || 0) / 100); };
+    M.B = U.buy || Math.round(M.E(M.buyM) / 10) * 10;
+    /* storage: the cheapest way to keep it a month */
+    var st = (F.store || []).filter(function (s) { return s.keep >= 1; }).sort(function (a, b) { return (a.wl + a.rot) * M.B / 100 + a.cost - ((b.wl + b.rot) * M.B / 100 + b.cost); })[0];
+    M.store = st || null; M.maxT = st ? Math.min(11, Math.floor(st.keep)) : 0;
+    /* areas: price series = median of the area's states each month; premium over the source, same month, middle year */
+    M.areas = AREAS.map(function (A) {
+      var o = { A: A, km: A.km, comm: A.local ? 1 : F.comm };
+      if (A.local) { o.ser = M.src; o.prem = MON.map(function () { return 0; }); o.n = 99; o.live = liveB; return o; }
+      var sers = A.st.filter(function (s) { return c.states[s]; }).map(function (s) { return c.states[s].p; });
+      if (!sers.length) return o;
+      var L = M.src.length, ser = []; for (var j = 0; j < L; j++) ser.push(med(sers.map(function (x) { return x[j]; })));
+      o.ser = ser; o.states = A.st.filter(function (s) { return c.states[s]; });
+      o.prem = MON.map(function (x, m) { var r = []; for (var y = Y0(c); y <= 2026; y++) { var a = at(c, ser, y, m), b = at(c, M.src, y, m); if (a && b) r.push(a / b - 1); } return r.length >= 3 ? med(r) * 100 : null; });
+      o.n = cnt(o.prem);
+      var lv = A.st.map(function (s) { return c.live[s] && c.live[s][1] >= 3 ? c.live[s][0] : null; }); o.live = med(lv);
+      return o;
+    }).filter(function (o) { if (!o.prem || o.n < 6) return false; var mp = med(o.prem); return o.A.local || (mp > -50 && mp < 150); });
+    return M;
+  }
+  /* the money of one quintal bought at B, kept t months, sold in area o at price P */
+  function landed(M, o, t, B) {
+    var s = M.store || { wl: 0, rot: 0, cost: 0 }, F = M.F;
+    var kept = Math.max(0, 1 - (s.wl + s.rot) * t / 100) * (1 - (F.perish ? 0.03 : 0.002) * o.km / 500);
+    var parts = { buy: B * (1 + U.mfee / 100) + U.load, keep: s.cost * t, interest: B * U.rate / 1200 * t, truck: o.km * U.fr };
+    var cost = parts.buy + parts.keep + parts.interest + parts.truck;
+    return { kept: kept, cost: cost, parts: parts, be: cost / (kept * (1 - o.comm / 100)), net: function (P) { return P * kept * (1 - o.comm / 100) - cost; } };
+  }
+  /* buy zones for stocking: sell in Bundelkhand at the best month within what the crop keeps */
+  function zones(M) {
+    var c = M.c, best = null;
+    for (var t = 1; t <= M.maxT; t++) M.areas.forEach(function (o) {
+      var r = []; for (var y = Y0(c); y <= 2026; y++) { var b = at(c, M.src, y, M.buyM), s = at(c, o.ser, y, M.buyM + t); if (b && s) r.push(s / b); }
+      if (r.length < 5) return;
+      var L = landed(M, o, t, M.B), k = L.kept * (1 - o.comm / 100), g = (M.E(M.buyM) * med(r) * k - L.cost) / L.cost;
+      if (!best || g > best.g) best = { t: t, o: o, g: g, L: L, k: k, typ: med(r), poor: low2(r), n: r.length };
+    });
+    if (!best) return null;
+    var s = M.store, k = best.k, f = (1 + U.mfee / 100) + U.rate / 1200 * best.t, fixed = U.load + s.cost * best.t + best.o.km * U.fr;
+    var Eb = M.E(M.buyM);
+    var solve = function (sell, margin) { return (sell * k / (1 + margin) - fixed) / f; };
+    best.safe = solve(Eb * best.poor, 0.10); best.stock = solve(Eb * best.typ, 0.10); best.even = solve(Eb * best.typ, 0);
+    return best;
+  }
+
+  function heatCell(v, strong) { if (v == null) return "<td>&middot;</td>"; var a = Math.min(1, Math.abs(v) / 30); return '<td style="background:' + (v > 0 ? "rgba(31,122,77," : "rgba(180,35,24,") + (0.05 + a * 0.4).toFixed(2) + ")" + (strong ? ";font-weight:800;outline:2px solid #1f7a4d;outline-offset:-2px" : "") + '">' + (v >= 0 ? "+" : "&minus;") + Math.abs(v).toFixed(0) + "</td>"; }
+
+  function rxInner() {
+    if (!RX.idx) return RX.err ? '<div class="rx-rx-warn">Research data could not be read (' + esc(RX.err) + ").</div>" : '<p class="rx-rx-sub">Loading research&hellip;</p>';
+    if (!rxHas(U.crop)) U.crop = rxHas("Ginger (Green)") ? "Ginger (Green)" : RX.idx.crops[0][0];
+    var c = rxFile(U.crop);
+    var cats = {}; RX.idx.crops.forEach(function (x) { cats[x[1] || "Others"] = 1; });
+    var curCat = U.cat || rxCat(U.crop);
+    var picker = '<div class="rx-top"><b class="rx-tt">Research</b><label>Category<select id="rx-cat">' + Object.keys(cats).sort().map(function (k) { return '<option' + (k === curCat ? " selected" : "") + ">" + esc(k) + "</option>"; }).join("") + '</select></label>' +
+      '<label>Commodity<input id="rx-crop" list="rx-crops" value="' + esc(nice(U.crop)) + '" placeholder="Type any crop&hellip;"></label><datalist id="rx-crops">' +
+      RX.idx.crops.filter(function (x) { return (x[1] || "Others") === curCat; }).map(function (x) { return x[0]; }).sort().map(function (n) { return '<option value="' + esc(nice(n)) + '">'; }).join("") + "</datalist>" +
+      '<span class="rx-tf">Mandi prices to ' + agD(RX.idx.asOf) + " &middot; history to " + esc(RX.idx.cedaTo) + "</span></div>";
+    if (!c) return picker + '<p class="rx-rx-sub">Loading ' + esc(nice(U.crop)) + "&hellip;</p>";
+    if (!Object.keys(c.states).length || !Object.keys(c.years).length) {
+      return picker + '<section class="rx-sec rx-about"><div class="rx-ah"><h2>' + esc(nice(U.crop)) + "</h2></div><p>Too few mandis report this crop for sound research (no state with two years of prices, or no arrivals). Pick another crop.</p></section>";
+    }
+    var M = model(U.crop), F = M.F, Z = zones(M), h = "";
+    var yrs = Object.keys(c.years).sort(), lastY = yrs[yrs.length - 1], q = c.years[lastY] || 0, q5 = med(yrs.slice(-6, -1).map(function (y) { return c.years[y]; }));
+    var flowers = c.cat === "Flowers", avgP = med(c.india.slice(-24)), value = q * 10 * (avgP || 0);
+    var prof = c.prof, ps = prof.reduce(function (a, v) { return a + (v || 0); }, 0), arr = prof.map(function (v) { return v && ps ? v / ps * 1200 - 100 : null; });
+    var order = function (ix, dir) { return ix.map(function (v, m) { return [v, m]; }).filter(function (x) { return x[0] != null; }).sort(function (a, b) { return dir * (a[0] - b[0]); }).slice(0, 3).map(function (x) { return MON[x[1]]; }); };
+    var harvest = order(arr, -1), leanA = order(arr, 1), cheap = order(M.sIdx, 1), dear = order(M.sIdx, -1);
+    var demandM = []; M.iIdx.forEach(function (v, m) { if (v != null && arr[m] != null && v > 4 && arr[m] > 5) demandM.push(MON[m]); });
+    var sr = []; for (var s in c.states) sr.push({ s: s, nd: c.states[s].nd });
+    sr.sort(function (a, b) { return b.nd - a.nd; });
+    var growing = sr.slice(0, 5).map(function (x) { return x.s; });
+
+    h += picker;
+
+    /* about: three columns, nothing said twice */
+    var PR = RS_PROFILE[U.crop], hi = RS_HINDI[U.crop];
+    var dt = new Date(RX.idx.asOf), dstr = dt.getDate() + " " + MON[dt.getMonth()] + " " + dt.getFullYear();
+    var li = function (k, v) { return "<li><b>" + k + "</b> " + v + "</li>"; };
+    var c1 = PR ? PR.what.map(function (r) { return li(r[0], r[1]); }).join("") :
+      li("Harvested", "most arrivals " + list(harvest) + " &middot; fewest " + list(leanA)) + ((F.routes || []).length ? li("Made into", list(F.routes.map(function (r) { return r.name.split(" (")[0].toLowerCase(); }))) : "") + li("Who buys", F.use);
+    c1 += li("Price moves", F.why) + li("Buyers check", RS_TIPS[c.cat] || RS_TIPS["Spices"]);
+    var ranks = PR ? PR.share : sr.slice(0, 7).map(function (x) { return [x.s, x.nd + " dist."]; });
+    var c2 = '<li class="rx-rk">' + ranks.map(function (r, i) { return '<span><b>' + (i + 1) + "</b> &middot; " + (i === 0 ? "<b>" + r[0] + " " + r[1] + "</b>" : r[0] + " " + r[1]) + "</span>"; }).join("") + "</li>" +
+      (PR ? li("Dry / export grade:", PR.grade) + li("Government view:", PR.gov) + li("Near Jhansi:", PR.near) : li("Near Jhansi:", (function () { var a = []; ["Uttar Pradesh", "Madhya Pradesh"].forEach(function (s2) { ((c.states[s2] || {}).dl || []).forEach(function (d) { if (/Jhansi|Lalitpur|Jalaun|Mahoba|Banda|Hamirpur|Tikamgarh|Niwari|Chhatarpur|Sagar|Datia|Damoh|Panna/.test(d)) a.push(d); }); }); return a.length ? a.join(" &middot; ") : "no Bundelkhand mandi in the top districts"; })()));
+    var c3 = li("Through mandis", (q ? (flowers ? Math.round(q).toLocaleString("en-IN") + " units" : tonnes(q)) + " in " + lastY : "&mdash;") + (q && q5 ? " &middot; " + pc((q / q5 - 1) * 100) + " vs 5 yrs before" : "") + (value && !flowers ? " &middot; ~" + lk(value) : "")) +
+      (PR ? li("Arrivals", "most " + list(harvest) + " &middot; fewest " + list(leanA)) : "") +
+      li(M.srcName + " price", (M.liveB ? rs(M.liveB) + "/qtl today &middot; " : "") + "cheapest " + list(cheap) + " &middot; dearest " + list(dear)) +
+      (demandM.length ? li("Demand peaks", list(demandM) + ": price up while plenty arrives (buyers pulling)") : "") +
+      li("Keeps", M.store ? "up to " + M.store.keep + " months (" + M.store.how + "), ~" + (M.store.wl + M.store.rot) + "% lost a month" : "only days: sell fresh or process");
+    var dl = PR ? PR.dist : sr.slice(0, 7).map(function (x) { return [x.s, ((c.states[x.s].dl || []).map(esc)).join(" &middot; ")]; });
+    h += '<section class="rx-sec rx-about"><div class="rx-ah"><h2>About &middot; ' + esc(nice(U.crop).replace(/ \(.*\)$/, "")) + (hi && nice(U.crop).toLowerCase().indexOf(hi.toLowerCase()) < 0 ? " (" + hi + ")" : "") + "</h2><span>Jhansi &middot; " + dstr + "</span></div>" +
+      '<div class="rx-ab3"><div><span class="rx-ak">What</span><ul>' + c1 + '</ul></div><div><span class="rx-ak">' + (PR ? "State share &middot; 1st to " + ranks.length + "th" : "Where mandis trade it &middot; 1st to 7th") + "</span><ul>" + c2 + '</ul></div><div><span class="rx-ak">Market &middot; live data</span><ul>' + c3 + "</ul></div></div>" +
+      '<div class="rx-dl"><span class="rx-ak">' + (PR ? "Districts and areas" : "Top mandi districts") + "</span>" + dl.map(function (r) { return "<span><b>" + r[0] + ":</b> " + r[1] + "</span>"; }).join("") + "</div>" +
+      '<div class="rx-wrap"><table class="rx-heat"><thead><tr><th></th>' + MON.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      "<tr><td>Arrivals in mandis</td>" + arr.map(function (v) { return heatCell(v == null ? null : -v); }).join("") + "</tr>" +
+      "<tr><td>Price, all India</td>" + M.iIdx.map(function (v) { return heatCell(v); }).join("") + "</tr>" +
+      "<tr><td>Price, " + M.srcName + "</td>" + M.sIdx.map(function (v) { return heatCell(v); }).join("") + "</tr></tbody></table></div>" +
+      '<span class="rx-sub">' + (PR ? "Profile: " + PR.src + ". " : "No researched profile yet: states ranked by mandi districts trading it, not production share. ") + "Market column and table: mandi data, update themselves. Table: % above (green) or below (red) the yearly average, middle year 2016&ndash;2026; arrivals red = many arriving.</span></section>";
+
+    var card = function (title, note, body) { return '<section class="rx-sec rx-about"><div class="rx-ah"><h2>' + title + "</h2><span>" + (note || "") + "</span></div>" + body + "</section>"; };
+    var box = function (head, inner) { return '<div><span class="rx-ak">' + head + "</span><ul>" + inner + "</ul></div>"; };
+
+    /* processing routes (needed by the buy card's split) */
+    var routes = (F.routes || []).map(function (r, ri) {
+      var P = null, basis = "", lv = r.prod ? (c.pl || {})[r.prod] || {} : {}, vals = [], where = [];
+      for (var k in lv) if (RS_NEAR[k] && lv[k][1] >= 5) { vals.push(lv[k][0]); where.push(k); }
+      if (vals.length) { P = med(vals) / 100; basis = "mandi, 30 days, " + list(where); }
+      else if (r.price) { P = r.price; basis = 'listing <span class="rx-tag rx-a">assumed</span>'; }
+      if (U.over[ri]) { P = U.over[ri]; basis = "your price"; }
+      var base = M.B * (1 + U.mfee / 100) + U.load + r.cost, byp = (r.byp || 0) * (r.bypP || 0), be = (base - byp) / (r.rec * 0.98) + 2;
+      return { r: r, ri: ri, P: P, basis: basis, be: be, net: P ? r.rec * (P * 0.98 - 2) + byp - base : null, base: base };
+    });
+    var pr = routes.filter(function (o) { return o.net != null && o.net > 0; }).sort(function (a, b) { return b.net - a.net; })[0];
+    var zone = Z ? (M.B <= Z.safe ? "safe" : M.B <= Z.stock ? "stock" : M.B <= Z.even ? "trade" : "avoid") : "trade";
+    var split = zone === "safe" ? [["Sell soon", 30], ["Stock", 50], ["Process", 20]] : zone === "stock" ? [["Sell soon", 40], ["Stock", 40], ["Process", 20]] : zone === "trade" ? [["Sell soon", 80], ["Process", 20]] : [["Only against orders", 100]];
+    if (!pr) split = split.filter(function (s2) { return s2[0] !== "Process"; });
+    var tot = split.reduce(function (a, s2) { return a + s2[1]; }, 0); split[0][1] += 100 - tot;
+    var how = { "Sell soon": "within 2&ndash;3 weeks, where the live price beats &ldquo;need&rdquo; by 5%+", "Stock": Z ? "keep " + Z.t + " mo; sell in parts from " + MON[(M.buyM + Math.max(1, Z.t - 1)) % 12] + " at break-even + 10%" : "", "Process": pr ? pr.r.name.split(" (")[0].toLowerCase() + " while it sells at " + rs(pr.be) + "+/kg" : "", "Only against orders": "stocking loses in a typical year" };
+    var ZN = { safe: "safe stock zone", stock: "stock zone", trade: "just-trade zone", avoid: "avoid zone" };
+
+    /* buy */
+    var b1, b2;
+    if (Z) {
+      b1 = '<li class="rx-zl"><i class="rx-zd rx-z1"></i><b>Safe stock</b> below ' + rs(Z.safe) + " &middot; even a poor year leaves 10%</li>" +
+        '<li class="rx-zl"><i class="rx-zd rx-z2"></i><b>Stock</b> ' + rs(Z.safe) + "&ndash;" + rs(Z.stock) + " &middot; a typical year leaves 10%</li>" +
+        '<li class="rx-zl"><i class="rx-zd rx-z3"></i><b>Just trade</b> ' + rs(Z.stock) + "&ndash;" + rs(Z.even) + " &middot; resell within days</li>" +
+        '<li class="rx-zl"><i class="rx-zd rx-z4"></i><b>Avoid stocking</b> above ' + rs(Z.even) + " &middot; buy only against an order</li>";
+      b2 = "<li><b>Best past use</b> buy " + MON[M.buyM] + " &middot; keep " + Z.t + " mo &middot; sell " + MON[(M.buyM + Z.t) % 12] + " in " + Z.o.A.lab + "</li>" +
+        "<li><b>Rise</b> typical " + pc((Z.typ - 1) * 100) + " &middot; poor year " + pc((Z.poor - 1) * 100) + " (" + Z.n + " years)</li>" +
+        "<li><b>Cost to hold</b> " + rs(Z.L.cost - Z.L.parts.buy) + "/qtl storage, interest, truck &middot; " + Math.round((1 - Z.L.kept) * 100) + "% weight lost</li>" +
+        "<li><b>Basis</b> today&rsquo;s level (" + M.refBasis + ") &times; the usual season since 2016</li>";
+    } else {
+      b1 = '<li class="rx-zl"><i class="rx-zd rx-z3"></i><b>Just trade</b> it does not keep: buy only to resell within days</li>';
+      b2 = "<li><b>Check</b> the cost table below: each area&rsquo;s &ldquo;need&rdquo; price covers truck, commission and loss</li>";
+    }
+    var b3 = "<li><b>Usual " + MON[M.buyM] + " price</b> " + rs(M.B) + (U.buy ? " (yours)" : " &middot; today " + rs(M.liveB || M.E(M.curM))) + " &rarr; <b class=\"" + (zone === "safe" || zone === "stock" ? "rx-ok" : zone === "trade" ? "rx-mid" : "rx-bad") + "\">" + ZN[zone] + "</b></li>" +
+      '<li class="rx-rk">' + split.map(function (x) { return "<span><b>" + x[1] + "%</b> " + x[0].toLowerCase() + "</span>"; }).join("") + "</li>" +
+      split.map(function (x) { return "<li><b>" + x[0] + "</b> " + Math.round(U.lot * x[1] / 100) + " qtl &middot; " + how[x[0]] + "</li>"; }).join("") +
+      "<li><b>Money</b> about " + lk(U.lot * (M.B * (1 + U.mfee / 100) + U.load)) + " for " + U.lot + " qtl</li>";
+    h += card("Buy &middot; at what price", "per quintal, in today&rsquo;s rupees", '<div class="rx-ab3">' + box("Price zones", b1) + box("Why", b2) + box("Your lot", b3) + "</div>");
+
+    /* areas */
+    var A = M.areas.slice(1);
+    var bestM = MON.map(function (x, mm) { var b = null; A.forEach(function (o) { if (o.prem[mm] != null && (!b || o.prem[mm] > b.prem[mm])) b = o; }); return b; });
+    h += card("Who pays more &middot; area and month", "% vs " + M.srcName + " same month, middle year since 2016 &middot; history, not a promise",
+      A.length ? '<div class="rx-wrap"><table class="rx-heat"><thead><tr><th>Area</th>' + MON.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "<th>30 days</th><th>km</th></tr></thead><tbody>" +
+      A.map(function (o) { return "<tr><td><b>" + o.A.lab + "</b> <small>" + o.A.sub + "</small></td>" + o.prem.map(function (v, mm) { return heatCell(v, bestM[mm] === o && v > 3); }).join("") + "<td>" + (o.live && M.liveB ? pc((o.live / M.liveB - 1) * 100) : "&middot;") + "</td><td>" + o.km + "</td></tr>"; }).join("") +
+      '</tbody></table></div><span class="rx-sub">Outlined = usually pays most that month. Part of a gap is grade; ship only when the gap beats the cost below (often 5&ndash;15% for far areas). Tamil Nadu, Kerala and the north-east left out (near-retail prices).</span>' : "<p>No other area has enough prices for this crop.</p>");
+
+    /* costs */
+    var m = U.m != null ? U.m : M.buyM, t = (m - M.buyM + 12) % 12, canKeep = t <= M.maxT;
+    var ctl = '<div class="rx-ctl">' + [["buy", "Buy &#8377;/qtl", Math.round(M.B)], ["lot", "Lot, qtl", U.lot], ["rate", "Interest %", U.rate], ["mfee", "Mandi fee %", U.mfee], ["fr", "Truck &#8377;/qtl/km", U.fr], ["load", "Loading &#8377;", U.load]].map(function (f) { return "<label>" + f[1] + '<input type="number" step="any" data-rxu="' + f[0] + '" value="' + f[2] + '"></label>'; }).join("") +
+      '<label>Sell in<select data-rxu="m">' + MON.map(function (x, i) { return '<option value="' + i + '"' + (i === m ? " selected" : "") + ">" + x + (i === M.buyM ? " (at once)" : " (+" + ((i - M.buyM + 12) % 12) + " mo)") + "</option>"; }).join("") + "</select></label></div>";
+    h += card("Sell &middot; your cost in each area", "bought " + MON[M.buyM] + " at " + rs(M.B) + ", sold " + MON[m] + (t ? " (kept " + t + " mo)" : " (at once)"), ctl +
+      (canKeep ? "" : '<p class="rx-warn">Keeps only ' + M.maxT + " mo: selling in " + MON[m] + " means buying fresh nearer the time.</p>") +
+      '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>Area</th><th class="rx-n">Truck</th><th class="rx-n">Keep + interest</th><th class="rx-n">Loss</th><th class="rx-n">Comm.</th><th class="rx-n">Need at least</th><th class="rx-n">History says</th><th class="rx-n">Trade today</th><th class="rx-n">If you find</th></tr></thead><tbody>' +
+      M.areas.map(function (o) {
+        var L = landed(M, o, t, M.B), LT = M.liveB ? landed(M, o, 0, M.liveB) : null, hist = o.prem[m] != null ? M.E(m) * (1 + o.prem[m] / 100) : null, f = U.found[o.A.k];
+        var mg = function (n) { return '<small class="' + cl(n) + '">' + (n >= 0 ? "+" : "&minus;") + rs(Math.abs(n)).replace("&minus;", "") + "</small>"; };
+        return "<tr><td><b>" + o.A.lab + '</b></td><td class="rx-n">' + rs(L.parts.truck) + '</td><td class="rx-n">' + rs(L.parts.keep + L.parts.interest) + '</td><td class="rx-n">' + Math.round((1 - L.kept) * 100) + '%</td><td class="rx-n">' + o.comm + '%</td><td class="rx-n"><b>' + rs(L.be) + '</b></td><td class="rx-n">' + (hist ? rs(hist) + " " + mg(L.net(hist)) : "&middot;") + '</td><td class="rx-n">' + (LT && o.live && !o.A.local ? rs(o.live) + " " + mg(LT.net(o.live)) : o.A.local && o.live ? rs(o.live) : "&middot;") + '</td><td class="rx-n"><input class="rx-fnd" type="number" placeholder="&#8377;/qtl" data-rxf="' + o.A.k + '" value="' + (f || "") + '"> ' + (f ? mg(L.net(f)) : "") + "</td></tr>";
+      }).join("") + '</tbody></table></div><span class="rx-sub">Per quintal. Need = price there that pays back buy, fee, loading, truck, storage, interest, loss and commission. History = that area&rsquo;s usual price that month in today&rsquo;s rupees. Trade today = buy here at ' + rs(M.liveB) + ", sell there at its 30-day price. Type a quote to see your margin.</span>");
+
+    /* process */
+    if (routes.length) {
+      h += card("Process &middot; instead of selling raw", "per quintal bought at " + rs(M.B), '<div class="rx-wrap"><table class="rx-ct"><thead><tr><th>Product</th><th class="rx-n">Yield</th><th class="rx-n">Cost</th><th class="rx-n">Break-even</th><th class="rx-n">Sells at &#8377;/kg</th><th class="rx-n">Margin</th><th>Licence</th><th>Hard</th></tr></thead><tbody>' +
+        routes.map(function (o) { return "<tr><td><b>" + o.r.name + "</b></td><td class=\"rx-n\">" + o.r.rec + " kg" + (o.r.byp ? " + " + o.r.byp + " kg " + o.r.bypN : "") + '</td><td class="rx-n">' + rs(o.r.cost) + '</td><td class="rx-n"><b>' + rs(o.be) + '</b></td><td class="rx-n"><input class="rx-fnd" type="number" data-rxp="' + o.ri + '" value="' + (o.P ? Math.round(o.P) : "") + '"> <small>' + o.basis + '</small></td><td class="rx-n ' + (o.net == null ? "" : cl(o.net)) + '"><b>' + rs(o.net) + "</b></td><td>" + esc(o.r.lic || "") + '</td><td><span class="rx-dots">' + rxRep("&#9679;", o.r.diff) + rxRep("&#9675;", 5 - o.r.diff) + "</span></td></tr>"; }).join("") +
+        '</tbody></table></div><span class="rx-sub">Bulk sale to traders, kirana, hotels (2% + &#8377;2/kg). Costs to make are estimates <span class="rx-tag rx-a">assumed</span>. Own brand online: Amazon/Flipkart ~&#8377;150 per 1 kg parcel all-in; Blinkit/Zepto keep 35&ndash;45% of MRP + &#8377;25&ndash;30k per product per city to list.</span>');
+    }
+
+    /* fees */
+    h += card("Fees &middot; used for every crop", "", '<div class="rx-dl">' + RS_FEES.map(function (f) { return "<span><b>" + f[0].replace(/ \(.*\)$/, "") + ":</b> " + f[1] + (f[2] === "a" ? ' <span class="rx-tag rx-a">assumed</span>' : "") + "</span>"; }).join("") + "</div>" +
+      '<span class="rx-sub">Sources: Agmarknet via data.gov.in (daily) and CEDA, Ashoka University (monthly since 2001); Amazon and Flipkart seller pages; FSSAI order 13 Mar 2026; GST notification 9/2025; MP mandi fee notice 2026; quick-commerce fee studies; ICAR, Spices Board, NABCONS loss study. Not advice.</span>');
+    return h;
+  }
+  var RS_NEAR = { "Uttar Pradesh": 1, "Madhya Pradesh": 1, "NCT of Delhi": 1, "Rajasthan": 1, "Haryana": 1, "Punjab": 1, "Maharashtra": 1, "Gujarat": 1, "Bihar": 1, "Chhattisgarh": 1, "Chattisgarh": 1, "Uttarakhand": 1 };
+  function findCrop(v) { v = v.toLowerCase().trim(); var ks = RX.idx.crops.slice().sort(function (a, b) { return (b[3] || 0) - (a[3] || 0); }).map(function (x) { return x[0]; }), i; for (i = 0; i < ks.length; i++) if (nice(ks[i]).toLowerCase() === v || ks[i].toLowerCase() === v) return ks[i]; for (i = 0; i < ks.length; i++) if (nice(ks[i]).toLowerCase().indexOf(v) === 0) return ks[i]; for (i = 0; i < ks.length; i++) if (nice(ks[i]).toLowerCase().indexOf(v) >= 0) return ks[i]; return null; }
+  function setCrop(k) { U.crop = k; U.cat = rxCat(k); U.buy = null; U.m = null; U.found = {}; U.over = {}; rxSave(); rxRefresh(); }
+  if (typeof document !== "undefined") {
+    document.addEventListener("change", function (e) {
+      var t = e.target, k, v = parseFloat(t.value);
+      if (!t || !t.closest || !t.closest("#rx-root")) return;
+      if (t.id === "rx-crop") { k = findCrop(t.value); if (k) setCrop(k); return; }
+      if (t.id === "rx-cat") { U.cat = t.value; var first = RX.idx.crops.filter(function (x) { return (x[1] || "Others") === t.value; }).sort(function (a, b) { return (b[3] || 0) - (a[3] || 0); })[0]; if (first) setCrop(first[0]); return; }
+      if ((k = t.getAttribute("data-rxu"))) { if (!isNaN(v) && v >= 0) { U[k] = v; rxSave(); rxRefresh(); } return; }
+      if ((k = t.getAttribute("data-rxf"))) { U.found[k] = v > 0 ? v : null; rxRefresh(); return; }
+      if ((k = t.getAttribute("data-rxp")) != null) { U.over[k] = v > 0 ? v : null; rxRefresh(); }
+    });
+  }
+
+  try { var rxSaved = JSON.parse(localStorage.getItem("desk-rx") || "null"); if (rxSaved && typeof rxSaved === "object") ["crop", "lot", "rate", "mfee", "fr", "load"].forEach(function (k) { if (rxSaved[k] != null) U[k] = rxSaved[k]; }); } catch (e) { /* private window */ }
+  return function () { rxCss(); rxLoad(); return '<section class="rx" id="rx-root">' + agSafe(rxInner) + "</section>"; };
+  })();
 
   /* ================= INTERNATIONAL PRICES (ip*) =================
      The Trading data tab keyed "futures" (labelled Exchange futures; until
