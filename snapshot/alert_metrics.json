@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T15:05:27+05:30",
+ "generatedAt": "2026-12-30T15:02:26+05:30",
  "metrics": [
   {
    "id": "nifty",
@@ -186,9 +186,9 @@
    "label": "NIFTY ATM implied vol",
    "group": "nifty options",
    "unit": "%",
-   "value": 12.275,
+   "value": 11.57,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "Implied volatility (IV)"
   },
   {
@@ -196,9 +196,9 @@
    "label": "NIFTY IV percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 59.8,
+   "value": 53.0,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "IV percentile"
   },
   {
@@ -206,9 +206,9 @@
    "label": "India VIX percentile (1y)",
    "group": "nifty options",
    "unit": "pct",
-   "value": 42.0,
+   "value": 33.9,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "IV percentile"
   },
   {
@@ -218,7 +218,7 @@
    "unit": "x",
    "value": 0.6583212210757287,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "Put-call OI ratio"
   },
   {
@@ -228,7 +228,7 @@
    "unit": "pts",
    "value": 24000.0,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "Put wall"
   },
   {
@@ -236,9 +236,9 @@
    "label": "NIFTY call wall (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25500.0,
+   "value": 27000.0,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "Call wall"
   },
   {
@@ -246,9 +246,9 @@
    "label": "NIFTY max pain (strike)",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25200.0,
+   "value": 25300.0,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "Max pain"
   },
   {
@@ -256,9 +256,9 @@
    "label": "NIFTY gamma flip level",
    "group": "nifty options",
    "unit": "pts",
-   "value": 25787.0,
+   "value": 25727.0,
    "chgPct": null,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-29",
    "term": "Gamma flip"
   },
   {
