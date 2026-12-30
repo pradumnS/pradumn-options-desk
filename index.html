@@ -18246,7 +18246,7 @@ body { letter-spacing: -.003em; }
     var list = X.recs.filter(inA).sort(sorts[S.mord] || sorts.cheap), nm = {};
     list.forEach(function (x) { nm[x.m] = 1; });
     var lab = S.mst ? esc(S.mst) : S.area === "bk" ? "Bundelkhand (14 districts of UP and MP)" : "All India";
-    var how = { cheap: "cheapest first", dear: "dearest first", "new": "latest report first" }[S.mord] || "cheapest first";
+    var how = { cheap: "cheapest first", dear: "dearest first: where it sells for most", "new": "latest report first" }[S.mord] || "cheapest first";
     var row = function (x) {
       var k = P.mk[x.m], vr = agS(agA(MN.idx.varieties)[x.v]);
       return '<tr class="' + (k.jh ? "home" : "") + '" data-mn-pm="' + x.m + '" title="See its months since Dec 2020"><td><b>' + esc(k.mk) + "</b>" + (x.odd ? '<span class="mn-chk">check</span>' : "") +
@@ -18259,7 +18259,7 @@ body { letter-spacing: -.003em; }
       '<div class="ix-segs">' + seg("data-mn-area", S.mst ? "" : S.area, [["all", "All India"], ["bk", "Bundelkhand"]]) +
         '<select class="mn-stsel' + (S.mst ? " on" : "") + '" data-mn-mst="1" aria-label="One state"><option value="">State-wise&hellip;</option>' +
         states.map(function (s) { return '<option value="' + esc(s.st) + '"' + (s.st === S.mst ? " selected" : "") + ">" + esc(s.st) + " (" + s.n + ")</option>"; }).join("") + "</select>" +
-        seg("data-mn-mord", S.mord, [["cheap", "Cheapest first"], ["new", "Latest"], ["dear", "Dearest"]]) + "</div>" +
+        seg("data-mn-mord", S.mord, [["cheap", "Cheapest first"], ["dear", "Dearest first"], ["new", "Latest"]]) + "</div>" +
       '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Mandi</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
         '<tr class="grp"><td colspan="4" style="background:rgba(29,95,168,.12)">' + lab + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + Object.keys(nm).length + " mandis, " + list.length + " prices</td></tr>" +
         (list.length ? list.slice(0, MN_UI.mshow).map(row).join("") : '<tr class="none"><td colspan="4">No ' + esc(name) + " price here in " + mnLab(W) + "</td></tr>") +
@@ -18273,11 +18273,12 @@ body { letter-spacing: -.003em; }
     var val = function (x) { return x.v ? x.v.p : x.f ? x.f.p : null; }, rank = function (x) { return x.v ? 0 : x.f ? 1 : 2; };
     var sorts = { list: function (a, b) { return a.C.r - b.C.r; },
       cheap: function (a, b) { return rank(a) - rank(b) || (val(a) || 0) - (val(b) || 0) || a.C.r - b.C.r; },
+      dear: function (a, b) { return rank(a) - rank(b) || (val(b) || 0) - (val(a) || 0) || a.C.r - b.C.r; },
       "new": function (a, b) { return rank(a) - rank(b) || (a.v && b.v ? (a.v.d < b.v.d) - (a.v.d > b.v.d) : 0) || (val(a) || 0) - (val(b) || 0) || a.C.r - b.C.r; } };
     var list = X.cities.filter(function (x) { return S.cset === "250" || x.C.t; }).sort(sorts[S.ord] || sorts.list);
     var np = list.filter(function (x) { return x.v; }).length, t51 = 0, num = {};
     P.city.slice().sort(function (a, b) { return a.r - b.r; }).forEach(function (C) { if (C.t) num[C.r] = ++t51; });
-    var how = { list: S.cset === "51" ? "in your order" : "in the order of your 250 list", cheap: "cheapest first", "new": "latest report first" }[S.ord] || "in your order";
+    var how = { list: S.cset === "51" ? "in your order" : "in the order of your 250 list", cheap: "cheapest first", dear: "dearest first: where it sells for most", "new": "latest report first" }[S.ord] || "in your order";
     var row = function (x) {
       var C = x.C, home = C === P.jh ? " home" : "", n = S.cset === "51" ? num[C.r] : C.r, at = ' data-mn-pc="' + C.r + '" title="See its months since Dec 2020"';
       if (x.v) return '<tr class="' + home + '"' + at + "><td><b>" + n + ". " + esc(C.c) + "</b><small>" + esc(C.s) + " &middot; " + x.v.n + (x.v.n === 1 ? " mandi" : " mandis") + " &middot; " + mnDl(x.v.d) + "</small></td>" +
@@ -18288,7 +18289,7 @@ body { letter-spacing: -.003em; }
     };
     var seg = function (attr, cur, opts) { return '<span class="ix-seg">' + opts.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>"; };
     return '<div class="ix-bar"><h3>Cities &middot; ' + esc(name) + '</h3><div class="ix-segs">' + seg("data-mn-set", S.cset, [["51", "51 cities"], ["250", "All 250"]]) +
-        seg("data-mn-ord", S.ord, [["list", "Your order"], ["cheap", "Cheapest first"], ["new", "Latest"]]) + "</div></div>" +
+        seg("data-mn-ord", S.ord, [["list", "Your order"], ["cheap", "Cheapest first"], ["dear", "Dearest first"], ["new", "Latest"]]) + "</div></div>" +
       '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
         '<tr class="grp"><td colspan="4" style="background:' + (S.cset === "51" ? "rgba(214,150,40,.16)" : "var(--surface-2)") + '">' + (S.cset === "51" ? "Your 51 cities" : "All 250 cities") + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
         list.map(row).join("") + "</tbody></table></div>" +
