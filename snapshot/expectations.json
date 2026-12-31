@@ -1,7 +1,7 @@
 {
  "ready": true,
- "builtAt": "2026-12-30T19:15:14+00:00",
- "updated": "2026-12-30",
+ "builtAt": "2026-12-31T09:21:11+00:00",
+ "updated": "2026-12-31",
  "researchAge": 0,
  "about": "Published expectations for upcoming events and assets. Each entry names who said it, what kind of source it is, when it was published and a link. Collected by web research; refreshed by the weekly research run. Nothing here is the desk's own forecast.",
  "countries": {
@@ -12,334 +12,6 @@
   "WD": "Oil, gold and grain bodies"
  },
  "events": [
-  {
-   "id": "us-retail-2026-11",
-   "date": "2026-12-16",
-   "time": "8:30 am New York",
-   "country": "US",
-   "category": "Activity",
-   "event": "US retail sales, November",
-   "metric": "Retail sales, month on month",
-   "unit": "%",
-   "previous": 0.2,
-   "previousNote": "October +0.2% (September +0.8%), in line with forecasts; ex-autos +0.6% against 0.4% expected; restaurants +0.2%, the weakest since March (Census, 17 Nov).",
-   "why": "First read on holiday spending after payrolls fell 6k: strong sales keep the Fed's 2027 hikes in play, weak sales feed the pause story.",
-   "coverageNote": "Added 5 Dec; the 16 Dec date is from TheStreet's October review. No consensus yet; polls usually appear the week before. 7 Dec: still no consensus for the November m/m figure; four holiday-season (Nov-Dec, y/y) forecasts entered for context, none in the event's unit. 27 Dec: released; the flat consensus was read from release-day coverage (Stock Analysis citing Bloomberg, InvestingLive).",
-   "releaseAt": "2026-12-16T08:30:00-05:00",
-   "releaseIST": "Wed 16 Dec, 19:00 IST",
-   "importance": "high",
-   "released": true,
-   "surprise": {
-    "diff": 0.0,
-    "z": null,
-    "size": "in line",
-    "thin": true,
-    "dir": "on",
-    "outside": false,
-    "spread": null
-   },
-   "reaction": {
-    "rows": [
-     {
-      "group": "Rates & dollar",
-      "label": "US 2-year yield",
-      "unit": "bp",
-      "base": "2026-12-15",
-      "d1": 4.0,
-      "d1Date": "2026-12-16",
-      "d5": 18.0,
-      "d5Date": "2026-12-22",
-      "x": 1.3
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "US 10-year yield",
-      "unit": "bp",
-      "base": "2026-12-15",
-      "d1": 5.6,
-      "d1Date": "2026-12-16",
-      "d5": 17.2,
-      "d5Date": "2026-12-22",
-      "x": 1.9
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "Dollar index",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": 0.85,
-      "d1Date": "2026-12-16",
-      "d5": 0.37,
-      "d5Date": "2026-12-22",
-      "x": 4.2
-     },
-     {
-      "group": "Rates & dollar",
-      "label": "USD/INR",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": -0.19,
-      "d1Date": "2026-12-16",
-      "d5": 0.14,
-      "d5Date": "2026-12-20",
-      "x": 0.8
-     },
-     {
-      "group": "Commodities",
-      "label": "Gold",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": -2.66,
-      "d1Date": "2026-12-16",
-      "d5": -3.5,
-      "d5Date": "2026-12-22",
-      "x": 2.6
-     },
-     {
-      "group": "Commodities",
-      "label": "Brent crude",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": 3.62,
-      "d1Date": "2026-12-16",
-      "d5": 12.9,
-      "d5Date": "2026-12-22",
-      "x": 1.8
-     },
-     {
-      "group": "Commodities",
-      "label": "Copper",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": -0.4,
-      "d1Date": "2026-12-16",
-      "d5": 2.77,
-      "d5Date": "2026-12-22",
-      "x": 0.4
-     },
-     {
-      "group": "Equities",
-      "label": "S&P 500",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": 1.17,
-      "d1Date": "2026-12-16",
-      "d5": 6.16,
-      "d5Date": "2026-12-22",
-      "x": 2.3
-     },
-     {
-      "group": "Equities",
-      "label": "Nasdaq 100",
-      "unit": "%",
-      "base": "2026-12-15",
-      "d1": 2.04,
-      "d1Date": "2026-12-16",
-      "d5": 7.0,
-      "d5Date": "2026-12-22",
-      "x": 2.3
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY 50",
-      "unit": "%",
-      "base": "2026-12-16",
-      "d1": -0.03,
-      "d1Date": "2026-12-17",
-      "d5": -0.55,
-      "d5Date": "2026-12-23",
-      "x": 0.1
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY IT",
-      "unit": "%",
-      "base": "2026-12-16",
-      "d1": -2.1,
-      "d1Date": "2026-12-17",
-      "d5": -1.81,
-      "d5Date": "2026-12-23",
-      "x": 2.2
-     },
-     {
-      "group": "Equities",
-      "label": "NIFTY Bank",
-      "unit": "%",
-      "base": "2026-12-16",
-      "d1": 0.52,
-      "d1Date": "2026-12-17",
-      "d5": -0.41,
-      "d5Date": "2026-12-23",
-      "x": 0.9
-     }
-    ],
-    "biggest": [
-     "Dollar index",
-     "Gold",
-     "S&P 500"
-    ],
-    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
-   },
-   "outcome": {
-    "written": "2026-12-27",
-    "summary": "Retail sales were flat in November, as the Bloomberg consensus expected, because gasoline receipts fell 5.3% with pump prices. Ex-gasoline sales rose 0.5% and the GDP control group 0.7%, well above estimates, with October revised up to 0.3%. Spending stayed firm; the headline hides it.",
-    "impacts": [
-     {
-      "area": "Rates & dollar",
-      "dir": "up",
-      "text": "A 0.7% control group feeds Q4 GDP trackers and keeps the January hike near 85%; yields and the dollar edged up."
-     },
-     {
-      "area": "Oil & energy",
-      "dir": "down",
-      "text": "The gasoline drop is November's cheaper crude passing through; December's rebound will flip the sign."
-     },
-     {
-      "area": "Growth",
-      "dir": "up",
-      "text": "Control-group strength points to real consumption near 2-3% annualised in Q4, keeping the no-landing story."
-     },
-     {
-      "area": "Consumption",
-      "dir": "up",
-      "text": "Cheaper fuel was spent elsewhere: holiday categories and online held up; NRF and Mastercard holiday forecasts look on track."
-     },
-     {
-      "area": "India",
-      "dir": "down",
-      "text": "A resilient US consumer means a firmer dollar and no Fed relief; marginally negative for FPI flows, supportive for IT exporters."
-     },
-     {
-      "area": "Story",
-      "dir": "up",
-      "text": "Consumer resilience despite 4% rates reinforces 'higher for longer'; the next test is December sales on 15 Jan."
-     }
-    ],
-    "duration": {
-     "horizon": "days",
-     "text": "Absorbed by the Fed's January pricing within days; December sales (mid-January) and payrolls override."
-    },
-    "next": [
-     "US GDP Q4 advance (28 Jan): a 0.7% control group lifts consumption trackers for the quarter.",
-     "US jobs report, December (8 Jan): with spending firm, payrolls decide whether the January hike is a done deal."
-    ],
-    "links": [
-     {
-      "title": "Advance Monthly Sales for Retail and Food Services, November 2026",
-      "publisher": "US Census Bureau",
-      "published": "2026-12-16",
-      "link": "https://www.census.gov/retail/sales.html"
-     },
-     {
-      "title": "US retail sales unchanged in November",
-      "publisher": "Stock Analysis",
-      "published": "2026-12-16",
-      "link": "https://stockanalysis.com/news/us-retail-sales-november-2026/"
-     },
-     {
-      "title": "US November advance retail sales +0.0% vs +0.0% expected",
-      "publisher": "InvestingLive",
-      "published": "2026-12-16",
-      "link": "https://investinglive.com/news/us-november-advance-retail-sales-vs-0-0-expected/"
-     },
-     {
-      "title": "Cheaper gas flattens November retail sales",
-      "publisher": "TheStreet Pro",
-      "published": "2026-12-16",
-      "link": "https://pro.thestreet.com/market-commentary/cheaper-gas-flattens-november-retail-sales"
-     }
-    ]
-   },
-   "outcomeStatus": "desk",
-   "scenarios": [
-    {
-     "if": "0.6% or more, control group strong",
-     "then": "January hike odds rise: 2-year yields and the dollar up, gold softer, the rupee weaker, NIFTY IT mixed."
-    },
-    {
-     "if": "0.1% to 0.5%",
-     "then": "No change to the Fed path after the 9 Dec meeting; modest moves in yields, gold and the rupee."
-    },
-    {
-     "if": "Negative, with ex-autos down",
-     "then": "Pause story wins: yields and the dollar fall, gold up, the rupee firmer, NIFTY supported by foreign inflows."
-    }
-   ],
-   "thin": true,
-   "countryName": "United States",
-   "days": -14,
-   "views": [
-    {
-     "source": "National Retail Federation (holiday forecast)",
-     "type": "Research house",
-     "view": "November-December holiday sales +4.2% y/y to $1.013 trillion, excluding autos, petrol and restaurants; not a monthly m/m forecast",
-     "published": "2026-11",
-     "link": "https://nrf.com/blog/consumers-remain-the-bright-spot-heading-into-the-holidays",
-     "old": true
-    },
-    {
-     "source": "TD Economics (holiday forecast)",
-     "type": "Bank",
-     "view": "Holiday (November-December) sales about +5% y/y; no monthly figure",
-     "published": "2026-11",
-     "link": "https://economics.td.com/us-holiday-sales",
-     "old": true
-    },
-    {
-     "source": "Mastercard Economics Institute (SpendingPulse forecast)",
-     "type": "Research house",
-     "view": "+5.5% y/y for 1 Nov to 24 Dec excluding autos and gas; the high end of holiday forecasts",
-     "published": "2026-11",
-     "link": "https://www.mastercard.com/gb/en/news-and-trends/stories/2026/2026-holiday-shopping-forecast.html",
-     "old": true
-    },
-    {
-     "source": "Deloitte (holiday forecast)",
-     "type": "Research house",
-     "view": "+4.0% to 4.8% for November 2026 to January 2027, e-commerce growing faster",
-     "published": "2026-11",
-     "link": "https://www.deloitte.com/us/en/about/press-room/deloitte-forecasts-holiday-retail-sales.html",
-     "old": true
-    },
-    {
-     "source": "Bloomberg survey consensus (via Stock Analysis)",
-     "type": "Poll of economists",
-     "view": "Retail sales 0.0% m/m expected for November",
-     "value": 0.0,
-     "published": "2026-12-16",
-     "link": "https://stockanalysis.com/news/us-retail-sales-november-2026/",
-     "old": false
-    },
-    {
-     "source": "Consensus (via InvestingLive)",
-     "type": "Media",
-     "view": "Advance retail sales +0.0% m/m expected; control group beat",
-     "value": 0.0,
-     "published": "2026-12-16",
-     "link": "https://investinglive.com/news/us-november-advance-retail-sales-vs-0-0-expected/",
-     "old": false
-    }
-   ],
-   "summary": {
-    "n": 2,
-    "low": 0.0,
-    "high": 0.0,
-    "median": 0.0
-   },
-   "actual": {
-    "value": 0.0,
-    "source": "US Census Bureau, Advance Monthly Retail Trade, November 2026 (16 Dec): $748.7bn, virtually unchanged m/m; October revised to +0.3%; ex gasoline +0.5%; control group +0.7%",
-    "link": "https://www.census.gov/retail/sales.html"
-   },
-   "verdict": "in line",
-   "printGuide": null,
-   "types": [
-    "Bank",
-    "Media",
-    "Poll of economists",
-    "Research house"
-   ]
-  },
   {
    "id": "jp-boj-2026-12",
    "date": "2026-12-18",
@@ -614,7 +286,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -12,
+   "days": -13,
    "views": [
     {
      "source": "Reuters poll (71 economists, 11-18 Nov)",
@@ -1058,7 +730,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": -12,
+   "days": -13,
    "views": [
     {
      "source": "Consensus (via edgeX news)",
@@ -1142,8 +814,8 @@
       "base": "2026-12-22",
       "d1": 1.7,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 4.5,
+      "d5Date": "2026-12-30",
       "x": 0.6
      },
      {
@@ -1153,8 +825,8 @@
       "base": "2026-12-22",
       "d1": 0.25,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.84,
+      "d5Date": "2026-12-30",
       "x": 1.2
      },
      {
@@ -1175,8 +847,8 @@
       "base": "2026-12-22",
       "d1": 0.31,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": -2.04,
+      "d5Date": "2026-12-30",
       "x": 0.3
      },
      {
@@ -1186,8 +858,8 @@
       "base": "2026-12-22",
       "d1": -3.46,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": -7.32,
+      "d5Date": "2026-12-30",
       "x": 1.7
      },
      {
@@ -1197,8 +869,8 @@
       "base": "2026-12-22",
       "d1": 0.42,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.82,
+      "d5Date": "2026-12-30",
       "x": 0.4
      },
      {
@@ -1208,8 +880,8 @@
       "base": "2026-12-22",
       "d1": 0.82,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.18,
+      "d5Date": "2026-12-30",
       "x": 1.6
      },
      {
@@ -1219,8 +891,8 @@
       "base": "2026-12-22",
       "d1": 1.22,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.1,
+      "d5Date": "2026-12-30",
       "x": 1.4
      },
      {
@@ -1340,7 +1012,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "Wall Street Journal survey of 19 economists (via StockTitan)",
@@ -1414,8 +1086,8 @@
       "base": "2026-12-22",
       "d1": 1.7,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 4.5,
+      "d5Date": "2026-12-30",
       "x": 0.6
      },
      {
@@ -1425,8 +1097,8 @@
       "base": "2026-12-22",
       "d1": 0.25,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.84,
+      "d5Date": "2026-12-30",
       "x": 1.2
      },
      {
@@ -1447,8 +1119,8 @@
       "base": "2026-12-22",
       "d1": 0.31,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": -2.04,
+      "d5Date": "2026-12-30",
       "x": 0.3
      },
      {
@@ -1458,8 +1130,8 @@
       "base": "2026-12-22",
       "d1": -3.46,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": -7.32,
+      "d5Date": "2026-12-30",
       "x": 1.7
      },
      {
@@ -1469,8 +1141,8 @@
       "base": "2026-12-22",
       "d1": 0.42,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.82,
+      "d5Date": "2026-12-30",
       "x": 0.4
      },
      {
@@ -1480,8 +1152,8 @@
       "base": "2026-12-22",
       "d1": 0.82,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.18,
+      "d5Date": "2026-12-30",
       "x": 1.6
      },
      {
@@ -1491,8 +1163,8 @@
       "base": "2026-12-22",
       "d1": 1.22,
       "d1Date": "2026-12-23",
-      "d5": null,
-      "d5Date": null,
+      "d5": 0.1,
+      "d5Date": "2026-12-30",
       "x": 1.4
      },
      {
@@ -1628,7 +1300,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": -7,
+   "days": -8,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -2119,7 +1791,7 @@
    ],
    "thin": false,
    "countryName": "Japan",
-   "days": -5,
+   "days": -6,
    "views": [
     {
      "source": "Consensus (via Newsquawk)",
@@ -2441,7 +2113,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": -2,
+   "days": -3,
    "views": [],
    "summary": null,
    "actual": {
@@ -2465,15 +2137,168 @@
    "previous": null,
    "previousNote": "On 9 Dec the Fed raised rates 25 bp to 4.00-4.25%, unanimously (12-0), and signalled two more moves in 2027. Futures price about 85% odds of another 25 bp hike on 27 Jan and about 61% for March (CME FedWatch, 24 Dec, via Kalkine).",
    "why": "The last Fed communication before the 8 Jan payrolls and the 27 Jan meeting: how many officials favoured an early follow-up hike sets January pricing in thin year-end trade.",
-   "coverageNote": "Added 28 Dec. Minutes publish three weeks after the meeting; the 30 Dec date is from Kalkine's preview (page blocked; read from the search result). Minutes carry no consensus number, so there are no numeric views.",
+   "coverageNote": "Added 28 Dec. Minutes publish three weeks after the meeting; the 30 Dec date is from Kalkine's preview (page blocked; read from the search result). Minutes carry no consensus number, so there are no numeric views. 31 Dec: minutes released 30 Dec; actual (text) and outcome added from TheStreet Pro and Credit Union Daily coverage.",
    "releaseAt": "2026-12-30T14:00:00-05:00",
    "releaseIST": "Thu 31 Dec, 00:30 IST",
    "importance": "high",
    "released": true,
    "surprise": null,
-   "reaction": null,
-   "outcome": null,
-   "outcomeStatus": "pending",
+   "reaction": {
+    "rows": [
+     {
+      "group": "Rates & dollar",
+      "label": "US 10-year yield",
+      "unit": "bp",
+      "base": "2026-12-29",
+      "d1": -0.8,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "Dollar index",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": 0.18,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.9
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "USD/INR",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": 0.08,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     },
+     {
+      "group": "Commodities",
+      "label": "Gold",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -0.86,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.8
+     },
+     {
+      "group": "Commodities",
+      "label": "Brent crude",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -2.62,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.3
+     },
+     {
+      "group": "Commodities",
+      "label": "Copper",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": 1.01,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.9
+     },
+     {
+      "group": "Equities",
+      "label": "S&P 500",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -0.84,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.6
+     },
+     {
+      "group": "Equities",
+      "label": "Nasdaq 100",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -0.72,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.8
+     }
+    ],
+    "biggest": [
+     "S&P 500"
+    ],
+    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
+   },
+   "outcome": {
+    "written": "2026-12-31",
+    "summary": "The minutes were hawkish but held no surprise for January: almost all officials saw more hikes as likely, a couple saw merit in 50 bp, and most said inflation progress had stalled, with many worried it is becoming entrenched. Staff pushed 2% inflation out to 2029. No official signalled January timing, so odds stayed near 85%.",
+    "impacts": [
+     {
+      "area": "Rates & dollar",
+      "dir": "up",
+      "text": "Confirms the hiking bias: January odds hold near 85%, March half-point odds 61%. Keeps 2-year (4.85%) and 10-year (5.07%) yields high and the dollar supported."
+     },
+     {
+      "area": "Metals",
+      "dir": "down",
+      "text": "Higher-for-longer real yields lean against gold and silver, though the minutes added no new hawkish surprise beyond what was priced."
+     },
+     {
+      "area": "Growth",
+      "dir": "down",
+      "text": "Officials discounted November's -6k payrolls and called growth strong, while GDPNow sits at 0.78%; several accept job losses as the price of lower inflation."
+     },
+     {
+      "area": "Tech",
+      "dir": "mixed",
+      "text": "Officials blamed data-centre input demand for part of the inflation: the AI build-out is now named as a price driver, a risk for tech valuations at 5% yields."
+     },
+     {
+      "area": "India",
+      "dir": "down",
+      "text": "A firm dollar and 5% US 10-year keep pressure on the rupee and FPI flows into NIFTY; IT gains from the dollar but loses on US growth risk."
+     },
+     {
+      "area": "Story",
+      "dir": "up",
+      "text": "Higher for longer, now with entrenchment worries: the market's question shifts from whether the Fed hikes in January to how far it goes in 2027."
+     }
+    ],
+    "duration": {
+     "horizon": "days",
+     "text": "Minutes rarely move markets for long; payrolls on 8 Jan and CPI on 13 Jan decide the 27 Jan hike and override this."
+    },
+    "next": [
+     "US jobs report, December (8 Jan): officials discounted November's loss, so only a second weak month would cut January hike odds.",
+     "US CPI, December (13 Jan): with most officials saying progress has stalled, a hot core print locks in the January hike.",
+     "FOMC decision (27 Jan): minutes point to gradual 25 bp moves, not 50 bp, unless inflation accelerates."
+    ],
+    "links": [
+     {
+      "title": "Fed Minutes: 'Almost All' See More Hikes, but They Don't Say When",
+      "publisher": "TheStreet Pro",
+      "published": "2026-12-30",
+      "link": "https://pro.thestreet.com/market-commentary/fed-minutes-almost-all-see-more-hikes-but-they-dont-say-when"
+     },
+     {
+      "title": "Newly Released Fed Minutes Indicate Rate Increase Could Come as Early as January",
+      "publisher": "Credit Union Daily",
+      "published": "2026-12-31",
+      "link": "https://thecudaily.com/newly-released-fed-minutes-indicate-rate-increase-could-come-as-early-as-january/"
+     }
+    ]
+   },
+   "outcomeStatus": "desk",
    "scenarios": [
     {
      "if": "Many officials back a January follow-up hike",
@@ -2490,7 +2315,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 0,
+   "days": -1,
    "views": [
     {
      "source": "Kalkine (CME FedWatch)",
@@ -2502,16 +2327,16 @@
     }
    ],
    "summary": null,
-   "actual": null,
+   "actual": {
+    "value": "Hawkish: almost all officials see further hikes as likely appropriate, a couple saw merit in 50 bp in December; most say inflation progress has stalled; no view on January given",
+    "source": "Federal Reserve, Minutes of the FOMC meeting of 8-9 December 2026, released 30 Dec",
+    "link": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   },
    "verdict": null,
    "printGuide": null,
    "types": [
     "Media"
-   ],
-   "dateSources": [
-    "ForexFactory"
-   ],
-   "dateConfirmed": false
+   ]
   },
   {
    "id": "eia-petroleum-2026-12-30",
@@ -2525,15 +2350,206 @@
    "previous": 0.8,
    "previousNote": "Week to 18 Dec: +0.8 mb (828k) to 423.3 mb against a 0.76 mb draw in the Reuters poll; API had +2.5 mb; refinery runs 98.2%. The week before: -2.1 mb (EIA, 23 Dec).",
    "why": "Last inventory read of the year: a big draw would support Brent's Middle East premium into January, a build would add to the surplus story.",
-   "coverageNote": "Added 27 Dec. 28 Dec: Christmas fell on a Friday, so by EIA's rule (delays only for Monday-Wednesday holidays) the report should stay on Wednesday 30 Dec. The API estimate and the Reuters poll publish 29-30 Dec; no forecast exists yet. Previous from the 23 Dec report (Oil & Gas 360, RTT News). The desk reads the actual from the EIA Weekly Petroleum Status Report. 29 Dec: searched again; no poll or consensus published yet.",
+   "coverageNote": "Added 27 Dec. 28 Dec: Christmas fell on a Friday, so by EIA's rule (delays only for Monday-Wednesday holidays) the report should stay on Wednesday 30 Dec. The API estimate and the Reuters poll publish 29-30 Dec; no forecast exists yet. Previous from the 23 Dec report (Oil & Gas 360, RTT News). The desk reads the actual from the EIA Weekly Petroleum Status Report. 29 Dec: searched again; no poll or consensus published yet. 31 Dec: Reuters poll (-2.1 mb) added; actual +5.0 mb (EIA) and outcome filled in.",
    "releaseAt": "2026-12-30T10:30:00-05:00",
    "releaseIST": "Wed 30 Dec, 21:00 IST",
    "importance": "medium",
    "released": true,
-   "surprise": null,
-   "reaction": null,
-   "outcome": null,
-   "outcomeStatus": "pending",
+   "surprise": {
+    "diff": 7.1,
+    "z": null,
+    "size": "big",
+    "thin": true,
+    "dir": "above",
+    "outside": true,
+    "spread": null
+   },
+   "reaction": {
+    "rows": [
+     {
+      "group": "Rates & dollar",
+      "label": "US 10-year yield",
+      "unit": "bp",
+      "base": "2026-12-29",
+      "d1": -0.8,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "Dollar index",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": 0.18,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.9
+     },
+     {
+      "group": "Rates & dollar",
+      "label": "USD/INR",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": 0.08,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     },
+     {
+      "group": "Commodities",
+      "label": "Gold",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -0.86,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.8
+     },
+     {
+      "group": "Commodities",
+      "label": "Brent crude",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -2.62,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.3
+     },
+     {
+      "group": "Commodities",
+      "label": "Copper",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": 1.01,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.9
+     },
+     {
+      "group": "Equities",
+      "label": "S&P 500",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -0.84,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.6
+     },
+     {
+      "group": "Equities",
+      "label": "Nasdaq 100",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -0.72,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.8
+     },
+     {
+      "group": "Commodities",
+      "label": "WTI crude",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -3.26,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.6
+     },
+     {
+      "group": "Commodities",
+      "label": "Natural gas (US)",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -10.78,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 5.0
+     },
+     {
+      "group": "Commodities",
+      "label": "Silver",
+      "unit": "%",
+      "base": "2026-12-29",
+      "d1": -2.09,
+      "d1Date": "2026-12-30",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.0
+     }
+    ],
+    "biggest": [
+     "Natural gas (US)",
+     "S&P 500",
+     "WTI crude"
+    ],
+    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
+   },
+   "outcome": {
+    "written": "2026-12-31",
+    "summary": "Crude stocks rose 5.0 mb to 428.3 mb against a 2.1 mb draw in the Reuters poll, as refiners cut runs from very high levels (utilisation 97.3%, -0.9 pt) and distillates built 4.4 mb. Analysts discounted it as year-end tax and adjustment-factor noise; crude had already fallen 2.5% on the day.",
+    "impacts": [
+     {
+      "area": "Oil & energy",
+      "dir": "down",
+      "text": "Adds to the surplus story: WTI near $76.9, Brent $87.1, both down about 2.5% on the day; Mizuho expects more refinery pullbacks and barrels going into storage."
+     },
+     {
+      "area": "Rates & dollar",
+      "dir": "flat",
+      "text": "No effect on Fed odds; lower crude marginally eases headline inflation worries before the 13 Jan CPI."
+     },
+     {
+      "area": "India",
+      "dir": "up",
+      "text": "Cheaper crude is a mild positive for the rupee, OMCs and paint stocks, and lowers MCX crude; the effect is small against the dollar and FPI flows."
+     },
+     {
+      "area": "Story",
+      "dir": "mixed",
+      "text": "Oversupply versus the Hormuz premium: a big build helps the bears, but thin holiday trade and year-end tax effects make one week a weak signal."
+     }
+    ],
+    "duration": {
+     "horizon": "days",
+     "text": "Holiday-week data are noisy; the 6 Jan report and the 3 Jan OPEC+ meeting override it."
+    },
+    "next": [
+     "OPEC+ monthly meeting (3 Jan): building US stocks strengthen the case for holding February output flat.",
+     "EIA weekly petroleum stocks (6 Jan): a second large build would confirm refiners are cutting runs and pressure WTI below $75."
+    ],
+    "links": [
+     {
+      "title": "U.S. crude stocks and distillate inventories rise, gasoline inventories fall",
+      "publisher": "Hydrocarbon Processing (Reuters)",
+      "published": "2026-12-30",
+      "link": "https://www.hydrocarbonprocessing.com/news/2026/12/us-crude-stocks-and-distillate-inventories-rise-gasoline-inventories-fall/"
+     },
+     {
+      "title": "US crude falls 3.3% to $76.36 after surprise 5M-barrel rise in stockpiles",
+      "publisher": "Stock Analysis",
+      "published": "2026-12-30",
+      "link": "https://stockanalysis.com/news/oil-falls-us-crude-inventories-build-december-2026/"
+     },
+     {
+      "title": "Weekly Petroleum Status Report",
+      "publisher": "EIA",
+      "published": "2026-12-30",
+      "link": "https://www.eia.gov/petroleum/supply/weekly/"
+     }
+    ]
+   },
+   "outcomeStatus": "desk",
    "scenarios": [
     {
      "if": "Build of 3 mb or more",
@@ -2550,17 +2566,34 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 0,
-   "views": [],
-   "summary": null,
-   "actual": null,
-   "verdict": null,
-   "printGuide": null,
-   "types": [],
-   "dateSources": [
-    "desk calendar"
+   "days": -1,
+   "views": [
+    {
+     "source": "Reuters poll of analysts",
+     "type": "Poll of economists",
+     "view": "Crude stocks expected to fall 2.1 mb in the week to 25 Dec; gasoline +3.3 mb, distillates +2.6 mb",
+     "value": -2.1,
+     "published": "2026-12-30",
+     "link": "https://www.hydrocarbonprocessing.com/news/2026/12/us-crude-stocks-and-distillate-inventories-rise-gasoline-inventories-fall/",
+     "old": false
+    }
    ],
-   "dateConfirmed": false
+   "summary": {
+    "n": 1,
+    "low": -2.1,
+    "high": -2.1,
+    "median": -2.1
+   },
+   "actual": {
+    "value": 5.0,
+    "source": "EIA Weekly Petroleum Status Report, 30 Dec 2026: commercial crude +4.96 mb to 428.3 mb; gasoline -0.46 mb, distillates +4.4 mb; refinery utilisation 97.3% (-0.9 pt); Cushing -39k",
+    "link": "https://www.eia.gov/petroleum/supply/weekly/"
+   },
+   "verdict": "above expectations",
+   "printGuide": null,
+   "types": [
+    "Poll of economists"
+   ]
   },
   {
    "id": "cn-pmi-2026-12",
@@ -2574,15 +2607,115 @@
    "previous": 49.4,
    "previousNote": "November 49.4 (October 49.3, September 50.1), a second month below 50 (NBS, 1 Dec). The NBS publishes on the last day of the month.",
    "why": "Year-end read on China's factories: below 50 again would weigh on copper, oil and NIFTY Metal into the new year.",
-   "coverageNote": "Added 26 Nov; the date follows the NBS pattern of releasing on the last day of the month and is not yet confirmed on its calendar. No forecast exists yet; polls publish about 28-30 Dec. 27 Dec: still no poll; November actual (49.4) filled in as the previous. Reuters and Bloomberg polls usually appear 29-30 Dec. 28 Dec: no poll yet. 29 Dec: searched again; no poll or consensus published yet. 30 Dec: Commercial Times (27 Dec) carries three directional views (Golden Credit, CLIC, DBS) with no number; no Reuters or Bloomberg poll found yet. Trading Economics calendar (30 Dec) shows a 49.5 consensus and 49.5 model forecast.",
+   "coverageNote": "Added 26 Nov; the date follows the NBS pattern of releasing on the last day of the month and is not yet confirmed on its calendar. No forecast exists yet; polls publish about 28-30 Dec. 27 Dec: still no poll; November actual (49.4) filled in as the previous. Reuters and Bloomberg polls usually appear 29-30 Dec. 28 Dec: no poll yet. 29 Dec: searched again; no poll or consensus published yet. 30 Dec: Commercial Times (27 Dec) carries three directional views (Golden Credit, CLIC, DBS) with no number; no Reuters or Bloomberg poll found yet. Trading Economics calendar (30 Dec) shows a 49.5 consensus and 49.5 model forecast. 31 Dec: Reuters poll (29 Dec) median 49.5 added; actual 49.5 (NBS) filled in with the outcome.",
    "releaseAt": "2026-12-31T09:30:00+08:00",
    "releaseIST": "Thu 31 Dec, 07:00 IST",
    "importance": "high",
-   "released": false,
-   "surprise": null,
-   "reaction": null,
-   "outcome": null,
-   "outcomeStatus": null,
+   "released": true,
+   "surprise": {
+    "diff": 0.0,
+    "z": 0.0,
+    "size": "in line",
+    "dir": "on",
+    "outside": false,
+    "spread": 0.1
+   },
+   "reaction": {
+    "rows": [
+     {
+      "group": "Equities",
+      "label": "Shanghai Composite",
+      "unit": "%",
+      "base": "2026-12-30",
+      "d1": 0.76,
+      "d1Date": "2026-12-31",
+      "d5": null,
+      "d5Date": null,
+      "x": 1.5
+     },
+     {
+      "group": "Equities",
+      "label": "Hang Seng",
+      "unit": "%",
+      "base": "2026-12-30",
+      "d1": 0.22,
+      "d1Date": "2026-12-31",
+      "d5": null,
+      "d5Date": null,
+      "x": 0.3
+     }
+    ],
+    "biggest": [
+     "Shanghai Composite"
+    ],
+    "note": "Daily closes from the desk's own price history. 1 day = last close before the release to the first close after it; 5 days = to the fifth close after. x = that 1-day move against the market's ordinary day (median absolute daily move over the previous year). NSE closes at 15:30 IST, so a US release in the evening shows up in the next Indian session. Other news on the same days moves markets too."
+   },
+   "outcome": {
+    "written": "2026-12-31",
+    "summary": "The official manufacturing PMI edged up to 49.5 from 49.4, exactly the Reuters poll, a third month below 50. Large firms expanded (50.8) but medium and small firms shrank faster; new orders slipped and input (47.1) and output (45.2) price gauges fell sharply. Non-manufacturing returned to 50.0 from 49.7.",
+    "impacts": [
+     {
+      "area": "Metals",
+      "dir": "flat",
+      "text": "An in-line print gives copper no new signal; falling input prices and soft orders argue against a China-led metals rally into January."
+     },
+     {
+      "area": "Oil & energy",
+      "dir": "down",
+      "text": "Input prices down 2.4 points and weaker demand from smaller firms point to softer Chinese fuel use, a mild drag on Brent and MCX crude."
+     },
+     {
+      "area": "Growth",
+      "dir": "mixed",
+      "text": "Services back to 50 offsets factories stuck below it; Q4 growth stays near the low end of the 4.5-5% target, keeping stimulus hopes alive."
+     },
+     {
+      "area": "Rates & dollar",
+      "dir": "flat",
+      "text": "No effect on Fed odds or US yields; the yuan stays on PBoC fixings. Easing factory prices (UBS) leave room for more PBoC support."
+     },
+     {
+      "area": "India",
+      "dir": "flat",
+      "text": "No direct hit to NIFTY or the rupee; NIFTY Metal gets no China lift, while softer Chinese input prices help Indian importers at the margin."
+     },
+     {
+      "area": "Story",
+      "dir": "mixed",
+      "text": "China slowdown story intact: big state-linked firms fine, small private firms and the property drag weak; reflation is peaking, per UBS."
+     }
+    ],
+    "duration": {
+     "horizon": "days",
+     "text": "A one-session item; the RatingDog PMI on 4 Jan, China CPI/PPI around 9 Jan and any Politburo or PBoC easing override it."
+    },
+    "next": [
+     "China CPI and PPI, December (around 9 Jan): the sharp drop in PMI price gauges points to producer inflation easing again from 5.3%.",
+     "China GDP Q4 (around 19 Jan): a PMI below 50 all quarter caps the print near 4.5%.",
+     "China official PMI, January (31 Jan): the Lunar New Year in February makes January the last clean read before the holiday distortion."
+    ],
+    "links": [
+     {
+      "title": "China's factory activity contracts for a third straight month",
+      "publisher": "CNBC",
+      "published": "2026-12-31",
+      "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html"
+     },
+     {
+      "title": "China's factory slump persists in December as demand sags",
+      "publisher": "Business Recorder (Reuters)",
+      "published": "2026-12-31",
+      "link": "https://www.brecorder.com/news/40456154/chinas-factory-slump-persists-in-december-as-demand-sags"
+     },
+     {
+      "title": "China's factory sector extends contraction in December, PMI shows",
+      "publisher": "Yahoo Finance",
+      "published": "2026-12-31",
+      "link": "https://finance.yahoo.com/economy/articles/chinas-factory-sector-extends-contraction-013932242.html"
+     }
+    ]
+   },
+   "outcomeStatus": "desk",
    "scenarios": [
     {
      "if": "PMI 50.0 or higher",
@@ -2597,9 +2730,9 @@
      "then": "Copper and oil fall 1-2%, yuan softer, China stocks down but stimulus hopes rise; cheaper oil helps the rupee."
     }
    ],
-   "thin": true,
+   "thin": false,
    "countryName": "China",
-   "days": 1,
+   "days": 0,
    "views": [
     {
      "source": "Wang Qing, Golden Credit Rating (Dongfang Jincheng), via Commercial Times",
@@ -2642,16 +2775,29 @@
      "published": "2026-12-30",
      "link": "https://tradingeconomics.com/china/business-confidence",
      "old": false
+    },
+    {
+     "source": "Reuters poll of economists",
+     "type": "Poll of economists",
+     "view": "Median 49.5 for the December official manufacturing PMI, a tad better than November's 49.4 and a third month below 50",
+     "value": 49.5,
+     "published": "2026-12-29",
+     "link": "https://wtbx.com/2026/12/29/chinas-factory-sector-expected-to-extend-declines-in-december-reuters-poll/",
+     "old": false
     }
    ],
    "summary": {
-    "n": 2,
+    "n": 3,
     "low": 49.5,
     "high": 49.5,
     "median": 49.5
    },
-   "actual": null,
-   "verdict": null,
+   "actual": {
+    "value": 49.5,
+    "source": "National Bureau of Statistics of China, December 2026 PMI: manufacturing 49.5 (November 49.4), non-manufacturing 50.0 (49.7); large firms 50.8, medium 48.1, small 47.0",
+    "link": "https://www.stats.gov.cn/english/PressRelease/"
+   },
+   "verdict": "in line",
    "printGuide": null,
    "types": [
     "Bank",
@@ -2674,7 +2820,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 1,
+   "days": 0,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2704,7 +2850,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 2,
+   "days": 1,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2733,7 +2879,7 @@
    "previous": 0,
    "previousNote": "On 29 Nov 2026 Saudi Arabia, Russia, Iraq, Kuwait, Kazakhstan, Algeria and Oman (the UAE left OPEC+ on 1 May 2026) set no 2027 targets and kept output at September 2026 levels, a third straight hold; the full ministerial pushed 2027 baselines to 6 June 2027 (AP via KRMG, Admiral Markets).",
    "why": "The first supply decision of 2027: a continued hold keeps the Hormuz risk premium and the surplus story in balance; any restart of hikes would hit Brent and MCX crude and help the rupee and Indian OMCs.",
-   "coverageNote": "Added 29 Dec. The 29 Nov statement gave no next-meeting date; 3 Jan follows the group's first-Sunday habit and may move. Only the delegates' Q1 hold view exists; a fresh Reuters or Bloomberg delegate survey usually appears 1-2 days before.",
+   "coverageNote": "Added 29 Dec. The 29 Nov statement gave no next-meeting date; 3 Jan follows the group's first-Sunday habit and may move. Only the delegates' Q1 hold view exists; a fresh Reuters or Bloomberg delegate survey usually appears 1-2 days before. 31 Dec: searched again; no delegate survey for the January meeting or a confirmed date found.",
    "releaseAt": null,
    "releaseIST": null,
    "importance": "high",
@@ -2758,7 +2904,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 4,
+   "days": 3,
    "views": [
     {
      "source": "Reuters (OPEC+ delegates, via Admiral Markets)",
@@ -2777,6 +2923,51 @@
    "types": [
     "Media"
    ]
+  },
+  {
+   "id": "cn-pmi-ratingdog-2026-12",
+   "date": "2027-01-04",
+   "time": "9:45 am Beijing (date from Reuters' calendar note; S&P Global calendar not confirmed)",
+   "country": "CN",
+   "category": "Activity",
+   "event": "RatingDog China General Manufacturing PMI, December (private, S&P Global)",
+   "metric": "Manufacturing PMI",
+   "unit": "",
+   "previous": 51.6,
+   "previousNote": "November 51.6, above 50 while the official NBS index stayed at 49.4; the official December PMI came in at 49.5 on 31 Dec (NBS).",
+   "why": "The private gauge leans to smaller, export-oriented firms; after the official PMI showed small firms shrinking faster, a drop toward 50 would confirm the slowdown and weigh on copper.",
+   "coverageNote": "Added 31 Dec. Reuters' official-PMI story (31 Dec) mentions a 4 Jan release and a Reuters-poll forecast for this index, but no page that could be opened showed the number, so no view is added yet. The 51.6 previous is from the same coverage.",
+   "releaseAt": "2027-01-04T09:45:00+08:00",
+   "releaseIST": "Mon 04 Jan, 07:15 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "51.5 or higher",
+     "then": "Copper and the yuan firm; NIFTY Metal gets a small lift; no effect on US yields or the rupee."
+    },
+    {
+     "if": "50.5 to 51.4",
+     "then": "Muted: an easing from November that markets expected; copper trades on the dollar."
+    },
+    {
+     "if": "Below 50.5",
+     "then": "Copper and oil slip 1%, yuan softer, stimulus bets rise; cheaper oil a small plus for the rupee and OMCs."
+    }
+   ],
+   "thin": true,
+   "countryName": "China",
+   "days": 4,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": []
   },
   {
    "id": "in-pmi-mfg-2026-12",
@@ -2815,7 +3006,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 5,
+   "days": 4,
    "views": [
     {
      "source": "HSBC flash India PMI (S&P Global), via Free Press Journal",
@@ -2877,7 +3068,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 6,
+   "days": 5,
    "views": [
     {
      "source": "Trading Economics calendar",
@@ -2915,7 +3106,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
@@ -2933,34 +3124,53 @@
    "detail": "The US agency's monthly price and balance forecast, usually the first or second Tuesday."
   },
   {
-   "id": "cal-2027-01-06-WD-EIA weekly petroleum stocks",
+   "id": "eia-petroleum-2027-01-06",
    "date": "2027-01-06",
-   "time": null,
+   "time": "10:30 am New York",
    "country": "WD",
+   "category": "Oil inventories",
+   "event": "EIA weekly petroleum stocks (week ended 1 Jan)",
+   "metric": "Commercial crude stock change",
+   "unit": " mb",
+   "previous": 5.0,
+   "previousNote": "Week to 25 Dec: +5.0 mb to 428.3 mb against a 2.1 mb draw in the Reuters poll; refinery utilisation fell 0.9 pt to 97.3%, distillates +4.4 mb (EIA, 30 Dec).",
+   "why": "First inventory read of 2027: a second big build would confirm refiners are cutting runs and push the surplus story; a draw would show the holiday build was noise.",
+   "coverageNote": "Added 31 Dec. The date is from the EIA's own page (next release 6 Jan 2027). The API estimate and the Reuters poll publish 5-6 Jan; no forecast exists yet.",
+   "releaseAt": "2027-01-06T10:30:00-05:00",
+   "releaseIST": "Wed 06 Jan, 21:00 IST",
+   "importance": "medium",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "Build of 3 mb or more",
+     "then": "WTI and Brent down 1-2%, MCX crude lower; the surplus story wins and the rupee gets a small lift."
+    },
+    {
+     "if": "Change within 1.5 mb of the poll",
+     "then": "Little reaction; crude trades on OPEC+ and Hormuz headlines."
+    },
+    {
+     "if": "Draw of 3 mb or more",
+     "then": "WTI up 1-2%, Brent follows, MCX crude up; the holiday build reads as noise, a small drag on the rupee and OMCs."
+    }
+   ],
+   "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "category": "Calendar",
-   "event": "EIA weekly petroleum stocks",
-   "metric": null,
-   "unit": null,
-   "previous": null,
-   "previousNote": null,
-   "why": null,
-   "days": 7,
+   "days": 6,
    "views": [],
    "summary": null,
    "actual": null,
    "verdict": null,
+   "printGuide": null,
    "types": [],
-   "calendarOnly": true,
-   "importance": "low",
-   "released": false,
-   "releaseAt": null,
-   "releaseIST": null,
    "dateSources": [
     "desk calendar"
    ],
-   "dateConfirmed": false,
-   "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+   "dateConfirmed": false
   },
   {
    "id": "in-gdp-2026-27-ae1",
@@ -2974,7 +3184,7 @@
    "previous": null,
    "previousNote": "Q1 2026-27 grew 7.8% on the new 2022-23 base series (MoSPI). The RBI forecaster panel (103rd round, 4 Dec) sees 7.3% for 2026-27, 7.1% in Q3 and 6.8% in Q4, with a 6.0-7.6% range.",
    "why": "The first official full-year number and the base for the 1 Feb Union Budget arithmetic: a print above 7% backs RBI patience on rates; a miss revives cut talk and fiscal slippage worries.",
-   "coverageNote": "Added 29 Dec. MoSPI usually publishes the first advance estimate around 7 January; the 2027 date is not yet confirmed. Only the RBI SPF median was found; bank forecasts (SBI, ICRA, Barclays) usually appear in the first week of January. 30 Dec: RBI's 4 Dec projection (7.5%, from 7.1%) added; no bank forecast of the advance estimate found yet.",
+   "coverageNote": "Added 29 Dec. MoSPI usually publishes the first advance estimate around 7 January; the 2027 date is not yet confirmed. Only the RBI SPF median was found; bank forecasts (SBI, ICRA, Barclays) usually appear in the first week of January. 30 Dec: RBI's 4 Dec projection (7.5%, from 7.1%) added; no bank forecast of the advance estimate found yet. 31 Dec: FICCI economists' survey (28 Dec) median 7.5% added. Moody's and S&P Global are reported at 7% for FY27 but their pages showed no date (Deccan Herald blocked), so they are not added.",
    "releaseAt": "2027-01-07T16:00:00+05:30",
    "releaseIST": "Thu 07 Jan, 16:00 IST",
    "importance": "high",
@@ -2999,7 +3209,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 8,
+   "days": 7,
    "views": [
     {
      "source": "RBI Survey of Professional Forecasters (103rd round)",
@@ -3023,9 +3233,23 @@
      "published": "2026-12-04",
      "link": "https://www.angelone.in/news/economy/rbi-mpc-projects-fy27-gdp-growth-at-7-5-raises-inflation-forecast-to-5-3",
      "old": true
+    },
+    {
+     "source": "FICCI Economic Outlook Survey (economists, November round)",
+     "type": "Poll of economists",
+     "view": "Median 7.5% real GDP growth for 2026-27; Q3 7.3%, Q4 7.0%; CPI to average 5.3%; repo 6.25% by March 2027",
+     "value": 7.5,
+     "published": "2026-12-28",
+     "link": "https://www.theweek.in/wire-updates/business/2026/12/28/economists-peg-india-s-fy27-gdp-growth-at-7-5-pc-see-inflation-averaging-5-3-pc-ficci-survey.html",
+     "old": false
     }
    ],
-   "summary": null,
+   "summary": {
+    "n": 1,
+    "low": 7.5,
+    "high": 7.5,
+    "median": 7.5
+   },
    "actual": null,
    "verdict": null,
    "printGuide": null,
@@ -3047,7 +3271,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 8,
+   "days": 7,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3076,7 +3300,7 @@
    "previous": -6,
    "previousNote": "November -6k against about 90k expected; unemployment 4.0% (from 4.1%); hourly pay +0.2% m/m, 3.0% y/y; 78k of downward revisions (BLS, 4 Dec).",
    "why": "After November's surprise drop, December payrolls decide whether the Fed's January meeting brings another hike or a pause.",
-   "coverageNote": "Added 5 Dec; date assumed from the BLS pattern (first Friday after the week containing the 12th, shifted by the New Year holiday) and not yet confirmed on its schedule. No forecasts exist yet. 27 Dec: BLS confirms 8 Jan. Continuum's +125k is the only forecast found; the Bloomberg and Reuters consensus publish in the first week of January. 28 Dec: searched again; no new forecast published over the holiday. 29 Dec: searched again; no poll or consensus published yet. 30 Dec: Trading Economics model forecast +25k added; its calendar shows no consensus yet.",
+   "coverageNote": "Added 5 Dec; date assumed from the BLS pattern (first Friday after the week containing the 12th, shifted by the New Year holiday) and not yet confirmed on its schedule. No forecasts exist yet. 27 Dec: BLS confirms 8 Jan. Continuum's +125k is the only forecast found; the Bloomberg and Reuters consensus publish in the first week of January. 28 Dec: searched again; no new forecast published over the holiday. 29 Dec: searched again; no poll or consensus published yet. 30 Dec: Trading Economics model forecast +25k added; its calendar shows no consensus yet. 31 Dec: searched again; no Bloomberg, Reuters or Dow Jones consensus yet. Trading Economics' calendar lists the annual benchmark revision on 8 Jan alongside the report.",
    "releaseAt": "2027-01-08T08:30:00-05:00",
    "releaseIST": "Fri 08 Jan, 19:00 IST",
    "importance": "high",
@@ -3101,7 +3325,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 9,
+   "days": 8,
    "views": [
     {
      "source": "Continuum Economics",
@@ -3149,7 +3373,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 9,
+   "days": 8,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3203,7 +3427,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 10,
+   "days": 9,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3248,7 +3472,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 13,
+   "days": 12,
    "views": [
     {
      "source": "Reserve Bank of India (MPC, 4 Dec)",
@@ -3305,7 +3529,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3326,7 +3550,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3380,7 +3604,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 13,
+   "days": 12,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3429,7 +3653,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 14,
+   "days": 13,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -3629,7 +3853,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 14,
+   "days": 13,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3683,7 +3907,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 15,
+   "days": 14,
    "views": [
     {
      "source": "Barclays (via AP)",
@@ -3739,7 +3963,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3760,7 +3984,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3790,7 +4014,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 15,
+   "days": 14,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3844,7 +4068,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3865,7 +4089,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 16,
+   "days": 15,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3919,7 +4143,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 20,
+   "days": 19,
    "views": [
     {
      "source": "Reuters poll of economists (October)",
@@ -3961,7 +4185,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 21,
+   "days": 20,
    "views": [],
    "summary": null,
    "actual": null,
@@ -3991,7 +4215,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 22,
+   "days": 21,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4020,7 +4244,7 @@
    "previous": 25,
    "previousNote": "Raised 25 bp to 1.5% on 18 Dec (7-2, Asada and Sato for a hold), the third hike of 2026; Ueda gave no timing for the next move and USD/JPY rose above 161 during his briefing.",
    "why": "First meeting after the December hike, with new growth and inflation forecasts; a hold with hawkish forecasts versus a surprise hike decides the yen and JGB yields.",
-   "coverageNote": "Added 27 Dec. Swap pricing for January after the December hike was not found on any page read; only the pre-December Reuters poll and analyst views exist so far. Polls publish 10-15 Jan. 29 Dec: Goldman added. A Barclays call for a January hike appears only in a social-media summary and an undated page says money markets discount a January hike to 1.50%, which conflicts with the 1.5% rate already set; neither could be confirmed, so both are left out.",
+   "coverageNote": "Added 27 Dec. Swap pricing for January after the December hike was not found on any page read; only the pre-December Reuters poll and analyst views exist so far. Polls publish 10-15 Jan. 29 Dec: Goldman added. A Barclays call for a January hike appears only in a social-media summary and an undated page says money markets discount a January hike to 1.50%, which conflicts with the 1.5% rate already set; neither could be confirmed, so both are left out. 31 Dec: the Summary of Opinions (28 Dec) leans to more hikes with no set pace and does not strengthen the case for January (InvestingLive, The Standard); one member saw considerable risk in delaying as the yen weakens, another said lost momentum could call for lower rates. No new numeric views.",
    "releaseAt": "2027-01-22T12:00:00+09:00",
    "releaseIST": "Fri 22 Jan, 08:30 IST",
    "importance": "high",
@@ -4045,7 +4269,7 @@
    ],
    "thin": false,
    "countryName": "Japan",
-   "days": 23,
+   "days": 22,
    "views": [
     {
      "source": "Analysts (via InvestingLive)",
@@ -4158,7 +4382,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 23,
+   "days": 22,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4179,7 +4403,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 23,
+   "days": 22,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4237,7 +4461,7 @@
    ],
    "thin": false,
    "countryName": "United States",
-   "days": 28,
+   "days": 27,
    "views": [
     {
      "source": "CME FedWatch (via Kalkine)",
@@ -4335,7 +4559,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 28,
+   "days": 27,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4364,7 +4588,7 @@
    "previous": 4.3,
    "previousNote": "Q3 2026 4.3% annualised (third estimate, 23 Dec), the fastest since 2023, with consumer spending 3.9% and GDI 4.6%; AI investment the driver. November retail control group +0.7%.",
    "why": "First read on whether the economy slowed from the Q3 pace the day after the January FOMC; released together with December PCE.",
-   "coverageNote": "Added 27 Dec from the BEA schedule (28 Jan 2027, with the December Personal Income and Outlays). No forecast or nowcast read yet; the Atlanta Fed GDPNow for Q4 is the first place to look. 28 Dec: GDPNow (0.8%, 23 Dec) added; next GDPNow update 4 Jan. No bank forecasts for the advance print found yet.",
+   "coverageNote": "Added 27 Dec from the BEA schedule (28 Jan 2027, with the December Personal Income and Outlays). No forecast or nowcast read yet; the Atlanta Fed GDPNow for Q4 is the first place to look. 28 Dec: GDPNow (0.8%, 23 Dec) added; next GDPNow update 4 Jan. No bank forecasts for the advance print found yet. 31 Dec: GDPNow 0.78% (as cited by TheStreet Pro on 30 Dec) replaces the 23 Dec 0.8%; the Atlanta Fed page itself did not render.",
    "releaseAt": "2027-01-28T08:30:00-05:00",
    "releaseIST": "Thu 28 Jan, 19:00 IST",
    "importance": "high",
@@ -4389,7 +4613,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 29,
+   "days": 28,
    "views": [
     {
      "source": "Atlanta Fed GDPNow",
@@ -4398,19 +4622,30 @@
      "value": 0.8,
      "published": "2026-12-23",
      "link": "https://investinglive.com/central-banks/atlanta-fed-gdpnow-estimate-for-q4-growth-falls-sharply-to-0-8-from-1-5/",
+     "stale": true,
+     "old": true
+    },
+    {
+     "source": "Atlanta Fed GDPNow (via TheStreet Pro)",
+     "type": "Central bank",
+     "view": "Q4 real GDP tracker 0.78% annualised, down from 0.8% on 23 Dec (latest update cited 30 Dec)",
+     "value": 0.78,
+     "published": "2026-12-30",
+     "link": "https://pro.thestreet.com/market-commentary/fed-minutes-almost-all-see-more-hikes-but-they-dont-say-when",
      "old": false
     }
    ],
    "summary": {
     "n": 1,
-    "low": 0.8,
-    "high": 0.8,
-    "median": 0.8
+    "low": 0.78,
+    "high": 0.78,
+    "median": 0.78
    },
    "actual": null,
    "verdict": null,
    "printGuide": null,
    "types": [
+    "Central bank",
     "Model"
    ]
   },
@@ -4455,7 +4690,7 @@
    ],
    "thin": true,
    "countryName": "United States",
-   "days": 29,
+   "days": 28,
    "views": [
     {
      "source": "Cleveland Fed inflation nowcast",
@@ -4645,7 +4880,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 29,
+   "days": 28,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4699,7 +4934,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 29,
+   "days": 28,
    "views": [
     {
      "source": "World Gold Council (Q3 2026 outlook)",
@@ -4771,7 +5006,7 @@
    ],
    "thin": true,
    "countryName": "Japan",
-   "days": 30,
+   "days": 29,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4792,7 +5027,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 30,
+   "days": 29,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4846,7 +5081,7 @@
    ],
    "thin": true,
    "countryName": "China",
-   "days": 32,
+   "days": 31,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4891,7 +5126,7 @@
    ],
    "thin": true,
    "countryName": "India",
-   "days": 33,
+   "days": 32,
    "views": [
     {
      "source": "Business Today (government sources)",
@@ -4943,7 +5178,7 @@
    "previous": null,
    "previousNote": null,
    "why": null,
-   "days": 35,
+   "days": 34,
    "views": [],
    "summary": null,
    "actual": null,
@@ -4959,6 +5194,149 @@
    ],
    "dateConfirmed": false,
    "detail": "US crude, gasoline and distillate inventories, Wednesday 10:30 New York. The weekly number crude trades on; a Reuters poll gives the expected change."
+  },
+  {
+   "id": "cal-2027-02-04-WD-EIA natural gas storage",
+   "date": "2027-02-04",
+   "time": null,
+   "country": "WD",
+   "countryName": "Oil, gold and grain bodies",
+   "category": "Calendar",
+   "event": "EIA natural gas storage",
+   "metric": null,
+   "unit": null,
+   "previous": null,
+   "previousNote": null,
+   "why": null,
+   "days": 35,
+   "views": [],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "types": [],
+   "calendarOnly": true,
+   "importance": "low",
+   "released": false,
+   "releaseAt": null,
+   "releaseIST": null,
+   "dateSources": [
+    "desk calendar"
+   ],
+   "dateConfirmed": false,
+   "detail": "US gas in storage, Thursday 10:30 New York; the natural gas number of the week."
+  },
+  {
+   "id": "in-rbi-2027-02",
+   "date": "2027-02-05",
+   "time": "10:00 am India (MPC meeting 3-5 Feb)",
+   "country": "IN",
+   "category": "Central bank",
+   "event": "RBI monetary policy decision",
+   "metric": "Change in repo rate",
+   "unit": " bp",
+   "previous": 50,
+   "previousNote": "On 4 Dec 2026 the MPC raised the repo rate 50 bp to 6.00% from 5.50% (5-1, one member for 25 bp), kept a 'calibrated tightening' stance and raised 2026-27 growth to 7.5%; CPI was 6.1% in October, above the 6% ceiling, projected 6.3% in Q3 and 6.1% in Q4 (Equentis review, 7 Dec).",
+   "why": "The first RBI decision after the Union Budget: a further hike lifts Indian bond yields and supports the rupee but weighs on NIFTY banks, autos and real estate; a pause would signal the cycle is over.",
+   "coverageNote": "Added 31 Dec. The 3-5 Feb meeting dates are from the RBI's published MPC schedule as carried by Potoos Research and Genvest; the decision is due on the last day. Views are from the Equentis brokerage review (7 Dec) and the FICCI survey (28 Dec); a Reuters poll usually appears a week before.",
+   "releaseAt": "2027-02-05T10:00:00+05:30",
+   "releaseIST": "Fri 05 Feb, 10:00 IST",
+   "importance": "high",
+   "released": false,
+   "surprise": null,
+   "reaction": null,
+   "outcome": null,
+   "outcomeStatus": null,
+   "scenarios": [
+    {
+     "if": "25 bp hike to 6.25%",
+     "then": "Indian bond yields up, rupee firmer; NIFTY banks, autos and realty dip; little effect on the dollar, US yields or gold."
+    },
+    {
+     "if": "Hold at 6.00% with a tightening bias",
+     "then": "Muted: bond yields steady, rupee trades on the dollar and FPI flows; NIFTY rate-sensitives hold."
+    },
+    {
+     "if": "Hold and a shift to neutral",
+     "then": "Bond yields fall, rupee slightly weaker; NIFTY banks, autos and realty rally on an end to hikes."
+    },
+    {
+     "if": "50 bp hike",
+     "then": "Rupee jumps, bond yields spike; NIFTY falls 1% or more led by banks and rate-sensitives; FPI debt inflows rise."
+    }
+   ],
+   "thin": true,
+   "countryName": "India",
+   "days": 36,
+   "views": [
+    {
+     "source": "Goldman Sachs, via Equentis",
+     "type": "Bank",
+     "view": "25 bp hike to 6.25% in February, with scope for more if inflation stays above 6%",
+     "value": 25,
+     "published": "2026-12-07",
+     "link": "https://www.equentis.com/blog/rbi-policy-review-will-rates-rise-again-heres-what-global-brokerages-say/",
+     "old": true
+    },
+    {
+     "source": "BofA Global Research, via Equentis",
+     "type": "Bank",
+     "view": "Hikes in February and April, taking the repo rate to 6.50%: 25 bp in February",
+     "value": 25,
+     "published": "2026-12-07",
+     "link": "https://www.equentis.com/blog/rbi-policy-review-will-rates-rise-again-heres-what-global-brokerages-say/",
+     "old": true
+    },
+    {
+     "source": "Nomura, via Equentis",
+     "type": "Bank",
+     "view": "Pause at 6.00% in February; sees the hiking cycle as effectively over",
+     "value": 0,
+     "published": "2026-12-07",
+     "link": "https://www.equentis.com/blog/rbi-policy-review-will-rates-rise-again-heres-what-global-brokerages-say/",
+     "old": true
+    },
+    {
+     "source": "HSBC (chief India economist), via Equentis",
+     "type": "Bank",
+     "view": "Hold at 6.00% in February, with scope for a prolonged pause",
+     "value": 0,
+     "published": "2026-12-07",
+     "link": "https://www.equentis.com/blog/rbi-policy-review-will-rates-rise-again-heres-what-global-brokerages-say/",
+     "old": true
+    },
+    {
+     "source": "Jefferies, via Equentis",
+     "type": "Bank",
+     "view": "One more 25 bp hike in early 2027 to a 6.25% peak (meeting not specified)",
+     "published": "2026-12-07",
+     "link": "https://www.equentis.com/blog/rbi-policy-review-will-rates-rise-again-heres-what-global-brokerages-say/",
+     "old": true
+    },
+    {
+     "source": "Morgan Stanley, via Equentis",
+     "type": "Bank",
+     "view": "Two 25 bp hikes, to 6.50% by April 2027 (timing within the period not specified)",
+     "published": "2026-12-07",
+     "link": "https://www.equentis.com/blog/rbi-policy-review-will-rates-rise-again-heres-what-global-brokerages-say/",
+     "old": true
+    },
+    {
+     "source": "FICCI Economic Outlook Survey (economists)",
+     "type": "Poll of economists",
+     "view": "Median repo rate 6.25% by end-March 2027: one more 25 bp hike by March",
+     "published": "2026-12-28",
+     "link": "https://www.theweek.in/wire-updates/business/2026/12/28/economists-peg-india-s-fy27-gdp-growth-at-7-5-pc-see-inflation-averaging-5-3-pc-ficci-survey.html",
+     "old": false
+    }
+   ],
+   "summary": null,
+   "actual": null,
+   "verdict": null,
+   "printGuide": null,
+   "types": [
+    "Bank",
+    "Poll of economists"
+   ]
   },
   {
    "id": "opec-2027-06-06",
@@ -4997,7 +5375,7 @@
    ],
    "thin": true,
    "countryName": "Oil, gold and grain bodies",
-   "days": 158,
+   "days": 157,
    "views": [
     {
      "source": "Arne Lohmann Rasmussen, Global Risk Management (via AFP)",
@@ -5131,6 +5509,7 @@
    "value": 5000,
    "published": "2026-11-18",
    "link": "https://fxnx.com/en/blog/gold-price-forecasts-2027-every-published-bank-target-dated",
+   "stale": true,
    "old": false
   },
   {
@@ -5700,6 +6079,7 @@
    "value": 65,
    "published": "2026-11-18",
    "link": "https://www.roic.ai/news/ubs-sees-gold-at-5000-by-december-2027-silver-and-copper-soaring-brent-sliding-to-80-11-18-2026",
+   "stale": true,
    "old": false
   },
   {
@@ -5907,17 +6287,95 @@
     32200
    ],
    "old": false
+  },
+  {
+   "asset": "Gold",
+   "source": "UBS (Joni Teves, via Yahoo Finance)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "Sticks to $5,000 by end-2027 (about 37% above spot near $3,658); worst case $3,500, best case $6,000; little progress until Fed hikes stop",
+   "value": 5000,
+   "range": [
+    3500,
+    6000
+   ],
+   "published": "2026-12-29",
+   "link": "https://finance.yahoo.com/markets/commodities/articles/leading-bank-sticks-5-000-090100129.html",
+   "old": false
+  },
+  {
+   "asset": "Silver",
+   "source": "UBS (Joni Teves, via Yahoo Finance)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "$90 as printed (spot $42.60); the same article's gold-silver ratio in the low 70s at $5,000 gold implies nearer $70, so treat the number with caution",
+   "value": 90,
+   "published": "2026-12-29",
+   "link": "https://finance.yahoo.com/markets/commodities/articles/leading-bank-sticks-5-000-090100129.html",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "EIA Short-Term Energy Outlook (November, via XTB)",
+   "type": "Government",
+   "horizon": "2027 average",
+   "view": "Brent $85.78 and WTI $80.54 average in 2027 (STEO of 10 Nov 2026)",
+   "value": 85.78,
+   "published": "2026-11-10",
+   "link": "https://www.xtb.com/int/education/oil-price-forecast-2027-what-analysts-expect-for-brent-and-wti",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "ING (via XTB)",
+   "type": "Bank",
+   "horizon": "2027 average",
+   "view": "Brent to average $77 in 2027",
+   "value": 77,
+   "published": "2026-11-10",
+   "link": "https://www.xtb.com/int/education/oil-price-forecast-2027-what-analysts-expect-for-brent-and-wti",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "J.P. Morgan Private Bank (via XTB)",
+   "type": "Bank",
+   "horizon": "End 2027",
+   "view": "Brent $72-78 and WTI $69-75 at end-2027 (midpoint $75)",
+   "value": 75,
+   "range": [
+    72,
+    78
+   ],
+   "published": "2026-11",
+   "link": "https://www.xtb.com/int/education/oil-price-forecast-2027-what-analysts-expect-for-brent-and-wti",
+   "old": false
+  },
+  {
+   "asset": "Brent crude",
+   "source": "XTB roundup of six institutions",
+   "type": "Media",
+   "horizon": "2027",
+   "view": "Mean $81.01, median $82.39, range $70-88 across EIA, Goldman, World Bank, ING, Fitch and Morgan Stanley (forecasts as of 17 Nov; horizons mixed)",
+   "value": 81.01,
+   "range": [
+    70,
+    88
+   ],
+   "published": "2026-12-25",
+   "link": "https://www.xtb.com/int/education/oil-price-forecast-2027-what-analysts-expect-for-brent-and-wti",
+   "old": false
   }
  ],
  "byType": {
-  "Bank": 81,
-  "Research house": 18,
-  "Central bank": 16,
+  "Bank": 90,
+  "Central bank": 17,
+  "Research house": 15,
+  "Poll of economists": 14,
   "Media": 12,
-  "Poll of economists": 11,
   "Market pricing": 7,
+  "Government": 5,
   "Model": 4,
-  "Government": 4,
   "Independent analyst": 3,
   "Rating agency": 2,
   "Prediction market": 1
@@ -5927,16 +6385,20 @@
    "score": -1.67,
    "n": 1
   },
+  "CN": {
+   "score": 0.0,
+   "n": 1
+  },
   "JP": {
    "score": -1.0,
    "n": 1
   }
  },
  "counts": {
-  "events": 52,
-  "withViews": 24,
-  "thin": 30,
-  "views": 79,
-  "outlooks": 80
+  "events": 54,
+  "withViews": 25,
+  "thin": 31,
+  "views": 84,
+  "outlooks": 86
  }
 }
