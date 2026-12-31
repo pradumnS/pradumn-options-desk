@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-30T19:19:42+00:00",
- "generatedAt": "2026-12-30T23:19:30",
+ "builtAt": "2026-12-31T09:18:49+00:00",
+ "generatedAt": "2026-12-31T13:18:20",
  "sessions": {
-  "NIFTY": 346,
-  "BANKNIFTY": 351
+  "NIFTY": 347,
+  "BANKNIFTY": 352
  },
  "modelVersion": "0.9.0-claims",
  "indices": [
   "NIFTY",
   "BANKNIFTY"
  ],
- "bytes": 1090238678
+ "bytes": 1090232810
 }
