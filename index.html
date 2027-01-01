@@ -21546,7 +21546,7 @@ body { letter-spacing: -.003em; }
   function mnAvg(a) { var s = 0, n = 0; for (var i = 0; i < a.length; i++) if (a[i] != null) { s += a[i]; n++; } return n ? s / n : null; }
   function mnIso(t) { return new Date(t).toISOString().slice(0, 10); }
   function mnT(s) { return Date.parse(s + "T00:00:00Z"); }
-  function mnDl(s) { s = agS(s); return s.length >= 10 ? +s.slice(8, 10) + " " + MN_MON[+s.slice(5, 7) - 1] : "&mdash;"; }
+  function mnDl(s) { s = agS(s); if (/^\d{4}-\d{2}$/.test(s)) return MN_MON[+s.slice(5, 7) - 1] + " " + s.slice(0, 4); return s.length >= 10 ? +s.slice(8, 10) + " " + MN_MON[+s.slice(5, 7) - 1] : "&mdash;"; }
   function mnDly(s) { s = agS(s); return s.length >= 10 ? mnDl(s) + " " + s.slice(0, 4) : "&mdash;"; }
   function mnPlain(h) { return String(h).replace(/<[^>]+>/g, "").replace(/&minus;/g, "\u2212").replace(/&#8377;/g, "\u20b9").replace(/&mdash;/g, "\u2014"); }
   function mnMIdx(k) { return (+k.slice(0, 4) - +MN_M0.slice(0, 4)) * 12 + (+k.slice(5, 7) - +MN_M0.slice(5, 7)); }
@@ -21625,13 +21625,14 @@ body { letter-spacing: -.003em; }
     else if (S.mode === "rng") {
       a = S.d1 || mnIso(mnT(P.newest) - 6 * MN_DAY); b = S.d2 || P.newest;
       if (a > b) { t = a; a = b; b = t; }
-      if ((mnT(b) - mnT(a)) / MN_DAY > MN_MAXD - 1) a = mnIso(mnT(b) - (MN_MAXD - 1) * MN_DAY);
     } else { b = P.newest; a = mnIso(mnT(b) - 6 * MN_DAY); }
     var pa = mnIso(mnT(a) - 7 * MN_DAY), pb = mnIso(mnT(a) - MN_DAY);
     var inR = function (x, y) { return P.held.filter(function (d) { return d >= x && d <= y; }); };
-    return { a: a, b: b, days: inR(a, b), prev: inR(pa, pb), key: a + "|" + b };
+    /* over MN_MAXD days the day files would be too many to fetch (about 430 KB each): the crop's own monthly file answers instead */
+    var lng = (mnT(b) - mnT(a)) / MN_DAY > MN_MAXD - 1;
+    return { a: a, b: b, days: lng ? [] : inR(a, b), prev: lng ? [] : inR(pa, pb), key: a + "|" + b + (lng ? "|m" : ""), long: lng };
   }
-  function mnLab(W) { return W.a === W.b ? mnDly(W.a) : mnDl(W.a) + "&ndash;" + mnDly(W.b); }
+  function mnLab(W) { return W.a === W.b ? mnDly(W.a) : (W.a.slice(0, 4) !== W.b.slice(0, 4) ? mnDly(W.a) : mnDl(W.a)) + "&ndash;" + mnDly(W.b); }
   /* loads the window's day files; true once all are in */
   function mnDays(W) {
     var need = W.days.concat(W.prev), ok = true;
@@ -21644,11 +21645,40 @@ body { letter-spacing: -.003em; }
         var cols = agA(agO(F).cols), im = cols.indexOf("m"), ic = cols.indexOf("c"), iv = cols.indexOf("v"), io = cols.indexOf("modal");
         MN.days[d] = agA(agO(F).rows).filter(function (r) { return r[io] > 0; }).map(function (r) { return [r[im], r[ic], r[iv] || 0, r[io]]; });
       }).catch(function () { MN.days[d] = []; })
-        .then(function () { delete MN.dload[d]; mnRefresh(); });
+        .then(function () {
+          delete MN.dload[d];
+          /* redraw once the whole window is in (each redraw replaces the date boxes and would close an open calendar); meanwhile only the count moves */
+          var left = need.filter(function (x) { return !MN.days[x]; }).length, el = typeof document !== "undefined" ? document.getElementById("mn-ldg") : null;
+          if (!left) mnRefresh(); else if (el) el.textContent = "Loading " + (need.length - left) + " of " + need.length + " days\u2026";
+        });
     });
     return ok;
   }
+  function mnMonReady(cid) {
+    if (MN.mon[cid]) return true;
+    if (!MN.fl["m" + cid]) {
+      MN.fl["m" + cid] = true;
+      getJson("mandidb/mon/c" + cid + ".json").then(function (F) { MN.mon[cid] = mnParseMon(F); }).catch(function () { MN.mon[cid] = { n: MN.P.nMon, r: [] }; })
+        .then(function () { delete MN.fl["m" + cid]; mnRefresh(); });
+    }
+    return false;
+  }
+  /* a long range: each mandi's monthly average, its newest month inside the range, against its month before */
+  function mnIndexLong(W, cid) {
+    var m0 = mnMIdx(W.a.slice(0, 7)), m1 = mnMIdx(W.b.slice(0, 7)), by = [], last = {}, all = {};
+    agA(agO(MN.mon[cid]).r).forEach(function (r) {
+      (all[r[0]] = all[r[0]] || {})[r[1]] = r[2];
+      if (r[1] >= m0 && r[1] <= m1 && (last[r[0]] == null || r[1] > last[r[0]])) last[r[0]] = r[1];
+    });
+    var pb = [];
+    Object.keys(last).forEach(function (m) { var k = last[m]; by.push([mnMkey(k), +m, 0, all[m][k]]); if (all[m][k - 1] != null) pb.push([mnMkey(k - 1), +m, 0, all[m][k - 1]]); });
+    W.by = {}; W.pb = {}; W.by[cid] = by; W.pb[cid] = pb; W.key += "|" + cid;
+    W.months = m1 - m0 + 1;
+    MN.W = W; MN.cache = {};
+    return W;
+  }
   function mnIndexW(W) {
+    if (W.long) { var c0 = mnCrop0(); if (MN.W && MN.W.key === W.key + "|" + c0.id && MN.W.by) return MN.W; return mnIndexLong(W, c0.id); }
     if (MN.W && MN.W.key === W.key && MN.W.by) return MN.W;
     W.by = {}; W.pb = {};
     W.days.forEach(function (d) { MN.days[d].forEach(function (r) { (W.by[r[1]] = W.by[r[1]] || []).push([d, r[0], r[2], r[3]]); }); });
@@ -21765,7 +21795,7 @@ body { letter-spacing: -.003em; }
     var P = MN.P, S = MN_STATE, c = mnCrop0();
     if (!c || !P.newest) return '<p class="ix-sub">No mandi prices are stored yet.</p>';
     if (S.cat && P.cats.indexOf(S.cat) < 0) S.cat = "";
-    var W = mnWindow(), ready = mnDays(W);
+    var W = mnWindow(), ready = W.long ? mnMonReady(c.id) : mnDays(W);
     var info = agA(MN.idx.days).filter(function (x) { return x.d === W.b; })[0];
     var head = '<div class="ix-row">' +
       '<div class="ix-fl"><label for="mn-cat">Category</label><select id="mn-cat" data-mn-cat="1"><option value="">All categories (' + P.crops.length + ")</option>" +
@@ -21775,11 +21805,12 @@ body { letter-spacing: -.003em; }
       '<div class="ix-fl"><span>Period</span><span class="ix-seg" role="group" aria-label="Period" style="min-height:44px">' +
         [["l7", "Latest 7 days"], ["day", "One day"], ["rng", "Range"]].map(function (x) { return '<button type="button" data-mn-mode="' + x[0] + '" aria-pressed="' + (S.mode === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</span></div>" +
       (S.mode !== "l7" ? '<div class="ix-fl"><label for="mn-d1">' + (S.mode === "rng" ? "From" : "Date") + '</label><input type="date" id="mn-d1" data-mn-date="d1" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.a + '"></div>' : "") +
-      (S.mode === "rng" ? '<div class="ix-fl"><label for="mn-d2">To</label><input type="date" id="mn-d2" data-mn-date="d2" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.b + '"></div>' : "") +
-      '<span class="ix-sub" style="padding-bottom:12px">' + mnLab(W) + (W.days.length < (mnT(W.b) - mnT(W.a)) / MN_DAY + 1 ? " &middot; " + W.days.length + (W.days.length === 1 ? " day" : " days") + " with prices" : "") +
+      (S.mode === "rng" ? '<div class="ix-fl"><label for="mn-d2">To</label><input type="date" id="mn-d2" data-mn-date="d2" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.b + '"></div>' +
+        '<span class="ix-sub" style="padding-bottom:12px;max-width:230px">' + (W.long ? "Over " + MN_MAXD + " days: each mandi&rsquo;s monthly average, its newest month in the range." : "Up to " + MN_MAXD + " days: daily prices. Longer: monthly averages.") + "</span>" : "") +
+      '<span class="ix-sub" style="padding-bottom:12px">' + mnLab(W) + (!W.long && W.days.length < (mnT(W.b) - mnT(W.a)) / MN_DAY + 1 ? " &middot; " + W.days.length + (W.days.length === 1 ? " day" : " days") + " with prices" : "") +
         (info ? " &middot; " + (+info.markets || 0).toLocaleString("en-IN") + " mandis reported on " + mnDl(W.b) : "") +
         "<br>Days here: " + mnDly(P.oldest) + " to " + mnDly(P.newest) + (MN.idx.trimmed ? " (" + esc(MN.idx.trimmed) + ")" : "") + "</span></div>";
-    if (!ready) return head + '<p class="ix-sub">Loading prices for ' + mnLab(W) + "&hellip;</p>";
+    if (!ready) return head + '<p class="ix-sub">Loading prices for ' + mnLab(W) + '&hellip; <b id="mn-ldg"></b></p>';
     mnIndexW(W);
     var X = MN.X = mnCrop(c.id);
     return head + '<div class="ix-tiles">' + agSafe(mnTiles, X, W) + "</div>" +
@@ -21795,7 +21826,7 @@ body { letter-spacing: -.003em; }
     return tile(" dark", "Jhansi", J ? ixRs(J.p) : "no price", J ? "per quintal &middot; " + J.n + (J.n === 1 ? " mandi" : " mandis") + " &middot; " + mnDl(J.d) : "no Jhansi mandi in " + mnLab(W)) +
       tile("", "Cheapest mandi in India", ixRs(ch && ch.p), ck ? esc(ck.mk) + ", " + esc(ck.di) + " &middot; " + mnDl(ch.d) + (J ? " &middot; " + mnPlain(ixSg(ch.p - J.p)) + " vs Jhansi" : "") : "no price in " + mnLab(W), "ix-lo") +
       tile("", "Your 51 cities", ixRs(ixMed(top.map(function (x) { return x.v.p; }))), "median &middot; " + top.length + " of 51 reported") +
-      tile("", "All India", ixRs(X.typ), "median &middot; " + X.mandis + " mandis" + (X.wk != null ? " &middot; week " + mnPc(X.wk) : ""));
+      tile("", "All India", ixRs(X.typ), "median &middot; " + X.mandis + " mandis" + (X.wk != null ? " &middot; " + (W.long ? "month " : "week ") + mnPc(X.wk) : ""));
   }
   function mnMandis(X, name, W) {
     var P = MN.P, S = MN_STATE, J = X.jh ? X.jh.p : null;
@@ -21861,11 +21892,11 @@ body { letter-spacing: -.003em; }
         '<input id="mn-mq" class="mn-mq" type="search" autocomplete="off" placeholder="Find a mandi or district" aria-label="Find a mandi or district" value="' + esc(MN_UI.mq) + '">' +
         seg("data-mn-mord", S.mord, [["cheap", "Cheapest first"], ["dear", "Dearest first"], ["new", "Latest"]]) + "</div>" +
       '<span class="ix-sub mn-mcap">' + lab + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; <b>" + Object.keys(nm).length + (Object.keys(nm).length === 1 ? " mandi" : " mandis") + "</b>, " + list.length + (list.length === 1 ? " price" : " prices") + "</span>" + sum +
-      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Mandi</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Mandi</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">' + (W.long ? "1 month" : "1 week") + "</th></tr></thead><tbody>" +
         (list.length ? list.slice(0, MN_UI.mshow).map(row).join("") : '<tr class="none"><td colspan="4">No ' + esc(name) + " price " + (q ? "at a mandi or district matching &ldquo;" + esc(q) + "&rdquo;" : "here") + " in " + mnLab(W) + (q && (S.mst || S.area === "bk") ? ". Try All India." : "") + "</td></tr>") +
         (list.length > MN_UI.mshow ? '<tr class="more"><td colspan="4"><button type="button" data-mn-more="1">Show all ' + list.length + "</button></td></tr>" : "") +
       "</tbody></table></div>" +
-      '<span class="ix-sub">Each mandi&rsquo;s newest price in this period, one row per variety; click a row to see its months since Dec 2020. 1 week = against its own newest price in the 7 days before. ' +
+      '<span class="ix-sub">Each mandi&rsquo;s newest price in this period, one row per variety; click a row to see its months since Dec 2020. ' + (W.long ? "Range over " + MN_MAXD + " days: each mandi&rsquo;s monthly average in its newest month here; 1 month = against its month before. " : "1 week = against its own newest price in the 7 days before. ") +
         '<span class="mn-chk" style="margin:0">check</span> = far from the rest (under 30% or over 3.5 times the typical price), kept last.</span>';
   }
   function mnCities(X, name, W) {
@@ -21890,8 +21921,8 @@ body { letter-spacing: -.003em; }
     var seg = function (attr, cur, opts) { return '<span class="ix-seg">' + opts.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>"; };
     return '<div class="ix-bar"><h3>Cities &middot; ' + esc(name) + '</h3><div class="ix-segs">' + seg("data-mn-set", S.cset, [["51", "51 cities"], ["250", "All 250"]]) +
         seg("data-mn-ord", S.ord, [["list", "Your order"], ["cheap", "Cheapest first"], ["dear", "Dearest first"], ["new", "Latest"]]) + "</div></div>" +
-      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
-        '<tr class="grp"><td colspan="4" style="background:' + (S.cset === "51" ? "rgba(214,150,40,.16)" : "var(--surface-2)") + '">' + (S.cset === "51" ? "Your 51 cities" : "All 250 cities") + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
+      '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>City</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">' + (W.long ? "1 month" : "1 week") + "</th></tr></thead><tbody>" +
+        '<tr class="grp"><td colspan="4" style="background:' + (S.cset === "51" ? "linear-gradient(rgba(214,150,40,.16),rgba(214,150,40,.16)),var(--surface)" : "var(--surface-2)") + '">' + (S.cset === "51" ? "Your 51 cities" : "All 250 cities") + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + np + " with a mandi price</td></tr>" +
         list.map(row).join("") + "</tbody></table></div>" +
       '<span class="ix-sub">A city&rsquo;s price = the middle of its district mandis&rsquo; newest prices in this period (the same city map as International prices). <span class="ix-fill">State price</span> = the state&rsquo;s mandis, where the city&rsquo;s own sent none. Click a city to see its months.</span>';
   }
@@ -22151,8 +22182,13 @@ body { letter-spacing: -.003em; }
       else if (t.hasAttribute("data-mn-mdi")) { S.mdi = t.value || ""; MN_UI.mshow = 80; mnSave(); mnRefresh(); }
       else if (t.hasAttribute("data-mn-date") && t.value) {
         var W = MN.W || mnWindow();
-        S[t.getAttribute("data-mn-date")] = t.value;
-        if (S.mode === "rng") { if (!S.d1) S.d1 = W.a; if (!S.d2) S.d2 = W.b; }
+        var which = t.getAttribute("data-mn-date");
+        S[which] = t.value;
+        if (S.mode === "rng") {
+          if (!S.d1) S.d1 = W.a; if (!S.d2) S.d2 = W.b;
+          /* From after To: swap them, so the range runs from the earlier date to the later one */
+          if (S.d2 < S.d1) { var sw = S.d1; S.d1 = S.d2; S.d2 = sw; }
+        }
         mnSave(); mnRefresh();
       }
     });
