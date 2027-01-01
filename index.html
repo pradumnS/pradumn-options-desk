@@ -16187,12 +16187,12 @@ body { letter-spacing: -.003em; }
     var cb = document.getElementById("ix-cb"), ul = document.getElementById("ix-cbl"), x = ixCur();
     if (!cb || !ul || !IX.idx || !x) return;
     var C = IX.idx.commod, cat = IX_STATE.cat, q = cb.value.replace(/^\s+|\s+$/g, "").toLowerCase(), typed = q && q !== x[0].toLowerCase();
-    var items = C.filter(function (c) { return (!cat || c[1] === cat) && (!typed || c[0].toLowerCase().indexOf(q) >= 0); })
+    var items = C.filter(function (c) { return (!cat || c[1] === cat) && (!typed || tdHas(c[0], q)); })
       .sort(function (a, b) { return a[0].localeCompare(b[0]); });
     if (typed) {
       var rk = function (c) { var s = c[0].toLowerCase(); return s === q ? 0 : s.indexOf(q) === 0 ? 1 : 2; };
       items.sort(function (a, b) { return rk(a) - rk(b) || a[0].localeCompare(b[0]); });
-      if (!items.length) items = C.filter(function (c) { return c[0].toLowerCase().indexOf(q) >= 0; });
+      if (!items.length) items = C.filter(function (c) { return tdHas(c[0], q); });
     }
     IX_CB.items = items; IX_CB.act = -1;
     ul.innerHTML = items.length ? items.map(function (c, k) { return '<li role="option" data-ix-k="' + k + '">' + esc(c[0]) + "<small>" + (cat ? c[2] + (c[2] === 1 ? " city" : " cities") : esc(c[1])) + "</small></li>"; }).join("")
@@ -16725,7 +16725,7 @@ body { letter-spacing: -.003em; }
     var q = box.value.replace(/^\s+|\s+$/g, "").toLowerCase(), cur = nice(U.crop).toLowerCase();
     if (q === cur) q = "";
     var pool = RX.idx.crops.filter(function (x) { return !U.cat || rxGrp(x) === U.cat; });
-    var hit = function (x) { var a = (nice(x[0]) + " " + x[0] + " " + (RS_HINDI[x[0]] || "") + " " + (RS_ALT[x[0]] || "")).toLowerCase(); return !q || a.indexOf(q) >= 0; };
+    var hit = function (x) { var a = (nice(x[0]) + " " + x[0] + " " + (RS_HINDI[x[0]] || "") + " " + (RS_ALT[x[0]] || "")).toLowerCase(); return !q || tdHas(a, q); };
     var pre = function (x) { if (!q) return 0; if ((nice(x[0]) + " " + (RS_HINDI[x[0]] || "") + " " + (RS_ALT[x[0]] || "")).toLowerCase().split(/[\s\/(),\u00b7-]+/).indexOf(q) >= 0) return -1; if (nice(x[0]).toLowerCase().indexOf(q) === 0 || x[0].toLowerCase().indexOf(q) === 0) return 0; if ((RS_HINDI[x[0]] || "").toLowerCase().indexOf(q) === 0 || (" " + (RS_ALT[x[0]] || "").toLowerCase()).indexOf(" " + q) >= 0) return 1; return 2; };
     var items = pool.filter(hit);
     if (!items.length && q) items = RX.idx.crops.filter(hit);
@@ -19916,7 +19916,7 @@ body { letter-spacing: -.003em; }
     if (!box || !ul) return;
     var E = agEntry(AG_STATE.inst), q = box.value.replace(/^\s+|\s+$/g, "").toLowerCase();
     if (E && q === E.label.toLowerCase()) q = "";
-    var pool = ipPool(), hit = function (e) { return !q || (e.label + " " + e.key + " " + (e.exchange || "")).toLowerCase().indexOf(q) >= 0; };
+    var pool = ipPool(), hit = function (e) { return !q || tdHas(e.label + " " + e.key + " " + (e.exchange || ""), q); };
     var items = pool.filter(hit);
     if (!items.length && q) items = agEntries().filter(hit);
     items.sort(function (a, b) { var pa = a.label.toLowerCase().indexOf(q) === 0 ? 0 : 1, pb = b.label.toLowerCase().indexOf(q) === 0 ? 0 : 1; return pa - pb || a.tier - b.tier || (a.label < b.label ? -1 : 1); });
@@ -21390,7 +21390,7 @@ body { letter-spacing: -.003em; }
       var q = all ? "" : E.inp.value.trim().toLowerCase(), rx = id === "co" && q ? miRx(q) : null;
       var items = miCbItems(id, !!q).filter(function (x) {
         if (x.grp) return !q;
-        if (id === "co") return !q || x.pick === "all" || (rx ? rx.test(x.t) : x.t.toLowerCase().indexOf(q) >= 0) || agS(x.c).toLowerCase().indexOf(q) >= 0;
+        if (id === "co") return !q || x.pick === "all" || (rx ? rx.test(x.t) || tdHas(x.t, q) : tdHas(x.t, q)) || agS(x.c).toLowerCase().indexOf(q) >= 0;
         return !q || x.none || x.t.toLowerCase().indexOf(q) >= 0 || (x.m && agS(x.d).toLowerCase().indexOf(q) >= 0);
       });
       MI_CB.id = id; MI_CB.items = items; MI_CB.act = -1;
@@ -21629,7 +21629,7 @@ body { letter-spacing: -.003em; }
     var pa = mnIso(mnT(a) - 7 * MN_DAY), pb = mnIso(mnT(a) - MN_DAY);
     var inR = function (x, y) { return P.held.filter(function (d) { return d >= x && d <= y; }); };
     /* over MN_MAXD days the day files would be too many to fetch (about 430 KB each): the crop's own monthly file answers instead */
-    var lng = (mnT(b) - mnT(a)) / MN_DAY > MN_MAXD - 1;
+    var lng = (mnT(b) - mnT(a)) / MN_DAY > MN_MAXD - 1 || a < P.oldest;
     return { a: a, b: b, days: lng ? [] : inR(a, b), prev: lng ? [] : inR(pa, pb), key: a + "|" + b + (lng ? "|m" : ""), long: lng };
   }
   function mnLab(W) { return W.a === W.b ? mnDly(W.a) : (W.a.slice(0, 4) !== W.b.slice(0, 4) ? mnDly(W.a) : mnDl(W.a)) + "&ndash;" + mnDly(W.b); }
@@ -21654,6 +21654,8 @@ body { letter-spacing: -.003em; }
     });
     return ok;
   }
+  /* the first day the monthly files cover (every site has them; the GitHub copy keeps only the newest day files) */
+  function mnFirst() { var f = agS(agO(MN.idx && MN.idx.stored).from); return /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : MN_M0 + "-01"; }
   function mnMonReady(cid) {
     if (MN.mon[cid]) return true;
     if (!MN.fl["m" + cid]) {
@@ -21804,16 +21806,19 @@ body { letter-spacing: -.003em; }
         '<ul id="mn-cbl" class="ix-cbl" role="listbox" hidden></ul></div>' +
       '<div class="ix-fl"><span>Period</span><span class="ix-seg" role="group" aria-label="Period" style="min-height:44px">' +
         [["l7", "Latest 7 days"], ["day", "One day"], ["rng", "Range"]].map(function (x) { return '<button type="button" data-mn-mode="' + x[0] + '" aria-pressed="' + (S.mode === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</span></div>" +
-      (S.mode !== "l7" ? '<div class="ix-fl"><label for="mn-d1">' + (S.mode === "rng" ? "From" : "Date") + '</label><input type="date" id="mn-d1" data-mn-date="d1" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.a + '"></div>' : "") +
-      (S.mode === "rng" ? '<div class="ix-fl"><label for="mn-d2">To</label><input type="date" id="mn-d2" data-mn-date="d2" min="' + P.oldest + '" max="' + P.newest + '" value="' + W.b + '"></div>' +
-        '<span class="ix-sub" style="padding-bottom:12px;max-width:230px">' + (W.long ? "Over " + MN_MAXD + " days: each mandi&rsquo;s monthly average, its newest month in the range." : "Up to " + MN_MAXD + " days: daily prices. Longer: monthly averages.") + "</span>" : "") +
+      (S.mode !== "l7" ? '<div class="ix-fl"><label for="mn-d1">' + (S.mode === "rng" ? "From" : "Date") + '</label><input type="date" id="mn-d1" data-mn-date="d1" min="' + (S.mode === "rng" ? mnFirst() : P.oldest) + '" max="' + P.newest + '" value="' + W.a + '"></div>' : "") +
+      (S.mode === "rng" ? '<div class="ix-fl"><label for="mn-d2">To</label><input type="date" id="mn-d2" data-mn-date="d2" min="' + mnFirst() + '" max="' + P.newest + '" value="' + W.b + '"></div>' +
+        '<span class="ix-sub" style="padding-bottom:12px;max-width:230px">' + (W.long ? ((mnT(W.b) - mnT(W.a)) / MN_DAY > MN_MAXD - 1 ? "Over " + MN_MAXD + " days" : "Before " + mnDly(P.oldest) + " (no daily files here)") + ": each mandi&rsquo;s monthly average, its newest month in the range." : "Up to " + MN_MAXD + " days: daily prices. Longer, or before " + mnDly(P.oldest) + ": monthly averages.") + "</span>" : "") +
       '<span class="ix-sub" style="padding-bottom:12px">' + mnLab(W) + (!W.long && W.days.length < (mnT(W.b) - mnT(W.a)) / MN_DAY + 1 ? " &middot; " + W.days.length + (W.days.length === 1 ? " day" : " days") + " with prices" : "") +
         (info ? " &middot; " + (+info.markets || 0).toLocaleString("en-IN") + " mandis reported on " + mnDl(W.b) : "") +
         "<br>Days here: " + mnDly(P.oldest) + " to " + mnDly(P.newest) + (MN.idx.trimmed ? " (" + esc(MN.idx.trimmed) + ")" : "") + "</span></div>";
     if (!ready) return head + '<p class="ix-sub">Loading prices for ' + mnLab(W) + '&hellip; <b id="mn-ldg"></b></p>';
     mnIndexW(W);
     var X = MN.X = mnCrop(c.id);
-    return head + '<div class="ix-tiles">' + agSafe(mnTiles, X, W) + "</div>" +
+    var thin = X.mandis < 12 ? '<div class="ix-say" style="background:#9a6a001f"><b class="i" style="background:#9a6a00">!</b><span>Only <b>' + X.mandis + (X.mandis === 1 ? " mandi" : " mandis") + "</b> reported " + esc(c.name) + " in " + mnLab(W) + ". " +
+      (/oil/i.test(c.name) && !/seed/i.test(c.name) ? "Edible oil is sold mostly by mills, wholesalers and shops, outside the mandis, so few mandis report it. " : "It is a thin mandi market. ") +
+      "For more prices pick a longer Range (for example 3 months), or see its monthly record in Mandi history.</span></div>" : "";
+    return head + '<div class="ix-tiles">' + agSafe(mnTiles, X, W) + "</div>" + thin +
       '<div class="ix-side"><div class="ix-card" id="mn-mcard">' + agSafe(function () { return mnMandis(X, c.name, W); }) + '</div><div class="ix-card">' + agSafe(function () { return mnCities(X, c.name, W); }) + "</div></div>" +
       '<div class="ix-card" id="mn-ana">' + agSafe(mnAnalysis) + "</div>" +
       '<p class="mh-src">Source: Agmarknet mandi modal prices (data.gov.in), Ministry of Agriculture &amp; Farmers Welfare, in &#8377; per quintal (100 kg). Not adjusted for inflation.</p>';
@@ -22075,6 +22080,9 @@ body { letter-spacing: -.003em; }
   }
 
   /* ---- boxes: commodity and place */
+  /* letters and digits only, lower case: "Ground Nut Oil" and "groundnut oil" fold to the same text */
+  function tdFold(x) { return String(x).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""); }
+  function tdHas(hay, q) { hay = String(hay).toLowerCase(); if (hay.indexOf(q) >= 0) return true; var f = tdFold(q); return f.length > 1 && tdFold(hay).indexOf(f) >= 0; }
   function mnRx(q) {
     var a = typeof MI_ALIAS !== "undefined" ? MI_ALIAS[q] : null;
     try { return a ? new RegExp(a, "i") : null; } catch (e) { return null; }
@@ -22084,7 +22092,7 @@ body { letter-spacing: -.003em; }
     if (!cb || !ul || !c) return;
     var q = cb.value.replace(/^\s+|\s+$/g, "").toLowerCase(), typed = q && q !== c.name.toLowerCase(), rx = typed ? mnRx(q) : null, cat = MN_STATE.cat;
     var cnt = function (x) { return MN.W && MN.W.by && MN.W.by[x.id] ? MN.W.by[x.id].length : 0; };
-    var hit = function (x) { var s = x.name.toLowerCase(); return s.indexOf(q) >= 0 || (rx && rx.test(x.name)); };
+    var hit = function (x) { return tdHas(x.name, q) || (rx && rx.test(x.name)); };
     var items = P.crops.filter(function (x) { return (!cat || x.cat === cat) && (!typed || hit(x)); });
     if (typed) {
       var rk = function (x) { var s = x.name.toLowerCase(); return s === q ? 0 : s.indexOf(q) === 0 ? 1 : rx && rx.test(x.name) ? 1 : 2; };
@@ -22186,8 +22194,8 @@ body { letter-spacing: -.003em; }
         S[which] = t.value;
         if (S.mode === "rng") {
           if (!S.d1) S.d1 = W.a; if (!S.d2) S.d2 = W.b;
-          /* From after To: swap them, so the range runs from the earlier date to the later one */
-          if (S.d2 < S.d1) { var sw = S.d1; S.d1 = S.d2; S.d2 = sw; }
+          /* the date just picked stays: a From past To takes To to the newest day; a To before From takes From to a week before it */
+          if (S.d2 < S.d1) { if (which === "d1") S.d2 = MN.P.newest; else S.d1 = mnIso(Math.max(mnT(mnFirst()), mnT(S.d2) - 6 * MN_DAY)); }
         }
         mnSave(); mnRefresh();
       }
@@ -22895,7 +22903,7 @@ body { letter-spacing: -.003em; }
       var q = all ? "" : E.inp.value.trim().toLowerCase(), rx = id === "co" && q ? miRx(q) : null;
       var items = mhCbItems(id, !!q).filter(function (x) {
         if (!q || x.none) return true;
-        return rx ? rx.test(x.t) : x.t.toLowerCase().indexOf(q) >= 0;
+        return rx ? rx.test(x.t) || tdHas(x.t, q) : tdHas(x.t, q);
       });
       MH_CB.id = id; MH_CB.items = items; MH_CB.act = -1;
       E.list.innerHTML = items.length ? items.slice(0, 400).map(function (x, i) {
