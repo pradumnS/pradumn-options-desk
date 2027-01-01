@@ -21501,14 +21501,14 @@ body { letter-spacing: -.003em; }
      under 0.3 or over 3.5 times the crop's typical one is marked "check"
      and left out of the cheapest, medians and changes. */
   var MN = { idx: null, cities: null, err: "", P: null, days: {}, dload: {}, mon: {}, rec: {}, fl: {}, ana: {}, W: null, cache: {} };
-  var MN_DEF = { cid: "", cat: "", mode: "l7", d1: "", d2: "", area: "all", mst: "", mord: "cheap", cset: "51", ord: "list", span: "1y", ymk: "a" };
+  var MN_DEF = { cid: "", cat: "", mode: "l7", d1: "", d2: "", area: "all", mst: "", mdi: "", mord: "cheap", cset: "51", ord: "list", span: "1y", ymk: "a" };
   var MN_STATE = (function () {
     var s = {}, o = {};
     try { s = JSON.parse(localStorage.getItem("desk-mn") || "{}") || {}; } catch (e) { s = {}; }
     Object.keys(MN_DEF).forEach(function (k) { o[k] = typeof s[k] === "string" ? s[k] : MN_DEF[k]; });
     return o;
   })();
-  var MN_UI = { mshow: 80, place: null, cb: { items: [], act: -1 }, pb: { items: [], act: -1 }, chart: null };
+  var MN_UI = { mshow: 80, mq: "", place: null, cb: { items: [], act: -1 }, pb: { items: [], act: -1 }, chart: null };
   var MN_DAY = 864e5, MN_M0 = "2020-12", MN_MAXD = 31;
   var MN_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MN_BK = { "Uttar Pradesh": ["jhansi", "lalitpur", "jalaun", "hamirpur", "mahoba", "banda", "chitrakut", "chitrakoot"],
@@ -21521,7 +21521,13 @@ body { letter-spacing: -.003em; }
     el.textContent =
       ".mn-chk{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#b42318;border:1px solid #b42318;border-radius:5px;padding:0 5px;vertical-align:1px}" +
       ".mn-stsel{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);border-radius:9px;padding:5px 8px;min-height:34px;background:var(--surface);color:var(--ink-2);max-width:240px}" +
-      ".mn-stsel.on{background:var(--ink);color:var(--surface);font-weight:700}" +
+      ".mn-stsel.on{background:var(--ink);color:var(--surface);font-weight:700}.mn-stsel:disabled{opacity:.5;cursor:default}" +
+      ".mn-mq{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);border-radius:9px;padding:5px 10px;min-height:34px;background:var(--surface);color:var(--ink);flex:1 1 180px;min-width:160px}" +
+      ".mn-mcap{font-size:12.5px}.mn-mcap b{color:var(--ink)}" +
+      ".mn-msum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mn-msum span{background:var(--surface-2);border-radius:10px;padding:7px 10px;font-size:12px;color:var(--ink-3);line-height:1.35}.mn-msum b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.mn-msum b.ix-lo{color:#1d5fa8}.mn-msum b.ix-hi{color:#b4530a}" +
+      ":root[data-theme=dark] .mn-msum b.ix-lo{color:#8bbcf2}:root[data-theme=dark] .mn-msum b.ix-hi{color:#f2a865}" +
+      "a.mn-go{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}a.mn-go:hover{color:var(--ink)}" +
+      "@media (max-width:640px){.mn-msum{grid-template-columns:1fr 1fr}}" +
       "table.ix-t tr.more td{text-align:center}table.ix-t tr.more button{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);background:var(--surface);color:var(--ink);border-radius:9px;padding:6px 14px;cursor:pointer}" +
       "table.ix-t tr[data-mn-pm],table.ix-t tr[data-mn-pc]{cursor:pointer}table.ix-t tr[data-mn-pm]:hover td,table.ix-t tr[data-mn-pc]:hover td{background:rgba(123,63,160,.08)}" +
       ".mn-chip{font:inherit;font-size:13px;border:1px solid var(--line,#cfc9bd);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer}.mn-chip:hover{border-color:#7b3fa0;color:#7b3fa0}" +
@@ -21775,9 +21781,9 @@ body { letter-spacing: -.003em; }
         "<br>Days here: " + mnDly(P.oldest) + " to " + mnDly(P.newest) + (MN.idx.trimmed ? " (" + esc(MN.idx.trimmed) + ")" : "") + "</span></div>";
     if (!ready) return head + '<p class="ix-sub">Loading prices for ' + mnLab(W) + "&hellip;</p>";
     mnIndexW(W);
-    var X = mnCrop(c.id);
+    var X = MN.X = mnCrop(c.id);
     return head + '<div class="ix-tiles">' + agSafe(mnTiles, X, W) + "</div>" +
-      '<div class="ix-side"><div class="ix-card">' + agSafe(function () { return mnMandis(X, c.name, W); }) + '</div><div class="ix-card">' + agSafe(function () { return mnCities(X, c.name, W); }) + "</div></div>" +
+      '<div class="ix-side"><div class="ix-card" id="mn-mcard">' + agSafe(function () { return mnMandis(X, c.name, W); }) + '</div><div class="ix-card">' + agSafe(function () { return mnCities(X, c.name, W); }) + "</div></div>" +
       '<div class="ix-card" id="mn-ana">' + agSafe(mnAnalysis) + "</div>" +
       '<p class="mh-src">Source: Agmarknet mandi modal prices (data.gov.in), Ministry of Agriculture &amp; Farmers Welfare, in &#8377; per quintal (100 kg). Not adjusted for inflation.</p>';
   }
@@ -21793,19 +21799,55 @@ body { letter-spacing: -.003em; }
   }
   function mnMandis(X, name, W) {
     var P = MN.P, S = MN_STATE, J = X.jh ? X.jh.p : null;
-    var inA = function (x) { var k = P.mk[x.m]; return k && (S.mst ? k.st === S.mst : S.area === "all" || k.bk); };
+    var inB = function (x) { var k = P.mk[x.m]; return k && (S.mst ? k.st === S.mst : S.area === "all" || k.bk); };
+    var q = agS(MN_UI.mq).replace(/^\s+|\s+$/g, "").toLowerCase();
+    var base = X.recs.filter(inB), dis = {};
+    base.forEach(function (x) { var k = P.mk[x.m]; (dis[k.di] = dis[k.di] || {})[x.m] = 1; });
+    var dlist = Object.keys(dis).sort();
+    if (S.mdi && !dis[S.mdi]) S.mdi = "";
+    var canD = !!(S.mst || S.area === "bk");
+    if (!canD) S.mdi = "";
+    var inA = function (x) { var k = P.mk[x.m]; return (!S.mdi || k.di === S.mdi) && (!q || (k.mk + " " + k.di + " " + k.st).toLowerCase().indexOf(q) >= 0); };
     var sorts = { cheap: function (a, b) { return a.odd - b.odd || a.p - b.p; }, dear: function (a, b) { return a.odd - b.odd || b.p - a.p; },
       "new": function (a, b) { return (a.d < b.d) - (a.d > b.d) || a.p - b.p; } };
     var hasSt = X.states.some(function (s) { return s.st === S.mst; });
     if (S.mst && !hasSt) S.mst = "";
-    var list = X.recs.filter(inA).sort(sorts[S.mord] || sorts.cheap), nm = {};
+    var list = base.filter(inA).sort(sorts[S.mord] || sorts.cheap), nm = {};
     list.forEach(function (x) { nm[x.m] = 1; });
-    var lab = S.mst ? esc(S.mst) : S.area === "bk" ? "Bundelkhand (14 districts of UP and MP)" : "All India";
+    var lab = (S.mst ? esc(S.mst) : S.area === "bk" ? "Bundelkhand (14 districts of UP and MP)" : "All India") + (S.mdi ? " &rsaquo; <b>" + esc(S.mdi) + " district</b>" : "") + (q ? " &rsaquo; matching &ldquo;" + esc(q) + "&rdquo;" : "");
+    var ok = list.filter(function (x) { return !x.odd; }).map(function (x) { return x; }).sort(function (a, b) { return a.p - b.p; });
+    var sum = "";
+    if (ok.length >= 2) {
+      var mid = ok[Math.floor(ok.length / 2)].p, nmk = function (x) { return esc(P.mk[x.m].mk.replace(/ APMC$/, "")); };
+      var lo0 = ok[0], hi0 = ok[ok.length - 1], gap = hi0.p - lo0.p, where = mnPlain(lab), rg = typeof tdxReg === "function" ? tdxReg : function () { return ""; };
+      if (typeof tdxReset === "function") tdxReset("mns");
+      var t1 = rg("mns", ["Cheapest mandi &middot; " + where, ixRs(lo0.p) + " at " + nmk(lo0),
+        "The lowest " + esc(name) + " price any mandi here reported in " + mnLab(W) + ": " + ixRs(lo0.p) + " a quintal at " + nmk(lo0) + " (" + mnDl(lo0.d) + ").",
+        "Buying 100 quintals here instead of at the middle price (" + ixRs(mid) + ") costs " + ixRs((mid - lo0.p) * 100) + " less.",
+        "One low report can be a poor lot or a thin day. Check the date, the variety and whether the mandi reports often before you send a truck.",
+        "For a buyer, the further below the middle the better, as long as it is a real, regular market. For a seller, avoid it."]);
+      var t2 = rg("mns", ["Middle price &middot; " + where, ixRs(mid),
+        "Half the " + ok.length + " prices here are below " + ixRs(mid) + " and half above. It is the fair price for this area this week.",
+        "If a trader offers you " + ixRs(mid - 200) + ", that is about " + ixRs(200) + " a quintal under the area&rsquo;s middle.",
+        "Compare your buy or sell quote with this first: it is steadier than the cheapest or dearest, which can be one odd report.",
+        "Buying within about 2% below the middle is a fair deal; 5% or more below is a good one."]);
+      var t3 = rg("mns", ["Dearest mandi &middot; " + where, ixRs(hi0.p) + " at " + nmk(hi0),
+        "The highest " + esc(name) + " price any mandi here reported in " + mnLab(W) + ": " + ixRs(hi0.p) + " a quintal at " + nmk(hi0) + " (" + mnDl(hi0.d) + ").",
+        "Selling 100 quintals here instead of at the middle price earns " + ixRs((hi0.p - mid) * 100) + " more, before the extra transport.",
+        "A high price may be for a better variety or a short supply day. See whether it holds on other days before planning a sale there.",
+        "For a seller, the further above the middle the better, if the mandi is within reach."]);
+      var t4 = rg("mns", ["Gap &middot; dearest minus cheapest", ixRs(gap),
+        "How far apart prices are inside the area you picked: " + ixRs(hi0.p) + " at " + nmk(hi0) + " against " + ixRs(lo0.p) + " at " + nmk(lo0) + ".",
+        "If moving a quintal between them costs &#8377;250 (truck, loading, mandi fee), buying cheap and selling dear leaves about " + ixRs(Math.max(0, gap - 250)) + " a quintal.",
+        "A wide gap inside one district is often quality or variety, not a free profit. A wide gap between districts is where trading pays.",
+        "Under about 5% of the middle price: one market, little to gain by moving stock. Over 10%: worth checking transport costs."]);
+      sum = '<div class="mn-msum"><span' + t1 + '>Cheapest <b class="ix-lo">' + ixRs(lo0.p) + "</b> " + nmk(lo0) + '</span><span' + t2 + '>Middle <b>' + ixRs(mid) + "</b>half the mandis below it</span><span" + t3 + '>Dearest <b class="ix-hi">' + ixRs(hi0.p) + "</b> " + nmk(hi0) + "</span><span" + t4 + ">Gap <b>" + ixRs(gap) + "</b>dearest minus cheapest</span></div>";
+    }
     var how = { cheap: "cheapest first", dear: "dearest first: where it sells for most", "new": "latest report first" }[S.mord] || "cheapest first";
     var row = function (x) {
       var k = P.mk[x.m], vr = agS(agA(MN.idx.varieties)[x.v]);
       return '<tr class="' + (k.jh ? "home" : "") + '" data-mn-pm="' + x.m + '" title="See its months since Dec 2020"><td><b>' + esc(k.mk) + "</b>" + (x.odd ? '<span class="mn-chk">check</span>' : "") +
-        "<small>" + esc(k.di) + ", " + esc(k.st) + (vr && vr !== "Other" ? " &middot; " + esc(vr) : "") + " &middot; " + mnDl(x.d) + "</small></td>" +
+        "<small>" + '<a class="mn-go" data-mn-go="' + esc(k.di) + '" data-mn-gst="' + esc(k.st) + '" title="Show every mandi in ' + esc(k.di) + ' district">' + esc(k.di) + "</a>, " + esc(k.st) + (vr && vr !== "Other" ? " &middot; " + esc(vr) : "") + " &middot; " + mnDl(x.d) + "</small></td>" +
         '<td class="n"><b>' + ixRs(x.p) + '</b></td><td class="n">' + (k.jh || J == null ? IX_D : ixSg(x.p - J)) + '</td><td class="n">' + (x.w ? ixSg(x.p - x.w) : IX_D) + "</td></tr>";
     };
     var states = X.states.slice().sort(function (a, b) { return a.st < b.st ? -1 : 1; });
@@ -21814,10 +21856,13 @@ body { letter-spacing: -.003em; }
       '<div class="ix-segs">' + seg("data-mn-area", S.mst ? "" : S.area, [["all", "All India"], ["bk", "Bundelkhand"]]) +
         '<select class="mn-stsel' + (S.mst ? " on" : "") + '" data-mn-mst="1" aria-label="One state"><option value="">State-wise&hellip;</option>' +
         states.map(function (s) { return '<option value="' + esc(s.st) + '"' + (s.st === S.mst ? " selected" : "") + ">" + esc(s.st) + " (" + s.n + ")</option>"; }).join("") + "</select>" +
+        '<select class="mn-stsel' + (S.mdi ? " on" : "") + '" data-mn-mdi="1" aria-label="One district"' + (canD ? "" : " disabled title=\"Pick a state or Bundelkhand first\"") + '><option value="">' + (canD ? "All " + dlist.length + " districts" : "District (pick a state)") + "</option>" +
+        (canD ? dlist.map(function (d) { var n = Object.keys(dis[d]).length; return '<option value="' + esc(d) + '"' + (d === S.mdi ? " selected" : "") + ">" + esc(d) + " (" + n + (n === 1 ? " mandi" : " mandis") + ")</option>"; }).join("") : "") + "</select>" +
+        '<input id="mn-mq" class="mn-mq" type="search" autocomplete="off" placeholder="Find a mandi or district" aria-label="Find a mandi or district" value="' + esc(MN_UI.mq) + '">' +
         seg("data-mn-mord", S.mord, [["cheap", "Cheapest first"], ["dear", "Dearest first"], ["new", "Latest"]]) + "</div>" +
+      '<span class="ix-sub mn-mcap">' + lab + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; <b>" + Object.keys(nm).length + (Object.keys(nm).length === 1 ? " mandi" : " mandis") + "</b>, " + list.length + (list.length === 1 ? " price" : " prices") + "</span>" + sum +
       '<div class="ix-wrap"><table class="ix-t"><thead><tr><th>Mandi</th><th class="n">&#8377; / qtl</th><th class="n">vs Jhansi</th><th class="n">1 week</th></tr></thead><tbody>' +
-        '<tr class="grp"><td colspan="4" style="background:rgba(29,95,168,.12)">' + lab + " &middot; " + mnLab(W) + " &middot; " + how + " &middot; " + Object.keys(nm).length + " mandis, " + list.length + " prices</td></tr>" +
-        (list.length ? list.slice(0, MN_UI.mshow).map(row).join("") : '<tr class="none"><td colspan="4">No ' + esc(name) + " price here in " + mnLab(W) + "</td></tr>") +
+        (list.length ? list.slice(0, MN_UI.mshow).map(row).join("") : '<tr class="none"><td colspan="4">No ' + esc(name) + " price " + (q ? "at a mandi or district matching &ldquo;" + esc(q) + "&rdquo;" : "here") + " in " + mnLab(W) + (q && (S.mst || S.area === "bk") ? ". Try All India." : "") + "</td></tr>") +
         (list.length > MN_UI.mshow ? '<tr class="more"><td colspan="4"><button type="button" data-mn-more="1">Show all ' + list.length + "</button></td></tr>" : "") +
       "</tbody></table></div>" +
       '<span class="ix-sub">Each mandi&rsquo;s newest price in this period, one row per variety; click a row to see its months since Dec 2020. 1 week = against its own newest price in the 7 days before. ' +
@@ -22064,11 +22109,12 @@ body { letter-spacing: -.003em; }
   }
   if (typeof document !== "undefined") {
     document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("#mn-root [data-mn-mode], #mn-root [data-mn-area], #mn-root [data-mn-mord], #mn-root [data-mn-set], #mn-root [data-mn-ord], #mn-root [data-mn-span], #mn-root [data-mn-ym], #mn-root [data-mn-more], #mn-root [data-mn-pm], #mn-root [data-mn-pc], #mn-root [data-mn-pk]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("#mn-root [data-mn-mode], #mn-root [data-mn-area], #mn-root [data-mn-mord], #mn-root [data-mn-set], #mn-root [data-mn-ord], #mn-root [data-mn-span], #mn-root [data-mn-ym], #mn-root [data-mn-more], #mn-root [data-mn-go], #mn-root [data-mn-pm], #mn-root [data-mn-pc], #mn-root [data-mn-pk]") : null;
       if (!t || !MN.P) return;
       /* a number in a place row opens its explain box (tdx), which carries a "See its months" button; the name still opens the place */
       if ((t.hasAttribute("data-mn-pm") || t.hasAttribute("data-mn-pc")) && typeof tdxShow === "function") { var cell = e.target.closest("td"); if (cell && cell !== t.cells[0] && /\d/.test(cell.textContent || "")) return; }
       var S = MN_STATE, a = function (k) { return t.getAttribute(k); }, P = MN.P;
+      if (t.hasAttribute("data-mn-go")) { S.mst = a("data-mn-gst"); S.mdi = a("data-mn-go"); MN_UI.mq = ""; MN_UI.mshow = 80; mnSave(); mnRefresh(); return; }
       if (t.hasAttribute("data-mn-pm")) { mnOpenPlace(P.places.filter(function (p) { return p.m === +a("data-mn-pm"); })[0]); return; }
       if (t.hasAttribute("data-mn-pc")) { mnOpenPlace(P.places.filter(function (p) { return p.city && p.city.r === +a("data-mn-pc"); })[0]); return; }
       if (t.hasAttribute("data-mn-pk")) { mnOpenPlace(P.places[+a("data-mn-pk")]); return; }
@@ -22080,7 +22126,7 @@ body { letter-spacing: -.003em; }
         if (S.mode === "day") S.d1 = W.b;
         else if (S.mode === "rng") { S.d1 = W.a; S.d2 = W.b; }
       }
-      if (t.hasAttribute("data-mn-area")) { S.area = a("data-mn-area"); S.mst = ""; MN_UI.mshow = 80; }
+      if (t.hasAttribute("data-mn-area")) { S.area = a("data-mn-area"); S.mst = ""; S.mdi = ""; MN_UI.mshow = 80; }
       if (t.hasAttribute("data-mn-mord")) { S.mord = a("data-mn-mord"); MN_UI.mshow = 80; }
       if (t.hasAttribute("data-mn-set")) S.cset = a("data-mn-set");
       if (t.hasAttribute("data-mn-ord")) S.ord = a("data-mn-ord");
@@ -22101,7 +22147,8 @@ body { letter-spacing: -.003em; }
         }
         MN_UI.mshow = 80; mnSave(); mnRefresh();
         var cb = document.getElementById("mn-cb"); if (cb) cb.focus();
-      } else if (t.hasAttribute("data-mn-mst")) { S.mst = t.value || ""; MN_UI.mshow = 80; mnSave(); mnRefresh(); }
+      } else if (t.hasAttribute("data-mn-mst")) { S.mst = t.value || ""; S.mdi = ""; MN_UI.mshow = 80; mnSave(); mnRefresh(); }
+      else if (t.hasAttribute("data-mn-mdi")) { S.mdi = t.value || ""; MN_UI.mshow = 80; mnSave(); mnRefresh(); }
       else if (t.hasAttribute("data-mn-date") && t.value) {
         var W = MN.W || mnWindow();
         S[t.getAttribute("data-mn-date")] = t.value;
@@ -22114,7 +22161,18 @@ body { letter-spacing: -.003em; }
       if (id === "mn-cb") { e.target.select(); mnOpenList(); }
       else if (id === "mn-pb") { e.target.select(); var c = MN.P && mnCrop0(); if (c) mnFiles(c.id); mnPlaceList(); }
     });
-    document.addEventListener("input", function (e) { var id = e.target && e.target.id; if (id === "mn-cb") mnOpenList(); else if (id === "mn-pb") mnPlaceList(); });
+    document.addEventListener("input", function (e) {
+      var id = e.target && e.target.id;
+      if (id === "mn-cb") mnOpenList(); else if (id === "mn-pb") mnPlaceList();
+      else if (id === "mn-mq") {
+        /* the mandi finder redraws only its own card and keeps the caret */
+        MN_UI.mq = e.target.value; MN_UI.mshow = 80;
+        var card = document.getElementById("mn-mcard"), c = MN.P && mnCrop0(), pos = e.target.selectionStart;
+        if (!card || !c || !MN.X) { mnRefresh(); return; }
+        card.innerHTML = agSafe(function () { return mnMandis(MN.X, c.name, MN.W); });
+        var nb = document.getElementById("mn-mq"); if (nb) { nb.focus(); try { nb.setSelectionRange(pos, pos); } catch (x) { /* type=search */ } }
+      }
+    });
     document.addEventListener("keydown", function (e) {
       var box = e.target, id = box && box.id;
       if (id !== "mn-cb" && id !== "mn-pb") return;
